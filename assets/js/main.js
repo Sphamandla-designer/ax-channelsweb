@@ -27,10 +27,9 @@
 
   /* ---------- Active nav link (scroll spy) ---------- */
   const navLinks = $$('.nav-link');
-  const sections = navLinks
-    .map((a) => a.getAttribute('href'))
-    .filter((h) => h && h.startsWith('#') && h.length > 1)
-    .map((h) => $(h)).filter(Boolean);
+  // Watch every section, so the highlight clears in sections without a nav link
+  const hasHashLinks = navLinks.some((a) => (a.getAttribute('href') || '').startsWith('#'));
+  const sections = hasHashLinks ? $$('main > section[id]') : [];
   if ('IntersectionObserver' in window && sections.length) {
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -123,7 +122,25 @@
     let index = 0, timer = null, paused = reduceMotion.matches, userPaused = false;
     carousel.style.setProperty('--carousel-dur', DUR + 'ms');
 
+    // Only the first slide ships in the HTML. The rest load once the page has
+    // finished, or on demand when a slow / data-saver connection skips that.
+    const hydrate = (i) => {
+      [slides[i], thumbs[i]].forEach((img) => {
+        if (!img) return;
+        if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
+        if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+      });
+    };
+    const conn = navigator.connection || {};
+    const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+    const preloadAll = () => slides.forEach((_, i) => hydrate(i));
+    if (!lowData) {
+      if (document.readyState === 'complete') preloadAll();
+      else window.addEventListener('load', preloadAll, { once: true });
+    }
+
     const render = () => {
+      hydrate(index);
       slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
       thumbs.forEach((t, i) => t.classList.toggle('is-active', i === index));
       tabs.forEach((t, i) => {
@@ -317,6 +334,19 @@
     filterBtns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
     const initial = location.hash.replace('#', '');
     if (filterBtns.some((b) => b.dataset.filter === initial)) apply(initial);
+  }
+
+  /* ---------- Floating WhatsApp button ---------- */
+  const fab = $('.wa-fab');
+  if (fab) {
+    const contact = $('#contact');
+    let contactInView = false;
+    const updateFab = () => fab.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6 && !contactInView);
+    if (contact && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { contactInView = en.isIntersecting; updateFab(); }, { threshold: 0.15 }).observe(contact);
+    }
+    window.addEventListener('scroll', updateFab, { passive: true });
+    updateFab();
   }
 
   /* ---------- Footer year ---------- */

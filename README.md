@@ -15,47 +15,59 @@ Then open http://localhost:8080.
 
 ## Structure
 
-- `index.html` — homepage (hero, what-we-design marquee, centred about over a silver channel pattern with a Google trust badge, light silver services, selected work as three stacking case cards, commitment, CTA)
-- `about.html` — about page (what we do, mission & vision, what sets us apart, how we work, who we work with)
-- `work.html` — work page (filterable project grid by service line). Case studies are placeholders until real projects are supplied.
-- `assets/css/styles.css` — design tokens (dark only), section surfaces, layout, motion
-- `assets/js/main.js` — header state, mobile menu, scroll-spy, reveals, two-line heading fitting, sticky services stage, accessible hero carousel, marquee controls, work filters, custom cursor, card spotlights, stacking work cards
-- `assets/img/` — photography in its original colour and procedural liquid-chrome textures (WebP, ≤1400px, mostly under 80 KB)
-- `assets/raw/` — original full-resolution photography; not referenced by the site
+- `index.html` — homepage (hero, what we design, about, services, selected work, commitment, contact)
+- `about.html` — about page (who we are, what we do, mission & vision, what sets us apart, how we work, who we work with)
+- `work.html` — work page (filterable project grid with concept previews, what every project includes)
+- `assets/css/styles.css` — design tokens and components
+- `assets/js/main.js` — header, mobile menu, scroll-spy, reveals, hero carousel, services stage, work filters, WhatsApp button
+- `assets/img/` — optimised, responsive WebP images (generated, see below)
+- `assets/raw/` — full-resolution source photography and masters; never referenced by the pages
+- `tools/build-images.py` — builds `assets/img/` from `assets/raw/`
 
-Work cards are placeholders (`figure.ph`) until real project mockups are supplied. The services section is a sticky scroll stage. On desktop, the image frame stays in place while the five service panels scroll past. The panel at the centre of the viewport becomes active: its image wipes in, the counter and label roll over, and its text rises into place. A progress bar and a slight parallax follow the scroll. Below 860px, each panel shows its own image, stacked.
+## Contact
 
-## Section surfaces
+| Channel | Number | Link |
+|---|---|---|
+| WhatsApp | 060 938 1313 | `https://wa.me/27609381313` |
+| Phone calls | 060 102 0774 | `tel:+27601020774` |
+| Email | hello@axchannels.co.za | `mailto:` |
 
-The site is dark only, in ink, silver and white. There is no orange. Dark sections sit on steps of the ink ramp (`.surface-0` to `.surface-3`: `#0a0a0b`, `#0d0d10`, `#121215`, `#17171b`), each starting with a silver hairline. Each page has one light silver section (`.surface-light`): Services on the home page, What sets us apart on About, and What every project includes on Work. `.surface-light` flips the colour tokens inside the section, so components need no light-specific styles. The site shows no stat figures.
+Each page ends with the same three contact cards (WhatsApp first), the footer lists all three, and a floating "WhatsApp us" button appears after the hero and hides at the contact section.
 
-The `standalone-preview/` single-file builds inline the CSS, JS and images. Rebuild them after changes.
+## Images and performance
 
-## Headings
+Pages are built to load on a slow 3G connection. Every image is exported at a few widths and served with `srcset`/`sizes`, so phones download the small file:
 
-Display titles are always exactly two lines. Write each line as `<span class="ln">…</span>` and add `data-fit` to the heading. The lines never wrap, and `main.js` scales the heading down only when a line would be wider than its column.
+```bash
+pip install pillow
+python3 tools/build-images.py
+```
 
-## Visuals
+The script writes `assets/img/<name>-<width>.webp` (WebP, quality 50–62). Textures with film grain get a light smoothing pass, which cuts them by over 90% with no visible loss at display size. To add an image: put the source in `assets/raw/`, add a line to `IMAGES` in the script, run it, and reference the generated files with `srcset`.
 
-Photography keeps the colour it was supplied in. Images that were supplied in black and white (`city-aerial`, `portrait-sunlit`, `portrait-gaze`) stay that way. No CSS filter desaturates images. Photos are exported from `assets/raw/` at 1400px or less, WebP quality 74. The home studio image also has an 800px version served through `srcset`.
+Other rules:
 
-| Asset | Where |
-|---|---|
-| `portrait-acrylic` | Home — about band, with the Google trust badge |
-| `portrait-smile`, `portrait-sunlit`, `city-aerial` | About — the people, the craft, where we are |
-| `portrait-glow-2`, `portrait-glow-1`, `portrait-gaze` | Work — featured case, Lumen Skin, Thandi & Co. |
+- Only the first hero slide is in the HTML. The other slides and carousel thumbnails load after the page has finished, or on demand when the visitor has data saver on or a 2G connection.
+- Everything below the fold uses `loading="lazy"` and `decoding="async"`; images inside hidden elements are never downloaded.
+- Measured on Chrome's slow 3G profile (390px phone): the homepage loads in about 8 s instead of 38 s, and a full visit downloads about 0.4 MB instead of 2 MB.
 
-The home "Selected work" cards use CSS-built concept mockups (browser, phones, dashboard) until real project mockups are supplied.
-
-## Design system (summary)
+## Design system
 
 | Token | Value |
 |---|---|
-| Background | `#0a0a0b` / `#101012` / `#18181b` |
+| Background | `#0a0a0b` and surfaces `#0d0d10` · `#121215` · `#17171b`; one light silver section per page |
 | Foreground | `#f5f5f7` |
 | Silver | `#c7c9ce` · `#9a9da4` · `#6b6e75` |
-| Display font | Archivo (wdth 125, wght 800–900), uppercase |
+| Display font | Archivo (wdth 125, wght 900), uppercase: every H1/H2 is two unbroken lines, scaled to fit |
 | Body font | Inter 400–600, 16px base, 1.5 line-height |
+| Radius | 20px for every card, image frame and panel; 12px for elements nested inside one; pill for buttons and tags |
 | Spacing | 8 · 16 · 24 · 40 · 64 · 96 · 144 |
 
-Motion respects `prefers-reduced-motion` (reveals render in final state, carousel and marquee stop).
+Layout rules that keep sections consistent:
+
+- Every section opens the same way (`.section-head`): eyebrow, then the heading on the left and a short lede (plus any action) on the right.
+- Text is left-aligned throughout.
+- Images use one frame (`.band`) with a rounded corner, an index chip and a tag chip.
+- Section backgrounds alternate between the dark surfaces, separated by a silver hairline.
+
+Motion respects `prefers-reduced-motion` (reveals render in their final state; carousel and marquee stop).
