@@ -510,6 +510,8 @@ main { display: block; }
 .talk__value strong { position: relative; display: inline-block; font: 500 clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem)/1.08 var(--font); letter-spacing: -0.05em; }
 .talk__value strong::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
 .talk .row:hover .talk__value strong::after { transform: scaleX(1); }
+.talk__value .stars { margin-left: 10px; vertical-align: 0.12em; }
+.talk__value .stars svg { width: 14px; height: 14px; }
 .talk__note { display: block; margin-top: 8px; font: 400 0.875rem/1.45 var(--font); color: var(--mute); }
 .talk .row:hover .btn--line { background: var(--fill); color: var(--on-fill); box-shadow: none; }
 
