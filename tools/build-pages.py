@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261202"
+V = "20261203"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -27,6 +27,27 @@ SERVICE_LINKS = [
     ("mobile-app-design", "Mobile application design"),
     ("branding-graphic-design", "Branding &amp; graphic design"),
 ]
+
+# one-line summaries (mega menu and the services overview) and the image for each service
+SERVICE_BLURBS = {
+    "website-design-development": ("Corporate sites, landing pages, e-commerce and CMS websites.", "service-web"),
+    "ui-ux-design": ("User flows, wireframes, prototypes and design systems.", "service-ux"),
+    "saas-dashboard-design": ("Admin, operational and role-based dashboards.", "service-saas"),
+    "mobile-app-design": ("iOS and Android app UI/UX, flows and prototypes.", "service-mobile"),
+    "branding-graphic-design": ("Logos, identity systems, guidelines and graphics.", "service-brand"),
+}
+
+
+def wa_link(topic=None):
+    """WhatsApp link with a pre-filled message, optionally about one service."""
+    from urllib.parse import quote
+    msg = f"Hi AX-Channels, I'd like to talk about {topic}." if topic else "Hi AX-Channels, I'd like to talk about a project."
+    return "https://wa.me/27609381313?text=" + quote(msg)
+
+
+def plain(html):
+    return html.replace("&amp;", "&").replace("<i>", "").replace("</i>", "")
+
 
 ORG = {
     "@type": "ProfessionalService",
@@ -117,12 +138,30 @@ def tabs(active, home, cta=True):
     h = "" if home else "index.html"
     items = [("Home", f"{h}#home" if home else "index.html", "home"),
              ("About", "about.html", "about"),
-             ("Services", f"{h}#services", "services"),
+             ("Services", "services.html", "services"),
              ("Work", "work.html", "work")]
     links = []
     for label, href, key in items:
         cur = ' is-active" aria-current="page' if key == active else ""
-        links.append(f'<a class="tab{cur}" href="{href}">{label}</a>')
+        if key != "services":
+            links.append(f'<a class="tab{cur}" href="{href}" data-key="{key}">{label}</a>')
+            continue
+        chevron = svg('<path d="M4 6l4 4 4-4"/>', "i i--chev", 10)
+        items_html = "".join(
+            f'<li><a class="mega__item" href="{slug}.html"><span class="mega__no">{n:02d}</span>'
+            f'<span class="mega__txt"><strong>{name}</strong><small>{SERVICE_BLURBS[slug][0]}</small></span>{NE}</a></li>'
+            for n, (slug, name) in enumerate(SERVICE_LINKS, 1))
+        links.append(f'''<div class="tab-mega" data-mega>
+        <a class="tab{cur}" href="{href}" data-key="{key}" aria-haspopup="true" aria-expanded="false" aria-controls="mega-services">{label} {chevron}</a>
+        <div class="mega" id="mega-services">
+          <div class="mega__head"><p class="eyebrow">Services</p><a class="btn btn--line" href="services.html">All services {NE}</a></div>
+          <ul class="mega__list">{items_html}</ul>
+          <a class="mega__feature" href="services.html#choose">
+            <img src="assets/img/service-saas-640.webp" width="640" height="523" alt="" loading="lazy" decoding="async">
+            <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
+          </a>
+        </div>
+      </div>''')
     return f'''
   <header class="site-header">
     <nav class="tabs" aria-label="Primary">
@@ -298,11 +337,11 @@ def home():
             <article class="service reveal{" is-active" if n == 1 else ""}" data-service aria-labelledby="svc-{n}">
               <figure class="service-media" style="--pos: {pos}">{img(name, ws, w, h, alt, "92vw")}</figure>
               <span class="service-no">({n:02d}) / 05</span>
-              <h3 id="svc-{n}">{title}</h3>
+              <h3 id="svc-{n}"><a class="svc-link" href="{SERVICE_LINKS[n - 1][0]}.html">{title}</a></h3>
               <p class="svc-desc">{desc}</p>
               <p class="label">What's included</p>
               <ul class="tags" aria-label="What's included">{''.join(f'<li>{t}</li>' for t in tags_)}</ul>
-              <div class="btn-row"><a href="{SERVICE_LINKS[n - 1][0]}.html" class="btn">Explore {SERVICE_LINKS[n - 1][1][0].lower() + SERVICE_LINKS[n - 1][1][1:]} {NE}</a><a href="#contact" class="btn btn--line">{cta} {NE}</a></div>
+              <div class="btn-row"><a href="{SERVICE_LINKS[n - 1][0]}.html" class="btn">Explore {SERVICE_LINKS[n - 1][1][0].lower() + SERVICE_LINKS[n - 1][1][1:]} {NE}</a><a href="{wa_link(plain(SERVICE_LINKS[n - 1][1]).lower())}" class="btn btn--line" target="_blank" rel="noopener">{cta} {NE}<span class="sr-only"> on WhatsApp (opens in a new tab)</span></a></div>
             </article>''')
     cases = []
     for i, (name, year, tg, desc, deliv, chan, mock, surf) in enumerate(CASES):
@@ -413,6 +452,7 @@ def home():
           <h2 class="title reveal" id="services-title" data-fit><span class="ln"><span>Everything your</span></span><span class="ln"><span><i>brand needs.</i><sup>(05)</sup></span></span></h2>
           <div class="section-aside reveal">
             <p class="lede">Five service lines, one standard. Strategic design, practical technology and user-centred execution, with a clear list of what every engagement includes.</p>
+            <a href="services.html" class="btn btn--line">View all services {NE}</a>
           </div>
         </div>
 
@@ -669,7 +709,7 @@ def work():
 
 
 def sitemap():
-    pages = [("", "1.0"), ("about.html", "0.8"), ("work.html", "0.8")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
+    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><priority>{pr}</priority></url>\n" for p, pr in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
@@ -683,6 +723,7 @@ if __name__ == "__main__":
     for fname, fn in (("index.html", home), ("about.html", about), ("work.html", work)):
         write(fname, fn())
     import service_pages  # noqa: E402  (imports this module's shared parts)
+    write("services.html", service_pages.overview(sys.modules[__name__]))
     for slug, html in service_pages.build(sys.modules[__name__]):
         write(f"{slug}.html", html)
     write("sitemap.xml", sitemap())

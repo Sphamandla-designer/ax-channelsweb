@@ -18,6 +18,7 @@ Then open http://localhost:8080.
 - `index.html` — homepage (hero panel, about, services, selected work, commitment, contact)
 - `about.html` — about page (who we are, what we do, mission & vision, what sets us apart, how we work, who we work with)
 - `work.html` — work page (filterable project grid with concept previews, what every project includes)
+- `services.html` — services overview (all five services, "Not sure which you need?" goal finder, process, FAQ)
 - Service pages, one per service line:
   - `website-design-development.html`
   - `ui-ux-design.html`
@@ -25,6 +26,8 @@ Then open http://localhost:8080.
   - `mobile-app-design.html`
   - `branding-graphic-design.html`
 - `sitemap.xml`, `robots.txt` — for search engines
+
+The Services tab opens a mega menu on hover or keyboard focus (desktop), listing the five service pages; clicking it, or tapping it on a phone, opens `services.html`.
 - `assets/css/styles.css` — design tokens and components
 - `assets/js/main.js` — tab highlight, reveals, title fitting, services stage, work stack, statement, work filters, WhatsApp button
 - `assets/fonts/` — self-hosted Inter and Archivo (latin, OFL)

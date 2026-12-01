@@ -220,6 +220,49 @@ main { display: block; }
 .tab--brand sup { font-size: 0.8em; margin-left: 1px; }
 .tabs-cta { pointer-events: auto; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 32px -12px rgba(0, 0, 0, 0.5); }
 
+/* Mega menu: opens from the Services tab on hover or keyboard focus (desktop) */
+.tabs { position: relative; }
+.tab-mega { display: flex; }
+.tab .i--chev { width: 10px; height: 10px; margin-left: 6px; transition: transform 300ms var(--ease); }
+.tab-mega.is-open > .tab .i--chev { transform: rotate(180deg); }
+.mega {
+  --fg: var(--paper-ink); --fg2: var(--paper-ink2); --hair: var(--paper-rule); --hair2: rgba(27, 27, 32, 0.4);
+  --fill: var(--paper-ink); --on-fill: #fff; --fill-hover: #000; --focus: #000;
+  position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; width: min(880px, calc(100vw - 2 * var(--line)));
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 8px 16px;
+  padding: 12px; border-radius: 8px; background: #fff; color: var(--paper-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 28px 56px -18px rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 200ms ease, transform 400ms var(--ease), visibility 0s linear 400ms;
+}
+.mega::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; } /* hover bridge across the gap */
+.tab-mega.is-open > .mega { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms ease, transform 400ms var(--ease), visibility 0s; }
+.mega__head { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 10px 8px; border-bottom: 1px solid var(--paper-rule); }
+.mega__head .btn { min-height: 36px; }
+.mega__list { grid-column: 1; display: grid; align-content: start; }
+.mega__item {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  min-height: 60px; padding: 8px; border-radius: 5px; transition: background-color 200ms ease;
+}
+.mega__item:hover, .mega__item:focus-visible { background: var(--paper); }
+.mega__item:hover .i, .mega__item:focus-visible .i { transform: translate(2px, -2px); }
+.mega__no { font: 600 0.75rem/1 var(--font); color: var(--paper-ink2); font-variant-numeric: tabular-nums; }
+.mega__txt { display: grid; gap: 3px; min-width: 0; }
+.mega__txt strong { font: 500 0.9375rem/1.2 var(--font); letter-spacing: -0.02em; }
+.mega__txt small { font: 400 0.8125rem/1.35 var(--font); color: var(--paper-ink2); }
+.mega__feature { grid-column: 2; grid-row: 1 / span 2; position: relative; min-height: 300px; overflow: hidden; border-radius: var(--r); background: #0e0e0f; }
+.mega__feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; transition: transform 1200ms var(--ease); }
+.mega__feature:hover img { transform: scale(1.04); }
+.mega__plate {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; gap: 3px; padding: 12px 14px; border-radius: var(--r);
+  background: rgba(22, 22, 26, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text);
+}
+.mega__plate strong { font: 500 0.9375rem/1.2 var(--font); letter-spacing: -0.02em; }
+.mega__plate small { font: 400 0.8125rem/1.35 var(--font); color: var(--mute); }
+@media (max-width: 899px), (hover: none) {
+  .mega, .tab .i--chev { display: none; }
+}
+
 /* --------------------------------------------------------------------------
    Home hero: a paper panel with the portrait in the middle column
    -------------------------------------------------------------------------- */
@@ -641,6 +684,27 @@ main { display: block; }
   .proof li { border-right: 0; margin-right: 0; padding-right: 16px; }
   .acc__a { padding-left: 0; }
 }
+
+/* Services overview */
+.svc-cards { display: grid; gap: var(--edge); }
+.svc-card { min-height: 0; }
+.svc-card .btn-row { margin-top: auto; }
+.svc-card__media { display: block; aspect-ratio: auto; min-height: 340px; height: 100%; }
+.svc-card__media img { position: absolute; inset: 0; transition: transform 1200ms var(--ease); }
+.svc-card:hover .svc-card__media img { transform: scale(1.03); }
+.svc-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 500ms var(--ease); }
+.svc-link:hover { background-size: 100% 1px; }
+.goal-list { border-top: 1px solid var(--fg); }
+.goal-list a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: 12px 24px; min-height: 76px; padding-block: 12px;
+  border-bottom: 1px solid var(--hair); transition: padding-left 400ms var(--ease);
+}
+.goal-list a:hover { padding-left: 8px; }
+.goal-list .goal { font: 400 clamp(1.25rem, 1rem + 1vw, 1.875rem)/1.15 var(--font); letter-spacing: -0.045em; }
+.goal-list .i { width: 16px; height: 16px; }
+.goal-list a:hover .i { transform: translate(2px, -2px); }
+@media (max-width: 1099px) { .svc-card__media { min-height: 0; aspect-ratio: 16 / 9; order: -1; } }
+@media (max-width: 599px) { .goal-list a { grid-template-columns: minmax(0, 1fr) 16px; } .goal-list .badge { grid-row: 2; justify-self: start; } }
 
 /* --------------------------------------------------------------------------
    Footer

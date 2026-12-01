@@ -288,7 +288,7 @@ def page(b, n, s):
         },
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]},
-        b.crumbs_ld([("Home", ""), ("Services", "index.html#services"), (plain(short), f"{slug}.html")]),
+        b.crumbs_ld([("Home", ""), ("Services", "services.html"), (plain(short), f"{slug}.html")]),
     )
 
     included = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in s["included"])
@@ -312,6 +312,7 @@ def page(b, n, s):
             <div class="acc__a"><p>{a}</p></div>
           </details>''' for i, (q, a) in enumerate(s["faq"]))
     others = "".join(f'<li><a href="{sl}.html"><span>{nm}</span>{b.NE}</a></li>' for sl, nm in b.SERVICE_LINKS if sl != slug)
+    others += f'<li><a href="services.html"><span>All services</span>{b.NE}</a></li>'
     chapters = "".join(f'<a href="#{cid}">{label}</a>' for cid, label in CHAPTERS)
     hero_img = b.img(name, ws, w, h, alt, "(max-width: 899px) 92vw, 40vw", 'fetchpriority="high"', pos)
     preload_srcset = ", ".join(f"assets/img/{name}-{x}.webp {x}w" for x in ws)
@@ -327,7 +328,7 @@ def page(b, n, s):
       <div class="container svc-hero__grid">
         <div class="svc-hero__text">
           <nav class="crumbs reveal" aria-label="Breadcrumb">
-            <ol><li><a href="index.html">Home</a></li><li><a href="index.html#services">Services</a></li><li aria-current="page">{short}</li></ol>
+            <ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">{short}</li></ol>
           </nav>
           <p class="eyebrow reveal">Service {n + 1:02d} / 05</p>
           <h1 class="page-title reveal" id="svc-title" data-fit>{b.esc_lines(s["h1"], 1)}</h1>
@@ -462,3 +463,154 @@ def page(b, n, s):
 def build(b):
     assert [s["slug"] for s in SERVICES] == [slug for slug, _ in b.SERVICE_LINKS]
     return [(s["slug"], page(b, n, s)) for n, s in enumerate(SERVICES)]
+
+
+# ================================================================ SERVICES OVERVIEW
+GOALS = [
+    ("Be found online and turn visitors into enquiries", 0),
+    ("Sell products online", 0),
+    ("Make our product easier to use", 1),
+    ("Plan a new product before it is built", 1),
+    ("Replace spreadsheets with one system", 2),
+    ("Give each team its own view of the work", 2),
+    ("Reach customers on their phones", 3),
+    ("Look consistent and recognisable everywhere", 4),
+]
+
+OVERVIEW_FAQ = [
+    ("Can you combine services in one project?", "Yes. Many projects span more than one channel, such as a brand identity and the website that launches it, or a dashboard and its mobile app. We scope them together so the result is consistent."),
+    ("How do we get started?", "Send a short message on WhatsApp, call or email us with what you are making and what you need. We will set up a conversation to understand the project, then come back with a proposal."),
+    ("How much do your services cost?", "Every project is scoped to what it needs, so cost depends on the service, the size of the work and the deliverables. Once we understand your brief, we send a proposal for your scope."),
+    ("Do you work with clients across South Africa?", "Yes. We are remote-first and work nationwide through calls, video meetings, WhatsApp and shared design files."),
+    ("What makes AX-Channels different?", "A UX-first mindset, business-focused thinking and practical execution: every design decision is tied to a goal, and every deliverable can actually be implemented."),
+]
+
+GENERAL_PROCESS = [
+    ("Discovery", "We learn your business, your users and your goals, and agree what success looks like.", ["Goals", "Brief"]),
+    ("Strategy", "Structure, journeys and priorities, decided before anything is designed.", ["Structure", "Journeys"]),
+    ("Design", "Wireframes, then the visual design, reviewed with you as it develops.", ["Wireframes", "UI design"]),
+    ("Build or prototype", "A working build or a clickable prototype, depending on the service.", ["Build", "Prototype"]),
+    ("Refine", "Testing, refinement and a handoff your team can use.", ["Testing", "Handoff"]),
+]
+
+
+def faq_html(items):
+    return "".join(f'''
+          <details class="acc__row">
+            <summary><span class="acc__no">{i + 1:02d}</span><span class="acc__q">{q}</span><span class="acc__pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10"/><path class="v" d="M8 3v10"/></svg></span></summary>
+            <div class="acc__a"><p>{a}</p></div>
+          </details>''' for i, (q, a) in enumerate(items))
+
+
+def overview(b):
+    url = f"{b.SITE}/services.html"
+    cards = []
+    for n, (s, (slug, short)) in enumerate(zip(SERVICES, b.SERVICE_LINKS)):
+        name, ws, w, h, pos, _t, alt, *_r = b.SERVICES[n]
+        surface = " paper" if n % 2 else ""
+        tags = "".join(f"<li>{t}</li>" for t, _ in s["included"])
+        cards.append(f'''
+          <li class="case-card svc-card{surface} reveal">
+            <div class="case-body">
+              <div class="case-top"><span class="case-no">({n + 1:02d}) / 05</span><span class="badge">{len(s["included"])} services included</span></div>
+              <h2 class="case-title"><a class="svc-link" href="{slug}.html">{short}</a></h2>
+              <p class="case-desc">{s["lede"]}</p>
+              <ul class="out" aria-label="Included">{tags}</ul>
+              <div class="btn-row">
+                <a class="btn" href="{slug}.html">Explore service {b.NE}</a>
+                <a class="btn btn--line" href="{b.wa_link(plain(short).lower())}" target="_blank" rel="noopener">Ask on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+            <a class="band svc-card__media" href="{slug}.html" tabindex="-1" aria-hidden="true">{b.img(name, ws, w, h, "", "(max-width: 1099px) 92vw, 50vw", 'loading="lazy"', pos)}</a>
+          </li>''')
+    goals = "".join(
+        f'<li><a href="{b.SERVICE_LINKS[i][0]}.html"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
+        for g, i in GOALS)
+    process = "".join(
+        f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
+        f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
+        for i, (t, d, outs) in enumerate(GENERAL_PROCESS))
+
+    jsonld = b.ld(
+        {"@type": "CollectionPage", "name": "Digital design services — AX-Channels", "url": url,
+         "about": {"@id": f"{b.SITE}/#studio"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": n, "url": f"{b.SITE}/{slug}.html", "name": plain(short)}
+             for n, (slug, short) in enumerate(b.SERVICE_LINKS, 1)]}},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in OVERVIEW_FAQ]},
+        b.crumbs_ld([("Home", ""), ("Services", "services.html")]),
+    )
+    return b.head("Digital Design Services in South Africa | AX-Channels",
+                  "Websites, UI/UX, SaaS dashboards, mobile apps and branding from one South African design studio. Compare services and find the right fit.",
+                  "page", path="services.html", jsonld=jsonld) + b.tabs("services", False) + f'''
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="page-hero" aria-labelledby="services-title">
+      <div class="container">
+        <nav class="crumbs reveal" aria-label="Breadcrumb" style="margin-bottom: 24px">
+          <ol><li><a href="index.html">Home</a></li><li aria-current="page">Services</li></ol>
+        </nav>
+        <div class="section-head" style="margin-bottom: 0">
+          <p class="eyebrow reveal">Services</p>
+          <h1 class="page-title reveal" id="services-title" data-fit>{b.esc_lines(["Five services,", "one standard."], 1)}</h1>
+          <div class="section-aside reveal">
+            <p class="lede">Strategic design, practical technology and user-centred execution for South African businesses, from a first website to an enterprise platform.</p>
+            <div class="btn-row">
+              <a class="btn" href="{b.wa_link()}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="btn btn--line" href="#choose">Help me choose {b.svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "i i--down")}</a>
+            </div>
+          </div>
+        </div>
+        <ul class="proof reveal" aria-label="Why clients trust us" style="margin-top: 40px">
+          <li><a href="#" aria-label="Rated 5.0 on Google from 16 client reviews">{b.STARS}<span><strong>5.0</strong> on Google · 16 reviews</span></a></li>
+          <li><strong>3+ years</strong> in digital design</li>
+          <li><strong>Nationwide</strong> &amp; remote</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ALL SERVICES ============ -->
+    <section class="section" aria-label="All services">
+      <div class="container">
+        <ol class="svc-cards">{''.join(cards)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CHOOSE ============ -->
+    <section class="section panel paper" id="choose" aria-labelledby="choose-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Not sure which you need?</p>
+          <h2 class="section-title reveal" id="choose-title" data-fit>{b.esc_lines(["Start from what", "you want to achieve."], 1)}</h2>
+          <div class="section-aside reveal"><p class="lede">Pick the goal closest to yours. If it spans more than one, we will combine services in one plan.</p></div>
+        </div>
+        <ul class="goal-list reveal">{goals}</ul>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">How we work</p>
+          <h2 class="section-title reveal" id="process-title" data-fit>{b.esc_lines(["One process", "for every service."], 1)}</h2>
+          <div class="section-aside reveal"><p class="lede">The same structured steps behind every engagement, with clear outputs and regular reviews.</p></div>
+        </div>
+        <ol class="steps steps--out">{process}</ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Questions</p>
+          <h2 class="section-title reveal" id="faq-title" data-fit>{b.esc_lines(["Frequently", "asked questions."], 1)}</h2>
+        </div>
+        <div class="acc reveal">{faq_html(OVERVIEW_FAQ)}
+        </div>
+      </div>
+    </section>
+''' + b.contact() + b.foot(False)
