@@ -319,7 +319,7 @@ def page(b, n, s):
     preload = (f'\n  <link rel="preload" as="image" href="assets/img/{name}-{ws[-1]}.webp" imagesrcset="{preload_srcset}" '
                f'imagesizes="(max-width: 899px) 92vw, 40vw" fetchpriority="high">')
 
-    return b.head(s["title"], s["desc"], "page svc", preload, f"{slug}.html", f"{name}-{ws[-1]}.webp", jsonld) + b.tabs("services", False, cta=False) + f'''
+    return b.head(s["title"], s["desc"], "page svc", preload, f"{slug}.html", f"og-{name}.jpg", jsonld) + b.tabs("services", False, cta=False) + f'''
   <nav class="chapters" aria-label="On this page">{chapters}<i class="chapters__bar" aria-hidden="true"></i></nav>
 
   <main id="main">
@@ -338,7 +338,7 @@ def page(b, n, s):
             <a class="btn btn--line" href="#included">See what's included {b.svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "i i--down")}</a>
           </div>
           <ul class="proof reveal" aria-label="Why clients trust us">
-            <li><a {b.REVIEWS_LINK} aria-label="{b.REVIEWS_LABEL}">{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span></a></li>
+            <li><a {b.REVIEWS_LINK}>{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span>{b.REVIEWS_SR}</a></li>
             <li><strong>3+ years</strong> in digital design</li>
             <li><strong>Nationwide</strong> &amp; remote</li>
           </ul>
@@ -564,7 +564,7 @@ def overview(b):
           </div>
         </div>
         <ul class="proof reveal" aria-label="Why clients trust us" style="margin-top: 40px">
-          <li><a {b.REVIEWS_LINK} aria-label="{b.REVIEWS_LABEL}">{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span></a></li>
+          <li><a {b.REVIEWS_LINK}>{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span>{b.REVIEWS_SR}</a></li>
           <li><strong>3+ years</strong> in digital design</li>
           <li><strong>Nationwide</strong> &amp; remote</li>
         </ul>

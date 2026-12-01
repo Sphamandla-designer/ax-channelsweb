@@ -235,6 +235,13 @@
     });
   }
 
+  /* ---------- Generated line artwork: tiny, loaded after the page; it decides animate vs still ---------- */
+  if (document.querySelector('[data-channels]')) {
+    const ver = ((document.currentScript && document.currentScript.src) || '').split('?v=')[1] || '';
+    const art = () => { const s = document.createElement('script'); s.src = 'assets/js/channels.js?v=' + ver; document.head.appendChild(s); };
+    if (document.readyState === 'complete') art(); else window.addEventListener('load', art, { once: true });
+  }
+
   /* ---------- Cinematic layer: loaded after the page, only where it can run well ---------- */
   const conn = navigator.connection || {};
   const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');

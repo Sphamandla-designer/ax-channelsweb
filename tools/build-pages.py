@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261207"
+V = "20261209"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -25,7 +25,8 @@ GOOGLE_REVIEWS = ("https://www.google.com/maps/place/AX-Channels+-+Web+design+Er
 GOOGLE_MAPS = "https://maps.google.com/?cid=11304528832109460642"  # permanent link to the listing
 RATING, REVIEW_COUNT = "5.0", 16  # as shown on the profile; update here when it changes
 REVIEWS_LINK = f'href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener"'
-REVIEWS_LABEL = f"Rated {RATING} on Google from {REVIEW_COUNT} client reviews. Read the reviews (opens in a new tab)"
+# appended inside review links: the visible words stay the start of the accessible name
+REVIEWS_SR = '<span class="sr-only"> out of 5. Read the reviews (opens in a new tab)</span>'
 
 # slug, short name (the five service pages, in the order used everywhere)
 SERVICE_LINKS = [
@@ -63,7 +64,7 @@ ORG = {
     "name": "AX-Channels",
     "url": f"{SITE}/",
     "logo": f"{SITE}/favicon.svg",
-    "image": f"{SITE}/assets/img/og-base.webp",
+    "image": f"{SITE}/assets/img/og.jpg",
     "description": "A South African digital design studio specialising in UX, UI and digital solutions: websites, mobile apps, SaaS and enterprise dashboards, and brand identity.",
     "email": EMAIL,
     "telephone": PHONE_CALL,
@@ -111,7 +112,7 @@ def esc_lines(lines, dim_from=None):
     return "".join(out)
 
 
-def head(title, desc, page_cls, preload="", path="", og_image="og-base.webp", jsonld=""):
+def head(title, desc, page_cls, preload="", path="", og_image="og.jpg", jsonld=""):
     url = f"{SITE}/{path}"
     return f'''<!doctype html>
 <html lang="en">
@@ -129,6 +130,10 @@ def head(title, desc, page_cls, preload="", path="", og_image="og-base.webp", js
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="{SITE}/assets/img/{og_image}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{title}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
@@ -136,7 +141,7 @@ def head(title, desc, page_cls, preload="", path="", og_image="og-base.webp", js
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>{preload}
+{preload}
   <link rel="stylesheet" href="assets/css/styles.css?v={V}">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>{jsonld}
 </head>
@@ -188,7 +193,8 @@ def contact(surface="", headline=None):
     headline = headline or "Let's build meaningful work. <i>Tell us what you are making, and we will help you take the next step.</i>"
     return f'''
     <!-- ============ CONTACT ============ -->
-    <section class="section{surface}" id="contact" aria-labelledby="contact-title">
+    <section class="section contact{surface}" id="contact" aria-labelledby="contact-title">
+      <div class="channels-art channels-art--contact" data-channels="dark" data-seed="11" data-lines="36" aria-hidden="true"></div>
       <div class="container">
         <div class="say">
           <p class="eyebrow reveal">Start a project</p>
@@ -269,9 +275,10 @@ def foot(home):
         <a href="#main">Back to top <span class="glyph">{svg('<path d="M8 13V3M4 7l4-4 4 4"/>', "", 10)}</span></a>
       </div>
     </div>
+
+    <a class="btn wa-fab" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp us: chat with AX-Channels on 060 938 1313 (opens in a new tab)">{I_WA}<span class="txt">WhatsApp us</span> {NE}</a>
   </footer>
 
-  <a class="btn wa-fab" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with AX-Channels on WhatsApp, 060 938 1313 (opens in a new tab)">{I_WA}<span class="txt">WhatsApp us</span> {NE}</a>
 
   <script src="assets/js/main.js?v={V}" defer></script>
 </body>
@@ -397,7 +404,7 @@ def home():
             <a class="btn" href="#contact">Start a project {NE}</a>
             <a class="btn btn--line" href="work.html">See the work {NE}</a>
           </div>
-          <a class="rating reveal" {REVIEWS_LINK} aria-label="{REVIEWS_LABEL}">{STARS}<span><strong>{RATING}</strong> on Google · {REVIEW_COUNT} client reviews</span></a>
+          <a class="rating reveal" {REVIEWS_LINK}>{STARS}<span><strong>{RATING}</strong> on Google · {REVIEW_COUNT} client reviews</span>{REVIEWS_SR}</a>
         </div>
         <figure class="hero__photo">
           {hero_img}
@@ -408,6 +415,7 @@ def home():
           </figcaption>
         </figure>
         <div class="hero__side">
+          <div class="channels-art channels-art--hero" data-channels="light" data-seed="3" data-lines="24" data-spread="0.75" data-swell="0.2" aria-hidden="true"></div>
           <p class="eyebrow reveal">What we do</p>
           <ul class="hero-list reveal" aria-label="What we do">
             <li><a href="website-design-development.html">Website design &amp; development {NE}</a></li>
@@ -442,12 +450,12 @@ def home():
             {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A designer holding a sheet of acrylic marked with brush strokes, during a studio session", "calc(100vw - 32px)", 'loading="lazy"', "55% 30%")}
             <span class="badge badge--glass">Studio · South Africa</span>
           </figure>
-          <a class="trust" {REVIEWS_LINK} aria-label="{REVIEWS_LABEL}">
+          <a class="trust" {REVIEWS_LINK}>
             <span class="trust-g" aria-hidden="true">G</span>
             <span class="trust-body">
               <span class="trust-top"><strong>{RATING}</strong>{STARS}</span>
               <span class="trust-note">{REVIEW_COUNT} Google reviews · read them</span>
-            </span>
+            </span>{REVIEWS_SR}
             {NE}
           </a>
         </div>
