@@ -9,144 +9,109 @@
   <meta property="og:description" content="AX-Channels is a South African digital design studio specialising in UX, UI and digital solutions. Over three years of experience across websites, mobile apps, SaaS dashboards and branding. Nationwide and remote.">
   <meta property="og:image" content="assets/img/og-base.webp">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261126">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261201">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 </head>
-<body>
+<body class="page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="cursor" aria-hidden="true"></div>
 
-  <!-- ============ HEADER ============ -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="AX-Channels home">AX-CHANNELS<sup>®</sup></a>
-
-      <nav class="nav" aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link is-active" aria-current="page">About</a></li>
-          <li><a href="index.html#services" class="nav-link">Services</a></li>
-          <li><a href="work.html" class="nav-link">Work</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a href="#contact" class="btn btn-pill"><span class="dot" aria-hidden="true"></span>Start a project</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="index.html#services">Services</a></li>
-        <li><a href="work.html">Work</a></li>
-        <li><a href="#contact" class="mobile-cta">Start a project</a></li>
-      </ul>
-    </div>
+  <header class="site-header">
+    <nav class="tabs" aria-label="Primary">
+      <a class="tab tab--brand" href="index.html" aria-label="AX-Channels home">AX-Channels<sup>®</sup></a>
+      <a class="tab" href="index.html">Home</a><a class="tab is-active" aria-current="page" href="about.html">About</a><a class="tab" href="index.html#services">Services</a><a class="tab" href="work.html">Work</a>
+    </nav>
+    <a class="btn tabs-cta" href="#contact">Start a project <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
   </header>
 
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
-    <section class="page-hero surface-0" aria-labelledby="about-title">
+    <section class="page-hero" aria-labelledby="about-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal"><sup>®</sup> About AX-Channels</p>
-          <h1 class="display reveal" id="about-title" data-fit><span class="ln">Digital experiences.</span><span class="ln chrome-text">Thoughtfully designed.</span></h1>
+          <p class="eyebrow reveal">About AX-Channels</p>
+          <h1 class="page-title reveal" id="about-title" data-fit><span class="ln"><span>Digital experiences.</span></span><span class="ln"><span><i>Thoughtfully designed.</i></span></span></h1>
           <div class="section-aside reveal">
             <p class="lede">A South African digital design studio specialising in user experience, user interface design and digital solutions for businesses.</p>
-            <div class="hero-actions">
-              <a href="#contact" class="btn btn-solid">Start a project</a>
-              <a href="work.html" class="link-arrow">See the work <span aria-hidden="true">→</span></a>
+            <div class="btn-row">
+              <a href="#contact" class="btn">Start a project <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+              <a href="work.html" class="btn btn--line">See the work <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
             </div>
           </div>
         </div>
-
         <figure class="band reveal">
-          <img src="assets/img/portrait-smile-834.webp" srcset="assets/img/portrait-smile-640.webp 640w, assets/img/portrait-smile-834.webp 834w" sizes="(max-width: 860px) 92vw, 1312px" width="834" height="1400" alt="A smiling designer in profile, lit from the side" fetchpriority="high" decoding="async" style="--pos: 50% 34%">
-          <span class="index">01</span>
-          <span class="tag">Who we are</span>
+          <img src="assets/img/portrait-smile-834.webp" srcset="assets/img/portrait-smile-640.webp 640w, assets/img/portrait-smile-834.webp 834w" sizes="calc(100vw - 32px)" width="834" height="1400" alt="A smiling designer in profile, lit from the side" fetchpriority="high" decoding="async" style="--pos: 50% 34%">
+          <span class="badge badge--glass">Who we are</span>
         </figure>
-        <figcaption class="band-caption reveal"><span><strong>Strategy, user-centred design and practical execution.</strong> Solutions that serve both business objectives and user needs.</span><span>Digital Design &amp; Technology · South Africa</span></figcaption>
+        <p class="caption reveal"><span><strong>Strategy, user-centred design and practical execution.</strong> Solutions that serve both business objectives and user needs.</span><span>Digital design &amp; technology · South Africa</span></p>
       </div>
     </section>
 
     <!-- ============ STORY ============ -->
-    <section class="story section surface-2" aria-labelledby="story-title">
+    <section class="section" aria-labelledby="story-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal" id="story-title"><sup>®</sup> What we do</p>
-          <h2 class="display reveal" data-fit><span class="ln">More than</span><span class="ln">looking good.</span></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Every website, application and system we design starts from one belief: it should solve a real problem for the people who use it.</p>
-          </div>
+          <p class="eyebrow reveal">What we do</p>
+          <h2 class="section-title reveal" id="story-title" data-fit><span class="ln"><span>Effective products do</span></span><span class="ln"><span><i>more than look good.</i></span></span></h2>
         </div>
         <div class="story-cols">
           <p class="reveal">They should solve problems, simplify interactions, support business operations and make everyday tasks easier for the people who use them. That belief shapes every website, application and system we design.</p>
-          <p class="reveal">Our work spans business websites, mobile applications, enterprise software and SaaS dashboard systems, alongside branding and visual identity. With over three years in digital design, we combine strategic thinking, user-centred design and practical digital execution to create solutions that serve both business objectives and user needs.</p>
+          <p class="reveal" style="--d: 1">Our work spans business websites, mobile applications, enterprise software and SaaS dashboard systems, alongside branding and visual identity. With over three years in digital design, we combine strategic thinking, user-centred design and practical digital execution to create solutions that serve both business objectives and user needs.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ MISSION & VISION ============ -->
-    <section class="purpose section surface-0" aria-labelledby="purpose-title">
-      <div class="container">
-        <p class="eyebrow reveal sr-only" id="purpose-title">Mission and vision</p>
-        <div class="purpose-grid">
-          <article class="purpose-card reveal">
-            <p class="eyebrow"><sup>®</sup> Our mission</p>
-            <h2 class="display-sm" data-fit><span class="ln">Meaningful,</span><span class="ln">by design.</span></h2>
-            <p>We help businesses create meaningful digital experiences through thoughtful design, practical technology and user-centred solutions. We aim to make digital products more accessible, functional and effective by connecting business objectives with the needs of their customers and users.</p>
-          </article>
-          <article class="purpose-card reveal">
-            <p class="eyebrow"><sup>®</sup> Our vision</p>
-            <h2 class="display-sm" data-fit><span class="ln">Trusted at home</span><span class="ln">and beyond.</span></h2>
-            <p>To be recognised for creating purposeful digital experiences, simplifying complex systems and contributing to better digital products for the businesses we work with.</p>
-          </article>
-        </div>
+    <section class="section" aria-label="Mission and vision">
+      <div class="container bento">
+        <article class="card reveal">
+          <p class="eyebrow">Our mission</p>
+          <h2 class="section-title">Meaningful, <i>by design.</i></h2>
+          <p>We help businesses create meaningful digital experiences through thoughtful design, practical technology and user-centred solutions. We aim to make digital products more accessible, functional and effective by connecting business objectives with the needs of their customers and users.</p>
+        </article>
+        <article class="card paper reveal" style="--d: 1">
+          <p class="eyebrow">Our vision</p>
+          <h2 class="section-title">Trusted at home <i>and beyond.</i></h2>
+          <p>To be recognised for creating purposeful digital experiences, simplifying complex systems and contributing to better digital products for the businesses we work with.</p>
+        </article>
       </div>
     </section>
 
     <!-- ============ WHAT SETS US APART ============ -->
-    <section class="values section surface-light" aria-labelledby="values-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal" id="values-title"><sup>®</sup> What sets us apart</p>
-          <h2 class="display reveal" data-fit><span class="ln">Five things</span><span class="ln">in every project.</span></h2>
+    <section class="section panel paper" aria-labelledby="values-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow reveal">What sets us apart</p>
+            <h2 class="section-title reveal" id="values-title" data-fit><span class="ln"><span>Five things</span></span><span class="ln"><span><i>in every project.</i></span></span></h2>
+          </div>
+          <ol class="steps">
+            <li class="reveal" style="--d: 0"><span class="step-no">01</span><h3>A UX-first mindset</h3><p>We prioritise usability, clarity and functionality rather than treating design as purely visual work.</p></li>
+            <li class="reveal" style="--d: 1"><span class="step-no">02</span><h3>Business-focused thinking</h3><p>We consider the commercial and operational objectives behind every project, ensuring that design decisions have a purpose.</p></li>
+            <li class="reveal" style="--d: 2"><span class="step-no">03</span><h3>A broader digital perspective</h3><p>Experience across websites, mobile applications, enterprise dashboards and branding lets us approach challenges from multiple angles.</p></li>
+            <li class="reveal" style="--d: 3"><span class="step-no">04</span><h3>Practical execution</h3><p>Clear communication, structured processes, realistic project scopes and deliverables that can be implemented.</p></li>
+            <li class="reveal" style="--d: 4"><span class="step-no">05</span><h3>Attention to detail</h3><p>Consistency, accessibility, responsive layouts and the small interactions that add up to a better overall experience.</p></li>
+          </ol>
         </div>
-        <ol class="steps steps-5">
-          <li class="reveal"><span class="step-no">01</span><h3>A UX-first mindset</h3><p>We prioritise usability, clarity and functionality rather than treating design as purely visual work.</p></li>
-          <li class="reveal"><span class="step-no">02</span><h3>Business-focused thinking</h3><p>We consider the commercial and operational objectives behind every project, ensuring that design decisions have a purpose.</p></li>
-          <li class="reveal"><span class="step-no">03</span><h3>A broader digital perspective</h3><p>Experience across websites, mobile applications, enterprise dashboards and branding lets us approach challenges from multiple angles.</p></li>
-          <li class="reveal"><span class="step-no">04</span><h3>Practical execution</h3><p>Clear communication, structured processes, realistic project scopes and deliverables that can be implemented.</p></li>
-          <li class="reveal"><span class="step-no">05</span><h3>Attention to detail</h3><p>Consistency, accessibility, responsive layouts and the small interactions that add up to a better overall experience.</p></li>
-        </ol>
-      </div>
     </section>
 
     <!-- ============ HOW WE WORK ============ -->
-    <section class="craft section surface-2" aria-labelledby="craft-title">
+    <section class="section" aria-labelledby="craft-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal" id="craft-title"><sup>®</sup> How we work</p>
-          <h2 class="display reveal" data-fit><span class="ln">Understand first.</span><span class="ln">Then design.</span></h2>
+          <p class="eyebrow reveal">How we work</p>
+          <h2 class="section-title reveal" id="craft-title" data-fit><span class="ln"><span>Understand first.</span></span><span class="ln"><span><i>Then design.</i></span></span></h2>
+          <div class="section-aside reveal"><p class="lede">Good design begins with identifying the problem: business requirements, user needs and implementation realities, considered together.</p></div>
         </div>
         <figure class="band reveal">
-          <img src="assets/img/portrait-sunlit-933.webp" srcset="assets/img/portrait-sunlit-640.webp 640w, assets/img/portrait-sunlit-933.webp 933w" sizes="(max-width: 860px) 92vw, 1312px" decoding="async" width="933" height="1400" alt="A designer with eyes closed, face tilted into a shaft of sunlight" loading="lazy" style="--pos: 50% 28%">
-          <span class="index">02</span>
-          <span class="tag">The craft</span>
+          <img src="assets/img/portrait-sunlit-933.webp" srcset="assets/img/portrait-sunlit-640.webp 640w, assets/img/portrait-sunlit-933.webp 933w" sizes="calc(100vw - 32px)" width="933" height="1400" alt="A designer with eyes closed, face tilted into a shaft of sunlight" loading="lazy" decoding="async" style="--pos: 50% 28%">
+          <span class="badge badge--glass">The craft</span>
         </figure>
-        <figcaption class="band-caption reveal"><span><strong>Good design begins with identifying the problem.</strong> Business requirements, user needs and implementation realities, considered together.</span><span>Discovery → Strategy → Design → Build → Refine</span></figcaption>
-        <dl class="facts reveal">
-          <div><dt>Industry</dt><dd>Digital Design &amp; Technology</dd></div>
+        <p class="caption reveal"><span>Discovery → Strategy → Design → Build → Refine</span><span>Remote-first, structured and transparent</span></p>
+        <dl class="toolset reveal">
+          <div><dt>Industry</dt><dd>Digital design &amp; technology</dd></div>
           <div><dt>Location</dt><dd>South Africa</dd></div>
           <div><dt>Service area</dt><dd>Nationwide and remote</dd></div>
           <div><dt>Experience</dt><dd>Over three years in digital design</dd></div>
@@ -157,125 +122,109 @@
     </section>
 
     <!-- ============ WHO WE WORK WITH ============ -->
-    <section class="studios section surface-3" aria-labelledby="clients-title">
-      <div class="container studios-grid">
+    <section class="section" aria-labelledby="clients-title">
+      <div class="container split-media">
         <div>
           <figure class="band reveal">
-            <img src="assets/img/city-aerial-800.webp" srcset="assets/img/city-aerial-480.webp 480w, assets/img/city-aerial-800.webp 800w" sizes="(max-width: 860px) 92vw, 40vw" decoding="async" width="800" height="1000" alt="Aerial view of a city grid in monochrome" loading="lazy" style="--pos: 50% 50%">
-            <span class="index">03</span>
-            <span class="tag">Where we work</span>
+            <img src="assets/img/city-aerial-800.webp" srcset="assets/img/city-aerial-480.webp 480w, assets/img/city-aerial-800.webp 800w" sizes="(max-width: 899px) 92vw, 40vw" width="800" height="1000" alt="Aerial view of a city grid in monochrome" loading="lazy" decoding="async" style="--pos: 50% 50%">
+            <span class="badge badge--glass">Where we work</span>
           </figure>
-          <figcaption class="band-caption reveal"><span><strong>Across South Africa, remote-first.</strong> Collaboration beyond geographical boundaries.</span></figcaption>
+          <p class="caption reveal"><span><strong>Across South Africa, remote-first.</strong> Collaboration beyond geographical boundaries.</span></p>
         </div>
         <div>
-          <p class="eyebrow reveal" id="clients-title"><sup>®</sup> Who we work with</p>
-          <h2 class="display-sm reveal" style="margin-top: var(--space-2)" data-fit><span class="ln">Businesses at</span><span class="ln">every stage.</span></h2>
-          <ul class="locations reveal">
-            <li><div><h3>Startups</h3><p>Developing new digital products from the ground up.</p></div><span>New product</span></li>
-            <li><div><h3>Small &amp; medium businesses</h3><p>Establishing or strengthening a professional digital presence.</p></div><span>Presence</span></li>
-            <li><div><h3>Established businesses</h3><p>Improving existing websites and applications.</p></div><span>Improve</span></li>
-            <li><div><h3>Organisations</h3><p>Modernising internal systems and operational tools.</p></div><span>Modernise</span></li>
-            <li><div><h3>SaaS &amp; enterprise teams</h3><p>Designing platforms, dashboards and role-based interfaces.</p></div><span>Scale</span></li>
+          <p class="eyebrow reveal">Who we work with</p>
+          <h2 class="section-title reveal" id="clients-title" style="margin-top: 24px" data-fit><span class="ln"><span>Businesses at</span></span><span class="ln"><span><i>every stage.</i></span></span></h2>
+          <ul class="roles reveal">
+            <li><h3>Startups</h3><p>Developing new digital products from the ground up.</p><span class="badge">New product</span></li>
+            <li><h3>Small &amp; medium businesses</h3><p>Establishing or strengthening a professional digital presence.</p><span class="badge">Presence</span></li>
+            <li><h3>Established businesses</h3><p>Improving existing websites and applications.</p><span class="badge">Improve</span></li>
+            <li><h3>Organisations</h3><p>Modernising internal systems and operational tools.</p><span class="badge">Modernise</span></li>
+            <li><h3>SaaS &amp; enterprise teams</h3><p>Designing platforms, dashboards and role-based interfaces.</p><span class="badge">Scale</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ============ COMMITMENT ============ -->
-    <section class="testimonial section surface-2" aria-labelledby="commitment-title">
-      <div class="container">
-        <p class="eyebrow reveal" id="commitment-title"><sup>®</sup> Our commitment</p>
-        <figure class="quote reveal">
-          <blockquote>
-            “Every business has different objectives, challenges and users. We do not believe in applying the same solution to every project.”
-          </blockquote>
-          <figcaption>
-            <strong>Understand, recommend, deliver.</strong>
-            <span>We value transparency, collaboration, quality and long-term relationships.</span>
-          </figcaption>
-        </figure>
+    <section class="section panel paper" aria-labelledby="commitment-title">
+      <div class="container say">
+        <p class="eyebrow reveal" id="commitment-title">Our commitment</p>
+        <blockquote class="say__t" data-light>Every business has different objectives, challenges and users. We do not believe in applying the same solution to every project.</blockquote>
+        <p class="say__by reveal"><strong>Understand, recommend, deliver.</strong><span>We value transparency, collaboration, quality and long-term relationships.</span></p>
       </div>
     </section>
 
-
-    <!-- ============ CTA ============ -->
-    <section class="cta section surface-0" id="contact" aria-labelledby="cta-title">
-      <div class="cta-bg" aria-hidden="true"></div>
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <p class="eyebrow reveal"><sup>®</sup> Start a project</p>
-        <h2 class="display-xl reveal" id="cta-title" data-fit><span class="ln chrome-text">Let's build</span><span class="ln">meaningful work.</span></h2>
-        <p class="cta-note reveal">Whether you are establishing a digital presence, developing a new application or improving an existing business system, AX-Channels can help you take the next step. Choose the channel that suits you.</p>
-        <ul class="contact-grid reveal" aria-label="Ways to contact us">
-          <li><a class="contact-card is-primary" href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
-            <span class="contact-ico"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 8.2c.3-.3.7-.3.9 0l1 1.5c.2.3.1.6-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.2.6-.3.9-.1l1.5 1c.3.2.3.6 0 .9l-.6.6c-.6.6-1.5.7-2.2.3a9.4 9.4 0 0 1-4.2-4.2c-.4-.7-.3-1.6.3-2.2z" fill="currentColor"/></svg></span>
-            <span class="contact-label">WhatsApp</span>
-            <span class="contact-value">060 938 1313</span>
-            <span class="contact-note">Message us. The quickest way to start a conversation.</span>
-            <span class="contact-go" aria-hidden="true">→</span>
+        <div class="say">
+          <p class="eyebrow reveal">Start a project</p>
+          <h2 class="say__t reveal" id="contact-title">Let's build meaningful work. <i>Tell us what you are making, and we will help you take the next step.</i></h2>
+        </div>
+        <ul class="talk reveal" aria-label="Ways to contact us">
+          <li><a class="row" href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
+            <span class="label">WhatsApp</span>
+            <span class="talk__value"><strong>060 938 1313</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
+            <span class="btn"><span class="txt">Message us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
           </a></li>
-          <li><a class="contact-card" href="tel:+27601020774">
-            <span class="contact-ico"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5c.4-.4 1-.4 1.4 0l2.2 2.8c.3.4.3 1-.1 1.4l-1.3 1.3a12 12 0 0 0 6.2 6.2l1.3-1.3c.4-.4 1-.4 1.4-.1l2.8 2.2c.4.3.4 1 0 1.4l-1.4 1.4c-.9.9-2.2 1.2-3.4.7A18 18 0 0 1 4.9 8.3c-.5-1.2-.2-2.5.7-3.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-            <span class="contact-label">Call</span>
-            <span class="contact-value">060 102 0774</span>
-            <span class="contact-note">Speak to the studio directly about your project.</span>
-            <span class="contact-go" aria-hidden="true">→</span>
+          <li><a class="row" href="tel:+27601020774">
+            <span class="label">Call</span>
+            <span class="talk__value"><strong>060 102 0774</strong><span class="talk__note">Speak to the studio directly about your project.</span></span>
+            <span class="btn btn--line"><span class="txt">Call us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           </a></li>
-          <li><a class="contact-card" href="mailto:hello@axchannels.co.za">
-            <span class="contact-ico"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-            <span class="contact-label">Email</span>
-            <span class="contact-value is-email">hello@<wbr>axchannels.co.za</span>
-            <span class="contact-note">Send a brief, a question or a request for a quote.</span>
-            <span class="contact-go" aria-hidden="true">→</span>
+          <li><a class="row" href="mailto:hello@axchannels.co.za">
+            <span class="label">Email</span>
+            <span class="talk__value"><strong>hello@<wbr>axchannels.co.za</strong><span class="talk__note">Send a brief, a question or a request for a quote.</span></span>
+            <span class="btn btn--line"><span class="txt">Write to us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           </a></li>
         </ul>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="brand">AX-CHANNELS<sup>®</sup></a>
-        <p>Digital Experiences. Thoughtfully Designed.<br>South Africa · Nationwide &amp; remote service.</p>
+  <footer class="foot">
+    <div class="container">
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <p class="foot__name">AX-Channels<sup>®</sup></p>
+          <p>Digital experiences, thoughtfully designed. A South African design studio working nationwide and remotely.</p>
+        </div>
+        <nav aria-label="Footer">
+          <p class="eyebrow">Studio</p>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="work.html">Work</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="eyebrow">Social</p>
+          <ul>
+            <li><a href="#" rel="noopener">Instagram</a></li>
+            <li><a href="#" rel="noopener">Behance</a></li>
+            <li><a href="#" rel="noopener">LinkedIn</a></li>
+            <li><a href="#" rel="noopener">Dribbble</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Contact</p>
+          <ul>
+            <li><a href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp · 060 938 1313</a></li>
+            <li><a href="tel:+27601020774">Call · 060 102 0774</a></li>
+            <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
+          </ul>
+        </div>
       </div>
-      <nav aria-label="Footer">
-        <h4>Studio</h4>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="work.html">Work</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h4>Social</h4>
-        <ul>
-          <li><a href="#" rel="noopener">Instagram</a></li>
-          <li><a href="#" rel="noopener">Behance</a></li>
-          <li><a href="#" rel="noopener">LinkedIn</a></li>
-          <li><a href="#" rel="noopener">Dribbble</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp · 060 938 1313</a></li>
-          <li><a href="tel:+27601020774">Call · 060 102 0774</a></li>
-          <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
-        </ul>
+      <div class="strip strip--foot">
+        <span>© <span data-year>2026</span> AX-Channels®</span>
+        <span>South Africa · Nationwide &amp; remote</span>
+        <a href="#main">Back to top <span class="glyph"><svg class="" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></span></a>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <span>© <span data-year>2026</span> AX-Channels. All rights reserved.</span>
-      <a href="#top" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-    <div class="footer-wordmark" aria-hidden="true">AX-CHANNELS</div>
   </footer>
 
-  <a class="wa-fab" href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with AX-Channels on WhatsApp, 060 938 1313">
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 8.2c.3-.3.7-.3.9 0l1 1.5c.2.3.1.6-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.2.6-.3.9-.1l1.5 1c.3.2.3.6 0 .9l-.6.6c-.6.6-1.5.7-2.2.3a9.4 9.4 0 0 1-4.2-4.2c-.4-.7-.3-1.6.3-2.2z" fill="currentColor"/></svg><span>WhatsApp us</span>
-  </a>
+  <a class="btn wa-fab" href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with AX-Channels on WhatsApp, 060 938 1313 (opens in a new tab)"><svg class="i i--wa" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 0 0-5.4 9.3L1.8 14.2l3.2-.8A6.2 6.2 0 1 0 8 1.8z"/><path d="M6 5.6c.3 2.1 1.8 3.8 4 4.4l.9-1.1-1.4-.8-.6.6c-.8-.4-1.4-1-1.8-1.8l.6-.6-.8-1.4z" stroke-width="1.2"/></svg><span class="txt">WhatsApp us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
 
-  <script src="assets/js/main.js?v=20261126" defer></script>
+  <script src="assets/js/main.js?v=20261201" defer></script>
 </body>
 </html>

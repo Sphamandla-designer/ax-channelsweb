@@ -20,16 +20,10 @@ OUT = ROOT / "assets" / "img"
 # Smoothing removes film grain from textures, which WebP otherwise spends
 # most of its bytes on; it is invisible at display size.
 IMAGES = {
-    # home hero slides (full-bleed background) and carousel thumbnails
-    "hero-portrait":    ("masters/hero-portrait.webp",    [640, 940], 62),
-    "chrome-1":         ("masters/chrome-1.webp",         [640, 1280], 50, 1.4),
-    "work-street":      ("masters/work-street.webp",      [640, 1280], 58),
-    "hero-thumb":       ("masters/hero-thumb.webp",       [440], 62),
-    "chrome-2":         ("masters/chrome-2.webp",         [440, 960], 48, 1.4),
-    "work-street-tall": ("masters/work-street-tall.webp", [440], 60),
+    # home hero: the tall portrait in the middle column of the paper panel
+    "hero-sunlit":      ("beautiful-african-woman-monochrome-portrait.jpg", [480, 720, 1000], 58),
     # home about + services
     "portrait-acrylic": ("masters/portrait-acrylic.webp", [640, 1024, 1400], 60),
-    "pill-saas":        ("masters/pill-saas.webp",        [160], 70),
     "service-web":      ("service-web.jpg",               [640, 1000], 60),
     "service-ux":       ("service-ux.jpg",                [640], 62),
     "service-saas":     ("service-saas.jpg",              [640, 1000], 60),

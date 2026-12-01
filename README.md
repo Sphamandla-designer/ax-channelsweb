@@ -15,11 +15,13 @@ Then open http://localhost:8080.
 
 ## Structure
 
-- `index.html` — homepage (hero, what we design, about, services, selected work, commitment, contact)
+- `index.html` — homepage (hero panel, about, services, selected work, commitment, contact)
 - `about.html` — about page (who we are, what we do, mission & vision, what sets us apart, how we work, who we work with)
 - `work.html` — work page (filterable project grid with concept previews, what every project includes)
 - `assets/css/styles.css` — design tokens and components
-- `assets/js/main.js` — header, mobile menu, scroll-spy, reveals, hero carousel, services stage, work filters, WhatsApp button
+- `assets/js/main.js` — tab highlight, reveals, title fitting, services stage, work stack, statement, work filters, WhatsApp button
+- `assets/fonts/` — self-hosted Inter and Archivo (latin, OFL)
+- `DESIGN.md` — the design system
 - `assets/img/` — optimised, responsive WebP images (generated, see below)
 - `assets/raw/` — full-resolution source photography and masters; never referenced by the pages
 - `tools/build-images.py` — builds `assets/img/` from `assets/raw/`
@@ -47,27 +49,11 @@ The script writes `assets/img/<name>-<width>.webp` (WebP, quality 50–62). Text
 
 Other rules:
 
-- Only the first hero slide is in the HTML. The other slides and carousel thumbnails load after the page has finished, or on demand when the visitor has data saver on or a 2G connection.
+- The hero is one preloaded portrait (14–60 KB depending on screen).
+- Fonts are self-hosted latin subsets (86 KB together), so pages make no third-party requests.
 - Everything below the fold uses `loading="lazy"` and `decoding="async"`; images inside hidden elements are never downloaded.
-- Measured on Chrome's slow 3G profile (390px phone): the homepage loads in about 8 s instead of 38 s, and a full visit downloads about 0.4 MB instead of 2 MB.
+- Measured on Chrome's slow 3G profile (390px phone): the homepage loads in about 5 s (38 s before the optimisation), and a full visit downloads about 0.3 MB (2 MB before).
 
 ## Design system
 
-| Token | Value |
-|---|---|
-| Background | `#0a0a0b` and surfaces `#0d0d10` · `#121215` · `#17171b`; one light silver section per page |
-| Foreground | `#f5f5f7` |
-| Silver | `#c7c9ce` · `#9a9da4` · `#6b6e75` |
-| Display font | Archivo (wdth 125, wght 900), uppercase: every H1/H2 is two unbroken lines, scaled to fit |
-| Body font | Inter 400–600, 16px base, 1.5 line-height |
-| Radius | 20px for every card, image frame and panel; 12px for elements nested inside one; pill for buttons and tags |
-| Spacing | 8 · 16 · 24 · 40 · 64 · 96 · 144 |
-
-Layout rules that keep sections consistent:
-
-- Every section opens the same way (`.section-head`): eyebrow, then the heading on the left and a short lede (plus any action) on the right.
-- Text is left-aligned throughout.
-- Images use one frame (`.band`) with a rounded corner, an index chip and a tag chip.
-- Section backgrounds alternate between the dark surfaces, separated by a silver hairline.
-
-Motion respects `prefers-reduced-motion` (reveals render in their final state; carousel and marquee stop).
+The full system is in [`DESIGN.md`](DESIGN.md): a near-black frame with grey paper panels, monochrome UI, Inter set tight with Archivo Expanded for small wide labels, 4px buttons with north-east arrows, one alignment line, and motion that only runs when the visitor allows it.
