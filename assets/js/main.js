@@ -7,21 +7,54 @@
   const motion = document.documentElement.classList.contains('motion');
   const io = (cb, opts) => ('IntersectionObserver' in window ? new IntersectionObserver(cb, opts) : null);
 
-  /* ---------- Tabs: highlight the section in view (home page anchors) ---------- */
-  const hashTabs = $$('.tabs .tab:not(.tab--brand)').filter((a) => (a.getAttribute('href') || '').startsWith('#'));
-  if (hashTabs.length) {
+  /* ---------- Tabs: on the home page, highlight Home or Services for the section in view ---------- */
+  const keyTabs = $$('.tabs .tab[data-key]');
+  if (document.body.classList.contains('home') && keyTabs.length) {
     const spy = io((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      // on the home page every section except Services belongs to "Home"
-      const id = en.target.id === 'services' ? 'services' : 'home';
-      hashTabs.forEach((a) => {
-        const on = a.getAttribute('href') === '#' + id;
+      const key = en.target.id === 'services' ? 'services' : 'home';
+      keyTabs.forEach((a) => {
+        const on = a.dataset.key === key;
         a.classList.toggle('is-active', on);
-        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        if (on) a.setAttribute('aria-current', key === 'home' ? 'page' : 'location'); else a.removeAttribute('aria-current');
       });
     }), { rootMargin: '-45% 0px -50% 0px' });
     if (spy) $$('main > section').forEach((s) => spy.observe(s));
   }
+
+  /* ---------- Services mega menu: hover or keyboard focus (desktop); touch goes to the page ---------- */
+  $$('[data-mega]').forEach((wrap) => {
+    const trigger = $('.tab', wrap);
+    const panel = $('.mega', wrap);
+    const canOpen = matchMedia('(hover: hover) and (min-width: 900px)');
+    let closeTimer, suppress = false;
+    const setOpen = (open) => {
+      clearTimeout(closeTimer);
+      wrap.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+    wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && canOpen.matches) setOpen(true); });
+    wrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') closeTimer = setTimeout(() => setOpen(false), 180); });
+    wrap.addEventListener('focusin', () => { if (canOpen.matches && !suppress) setOpen(true); });
+    wrap.addEventListener('focusout', (e) => { if (!wrap.contains(e.relatedTarget)) { suppress = false; setOpen(false); } });
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' || !canOpen.matches) return;
+      e.preventDefault(); setOpen(true);
+      const first = $('.mega__item', panel); if (first) first.focus();
+    });
+    panel.addEventListener('keydown', (e) => {
+      const items = $$('.mega__item', panel);
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && i > -1) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === 'ArrowUp' && i > -1) { e.preventDefault(); (i === 0 ? trigger : items[i - 1]).focus(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
+        suppress = true; setOpen(false);
+        if (wrap.contains(document.activeElement)) trigger.focus();
+      }
+    });
+  });
 
   /* ---------- Entrances: fade and rise; titles rise line by line ---------- */
   const reveals = $$('.reveal');

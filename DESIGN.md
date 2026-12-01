@@ -143,6 +143,11 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   44px tabs in `#6a6a6e`; the current tab is a `--paper-ink` fill with white
   text. A brand tab in Archivo leads. "Start a project" is a primary button
   on the right.
+- **Mega menu** (`.tab-mega` / `.mega`): a white panel matching the tabs, opened from the Services tab.
+  - It opens on mouse hover, closes 180ms after the pointer leaves, and a hover bridge spans the 8px gap.
+  - It also opens on keyboard focus. Arrow keys move through the services, and Escape closes it and returns focus to the tab.
+  - Contents: five rows (tabular index, name, one-line summary, north-east arrow), an "All services" button, and an image card leading to the goal finder.
+  - It is hidden below 900px and on touch devices, where the tab simply opens `services.html`.
 - **Buttons** (`.btn`): `inline-flex`, `space-between`, `gap 22px`, 44px,
   `0 16px`, `500 .875rem`. Primary is a `--fill` block; `.btn--line` is an
   inset outline that fills on hover. The arrow moves `translate(2px,-2px)`
@@ -174,6 +179,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - Process (`.steps--out`): five steps, each with output tags.
   - FAQ (`.acc`): 80px rows with a tabular index, a light question in `--mute` (`--text` and `translateX(8px)` when hovered or open) and a 44px ± disc that fills and rotates when open.
   - Other services (`.link-list`): 76px rows with a north-east arrow.
+- **Services overview** (`services.html`): service cards (`.svc-card`) alternating dark and paper, each with tags, "Explore service" and "Ask on WhatsApp"; a goal finder (`.goal-list`) mapping what a visitor wants to achieve to a service.
 - **Footer** (`.foot`): uppercase name block, three link columns (44px
   targets, `--mute` → `--text`), then `.strip--foot`.
 
