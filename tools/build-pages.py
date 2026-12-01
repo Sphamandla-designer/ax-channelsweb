@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261204"
+V = "20261205"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -228,7 +228,7 @@ def foot(home):
     <div class="container">
       <div class="foot__grid">
         <div class="foot__brand">
-          <p class="foot__name">AX-Channels<sup>®</sup></p>
+          <p class="foot__name reveal">AX-Channels<sup>®</sup></p>
           <p>Digital experiences, thoughtfully designed. A design studio based in Ermelo, Mpumalanga, working with clients nationwide and remotely.</p>
         </div>
         <nav aria-label="Studio">
@@ -437,7 +437,7 @@ def home():
           </div>
         </div>
 
-        <div class="media-wrap reveal">
+        <div class="media-wrap reveal" data-cine="pull">
           <figure class="band">
             {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A designer holding a sheet of acrylic marked with brush strokes, during a studio session", "calc(100vw - 32px)", 'loading="lazy"', "55% 30%")}
             <span class="badge badge--glass">Studio · South Africa</span>
@@ -598,7 +598,7 @@ def about():
           <h2 class="section-title reveal" id="craft-title" data-fit>{esc_lines(["Understand first.", "Then design."], 1)}</h2>
           <div class="section-aside reveal"><p class="lede">Good design begins with identifying the problem: business requirements, user needs and implementation realities, considered together.</p></div>
         </div>
-        <figure class="band reveal">
+        <figure class="band reveal" data-cine="push">
           {img("portrait-sunlit", [640, 933], 933, 1400, "A designer with eyes closed, face tilted into a shaft of sunlight", "calc(100vw - 32px)", 'loading="lazy"', "50% 28%")}
           <span class="badge badge--glass">The craft</span>
         </figure>
@@ -618,7 +618,7 @@ def about():
     <section class="section" aria-labelledby="clients-title">
       <div class="container split-media">
         <div>
-          <figure class="band reveal">
+          <figure class="band reveal" data-cine="push">
             {img("city-aerial", [480, 800], 800, 1000, "Aerial view of a city grid in monochrome", "(max-width: 899px) 92vw, 40vw", 'loading="lazy"', "50% 50%")}
             <span class="badge badge--glass">Where we work</span>
           </figure>
