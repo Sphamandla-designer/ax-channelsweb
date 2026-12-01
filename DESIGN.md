@@ -205,6 +205,29 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 
 ---
 
+### 8.4 Cinematic layer
+
+`assets/js/cinema.js` adds camera language on top of the base motion. `main.js` loads it, with GSAP 3.15 and ScrollTrigger (and Lenis on desktop), only:
+
+- after the page has loaded, so first paint and LCP are unchanged;
+- when the visitor allows motion;
+- when the connection is not data saver or 2G.
+
+When it runs it adds `html.cinema`. Without it the site is complete.
+
+| Move | What happens | Where | How |
+| --- | --- | --- | --- |
+| **Aperture** | An image opens from a thin vertical slit (the "channel") to its frame; the photo settles from 118% | Home hero portrait, About hero, service page heroes | CSS keyframes with fill `backwards` (above the fold, no wait for JS) |
+| **Pull-back** | A photo starts full width and settles into its frame as it scrolls in | Home studio photo (`data-cine="pull"`) | ScrollTrigger scrub |
+| **Push** | A photo drifts and settles inside its frame while it passes | About photos (`data-cine="push"`) | ScrollTrigger scrub |
+| **Hero pull-away** | The hero panel scales to 94% while the portrait pushes in and the text recedes | Home hero | ScrollTrigger scrub |
+| **Film strip** | Selected work pins and slides sideways; each mockup turns to face the camera as it arrives | Home, desktop ≥ 1100px | ScrollTrigger pin + `containerAnimation` (`ease: "none"`) |
+| **Colour arrival** | Service photos arrive in black and white and flood into colour | Home services stage | CSS `filter: grayscale()` (the one filter animation allowed: a single element at a time) |
+| **End credits** | Contact rows draw their lines and rise one after another | Contact on every page | CSS, when the list enters |
+| **Cut** | Pages change with a quick fade-out and a clip-in from the top | Every page | CSS cross-document view transitions; the tabs stay still |
+
+Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scroll, so the `position: sticky` sections keep working. On phones there is no pinning, no film strip and no smooth scrolling.
+
 ## 9. Accessibility
 
 One `<h1>` per page, landmarks, a skip link. Focus is a 2px outline at 3px

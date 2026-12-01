@@ -136,7 +136,8 @@
   const cards = $$('.case .case-card');
   if (cards.length && motion) {
     onScroll.push(() => {
-      const sticky = innerWidth > 1099;
+      // the cinematic layer turns the stack into a horizontal strip on desktop
+      const sticky = innerWidth > 1099 && !document.querySelector('.case-stack.is-strip');
       cards.forEach((card, i) => {
         const next = cards[i + 1];
         if (!sticky || !next) { card.style.setProperty('--stack', 0); return; }
@@ -232,6 +233,26 @@
       const max = document.documentElement.scrollHeight - innerHeight;
       if (bar) bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(3) : 0);
     });
+  }
+
+  /* ---------- Cinematic layer: loaded after the page, only where it can run well ---------- */
+  const conn = navigator.connection || {};
+  const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  if (motion && !lowData) {
+    const ver = ((document.currentScript && document.currentScript.src) || '').split('?v=')[1] || '';
+    const load = (src) => new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    const smooth = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px)').matches;
+    const start = () => load('assets/js/vendor/gsap.min.js')
+      .then(() => load('assets/js/vendor/ScrollTrigger.min.js'))
+      .then(() => (smooth ? load('assets/js/vendor/lenis.min.js') : null))
+      .then(() => load('assets/js/cinema.js?v=' + ver))
+      .catch(() => {}); // the site is complete without it
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
   }
 
   /* ---------- Footer year ---------- */

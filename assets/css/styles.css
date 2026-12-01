@@ -753,9 +753,20 @@ main { display: block; }
 .motion .reveal[data-fit].is-in .ln > span { transform: none; }
 
 /* hero: portrait revealed from the bottom, plate rises after it */
-.motion .hero__photo img { animation: clip-up 1500ms var(--ease) both; }
-.motion .plate { animation: rise 1100ms var(--ease) 500ms both; }
-@keyframes clip-up { from { clip-path: inset(100% 0 0 0); transform: scale(1.1); } to { clip-path: inset(0 0 0 0); transform: scale(1); } }
+/* aperture: the image opens from a thin vertical slit (the "channel").
+   fill-mode backwards, so once finished the image is free for scroll effects */
+.motion .hero__photo img { animation: aperture 1600ms var(--ease) 150ms backwards; }
+/* framed photos: the frame opens, the photo settles inside it (no scaling of the frame itself) */
+.motion .svc-hero__media, .motion .page-hero .band { animation: aperture-frame 1400ms var(--ease) 250ms backwards; }
+.motion .svc-hero__media img, .motion .page-hero .band img { animation: settle 1700ms var(--ease) 250ms backwards; }
+.motion .plate { animation: rise 1100ms var(--ease) 900ms both; }
+@keyframes aperture-frame { 0%, 30% { clip-path: inset(0 49.6% 0 49.6%); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes settle { from { transform: scale(1.18); } to { transform: scale(1); } }
+@keyframes aperture {
+  0% { clip-path: inset(0 49.6% 0 49.6%); transform: scale(1.18); }
+  35% { clip-path: inset(0 49.6% 0 49.6%); }
+  100% { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 /* services: panels dim until centred; slides cross by clip-path */
@@ -767,6 +778,21 @@ main { display: block; }
 .motion .sv-slide img { transform: scale(1.1) translateY(var(--shift, 0px)); transition: transform 1400ms var(--ease); }
 .motion .sv-slide.is-active img { transform: scale(1.02) translateY(var(--shift, 0px)); }
 
+/* services: each photo arrives in black and white and floods into colour */
+.motion .sv-slide img { filter: grayscale(1); }
+.motion .sv-slide.is-active img { filter: grayscale(0); transition: transform 1400ms var(--ease), filter 1600ms var(--ease) 250ms; }
+
+/* contact "end credits": the row lines draw one after another */
+.talk .row { border-bottom: 0; position: relative; }
+.talk .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule2); transform-origin: left; }
+.motion .talk.reveal { opacity: 1; transform: none; }
+.motion .talk .row::after { transform: scaleX(0); transition: transform 1200ms var(--ease); }
+.motion .talk .row > * { opacity: 0; transform: translateY(14px); transition: opacity 800ms var(--ease), transform 1000ms var(--ease); }
+.motion .talk.is-in .row::after, .motion .talk.is-in .row > * { transform: none; opacity: 1; }
+.motion .talk.is-in li:nth-child(2) .row::after, .motion .talk.is-in li:nth-child(2) .row > * { transition-delay: 120ms; }
+.motion .talk.is-in li:nth-child(3) .row::after, .motion .talk.is-in li:nth-child(3) .row > * { transition-delay: 240ms; }
+.motion .talk.is-in li:nth-child(4) .row::after, .motion .talk.is-in li:nth-child(4) .row > * { transition-delay: 360ms; }
+
 /* work stack: the covered panel recedes */
 .motion .case-card { transform: scale(calc(1 - var(--stack) * 0.05)); transform-origin: 50% 0; }
 .motion .case-card:hover .case-visual > div { transition-duration: 300ms; }
@@ -775,6 +801,32 @@ main { display: block; }
 .motion .say__t[data-light] .w { color: var(--dim); transition: color 300ms ease; }
 .motion .paper .say__t[data-light] .w { color: #a2a2a6; }
 .motion .say__t[data-light] .w.is-lit { color: var(--fg); }
+
+/* --------------------------------------------------------------------------
+   Cinematic layer (cinema.js adds html.cinema once GSAP has loaded)
+   -------------------------------------------------------------------------- */
+/* home selected work as a horizontal film strip (desktop) */
+.strip-viewport { display: flex; align-items: center; width: 100%; min-height: calc(100svh - var(--line) - var(--tabs-h)); overflow: hidden; padding-inline: var(--line); }
+.case-stack.is-strip { display: flex; flex-wrap: nowrap; gap: var(--edge); width: max-content; will-change: transform; }
+.case-stack.is-strip .case { position: relative; top: auto; flex: 0 0 min(1180px, 80vw); }
+.case-stack.is-strip .case-card { transform: none; min-height: min(560px, calc(100svh - 200px)); }
+
+/* smooth scroll (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* page cuts between documents (browsers without view transitions just navigate) */
+@view-transition { navigation: auto; }
+.tabs { view-transition-name: tabs; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: cut-out 380ms cubic-bezier(0.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: cut-in 800ms cubic-bezier(0.22, 0.8, 0.2, 1) both; }
+}
+@keyframes cut-out { to { opacity: 0; transform: scale(0.985); } }
+@keyframes cut-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* --------------------------------------------------------------------------
    Responsive
