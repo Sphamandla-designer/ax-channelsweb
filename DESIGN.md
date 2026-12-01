@@ -236,9 +236,17 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 
 Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scroll, so the `position: sticky` sections keep working. On phones there is no pinning, no film strip and no smooth scrolling.
 
+### 8.5 Generated artwork: "Laminar Channels"
+
+`assets/js/channels.js` (about 2.4KB compressed) draws silver carrier lines that pinch and widen as one bundle without ever crossing: many channels sharing one path. The philosophy and parameters are in `assets/art/LAMINAR-CHANNELS.md`.
+
+- **Hosts:** `<div class="channels-art" data-channels="dark|light" data-seed …>`. They sit in the contact section on every page (silver on black, seed 11) and in the home hero's right column (ink on paper, seed 3), masked so they fade out under the text.
+- **Behaviour:** seeded, so a page always draws the same piece. It animates at about 30fps on screens ≥ 900px only while visible, and sleeps in background tabs. Phones, reduced motion, data saver and 2G get a single still frame.
+- **Share images:** `assets/img/og.jpg` (1200×630) is rendered from the same artwork with the headline. Service pages share a JPEG crop of their photo (`og-service-*.jpg`). JPEG is used because WhatsApp does not reliably show WebP previews.
+
 ## 9. Accessibility
 
-One `<h1>` per page, landmarks, a skip link. Focus is a 2px outline at 3px
+One `<h1>` per page, every element inside a landmark (the floating WhatsApp button lives in the footer), a skip link. axe-core 4.14 reports no violations (WCAG 2.2 AA plus best practices) on all nine pages at desktop and phone sizes. Links whose name needs more context keep their visible words first and add the rest as screen-reader-only text. Focus is a 2px outline at 3px
 offset (`#fff` on black, `#000` on paper and in the tabs). Every control is
 at least 44×44. Decorative glyphs are `aria-hidden`; links that open a new
 tab say so to screen readers. The animated statement keeps its full text in

@@ -101,7 +101,11 @@ Other rules:
 - Fonts are self-hosted latin subsets (86 KB together), so pages make no third-party requests.
 - Everything below the fold uses `loading="lazy"` and `decoding="async"`; images inside hidden elements are never downloaded.
 - The cinematic layer (`assets/js/cinema.js` with GSAP, ScrollTrigger and, on desktop, Lenis) loads only after the page has finished. It is skipped for reduced motion, data saver and 2G. It adds about 50 KB compressed (about 125 KB uncompressed). See `assets/js/vendor/README.md` for versions and licences, and DESIGN.md §8.4 for the effects.
-- Measured on Chrome's slow 3G profile (390px phone): the homepage loads in about 5 s (38 s before the optimisation), and a full visit downloads about 0.3 MB (2 MB before).
+- Measured on a slow-3G phone (400 kbps, 400 ms latency, 4× CPU slowdown) with gzip, as real hosting serves files:
+  - LCP is 2.0–3.1 s on every page, CLS 0.00–0.01
+  - a full homepage visit with every effect downloads about 0.29 MB (2 MB before the optimisation work)
+- Above-the-fold entrances are pure CSS, so hero text paints on the first frame. Only Inter is preloaded.
+- Share previews use JPEG (`assets/img/og.jpg`, `og-service-*.jpg`) because WhatsApp does not reliably show WebP.
 
 ## Design system
 

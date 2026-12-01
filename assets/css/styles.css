@@ -432,7 +432,7 @@ main { display: block; }
 .mock-browser { width: 84%; aspect-ratio: 16 / 10.5; border-radius: var(--r); overflow: hidden; background: #0f0f12; }
 .mb-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #1a1a1f; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 .mb-bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a42; }
-.mb-bar span { margin-left: 14px; padding: 3px 12px; border-radius: var(--r); background: #0f0f12; font-size: 0.625rem; color: #6a6a6e; }
+.mb-bar span { margin-left: 14px; padding: 3px 12px; border-radius: var(--r); background: #0f0f12; font-size: 0.625rem; color: #8e8e92; }
 .mb-page { padding: 4% 5%; display: grid; gap: 6%; height: calc(100% - 28px); grid-template-rows: auto 1fr auto; }
 .mb-nav { display: flex; align-items: center; gap: 10px; }
 .mb-nav b { width: 22px; height: 22px; border-radius: var(--r); background: #f2f2f2; }
@@ -752,6 +752,14 @@ main { display: block; }
 .motion .reveal[data-fit] .ln + .ln > span { transition-delay: 110ms; }
 .motion .reveal[data-fit].is-in .ln > span { transform: none; }
 
+/* above the fold, entrances are pure CSS: the text paints on the first frame
+   (good for LCP) instead of waiting for main.js to reveal it */
+.motion :is(.hero, .page-hero, .svc-hero) .reveal { opacity: 1; transform: none; transition: none; animation: rise 900ms var(--ease) backwards; animation-delay: calc(100ms + var(--d, 0) * 80ms); }
+.motion :is(.hero, .page-hero, .svc-hero) .reveal[data-fit] { animation: none; }
+.motion :is(.hero, .page-hero, .svc-hero) .reveal[data-fit] .ln > span { transform: none; transition: none; animation: line-up 1200ms var(--ease) backwards; }
+.motion :is(.hero, .page-hero, .svc-hero) .reveal[data-fit] .ln + .ln > span { animation-delay: 110ms; }
+@keyframes line-up { from { transform: translateY(110%); } to { transform: none; } }
+
 /* hero: portrait revealed from the bottom, plate rises after it */
 /* aperture: the image opens from a thin vertical slit (the "channel").
    fill-mode backwards, so once finished the image is free for scroll effects */
@@ -837,6 +845,22 @@ main { display: block; }
   html.motion { interpolate-size: allow-keywords; }
   .motion .acc__row::details-content { block-size: 0; overflow-y: clip; transition: block-size 600ms var(--ease), content-visibility 600ms allow-discrete; }
   .motion .acc__row[open]::details-content { block-size: auto; }
+}
+
+/* "Laminar Channels" generated artwork (assets/js/channels.js) */
+.channels-art { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.channels-art canvas { display: block; }
+.contact { position: relative; isolation: isolate; }
+.channels-art--contact {
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 55%, transparent 92%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 55%, transparent 92%);
+}
+.hero__side { position: relative; isolation: isolate; }
+.channels-art--hero {
+  bottom: 42%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%);
 }
 
 /* smooth scroll (Lenis) */
