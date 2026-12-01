@@ -18,6 +18,13 @@ Then open http://localhost:8080.
 - `index.html` — homepage (hero panel, about, services, selected work, commitment, contact)
 - `about.html` — about page (who we are, what we do, mission & vision, what sets us apart, how we work, who we work with)
 - `work.html` — work page (filterable project grid with concept previews, what every project includes)
+- Service pages, one per service line:
+  - `website-design-development.html`
+  - `ui-ux-design.html`
+  - `saas-dashboard-design.html`
+  - `mobile-app-design.html`
+  - `branding-graphic-design.html`
+- `sitemap.xml`, `robots.txt` — for search engines
 - `assets/css/styles.css` — design tokens and components
 - `assets/js/main.js` — tab highlight, reveals, title fitting, services stage, work stack, statement, work filters, WhatsApp button
 - `assets/fonts/` — self-hosted Inter and Archivo (latin, OFL)
@@ -25,6 +32,29 @@ Then open http://localhost:8080.
 - `assets/img/` — optimised, responsive WebP images (generated, see below)
 - `assets/raw/` — full-resolution source photography and masters; never referenced by the pages
 - `tools/build-images.py` — builds `assets/img/` from `assets/raw/`
+- `tools/build-pages.py` — writes every HTML page and `sitemap.xml` from shared parts (tabs, contact, footer)
+- `tools/service_pages.py` — the content of the five service pages
+
+## Editing pages
+
+The pages are plain HTML and the site needs no build step to run. They are generated, though, so shared parts stay identical everywhere. To change copy, the tabs, the contact section or the footer, edit `tools/build-pages.py` (or `tools/service_pages.py` for a service page) and rebuild:
+
+```bash
+python3 tools/build-pages.py
+```
+
+Commit the regenerated HTML along with the script.
+
+## SEO
+
+- Every page has a unique title (under 70 characters) and meta description (under 160), a canonical URL, Open Graph and Twitter tags, and one `<h1>`.
+- Structured data (JSON-LD):
+  - Home: `ProfessionalService` and `WebSite`
+  - About and Work: page type and `BreadcrumbList`
+  - Each service page: `Service` (with an offer catalogue of what's included), `FAQPage` and `BreadcrumbList`
+- Service pages target "<service> in South Africa" searches. Each has a visible breadcrumb, internal links to related work and the other four services, and a five-question FAQ.
+- `sitemap.xml` lists every page; `robots.txt` points to it and keeps `assets/raw/` and `standalone-preview/` out of search.
+- Canonical URLs, the sitemap and structured data use `SITE = "https://axchannels.co.za"` in `tools/build-pages.py`. Change it there if the site lives on another domain.
 
 ## Contact
 

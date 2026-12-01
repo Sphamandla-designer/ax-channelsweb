@@ -173,6 +173,34 @@
     onScroll.push(update);
   }
 
+  /* ---------- Service pages: chapter links ---------- */
+  const chapters = $('.chapters');
+  if (chapters) {
+    const links = $$('a', chapters);
+    const targets = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+    const hero = $('.svc-hero');
+    const bar = $('.chapters__bar', chapters);
+    let heroInView = true;
+    const setCurrent = (id) => links.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on) {
+        a.setAttribute('aria-current', 'location');
+        // keep the current chapter visible when the holder scrolls sideways (small screens)
+        if (chapters.scrollWidth > chapters.clientWidth) chapters.scrollLeft = a.offsetLeft - 8;
+      }
+      else a.removeAttribute('aria-current');
+    });
+    const hio = hero && io(([en]) => { heroInView = en.isIntersecting; chapters.classList.toggle('is-hidden', heroInView); }, { threshold: 0.25 });
+    if (hio) hio.observe(hero);
+    const cio2 = io((entries) => entries.forEach((en) => { if (en.isIntersecting) setCurrent(en.target.id); }), { rootMargin: '-40% 0px -55% 0px' });
+    if (cio2) targets.forEach((t) => cio2.observe(t));
+    onScroll.push(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(3) : 0);
+    });
+  }
+
   /* ---------- Footer year ---------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
 
