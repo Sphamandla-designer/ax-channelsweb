@@ -503,6 +503,7 @@ def home():
       </div>
     </section>
 
+''' + testimonials() + '''
     <!-- ============ COMMITMENT ============ -->
     <section class="section panel paper" aria-labelledby="commitment-title">
       <div class="container say">
@@ -723,6 +724,50 @@ def work():
         </div>
     </section>
 ''' + contact() + foot(False)
+
+
+def testimonials(service=None, limit=6):
+    """Testimonial section, or nothing while tools/testimonials.py has no real reviews."""
+    from testimonials import TESTIMONIALS
+    items = TESTIMONIALS
+    if service:
+        tagged = [t for t in items if service in t.get("services", [])]
+        general = [t for t in items if not t.get("services")]
+        items = tagged or general or items
+    items = items[:limit]
+    if not items:
+        return ""
+    home = service is None
+    title = (f'<h2 class="title title--md reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>' if home
+             else f'<h2 class="section-title reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>')
+    cards = []
+    for n, t in enumerate(items):
+        meta = " · ".join(x for x in (t.get("detail"), t.get("date")) if x)
+        cards.append(f'''
+          <li class="quote-card{' paper' if n % 2 else ''} reveal" style="--d: {n % 3}">
+            <figure>
+              <span class="quote-card__stars">{STARS}<span class="label">{t.get("source", "Google")} review</span></span>
+              <blockquote><p>{t["quote"]}</p></blockquote>
+              <figcaption><strong>{t["name"]}</strong>{f'<span>{meta}</span>' if meta else ''}</figcaption>
+            </figure>
+          </li>''')
+    return f'''
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">What clients say</p>
+          {title}
+          <div class="section-aside reveal">
+            <p class="rating-sum"><strong>{RATING}</strong>{STARS}<span>{REVIEW_COUNT} Google reviews</span></p>
+            <a class="btn btn--line" {REVIEWS_LINK}>Read all reviews on Google {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <ul class="quotes">{''.join(cards)}
+        </ul>
+      </div>
+    </section>
+'''
 
 
 def sitemap():

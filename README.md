@@ -59,6 +59,18 @@ Commit the regenerated HTML along with the script.
 - `sitemap.xml` lists every page; `robots.txt` points to it and keeps `assets/raw/` and `standalone-preview/` out of search.
 - Canonical URLs, the sitemap and structured data use `SITE = "https://axchannels.co.za"` in `tools/build-pages.py`. Change it there if the site lives on another domain.
 
+## Testimonials
+
+Real client reviews go in `tools/testimonials.py`, copied word for word from Google with the reviewer's name, and tagged with the services they relate to. Then rebuild:
+
+- The home page shows up to six reviews.
+- Each service page shows up to three: those tagged for it, or general reviews if none are.
+- While the list is empty, no testimonial section appears.
+
+## Claude skills
+
+`.claude/skills/` holds the design and motion skills Claude Code loads for this repository: official GSAP (core, timelines, ScrollTrigger, plugins, performance, utilities), Anthropic's frontend-design and algorithmic-art. See `.claude/skills/README.md` for sources and licences.
+
 ## Contact
 
 | Channel | Number | Link |
