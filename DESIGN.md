@@ -167,6 +167,13 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   the value underlines from the left on hover. WhatsApp first.
 - **Floating WhatsApp** (`.wa-fab`): a primary button with the tabs shadow,
   shown after the hero and hidden at the contact section.
+- **Service pages** (`body.svc`):
+  - Sections, in order: hero, overview, what's included (paper), process, who it's for / what you receive, why AX-Channels, related work (paper), FAQ, other services, contact.
+  - Hero (`.svc-hero`): breadcrumb (`.crumbs`), service label, page title, lede, a WhatsApp primary button with a pre-filled message, and proof points (`.proof`); the service image on the right.
+  - Chapter links (`.chapters`): a dark translucent holder on the tabs' row (below it under 1280px). It is hidden over the hero; the current chapter is a `--text` fill; a 2px bar shows reading progress. It replaces the "Start a project" button there.
+  - Process (`.steps--out`): five steps, each with output tags.
+  - FAQ (`.acc`): 80px rows with a tabular index, a light question in `--mute` (`--text` and `translateX(8px)` when hovered or open) and a 44px ± disc that fills and rotates when open.
+  - Other services (`.link-list`): 76px rows with a north-east arrow.
 - **Footer** (`.foot`): uppercase name block, three link columns (44px
   targets, `--mute` → `--text`), then `.strip--foot`.
 
