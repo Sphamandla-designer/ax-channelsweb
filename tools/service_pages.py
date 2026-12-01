@@ -434,6 +434,7 @@ def page(b, n, s):
       </div>
     </section>
 
+''' + b.testimonials(slug, 3) + f'''
     <!-- ============ FAQ ============ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container">
