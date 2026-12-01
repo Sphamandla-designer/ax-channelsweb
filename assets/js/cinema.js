@@ -161,7 +161,8 @@
     const xTo = gsap.quickTo(fig, 'x', { duration: 0.55, ease: 'power3' });
     const yTo = gsap.quickTo(fig, 'y', { duration: 0.55, ease: 'power3' });
     let shown = false;
-    const place = (e) => { const x = e.clientX + 240, y = e.clientY; // beside the cursor, clear of the text if (!shown) gsap.set(fig, { x, y }); xTo(x); yTo(y); };
+    // the photo sits beside the cursor, clear of the text
+    const place = (e) => { const x = e.clientX + 240, y = e.clientY; if (!shown) gsap.set(fig, { x, y }); xTo(x); yTo(y); };
     goalList.addEventListener('pointermove', place);
     goals.forEach((a) => a.addEventListener('pointerenter', (e) => {
       if (pic.getAttribute('src') !== a.dataset.preview) pic.src = a.dataset.preview;
@@ -172,6 +173,75 @@
       shown = false;
       gsap.to(fig, { autoAlpha: 0, scale: 0.6, duration: 0.3, ease: 'power2.in', overwrite: 'auto' });
     });
+  }
+
+  /* ---------- About hero: the portrait pushes in as you scroll away ---------- */
+  $$('.page-hero .band img').forEach((img) => {
+    gsap.to(img, {
+      scale: 1.12, yPercent: 5, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.page-hero'), start: 'top top', end: 'bottom top', scrub: true },
+    });
+  });
+
+  /* ---------- About values: held while each point takes focus in turn (desktop) ---------- */
+  $$('.steps--focus').forEach((steps) => {
+    mm.add(DESKTOP, () => {
+      const items = $$(':scope > li', steps);
+      const frame = steps.closest('.container');
+      const bar = document.createElement('i');
+      bar.className = 'steps__progress';
+      bar.setAttribute('aria-hidden', 'true');
+      steps.prepend(bar);
+      steps.classList.add('is-scrubbed');
+      gsap.set(items, { opacity: 0.25 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: frame, pin: true, start: 'center center', end: '+=' + items.length * 260, scrub: 0.6 },
+      });
+      tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: items.length }, 0);
+      items.forEach((li, i) => {
+        tl.to(li, { opacity: 1, y: -6, duration: 0.35, ease: 'power2.out' }, i);
+        // each point steps back as the next takes focus; the last one stays lit
+        if (i < items.length - 1) tl.to(li, { opacity: 0.4, y: 0, duration: 0.35, ease: 'power2.in' }, i + 0.8);
+      });
+
+      return () => { bar.remove(); steps.classList.remove('is-scrubbed'); };
+    });
+  });
+
+  /* ---------- Work page: filtering animates cards to their new places (Flip) ---------- */
+  const workGrid = $('[data-work-grid]');
+  const filterBar = $('.filters');
+  if (workGrid && filterBar) {
+    const s = document.createElement('script');
+    s.src = 'assets/js/vendor/Flip.min.js';
+    s.onload = () => {
+      const { Flip } = window;
+      if (!Flip) return;
+      gsap.registerPlugin(Flip);
+      let state = null;
+      // capture runs before main.js applies the filter: remember where every card was
+      filterBar.addEventListener('click', (e) => {
+        if (e.target.closest('[data-filter]')) state = Flip.getState($$('.work-card', workGrid));
+      }, true);
+      // bubbling runs after the filter: animate from the old layout to the new one
+      filterBar.addEventListener('click', () => {
+        if (!state) return;
+        const from = state; state = null;
+        workGrid.classList.add('is-flipping');
+        Flip.from(from, {
+          // cards stay in the layout (the grid takes its new height at once); only
+          // leaving cards float, clipped to the grid while they fade
+          duration: 0.75, ease: 'power3.inOut', absolute: false, absoluteOnLeave: true, nested: true, scale: true,
+          onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, delay: 0.2, ease: 'power3.out' }),
+          onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.4, ease: 'power2.in' }),
+          // Flip clears its inline transforms just after this callback; re-enable the
+          // cards' CSS transitions a moment later so they don't re-animate that reset
+          onComplete: () => gsap.delayedCall(0.1, () => { workGrid.classList.remove('is-flipping'); ScrollTrigger.refresh(); }),
+        });
+      });
+    };
+    document.head.appendChild(s);
   }
 
   // layout settles once fonts are in; recalculate trigger positions then

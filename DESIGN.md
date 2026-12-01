@@ -229,6 +229,9 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 | **Deck** | Service cards stack; each covered card recedes to 93% as the next lands | Services overview, desktop | CSS sticky + ScrollTrigger scrub |
 | **Held process** | The process is pinned while a 2px line draws across the steps and each step lights as it is reached | Service pages and overview, desktop | ScrollTrigger pin + timeline |
 | **Cursor preview** | A photo of the matching service follows the cursor over the goal finder | Services overview, fine pointers | `gsap.quickTo` |
+| **Portrait push** | The About hero portrait pushes in as you scroll away | About | ScrollTrigger scrub |
+| **Focus list** | "Five things" is pinned while a line draws across it; one point at a time lights up and the previous one steps back | About (`.steps--focus`), desktop | ScrollTrigger pin + timeline |
+| **Filter flip** | Filtering glides remaining cards to their new places; leaving cards fade and shrink, entering cards fade in | Work | GSAP Flip, loaded on the Work page only; leaving cards float and are clipped to the grid |
 | **FAQ glide** | Answers open by height instead of jumping (user-triggered, so the one height animation allowed) | FAQs | CSS `::details-content` + `interpolate-size`; instant elsewhere |
 
 Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scroll, so the `position: sticky` sections keep working. On phones there is no pinning, no film strip and no smooth scrolling.
