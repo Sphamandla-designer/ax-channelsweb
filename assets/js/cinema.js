@@ -97,6 +97,83 @@
     });
   }
 
+  /* ---------- Service pages: the hero photo drifts as you scroll away ---------- */
+  const svcHero = $('.svc-hero');
+  if (svcHero) {
+    gsap.to('.svc-hero__media img', {
+      scale: 1.12, yPercent: 6, ease: 'none',
+      scrollTrigger: { trigger: svcHero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+  }
+
+  /* ---------- Services overview: the cards stack like a deck (desktop) ---------- */
+  const deck = $$('.svc-cards > .svc-card');
+  if (deck.length > 1) {
+    mm.add(DESKTOP, () => {
+      deck.slice(0, -1).forEach((card, i) => {
+        const next = deck[i + 1];
+        gsap.to(card, {
+          scale: 0.93, transformOrigin: '50% 0%', ease: 'none',
+          scrollTrigger: {
+            trigger: next, start: 'top bottom', scrub: true, invalidateOnRefresh: true,
+            end: () => 'top ' + (parseFloat(getComputedStyle(next).top) || 0) + 'px', // when the next card lands
+          },
+        });
+      });
+    });
+  }
+
+  /* ---------- Process: held on screen while a line draws across the steps (desktop) ---------- */
+  $$('.steps--out').forEach((steps) => {
+    mm.add(DESKTOP, () => {
+      const items = $$(':scope > li', steps);
+      const frame = steps.closest('.container');
+      const bar = document.createElement('i');
+      bar.className = 'steps__progress';
+      bar.setAttribute('aria-hidden', 'true');
+      steps.prepend(bar);
+      steps.classList.add('is-scrubbed');
+
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: frame, pin: true, start: 'center center', end: '+=' + items.length * 240, scrub: 0.6 },
+      });
+      tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: items.length }, 0);
+      items.forEach((li, i) => {
+        tl.fromTo(li, { opacity: 0.25, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, i + 0.05);
+      });
+
+      return () => { bar.remove(); steps.classList.remove('is-scrubbed'); };
+    });
+  });
+
+  /* ---------- Goal finder: a photo of the service follows the cursor (fine pointers) ---------- */
+  const goals = $$('.goal-list a[data-preview]');
+  const goalList = $('.goal-list');
+  if (goals.length && goalList && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const fig = document.createElement('figure');
+    fig.className = 'goal-preview';
+    fig.setAttribute('aria-hidden', 'true');
+    const pic = new Image();
+    pic.alt = ''; pic.decoding = 'async';
+    fig.appendChild(pic);
+    document.body.appendChild(fig);
+    gsap.set(fig, { xPercent: -50, yPercent: -50, scale: 0.6, autoAlpha: 0 });
+    const xTo = gsap.quickTo(fig, 'x', { duration: 0.55, ease: 'power3' });
+    const yTo = gsap.quickTo(fig, 'y', { duration: 0.55, ease: 'power3' });
+    let shown = false;
+    const place = (e) => { const x = e.clientX + 240, y = e.clientY; // beside the cursor, clear of the text if (!shown) gsap.set(fig, { x, y }); xTo(x); yTo(y); };
+    goalList.addEventListener('pointermove', place);
+    goals.forEach((a) => a.addEventListener('pointerenter', (e) => {
+      if (pic.getAttribute('src') !== a.dataset.preview) pic.src = a.dataset.preview;
+      place(e); shown = true;
+      gsap.to(fig, { autoAlpha: 1, scale: 1, rotation: gsap.utils.random(-4, 4), duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+    }));
+    goalList.addEventListener('pointerleave', () => {
+      shown = false;
+      gsap.to(fig, { autoAlpha: 0, scale: 0.6, duration: 0.3, ease: 'power2.in', overwrite: 'auto' });
+    });
+  }
+
   // layout settles once fonts are in; recalculate trigger positions then
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
