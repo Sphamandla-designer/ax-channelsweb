@@ -225,6 +225,11 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 | **Colour arrival** | Service photos arrive in black and white and flood into colour | Home services stage | CSS `filter: grayscale()` (the one filter animation allowed: a single element at a time) |
 | **End credits** | Contact rows draw their lines and rise one after another | Contact on every page | CSS, when the list enters |
 | **Cut** | Pages change with a quick fade-out and a clip-in from the top | Every page | CSS cross-document view transitions; the tabs stay still |
+| **Hero drift** | The service photo pushes in and drifts as you scroll away | Service page heroes | ScrollTrigger scrub |
+| **Deck** | Service cards stack; each covered card recedes to 93% as the next lands | Services overview, desktop | CSS sticky + ScrollTrigger scrub |
+| **Held process** | The process is pinned while a 2px line draws across the steps and each step lights as it is reached | Service pages and overview, desktop | ScrollTrigger pin + timeline |
+| **Cursor preview** | A photo of the matching service follows the cursor over the goal finder | Services overview, fine pointers | `gsap.quickTo` |
+| **FAQ glide** | Answers open by height instead of jumping (user-triggered, so the one height animation allowed) | FAQs | CSS `::details-content` + `interpolate-size`; instant elsewhere |
 
 Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scroll, so the `position: sticky` sections keep working. On phones there is no pinning, no film strip and no smooth scrolling.
 

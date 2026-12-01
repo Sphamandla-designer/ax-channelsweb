@@ -511,7 +511,7 @@ def overview(b):
         surface = " paper" if n % 2 else ""
         tags = "".join(f"<li>{t}</li>" for t, _ in s["included"])
         cards.append(f'''
-          <li class="case-card svc-card{surface} reveal">
+          <li class="case-card svc-card{surface} reveal" style="--i: {n}">
             <div class="case-body">
               <div class="case-top"><span class="case-no">({n + 1:02d}) / 05</span><span class="badge">{len(s["included"])} services included</span></div>
               <h2 class="case-title"><a class="svc-link" href="{slug}.html">{short}</a></h2>
@@ -525,7 +525,7 @@ def overview(b):
             <a class="band svc-card__media" href="{slug}.html" tabindex="-1" aria-hidden="true">{b.img(name, ws, w, h, "", "(max-width: 1099px) 92vw, 50vw", 'loading="lazy"', pos)}</a>
           </li>''')
     goals = "".join(
-        f'<li><a href="{b.SERVICE_LINKS[i][0]}.html"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
+        f'<li><a href="{b.SERVICE_LINKS[i][0]}.html" data-preview="assets/img/{b.SERVICES[i][0]}-640.webp"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
         for g, i in GOALS)
     process = "".join(
         f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'

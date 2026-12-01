@@ -811,6 +811,32 @@ main { display: block; }
 .case-stack.is-strip .case { position: relative; top: auto; flex: 0 0 min(1180px, 80vw); }
 .case-stack.is-strip .case-card { transform: none; min-height: min(560px, calc(100svh - 200px)); }
 
+/* services overview: the cards stack like a deck (desktop) */
+@media (min-width: 1100px) {
+  .svc-cards > .svc-card { position: sticky; top: calc(var(--line) + var(--tabs-h) + 12px + var(--i, 0) * 14px); box-shadow: 0 -24px 48px -24px #000, inset 0 0 0 1px var(--rule); }
+  .svc-cards > .svc-card.paper { box-shadow: 0 -24px 48px -24px #000; }
+}
+
+/* process: a progress line draws across the steps while the section is held */
+.steps--out { position: relative; }
+.steps__progress { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--fg); transform-origin: left; transform: scaleX(0); }
+.steps.is-scrubbed > li { transition: none !important; } /* GSAP drives these; CSS transitions would lag the scrub */
+
+/* goal finder: the photo that follows the cursor */
+.goal-preview {
+  position: fixed; z-index: 120; left: 0; top: 0; width: 240px; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; pointer-events: none;
+  border-radius: var(--r); background: #0e0e0f; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+  visibility: hidden; will-change: transform;
+}
+.goal-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+/* FAQ answers glide open where the browser supports animating details */
+@supports selector(::details-content) {
+  html.motion { interpolate-size: allow-keywords; }
+  .motion .acc__row::details-content { block-size: 0; overflow-y: clip; transition: block-size 600ms var(--ease), content-visibility 600ms allow-discrete; }
+  .motion .acc__row[open]::details-content { block-size: auto; }
+}
+
 /* smooth scroll (Lenis) */
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto; }
