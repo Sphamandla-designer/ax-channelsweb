@@ -66,6 +66,9 @@ Commit the regenerated HTML along with the script.
 | WhatsApp | 060 938 1313 | `https://wa.me/27609381313` |
 | Phone calls | 060 102 0774 | `tel:+27601020774` |
 | Email | hello@axchannels.co.za | `mailto:` |
+| Google reviews | 5.0 · 16 reviews | Google Business Profile "AX-Channels - Web design Ermelo" |
+
+The reviews link, the permanent Maps link and the rating shown on the site are set once in `tools/build-pages.py` (`GOOGLE_REVIEWS`, `GOOGLE_MAPS`, `RATING`, `REVIEW_COUNT`). Update the rating there when it changes and rebuild. The rating is shown as text only: Google does not allow review markup that a business adds about itself.
 
 Each page ends with the same three contact cards (WhatsApp first), the footer lists all three, and a floating "WhatsApp us" button appears after the hero and hides at the contact section.
 

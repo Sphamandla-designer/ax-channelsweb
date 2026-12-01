@@ -13,11 +13,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261203"
+V = "20261204"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
 EMAIL = "hello@axchannels.co.za"
+
+# Google Business Profile: "AX-Channels - Web design Ermelo"
+GOOGLE_REVIEWS = ("https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/"
+                  "data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs")
+GOOGLE_MAPS = "https://maps.google.com/?cid=11304528832109460642"  # permanent link to the listing
+RATING, REVIEW_COUNT = "5.0", 16  # as shown on the profile; update here when it changes
+REVIEWS_LINK = f'href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener"'
+REVIEWS_LABEL = f"Rated {RATING} on Google from {REVIEW_COUNT} client reviews. Read the reviews (opens in a new tab)"
 
 # slug, short name (the five service pages, in the order used everywhere)
 SERVICE_LINKS = [
@@ -60,7 +68,10 @@ ORG = {
     "email": EMAIL,
     "telephone": PHONE_CALL,
     "areaServed": {"@type": "Country", "name": "South Africa"},
-    "address": {"@type": "PostalAddress", "addressCountry": "ZA"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Ermelo", "addressRegion": "Mpumalanga", "addressCountry": "ZA"},
+    "geo": {"@type": "GeoCoordinates", "latitude": -26.3910875, "longitude": 28.9882144},
+    "hasMap": GOOGLE_MAPS,
+    "sameAs": [GOOGLE_MAPS],
     "contactPoint": [
         {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE_CALL, "areaServed": "ZA", "availableLanguage": "en"},
         {"@type": "ContactPoint", "contactType": "customer support", "telephone": PHONE_WA, "contactOption": "WhatsApp", "areaServed": "ZA", "availableLanguage": "en"},
@@ -199,6 +210,11 @@ def contact(surface="", headline=None):
             <span class="talk__value"><strong>hello@<wbr>axchannels.co.za</strong><span class="talk__note">Send a brief, a question or a request for a quote.</span></span>
             <span class="btn btn--line"><span class="txt">Write to us</span> {NE}</span>
           </a></li>
+          <li><a class="row" {REVIEWS_LINK}>
+            <span class="label">Google reviews</span>
+            <span class="talk__value"><strong>{RATING} {STARS}</strong><span class="talk__note">{REVIEW_COUNT} client reviews. Read what clients say, or leave a review of your own.</span></span>
+            <span class="btn btn--line"><span class="txt">Read reviews</span> {NE}<span class="sr-only"> (opens in a new tab)</span></span>
+          </a></li>
         </ul>
       </div>
     </section>
@@ -213,7 +229,7 @@ def foot(home):
       <div class="foot__grid">
         <div class="foot__brand">
           <p class="foot__name">AX-Channels<sup>®</sup></p>
-          <p>Digital experiences, thoughtfully designed. A South African design studio working nationwide and remotely.</p>
+          <p>Digital experiences, thoughtfully designed. A design studio based in Ermelo, Mpumalanga, working with clients nationwide and remotely.</p>
         </div>
         <nav aria-label="Studio">
           <p class="eyebrow">Studio</p>
@@ -243,12 +259,13 @@ def foot(home):
             <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp · 060 938 1313</a></li>
             <li><a href="tel:+27601020774">Call · 060 102 0774</a></li>
             <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
+            <li><a {REVIEWS_LINK}>Google reviews · {RATING} ★<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
       </div>
       <div class="strip strip--foot">
         <span>© <span data-year>2026</span> AX-Channels®</span>
-        <span>South Africa · Nationwide &amp; remote</span>
+        <span>Ermelo, Mpumalanga · Nationwide &amp; remote</span>
         <a href="#main">Back to top <span class="glyph">{svg('<path d="M8 13V3M4 7l4-4 4 4"/>', "", 10)}</span></a>
       </div>
     </div>
@@ -380,7 +397,7 @@ def home():
             <a class="btn" href="#contact">Start a project {NE}</a>
             <a class="btn btn--line" href="work.html">See the work {NE}</a>
           </div>
-          <a class="rating reveal" href="#" aria-label="Rated 5.0 on Google from 16 client reviews">{STARS}<span><strong>5.0</strong> on Google · 16 client reviews</span></a>
+          <a class="rating reveal" {REVIEWS_LINK} aria-label="{REVIEWS_LABEL}">{STARS}<span><strong>{RATING}</strong> on Google · {REVIEW_COUNT} client reviews</span></a>
         </div>
         <figure class="hero__photo">
           {hero_img}
@@ -425,11 +442,11 @@ def home():
             {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A designer holding a sheet of acrylic marked with brush strokes, during a studio session", "calc(100vw - 32px)", 'loading="lazy"', "55% 30%")}
             <span class="badge badge--glass">Studio · South Africa</span>
           </figure>
-          <a class="trust" href="#" aria-label="Rated 5.0 out of 5 on Google from 16 client reviews. Read the reviews">
+          <a class="trust" {REVIEWS_LINK} aria-label="{REVIEWS_LABEL}">
             <span class="trust-g" aria-hidden="true">G</span>
             <span class="trust-body">
-              <span class="trust-top"><strong>5.0</strong>{STARS}</span>
-              <span class="trust-note">16 Google reviews · all five-star</span>
+              <span class="trust-top"><strong>{RATING}</strong>{STARS}</span>
+              <span class="trust-note">{REVIEW_COUNT} Google reviews · read them</span>
             </span>
             {NE}
           </a>
@@ -587,7 +604,7 @@ def about():
         <p class="caption reveal"><span>Discovery → Strategy → Design → Build → Refine</span><span>Remote-first, structured and transparent</span></p>
         <dl class="toolset reveal">
           <div><dt>Industry</dt><dd>Digital design &amp; technology</dd></div>
-          <div><dt>Location</dt><dd>South Africa</dd></div>
+          <div><dt>Location</dt><dd>Ermelo, Mpumalanga, South Africa</dd></div>
           <div><dt>Service area</dt><dd>Nationwide and remote</dd></div>
           <div><dt>Experience</dt><dd>Over three years in digital design</dd></div>
           <div><dt>Specialisation</dt><dd>UX, UI and digital solutions</dd></div>

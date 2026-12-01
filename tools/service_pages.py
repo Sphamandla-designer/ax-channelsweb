@@ -338,7 +338,7 @@ def page(b, n, s):
             <a class="btn btn--line" href="#included">See what's included {b.svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "i i--down")}</a>
           </div>
           <ul class="proof reveal" aria-label="Why clients trust us">
-            <li><a href="#" aria-label="Rated 5.0 on Google from 16 client reviews">{b.STARS}<span><strong>5.0</strong> on Google · 16 reviews</span></a></li>
+            <li><a {b.REVIEWS_LINK} aria-label="{b.REVIEWS_LABEL}">{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span></a></li>
             <li><strong>3+ years</strong> in digital design</li>
             <li><strong>Nationwide</strong> &amp; remote</li>
           </ul>
@@ -563,7 +563,7 @@ def overview(b):
           </div>
         </div>
         <ul class="proof reveal" aria-label="Why clients trust us" style="margin-top: 40px">
-          <li><a href="#" aria-label="Rated 5.0 on Google from 16 client reviews">{b.STARS}<span><strong>5.0</strong> on Google · 16 reviews</span></a></li>
+          <li><a {b.REVIEWS_LINK} aria-label="{b.REVIEWS_LABEL}">{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span></a></li>
           <li><strong>3+ years</strong> in digital design</li>
           <li><strong>Nationwide</strong> &amp; remote</li>
         </ul>
