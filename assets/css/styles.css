@@ -818,7 +818,9 @@ main { display: block; }
 }
 
 /* process: a progress line draws across the steps while the section is held */
-.steps--out { position: relative; }
+.steps--out, .steps--focus { position: relative; }
+.work-grid.is-flipping { position: relative; overflow: clip; }
+.work-grid.is-flipping .work-card { transition: none !important; } /* Flip drives the cards while filtering */
 .steps__progress { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--fg); transform-origin: left; transform: scaleX(0); }
 .steps.is-scrubbed > li { transition: none !important; } /* GSAP drives these; CSS transitions would lag the scrub */
 
