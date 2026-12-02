@@ -580,7 +580,7 @@ button.tab { cursor: pointer; }
 .work-card .case-visual { aspect-ratio: 3 / 2; min-height: 0; }
 .work-card.featured .case-visual { aspect-ratio: 21 / 9; }
 .work-card .mock-browser { width: 76%; }
-.work-card.featured .mock-browser { width: 52%; }
+.work-card.featured .mock-browser, .work-card.featured .mock-dash { width: 52%; }
 .work-card .mock-dash { width: 80%; }
 .work-card .mock-phone { width: auto; height: 80%; max-width: none; }
 .work-card .case-visual > .ref { left: 12px; right: auto; }
@@ -736,6 +736,24 @@ button.tab { cursor: pointer; }
 .quote-card figcaption span { color: var(--fg2); font-size: 0.875rem; }
 @media (max-width: 1099px) { .quotes { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 899px) { .quotes { grid-template-columns: 1fr; } }
+
+/* Case study (work/finos.html): 4:3 product shots, alternating image and text */
+.band.shot { aspect-ratio: 4 / 3; }
+.shot--hero { margin-top: clamp(32px, 4vw, 56px); }
+.cs-meta { margin-top: clamp(32px, 4vw, 56px); }
+.cs-meta a { text-decoration: underline; text-underline-offset: 3px; }
+.cs-rows { display: grid; gap: clamp(56px, 8vw, 120px); }
+.cs-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.cs-row > * { min-width: 0; }
+.cs-row--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.cs-row--flip > .shot { order: 2; }
+.cs-text { display: grid; gap: 16px; align-content: center; }
+.cs-text > p:not(.eyebrow) { color: var(--fg2); font-size: 1.0625rem; line-height: 1.6; max-width: 52ch; }
+.cs-text .section-title { margin-bottom: 4px; }
+@media (max-width: 899px) {
+  .cs-row, .cs-row--flip { grid-template-columns: 1fr; }
+  .cs-row--flip > .shot { order: 0; }
+}
 
 /* --------------------------------------------------------------------------
    Footer
@@ -926,7 +944,7 @@ html.lenis { scroll-behavior: auto; }
   .band { aspect-ratio: 4 / 3; }
   .story-cols, .bento, .toolset, .includes, .split-media, .work-grid { grid-template-columns: 1fr; }
   .work-card.featured .case-visual { aspect-ratio: 3 / 2; }
-  .work-card.featured .mock-browser { width: 76%; }
+  .work-card.featured .mock-browser, .work-card.featured .mock-dash { width: 80%; }
   .work-card .hover-cta { display: none; }
   .talk .row { grid-template-columns: 1fr auto; }
   .talk .row > .btn { justify-self: end; }
