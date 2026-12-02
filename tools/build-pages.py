@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261210"
+V = "20261211"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -208,8 +208,7 @@ def contact(surface="", headline=None):
         <div class="say">
           <p class="eyebrow reveal">Start a project</p>
           <h2 class="say__t reveal" id="contact-title">{headline}</h2>
-          <!-- TODO: replace [X] with the number of working hours it takes to reply to a brief -->
-          <p class="say__note reveal">We reply within [X] working hours.</p>
+          <p class="say__note reveal">We reply within 24 working hours.</p>
         </div>
         <ul class="talk reveal" aria-label="Ways to contact us">
           <li><a class="row" href="{WA}" target="_blank" rel="noopener">
@@ -639,8 +638,10 @@ def about():
 
 # ================================================================ WORK
 WORK = [
+    ("00", "FINOS", "Prototype", "saas product", "Fintech product design · SaaS dashboard · Interactive prototype",
+     "<strong>Financial command centre:</strong> 27-screen prototype with decision modelling and human-approved AI agents", DASH, True),
     ("01", "Vela Energy", "2025", "web brand", "Corporate website · Brand identity · Campaign graphics",
-     "<strong>Full digital presence:</strong> CMS-powered corporate site, identity system, guidelines and launch communication assets", browser("velaenergy.co.za"), True),
+     "<strong>Full digital presence:</strong> CMS-powered corporate site, identity system, guidelines and launch communication assets", browser("velaenergy.co.za"), False),
     ("02", "Meridian Capital", "2025", "web brand", "Corporate website · Brand identity",
      "<strong>Corporate site</strong> with CMS, identity system and guidelines", browser("meridiancapital.co.za"), False),
     ("03", "Umoya Mobility", "2025", "mobile product", "Mobile app UI/UX · Design system",
@@ -658,11 +659,15 @@ WORK = [
 
 def work():
     cards = []
-    for ref, name, year, cat, svc, result, mock, featured in WORK:
+    for pos, (ref, name, year, cat, svc, result, mock, featured) in enumerate(WORK, 1):
+        case = name == "FINOS"  # the one project with a full case study
+        href = "work/finos.html" if case else "#contact"
+        status = "Case study" if case else "Concept preview"
+        cta = "Read the case study" if case else "Discuss a similar project"
         cards.append(f'''
-          <a href="#contact" class="work-card reveal{' featured' if featured else ''}" data-cat="{cat}">
-            <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({ref})</span><span class="badge badge--glass">{'Featured · ' if featured else ''}Concept preview</span><span class="btn hover-cta">Discuss a similar project {NE}</span></div>
-            <div class="work-meta"><h3>{name}</h3> <span class="badge"><span class="sr-only">Year: </span>{year}</span><p>{svc}</p><p class="result">{result}</p></div>
+          <a href="{href}" class="work-card reveal{' featured' if featured else ''}" data-cat="{cat}">
+            <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({pos:02d})</span><span class="badge badge--glass">{'Featured · ' if featured else ''}{status}</span><span class="btn hover-cta">{cta} {NE}</span></div>
+            <div class="work-meta"><h3>{name}</h3> <span class="badge"><span class="sr-only">{"Year" if year.isdigit() else "Status"}: </span>{year}</span><p>{svc}</p><p class="result">{result}</p></div>
           </a>''')
     filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; dashboards"), ("mobile", "Mobile"), ("brand", "Branding")]
     return head("Work — AX-Channels® Digital Design Studio, South Africa",
@@ -818,7 +823,7 @@ def testimonials(service=None, limit=6):
 
 
 def sitemap():
-    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
+    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("work/finos.html", "0.8")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><priority>{pr}</priority></url>\n" for p, pr in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
@@ -839,4 +844,7 @@ if __name__ == "__main__":
     for name, year, _tags, summary, *_rest in CASES:
         path, html = case_page(name, year, summary)
         write(path, html)
+    import finos_case  # noqa: E402
+    path, html = finos_case.page(sys.modules[__name__])
+    write(path, html)
     write("sitemap.xml", sitemap())

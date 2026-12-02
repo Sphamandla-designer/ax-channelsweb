@@ -29,6 +29,14 @@ IMAGES = {
     "service-saas":     ("service-saas.jpg",              [640, 1000], 60),
     "service-mobile":   ("service-mobile.jpg",            [640, 1000], 58),
     "service-brand":    ("service-brand.jpg",             [640, 1000], 58),
+    # FINOS case study (work/finos.html only): laptop mockups, 4:3
+    "finos-command":      ("finos/Mockup 18.png",        [800, 1400, 2000], 70),
+    "finos-cashflow":     ("finos/Mockup 16.png",        [800, 1400], 70),
+    "finos-scenario":     ("finos/Mockup 19.png",        [800, 1400], 70),
+    "finos-decision":     ("finos/Mockup 28.png",        [800, 1400, 2000], 70),
+    "finos-transactions": ("finos/Mockup Ribbon 10.png", [800, 1400], 72),
+    "finos-risk":         ("finos/Mockup Ribbon 11.png", [800, 1400], 72),
+    "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400, 2000], 70),
     # about page
     "portrait-smile":   ("masters/portrait-smile.webp",   [640, 834], 62),
     "portrait-sunlit":  ("masters/portrait-sunlit.webp",  [640, 933], 60),

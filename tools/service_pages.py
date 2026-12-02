@@ -303,7 +303,7 @@ def page(b, n, s):
         _ref, pname, year, _cat, svc, result, mock, _f = work_by_ref[ref]
         cards.append(f'''
             <a href="work.html" class="work-card reveal">
-              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({ref})</span><span class="badge badge--glass">Concept preview</span></div>
+              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({[w[0] for w in b.WORK].index(ref) + 1:02d})</span><span class="badge badge--glass">Concept preview</span></div>
               <div class="work-meta"><h3>{pname}</h3><span class="badge">{year}</span><p>{svc}</p></div>
             </a>''')
     faq = "".join(f'''
