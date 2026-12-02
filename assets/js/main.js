@@ -22,23 +22,43 @@
     if (spy) $$('main > section').forEach((s) => spy.observe(s));
   }
 
-  /* ---------- Services mega menu: hover or keyboard focus (desktop); touch goes to the page ---------- */
+  // Site root, from this script's own URL (assets/js/main.js), so dynamic loads
+  // work from any folder depth (e.g. work/meridian-capital.html)
+  const scriptSrc = (document.currentScript && document.currentScript.src) || location.href;
+  const base = new URL('../../', scriptSrc).href;
+  const ver = scriptSrc.split('?v=')[1] || '';
+  window.axBase = base;
+
+  /* ---------- Services menu: a disclosure button
+     click / tap / Enter / Space toggle it; hover also opens it on desktop;
+     outside click and Escape close it; arrow keys move through the items ---------- */
   $$('[data-mega]').forEach((wrap) => {
-    const trigger = $('.tab', wrap);
+    const trigger = $('.tab', wrap); // <button aria-expanded aria-controls>
     const panel = $('.mega', wrap);
-    const canOpen = matchMedia('(hover: hover) and (min-width: 900px)');
-    let closeTimer, suppress = false;
+    const hover = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+    let closeTimer, hoverOpenedAt = 0;
+    const isOpen = () => wrap.classList.contains('is-open');
     const setOpen = (open) => {
       clearTimeout(closeTimer);
       wrap.classList.toggle('is-open', open);
       trigger.setAttribute('aria-expanded', String(open));
     };
-    wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && canOpen.matches) setOpen(true); });
-    wrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') closeTimer = setTimeout(() => setOpen(false), 180); });
-    wrap.addEventListener('focusin', () => { if (canOpen.matches && !suppress) setOpen(true); });
-    wrap.addEventListener('focusout', (e) => { if (!wrap.contains(e.relatedTarget)) { suppress = false; setOpen(false); } });
+    trigger.addEventListener('click', () => {
+      // a click straight after hover opened the panel should not close it again
+      if (isOpen() && Date.now() - hoverOpenedAt < 400) return;
+      setOpen(!isOpen());
+    });
+    wrap.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && hover.matches && !isOpen()) { hoverOpenedAt = Date.now(); setOpen(true); }
+    });
+    wrap.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && hover.matches) closeTimer = setTimeout(() => setOpen(false), 220);
+    });
+    wrap.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+    document.addEventListener('click', (e) => { if (isOpen() && !wrap.contains(e.target)) setOpen(false); });
+    wrap.addEventListener('focusout', (e) => { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) setOpen(false); });
     trigger.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowDown' || !canOpen.matches) return;
+      if (e.key !== 'ArrowDown') return;
       e.preventDefault(); setOpen(true);
       const first = $('.mega__item', panel); if (first) first.focus();
     });
@@ -49,9 +69,9 @@
       if (e.key === 'ArrowUp' && i > -1) { e.preventDefault(); (i === 0 ? trigger : items[i - 1]).focus(); }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
-        suppress = true; setOpen(false);
-        if (wrap.contains(document.activeElement)) trigger.focus();
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        if (wrap.contains(document.activeElement) || document.activeElement === document.body) trigger.focus();
       }
     });
   });
@@ -237,8 +257,7 @@
 
   /* ---------- Generated line artwork: tiny, loaded after the page; it decides animate vs still ---------- */
   if (document.querySelector('[data-channels]')) {
-    const ver = ((document.currentScript && document.currentScript.src) || '').split('?v=')[1] || '';
-    const art = () => { const s = document.createElement('script'); s.src = 'assets/js/channels.js?v=' + ver; document.head.appendChild(s); };
+    const art = () => { const s = document.createElement('script'); s.src = base + 'assets/js/channels.js?v=' + ver; document.head.appendChild(s); };
     if (document.readyState === 'complete') art(); else window.addEventListener('load', art, { once: true });
   }
 
@@ -246,10 +265,9 @@
   const conn = navigator.connection || {};
   const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
   if (motion && !lowData) {
-    const ver = ((document.currentScript && document.currentScript.src) || '').split('?v=')[1] || '';
     const load = (src) => new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = src; s.onload = resolve; s.onerror = reject;
+      s.src = base + src; s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     });
     const smooth = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px)').matches;

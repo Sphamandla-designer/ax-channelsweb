@@ -27,7 +27,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/img/service-saas-1000.webp" imagesrcset="assets/img/service-saas-640.webp 640w, assets/img/service-saas-1000.webp 1000w" imagesizes="(max-width: 899px) 92vw, 40vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261210">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://axchannels.co.za/saas-dashboard-design.html#service", "name": "SaaS & enterprise dashboards", "serviceType": "SaaS and enterprise dashboard design", "description": "SaaS and enterprise dashboard design: admin dashboards, workflows, data visualisation and role-based interfaces. South Africa, nationwide and remote.", "url": "https://axchannels.co.za/saas-dashboard-design.html", "provider": {"@type": "ProfessionalService", "@id": "https://axchannels.co.za/#studio", "name": "AX-Channels", "url": "https://axchannels.co.za/", "logo": "https://axchannels.co.za/favicon.svg", "image": "https://axchannels.co.za/assets/img/og.jpg", "description": "A South African digital design studio specialising in UX, UI and digital solutions: websites, mobile apps, SaaS and enterprise dashboards, and brand identity.", "email": "hello@axchannels.co.za", "telephone": "+27601020774", "areaServed": {"@type": "Country", "name": "South Africa"}, "address": {"@type": "PostalAddress", "addressLocality": "Ermelo", "addressRegion": "Mpumalanga", "addressCountry": "ZA"}, "geo": {"@type": "GeoCoordinates", "latitude": -26.3910875, "longitude": 28.9882144}, "hasMap": "https://maps.google.com/?cid=11304528832109460642", "sameAs": ["https://maps.google.com/?cid=11304528832109460642"], "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": "+27601020774", "areaServed": "ZA", "availableLanguage": "en"}, {"@type": "ContactPoint", "contactType": "customer support", "telephone": "+27609381313", "contactOption": "WhatsApp", "areaServed": "ZA", "availableLanguage": "en"}]}, "areaServed": {"@type": "Country", "name": "South Africa"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "SaaS & enterprise dashboards", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "SaaS platform interfaces", "description": "Products with onboarding, settings, billing and the core workspace."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Enterprise dashboards", "description": "One clear view of the metrics and records a team needs to act on."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Business management interfaces", "description": "Tools for orders, clients, staff, stock and the records behind them."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Admin & operational dashboards", "description": "Back-office screens designed for speed, bulk actions and accuracy."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Workflow & process design", "description": "Multi-step processes mapped and simplified before they become screens."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Data visualisation", "description": "Charts and tables chosen for the decision they support."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Role-based experiences", "description": "Different views and permissions for each role, from operator to manager."}}]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you redesign an existing system without disrupting users?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can phase changes, starting with the workflows that cause the most friction, and keep familiar patterns where they work so teams do not have to relearn everything."}}, {"@type": "Question", "name": "Do you design for different user roles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Role-based design is part of every dashboard project: we map what each role needs to see and do, and design the views and permissions around that."}}, {"@type": "Question", "name": "Can you work with our developers and existing technology?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design within your platform's constraints and hand over components and specifications your developers can implement."}}, {"@type": "Question", "name": "How do you handle a lot of data on one screen?", "acceptedAnswer": {"@type": "Answer", "text": "By deciding what each user needs to act on first, then using hierarchy, filters, sensible defaults and the right chart or table for each question."}}, {"@type": "Question", "name": "Is the work done remotely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We run discovery, reviews and handoff remotely with teams across South Africa, using video calls and shared design files."}}]}</script>
@@ -40,11 +40,12 @@
     <nav class="tabs" aria-label="Primary">
       <a class="tab tab--brand" href="index.html" aria-label="AX-Channels home">AX-Channels<sup>®</sup></a>
       <a class="tab" href="index.html" data-key="home">Home</a><a class="tab" href="about.html" data-key="about">About</a><div class="tab-mega" data-mega>
-        <a class="tab is-active" aria-current="page" href="services.html" data-key="services" aria-haspopup="true" aria-expanded="false" aria-controls="mega-services">Services <svg class="i i--chev" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></a>
+        <button type="button" class="tab is-active" data-key="services" aria-expanded="false" aria-controls="mega-services">Services <svg class="i i--chev" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="mega" id="mega-services">
           <div class="mega__head"><p class="eyebrow">Services</p><a class="btn btn--line" href="services.html">All services <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></div>
           <ul class="mega__list"><li><a class="mega__item" href="website-design-development.html"><span class="mega__no">01</span><span class="mega__txt"><strong>Website design &amp; development</strong><small>Corporate sites, landing pages, e-commerce and CMS websites.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="ui-ux-design.html"><span class="mega__no">02</span><span class="mega__txt"><strong>UI/UX &amp; product design</strong><small>User flows, wireframes, prototypes and design systems.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="saas-dashboard-design.html"><span class="mega__no">03</span><span class="mega__txt"><strong>SaaS &amp; enterprise dashboards</strong><small>Admin, operational and role-based dashboards.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="mobile-app-design.html"><span class="mega__no">04</span><span class="mega__txt"><strong>Mobile application design</strong><small>iOS and Android app UI/UX, flows and prototypes.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="branding-graphic-design.html"><span class="mega__no">05</span><span class="mega__txt"><strong>Branding &amp; graphic design</strong><small>Logos, identity systems, guidelines and graphics.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li></ul>
           <a class="mega__feature" href="services.html#choose">
+            <!-- TODO image: this card reuses the SaaS service photo (service-saas-640.webp); replace it with its own image -->
             <img src="assets/img/service-saas-640.webp" width="640" height="523" alt="" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
           </a>
@@ -65,14 +66,14 @@
             <ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">SaaS &amp; enterprise dashboards</li></ol>
           </nav>
           <p class="eyebrow reveal">Service 03 / 05</p>
-          <h1 class="page-title reveal" id="svc-title" data-fit><span class="ln"><span>SaaS &amp; enterprise</span></span><span class="ln"><span><i>dashboards.</i></span></span></h1>
+          <h1 class="page-title reveal" id="svc-title" data-fit><span class="ln"><span>SaaS &amp; enterprise</span></span> <span class="ln"><span><i>dashboards.</i></span></span></h1>
           <p class="lede reveal">Structured digital systems that help South African businesses manage information, workflows, operations and everyday business activities.</p>
           <div class="btn-row reveal">
             <a class="btn" href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20saas%20%26%20enterprise%20dashboards." target="_blank" rel="noopener">Discuss on WhatsApp <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
             <a class="btn btn--line" href="#included">See what's included <svg class="i i--down" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
           </div>
           <ul class="proof reveal" aria-label="Why clients trust us">
-            <li><a href="https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span><strong>5.0</strong> on Google · 16 reviews</span><span class="sr-only"> out of 5. Read the reviews (opens in a new tab)</span></a></li>
+            <li><a href="https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span><strong>5.0</strong> on Google · 16 reviews</span><span class="sr-only"> (opens Google reviews in a new tab)</span></a></li>
             <li><strong>3+ years</strong> in digital design</li>
             <li><strong>Nationwide</strong> &amp; remote</li>
           </ul>
@@ -89,7 +90,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Overview</p>
-          <h2 class="section-title reveal" id="overview-title" data-fit><span class="ln"><span>Complex systems,</span></span><span class="ln"><span><i>made workable.</i></span></span></h2>
+          <h2 class="section-title reveal" id="overview-title" data-fit><span class="ln"><span>Complex systems,</span></span> <span class="ln"><span><i>made workable.</i></span></span></h2>
         </div>
         <div class="story-cols">
           <p class="reveal">Dashboards and internal systems are where work actually happens. When they are cluttered or inconsistent, teams lose time, make mistakes and fall back on spreadsheets. The goal is a system people can rely on every day.</p>
@@ -103,7 +104,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">What's included</p>
-          <h2 class="section-title reveal" id="included-title" data-fit><span class="ln"><span>What we design</span></span><span class="ln"><span><i>and deliver.</i></span></span></h2>
+          <h2 class="section-title reveal" id="included-title" data-fit><span class="ln"><span>What we design</span></span> <span class="ln"><span><i>and deliver.</i></span></span></h2>
           <div class="section-aside reveal"><p class="lede">Choose one, or combine them. Every engagement is scoped to what your business needs.</p></div>
         </div>
         <ul class="includes reveal" aria-label="Services included"><li><h3>SaaS platform interfaces</h3><p>Products with onboarding, settings, billing and the core workspace.</p></li><li><h3>Enterprise dashboards</h3><p>One clear view of the metrics and records a team needs to act on.</p></li><li><h3>Business management interfaces</h3><p>Tools for orders, clients, staff, stock and the records behind them.</p></li><li><h3>Admin &amp; operational dashboards</h3><p>Back-office screens designed for speed, bulk actions and accuracy.</p></li><li><h3>Workflow &amp; process design</h3><p>Multi-step processes mapped and simplified before they become screens.</p></li><li><h3>Data visualisation</h3><p>Charts and tables chosen for the decision they support.</p></li><li><h3>Role-based experiences</h3><p>Different views and permissions for each role, from operator to manager.</p></li></ul>
@@ -115,7 +116,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">How we work</p>
-          <h2 class="section-title reveal" id="process-title" data-fit><span class="ln"><span>Five steps,</span></span><span class="ln"><span><i>no surprises.</i></span></span></h2>
+          <h2 class="section-title reveal" id="process-title" data-fit><span class="ln"><span>Five steps,</span></span> <span class="ln"><span><i>no surprises.</i></span></span></h2>
           <div class="section-aside reveal"><p class="lede">A structured process with clear outputs at every step, and you see the work as it develops.</p></div>
         </div>
         <ol class="steps steps--out"><li class="reveal" style="--d: 0"><span class="step-no">01</span><h3>Discovery</h3><p>Conversations with the people who use the system, and a review of the data, roles and current tools.</p><ul class="out" aria-label="Outputs"><li>Roles &amp; permissions</li><li>Data inventory</li></ul></li><li class="reveal" style="--d: 1"><span class="step-no">02</span><h3>Structure</h3><p>Workflows, navigation and the information each role needs, mapped end to end.</p><ul class="out" aria-label="Outputs"><li>Workflow maps</li><li>Information architecture</li></ul></li><li class="reveal" style="--d: 2"><span class="step-no">03</span><h3>Design</h3><p>Dashboards, tables, forms and states designed on a shared component library.</p><ul class="out" aria-label="Outputs"><li>UI design</li><li>Component library</li></ul></li><li class="reveal" style="--d: 3"><span class="step-no">04</span><h3>Prototype</h3><p>Key workflows prototyped and reviewed with real users before the build.</p><ul class="out" aria-label="Outputs"><li>Prototype</li><li>Review sessions</li></ul></li><li class="reveal" style="--d: 4"><span class="step-no">05</span><h3>Handoff</h3><p>Documented components, states and rules for your development team.</p><ul class="out" aria-label="Outputs"><li>Design system</li><li>Developer handoff</li></ul></li></ol>
@@ -127,12 +128,12 @@
       <div class="container split-cols">
         <div>
           <p class="eyebrow reveal">Who it's for</p>
-          <h2 class="section-title reveal" id="for-title" style="margin-top: 24px" data-fit><span class="ln"><span>Built for businesses</span></span><span class="ln"><span><i>at every stage.</i></span></span></h2>
+          <h2 class="section-title reveal" id="for-title" style="margin-top: 24px" data-fit><span class="ln"><span>Built for businesses</span></span> <span class="ln"><span><i>at every stage.</i></span></span></h2>
           <ul class="roles reveal"><li><h3>SaaS companies</h3><p>Designing or redesigning a platform.</p><span class="badge">Platform</span></li><li><h3>Operations teams</h3><p>Replacing spreadsheets with one system.</p><span class="badge">Operations</span></li><li><h3>Organisations</h3><p>Modernising internal tools and older systems.</p><span class="badge">Modernise</span></li><li><h3>Growing businesses</h3><p>Adding reporting and management on top of daily work.</p><span class="badge">Scale</span></li></ul>
         </div>
         <div>
           <p class="eyebrow reveal">What you receive</p>
-          <h2 class="section-title reveal" style="margin-top: 24px" data-fit><span class="ln"><span>Yours to keep</span></span><span class="ln"><span><i>and build on.</i></span></span></h2>
+          <h2 class="section-title reveal" style="margin-top: 24px" data-fit><span class="ln"><span>Yours to keep</span></span> <span class="ln"><span><i>and build on.</i></span></span></h2>
           <ul class="includes includes--1 reveal" aria-label="What you receive"><li><h3>Workflow and role maps</h3><p>How work moves through the system, for each role.</p></li><li><h3>Dashboard and screen designs</h3><p>Including tables, filters, forms, and empty and error states.</p></li><li><h3>Data visualisation guidelines</h3><p>Which chart answers which question, applied consistently.</p></li><li><h3>A documented component library</h3><p>So new features stay consistent as the product grows.</p></li></ul>
         </div>
       </div>
@@ -157,7 +158,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Related work</p>
-          <h2 class="section-title reveal" id="related-title" data-fit><span class="ln"><span>Projects in</span></span><span class="ln"><span><i>this channel.</i></span></span></h2>
+          <h2 class="section-title reveal" id="related-title" data-fit><span class="ln"><span>Projects in</span></span> <span class="ln"><span><i>this channel.</i></span></span></h2>
           <div class="section-aside reveal">
             <p class="lede">Concept previews of projects in the same channel.</p>
             <a class="btn btn--line" href="work.html">View all work <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
@@ -186,7 +187,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Questions</p>
-          <h2 class="section-title reveal" id="faq-title" data-fit><span class="ln"><span>Frequently</span></span><span class="ln"><span><i>asked questions.</i></span></span></h2>
+          <h2 class="section-title reveal" id="faq-title" data-fit><span class="ln"><span>Frequently</span></span> <span class="ln"><span><i>asked questions.</i></span></span></h2>
           <div class="section-aside reveal"><p class="lede">Something else on your mind? Ask us on WhatsApp and we will answer directly.</p></div>
         </div>
         <div class="acc reveal">
@@ -219,7 +220,7 @@
       <div class="container split-cols">
         <div>
           <p class="eyebrow reveal">Other services</p>
-          <h2 class="section-title reveal" id="more-title" style="margin-top: 24px" data-fit><span class="ln"><span>One studio,</span></span><span class="ln"><span><i>every channel.</i></span></span></h2>
+          <h2 class="section-title reveal" id="more-title" style="margin-top: 24px" data-fit><span class="ln"><span>One studio,</span></span> <span class="ln"><span><i>every channel.</i></span></span></h2>
         </div>
         <ul class="link-list reveal"><li><a href="website-design-development.html"><span>Website design &amp; development</span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a href="ui-ux-design.html"><span>UI/UX &amp; product design</span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a href="mobile-app-design.html"><span>Mobile application design</span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a href="branding-graphic-design.html"><span>Branding &amp; graphic design</span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a href="services.html"><span>All services</span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li></ul>
       </div>
@@ -232,27 +233,24 @@
         <div class="say">
           <p class="eyebrow reveal">Start a project</p>
           <h2 class="say__t reveal" id="contact-title">Is your team working around its tools? <i>Tell us about the system and the people who use it.</i></h2>
+          <!-- TODO: replace [X] with the number of working hours it takes to reply to a brief -->
+          <p class="say__note reveal">We reply within [X] working hours.</p>
         </div>
         <ul class="talk reveal" aria-label="Ways to contact us">
           <li><a class="row" href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
-            <span class="label">WhatsApp</span>
-            <span class="talk__value"><strong>060 938 1313</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
+            <span class="label">Message</span>
+            <span class="talk__value"><strong>WhatsApp: 060 938 1313</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
             <span class="btn"><span class="txt">Message us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
           </a></li>
           <li><a class="row" href="tel:+27601020774">
-            <span class="label">Call</span>
-            <span class="talk__value"><strong>060 102 0774</strong><span class="talk__note">Speak to the studio directly about your project.</span></span>
+            <span class="label">Phone</span>
+            <span class="talk__value"><strong>Call: 060 102 0774</strong><span class="talk__note">Speak to the studio directly about your project.</span></span>
             <span class="btn btn--line"><span class="txt">Call us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           </a></li>
           <li><a class="row" href="mailto:hello@axchannels.co.za">
             <span class="label">Email</span>
             <span class="talk__value"><strong>hello@<wbr>axchannels.co.za</strong><span class="talk__note">Send a brief, a question or a request for a quote.</span></span>
             <span class="btn btn--line"><span class="txt">Write to us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-          </a></li>
-          <li><a class="row" href="https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs" target="_blank" rel="noopener">
-            <span class="label">Google reviews</span>
-            <span class="talk__value"><strong>5.0 <span class="stars" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span></strong><span class="talk__note">16 client reviews. Read what clients say, or leave a review of your own.</span></span>
-            <span class="btn btn--line"><span class="txt">Read reviews</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
           </a></li>
         </ul>
       </div>
@@ -280,21 +278,12 @@
           <ul><li><a href="website-design-development.html">Website design &amp; development</a></li><li><a href="ui-ux-design.html">UI/UX &amp; product design</a></li><li><a href="saas-dashboard-design.html">SaaS &amp; enterprise dashboards</a></li><li><a href="mobile-app-design.html">Mobile application design</a></li><li><a href="branding-graphic-design.html">Branding &amp; graphic design</a></li></ul>
         </nav>
         <div>
-          <p class="eyebrow">Social</p>
-          <ul>
-            <li><a href="#" rel="noopener">Instagram</a></li>
-            <li><a href="#" rel="noopener">Behance</a></li>
-            <li><a href="#" rel="noopener">LinkedIn</a></li>
-            <li><a href="#" rel="noopener">Dribbble</a></li>
-          </ul>
-        </div>
-        <div>
           <p class="eyebrow">Contact</p>
           <ul>
-            <li><a href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp · 060 938 1313</a></li>
-            <li><a href="tel:+27601020774">Call · 060 102 0774</a></li>
+            <li><a href="https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp: 060 938 1313</a></li>
+            <li><a href="tel:+27601020774">Call: 060 102 0774</a></li>
             <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
-            <li><a href="https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs" target="_blank" rel="noopener">Google reviews · 5.0 ★<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs" target="_blank" rel="noopener">Google reviews<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
       </div>
@@ -309,6 +298,6 @@
   </footer>
 
 
-  <script src="assets/js/main.js?v=20261209" defer></script>
+  <script src="assets/js/main.js?v=20261210" defer></script>
 </body>
 </html>
