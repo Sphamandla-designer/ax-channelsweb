@@ -259,8 +259,15 @@ main { display: block; }
 }
 .mega__plate strong { font: 500 0.9375rem/1.2 var(--font); letter-spacing: -0.02em; }
 .mega__plate small { font: 400 0.8125rem/1.35 var(--font); color: var(--mute); }
-@media (max-width: 899px), (hover: none) {
-  .mega, .tab .i--chev { display: none; }
+button.tab { cursor: pointer; }
+/* small screens: the panel drops below the tabs as one scrollable column */
+@media (max-width: 899px) {
+  .mega {
+    position: fixed; top: calc(var(--line) + var(--tabs-h) + 8px); left: var(--line); right: var(--line); width: auto;
+    grid-template-columns: 1fr; max-height: calc(100svh - var(--line) - var(--tabs-h) - 24px); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .mega__feature { display: none; }
+  .mega__item { min-height: 56px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -493,6 +500,10 @@ main { display: block; }
 .say__t { font: 300 clamp(1.75rem, 1rem + 3vw, 3.75rem)/1.13 var(--font); letter-spacing: -0.045em; max-width: 24ch; text-wrap: balance; }
 .say__t i { font-style: normal; color: var(--fg2); }
 .say__by { display: grid; gap: 4px; font-size: 0.9375rem; color: var(--fg2); }
+.say__note { font-size: 1rem; color: var(--fg2); }
+/* placeholder content still to be written (case-study pages) */
+.todo-note { display: grid; gap: 12px; max-width: 62ch; padding: var(--pad); border: 1px dashed var(--rule2); border-radius: var(--r); color: var(--mute); }
+.todo-note .label { color: var(--text); }
 .say__by strong { color: var(--fg); font-weight: 500; }
 .say .lede { margin-inline: auto; }
 
@@ -730,7 +741,7 @@ main { display: block; }
    Footer
    -------------------------------------------------------------------------- */
 .foot { padding-top: clamp(64px, 8vw, 120px); border-top: 1px solid var(--rule); }
-.foot__grid { display: grid; grid-template-columns: 1.6fr 0.8fr 1.4fr 0.9fr 1.3fr; gap: 40px var(--pad); padding-bottom: clamp(48px, 6vw, 88px); }
+.foot__grid { display: grid; grid-template-columns: 1.6fr 0.8fr 1.4fr 1.3fr; gap: 40px var(--pad); padding-bottom: clamp(48px, 6vw, 88px); }
 .foot__name { font: 500 clamp(1.75rem, 1.2rem + 2vw, 3rem)/0.95 var(--font); letter-spacing: -0.065em; text-transform: uppercase; }
 .foot__name sup { font-size: 0.4em; vertical-align: top; position: relative; top: 0.2em; }
 .foot__brand p:not(.foot__name) { margin-top: 16px; color: var(--mute); max-width: 32ch; }
@@ -858,9 +869,8 @@ main { display: block; }
 }
 .hero__side { position: relative; isolation: isolate; }
 .channels-art--hero {
-  bottom: 42%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
 
 /* smooth scroll (Lenis) */

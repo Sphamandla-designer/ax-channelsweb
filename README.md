@@ -25,6 +25,7 @@ Then open http://localhost:8080.
   - `saas-dashboard-design.html`
   - `mobile-app-design.html`
   - `branding-graphic-design.html`
+- `work/meridian-capital.html`, `work/umoya-mobility.html`, `work/altitude-health.html` — case-study placeholders. Each has the project name, year, a one-line summary and a "Back to work" link; the body is marked TODO. They are `noindex` and left out of the sitemap until written.
 - `sitemap.xml`, `robots.txt` — for search engines
 
 The Services tab opens a mega menu on hover or keyboard focus (desktop), listing the five service pages; clicking it, or tapping it on a phone, opens `services.html`.

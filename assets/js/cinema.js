@@ -214,7 +214,7 @@
   const filterBar = $('.filters');
   if (workGrid && filterBar) {
     const s = document.createElement('script');
-    s.src = 'assets/js/vendor/Flip.min.js';
+    s.src = (window.axBase || '') + 'assets/js/vendor/Flip.min.js';
     s.onload = () => {
       const { Flip } = window;
       if (!Flip) return;

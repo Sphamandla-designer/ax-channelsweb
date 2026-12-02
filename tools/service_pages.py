@@ -519,10 +519,9 @@ def overview(b):
               <ul class="out" aria-label="Included">{tags}</ul>
               <div class="btn-row">
                 <a class="btn" href="{slug}.html">Explore service {b.NE}</a>
-                <a class="btn btn--line" href="{b.wa_link(plain(short).lower())}" target="_blank" rel="noopener">Ask on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
               </div>
             </div>
-            <a class="band svc-card__media" href="{slug}.html" tabindex="-1" aria-hidden="true">{b.img(name, ws, w, h, "", "(max-width: 1099px) 92vw, 50vw", 'loading="lazy"', pos)}</a>
+            <figure class="band svc-card__media">{b.img(name, ws, w, h, alt, "(max-width: 1099px) 92vw, 50vw", 'loading="lazy"', pos)}</figure>
           </li>''')
     goals = "".join(
         f'<li><a href="{b.SERVICE_LINKS[i][0]}.html" data-preview="assets/img/{b.SERVICES[i][0]}-640.webp"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'

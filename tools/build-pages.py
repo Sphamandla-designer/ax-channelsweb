@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261209"
+V = "20261210"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -26,7 +26,7 @@ GOOGLE_MAPS = "https://maps.google.com/?cid=11304528832109460642"  # permanent l
 RATING, REVIEW_COUNT = "5.0", 16  # as shown on the profile; update here when it changes
 REVIEWS_LINK = f'href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener"'
 # appended inside review links: the visible words stay the start of the accessible name
-REVIEWS_SR = '<span class="sr-only"> out of 5. Read the reviews (opens in a new tab)</span>'
+REVIEWS_SR = '<span class="sr-only"> (opens Google reviews in a new tab)</span>'
 
 # slug, short name (the five service pages, in the order used everywhere)
 SERVICE_LINKS = [
@@ -52,6 +52,14 @@ def wa_link(topic=None):
     from urllib.parse import quote
     msg = f"Hi AX-Channels, I'd like to talk about {topic}." if topic else "Hi AX-Channels, I'd like to talk about a project."
     return "https://wa.me/27609381313?text=" + quote(msg)
+
+
+ACRONYMS = ("UI/UX", "SaaS")
+
+
+def lower_first(name):
+    """'Website design' -> 'website design', but 'UI/UX …' and 'SaaS …' keep their casing."""
+    return name if name.startswith(ACRONYMS) else name[:1].lower() + name[1:]
 
 
 def plain(html):
@@ -109,10 +117,10 @@ def esc_lines(lines, dim_from=None):
     for n, ln in enumerate(lines):
         inner = f"<i>{ln}</i>" if dim_from is not None and n >= dim_from else ln
         out.append(f'<span class="ln"><span>{inner}</span></span>')
-    return "".join(out)
+    return " ".join(out)  # the space keeps words apart in extracted text; .ln is display:block
 
 
-def head(title, desc, page_cls, preload="", path="", og_image="og.jpg", jsonld=""):
+def head(title, desc, page_cls, preload="", path="", og_image="og.jpg", jsonld="", robots="index, follow, max-image-preview:large"):
     url = f"{SITE}/{path}"
     return f'''<!doctype html>
 <html lang="en">
@@ -122,7 +130,7 @@ def head(title, desc, page_cls, preload="", path="", og_image="og.jpg", jsonld="
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{url}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="{robots}">
   <meta property="og:site_name" content="AX-Channels">
   <meta property="og:locale" content="en_ZA">
   <meta property="og:type" content="website">
@@ -168,11 +176,12 @@ def tabs(active, home, cta=True):
             f'<span class="mega__txt"><strong>{name}</strong><small>{SERVICE_BLURBS[slug][0]}</small></span>{NE}</a></li>'
             for n, (slug, name) in enumerate(SERVICE_LINKS, 1))
         links.append(f'''<div class="tab-mega" data-mega>
-        <a class="tab{cur}" href="{href}" data-key="{key}" aria-haspopup="true" aria-expanded="false" aria-controls="mega-services">{label} {chevron}</a>
+        <button type="button" class="tab{cur.replace('" aria-current="page', '')}" data-key="{key}" aria-expanded="false" aria-controls="mega-services">{label} {chevron}</button>
         <div class="mega" id="mega-services">
           <div class="mega__head"><p class="eyebrow">Services</p><a class="btn btn--line" href="services.html">All services {NE}</a></div>
           <ul class="mega__list">{items_html}</ul>
           <a class="mega__feature" href="services.html#choose">
+            <!-- TODO image: this card reuses the SaaS service photo (service-saas-640.webp); replace it with its own image -->
             <img src="assets/img/service-saas-640.webp" width="640" height="523" alt="" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
           </a>
@@ -199,27 +208,24 @@ def contact(surface="", headline=None):
         <div class="say">
           <p class="eyebrow reveal">Start a project</p>
           <h2 class="say__t reveal" id="contact-title">{headline}</h2>
+          <!-- TODO: replace [X] with the number of working hours it takes to reply to a brief -->
+          <p class="say__note reveal">We reply within [X] working hours.</p>
         </div>
         <ul class="talk reveal" aria-label="Ways to contact us">
           <li><a class="row" href="{WA}" target="_blank" rel="noopener">
-            <span class="label">WhatsApp</span>
-            <span class="talk__value"><strong>060 938 1313</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
+            <span class="label">Message</span>
+            <span class="talk__value"><strong>WhatsApp: 060 938 1313</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
             <span class="btn"><span class="txt">Message us</span> {NE}<span class="sr-only"> (opens in a new tab)</span></span>
           </a></li>
           <li><a class="row" href="tel:+27601020774">
-            <span class="label">Call</span>
-            <span class="talk__value"><strong>060 102 0774</strong><span class="talk__note">Speak to the studio directly about your project.</span></span>
+            <span class="label">Phone</span>
+            <span class="talk__value"><strong>Call: 060 102 0774</strong><span class="talk__note">Speak to the studio directly about your project.</span></span>
             <span class="btn btn--line"><span class="txt">Call us</span> {NE}</span>
           </a></li>
           <li><a class="row" href="mailto:hello@axchannels.co.za">
             <span class="label">Email</span>
             <span class="talk__value"><strong>hello@<wbr>axchannels.co.za</strong><span class="talk__note">Send a brief, a question or a request for a quote.</span></span>
             <span class="btn btn--line"><span class="txt">Write to us</span> {NE}</span>
-          </a></li>
-          <li><a class="row" {REVIEWS_LINK}>
-            <span class="label">Google reviews</span>
-            <span class="talk__value"><strong>{RATING} {STARS}</strong><span class="talk__note">{REVIEW_COUNT} client reviews. Read what clients say, or leave a review of your own.</span></span>
-            <span class="btn btn--line"><span class="txt">Read reviews</span> {NE}<span class="sr-only"> (opens in a new tab)</span></span>
           </a></li>
         </ul>
       </div>
@@ -251,21 +257,12 @@ def foot(home):
           <ul>{''.join(f'<li><a href="{slug}.html">{name}</a></li>' for slug, name in SERVICE_LINKS)}</ul>
         </nav>
         <div>
-          <p class="eyebrow">Social</p>
-          <ul>
-            <li><a href="#" rel="noopener">Instagram</a></li>
-            <li><a href="#" rel="noopener">Behance</a></li>
-            <li><a href="#" rel="noopener">LinkedIn</a></li>
-            <li><a href="#" rel="noopener">Dribbble</a></li>
-          </ul>
-        </div>
-        <div>
           <p class="eyebrow">Contact</p>
           <ul>
-            <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp · 060 938 1313</a></li>
-            <li><a href="tel:+27601020774">Call · 060 102 0774</a></li>
+            <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: 060 938 1313</a></li>
+            <li><a href="tel:+27601020774">Call: 060 102 0774</a></li>
             <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
-            <li><a {REVIEWS_LINK}>Google reviews · {RATING} ★<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a {REVIEWS_LINK}>Google reviews<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
       </div>
@@ -365,7 +362,7 @@ def home():
               <p class="svc-desc">{desc}</p>
               <p class="label">What's included</p>
               <ul class="tags" aria-label="What's included">{''.join(f'<li>{t}</li>' for t in tags_)}</ul>
-              <div class="btn-row"><a href="{SERVICE_LINKS[n - 1][0]}.html" class="btn">Explore {SERVICE_LINKS[n - 1][1][0].lower() + SERVICE_LINKS[n - 1][1][1:]} {NE}</a><a href="{wa_link(plain(SERVICE_LINKS[n - 1][1]).lower())}" class="btn btn--line" target="_blank" rel="noopener">{cta} {NE}<span class="sr-only"> on WhatsApp (opens in a new tab)</span></a></div>
+              <div class="btn-row"><a href="{SERVICE_LINKS[n - 1][0]}.html" class="btn">Explore {lower_first(SERVICE_LINKS[n - 1][1])} {NE}</a></div>
             </article>''')
     cases = []
     for i, (name, year, tg, desc, deliv, chan, mock, surf) in enumerate(CASES):
@@ -373,7 +370,7 @@ def home():
           <li class="case" style="--i: {i}">
             <div class="case-card{surf}">
               <div class="case-body">
-                <div class="case-top"><span class="case-no">({i + 1:02d}) / 03</span><span class="badge">{year}</span></div>
+                <div class="case-top"><span class="case-no">({i + 1:02d}) / 03</span> <span class="badge"><span class="sr-only">Year: </span>{year}</span></div>
                 <h3 class="case-title">{name}</h3>
                 <ul class="out" aria-label="Services">{''.join(f'<li>{t}</li>' for t in tg)}</ul>
                 <p class="case-desc">{desc}</p>
@@ -381,7 +378,7 @@ def home():
                   <div><dt>Delivered</dt><dd>{deliv}</dd></div>
                   <div><dt>Channel</dt><dd>{chan}</dd></div>
                 </dl>
-                <a href="work.html" class="btn">View project {NE}</a>
+                <a href="work/{case_slug(name)}.html" class="btn">View project<span class="sr-only">: {name}</span> {NE}</a>
               </div>
               <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass">Concept preview</span></div>
             </div>
@@ -411,19 +408,11 @@ def home():
           <figcaption class="plate">
             <span class="plate__name">AX-Channels<sup>®</sup></span>
             <span class="plate__bars" aria-hidden="true"><i></i><i></i></span>
-            <span class="plate__meta"><span>UX · UI · Digital solutions</span><span>Est. ZA</span></span>
+            <span class="plate__meta"><span>UX · UI · Digital solutions</span></span>
           </figcaption>
         </figure>
         <div class="hero__side">
           <div class="channels-art channels-art--hero" data-channels="light" data-seed="3" data-lines="24" data-spread="0.75" data-swell="0.2" aria-hidden="true"></div>
-          <p class="eyebrow reveal">What we do</p>
-          <ul class="hero-list reveal" aria-label="What we do">
-            <li><a href="website-design-development.html">Website design &amp; development {NE}</a></li>
-            <li><a href="ui-ux-design.html">UI/UX &amp; product design {NE}</a></li>
-            <li><a href="saas-dashboard-design.html">SaaS &amp; enterprise dashboards {NE}</a></li>
-            <li><a href="mobile-app-design.html">Mobile application design {NE}</a></li>
-            <li><a href="branding-graphic-design.html">Branding &amp; graphic design {NE}</a></li>
-          </ul>
         </div>
       </div>
       <div class="strip">
@@ -450,16 +439,7 @@ def home():
             {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A designer holding a sheet of acrylic marked with brush strokes, during a studio session", "calc(100vw - 32px)", 'loading="lazy"', "55% 30%")}
             <span class="badge badge--glass">Studio · South Africa</span>
           </figure>
-          <a class="trust" {REVIEWS_LINK}>
-            <span class="trust-g" aria-hidden="true">G</span>
-            <span class="trust-body">
-              <span class="trust-top"><strong>{RATING}</strong>{STARS}</span>
-              <span class="trust-note">{REVIEW_COUNT} Google reviews · read them</span>
-            </span>{REVIEWS_SR}
-            {NE}
-          </a>
         </div>
-        <p class="caption reveal"><span><strong>UX first.</strong> Effective digital products should solve problems, simplify interactions and make everyday tasks easier for the people who use them.</span><span>Remote-first · Nationwide</span></p>
 
         <ol class="cards" aria-label="How we think">
           <li class="card reveal" style="--d: 0"><span class="card__no">01</span><h3>UX-first mindset</h3><p>We prioritise usability, clarity and functionality rather than treating design as purely visual work.</p></li>
@@ -477,7 +457,10 @@ def home():
           <h2 class="title reveal" id="services-title" data-fit><span class="ln"><span>Everything your</span></span><span class="ln"><span><i>brand needs.</i><sup>(05)</sup></span></span></h2>
           <div class="section-aside reveal">
             <p class="lede">Five service lines, one standard. Strategic design, practical technology and user-centred execution, with a clear list of what every engagement includes.</p>
-            <a href="services.html" class="btn btn--line">View all services {NE}</a>
+            <div class="btn-row">
+              <a href="{wa_link("your services")}" class="btn" target="_blank" rel="noopener">Discuss on WhatsApp {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+              <a href="services.html" class="btn btn--line">View all services {NE}</a>
+            </div>
           </div>
         </div>
 
@@ -547,7 +530,6 @@ def about():
           {img("portrait-smile", [640, 834], 834, 1400, "A smiling designer in profile, lit from the side", "calc(100vw - 32px)", 'fetchpriority="high"', "50% 34%")}
           <span class="badge badge--glass">Who we are</span>
         </figure>
-        <p class="caption reveal"><span><strong>Strategy, user-centred design and practical execution.</strong> Solutions that serve both business objectives and user needs.</span><span>Digital design &amp; technology · South Africa</span></p>
       </div>
     </section>
 
@@ -610,7 +592,6 @@ def about():
           {img("portrait-sunlit", [640, 933], 933, 1400, "A designer with eyes closed, face tilted into a shaft of sunlight", "calc(100vw - 32px)", 'loading="lazy"', "50% 28%")}
           <span class="badge badge--glass">The craft</span>
         </figure>
-        <p class="caption reveal"><span>Discovery → Strategy → Design → Build → Refine</span><span>Remote-first, structured and transparent</span></p>
         <dl class="toolset reveal">
           <div><dt>Industry</dt><dd>Digital design &amp; technology</dd></div>
           <div><dt>Location</dt><dd>Ermelo, Mpumalanga, South Africa</dd></div>
@@ -630,7 +611,6 @@ def about():
             {img("city-aerial", [480, 800], 800, 1000, "Aerial view of a city grid in monochrome", "(max-width: 899px) 92vw, 40vw", 'loading="lazy"', "50% 50%")}
             <span class="badge badge--glass">Where we work</span>
           </figure>
-          <p class="caption reveal"><span><strong>Across South Africa, remote-first.</strong> Collaboration beyond geographical boundaries.</span></p>
         </div>
         <div>
           <p class="eyebrow reveal">Who we work with</p>
@@ -682,7 +662,7 @@ def work():
         cards.append(f'''
           <a href="#contact" class="work-card reveal{' featured' if featured else ''}" data-cat="{cat}">
             <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({ref})</span><span class="badge badge--glass">{'Featured · ' if featured else ''}Concept preview</span><span class="btn hover-cta">Discuss a similar project {NE}</span></div>
-            <div class="work-meta"><h3>{name}</h3><span class="badge">{year}</span><p>{svc}</p><p class="result">{result}</p></div>
+            <div class="work-meta"><h3>{name}</h3> <span class="badge"><span class="sr-only">Year: </span>{year}</span><p>{svc}</p><p class="result">{result}</p></div>
           </a>''')
     filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; dashboards"), ("mobile", "Mobile"), ("brand", "Branding")]
     return head("Work — AX-Channels® Digital Design Studio, South Africa",
@@ -732,6 +712,65 @@ def work():
         </div>
     </section>
 ''' + contact() + foot(False)
+
+
+# ================================================================ CASE STUDIES (placeholders)
+def case_slug(name):
+    return name.lower().replace("&amp;", "and").replace(" ", "-")
+
+
+def relocate(html, prefix="../"):
+    """Prefix site-relative URLs for a page one folder down (work/…)."""
+    import re
+    keep = ("http:", "https:", "mailto:", "tel:", "#", "data:", "/", "../")
+
+    def fix(url):
+        return url if url.startswith(keep) or not url else prefix + url
+
+    html = re.sub(r'\b(href|src)="([^"]*)"', lambda m: f'{m.group(1)}="{fix(m.group(2))}"', html)
+    html = re.sub(r'\b(srcset|imagesrcset)="([^"]*)"', lambda m: m.group(1) + '="' + ", ".join(
+        fix(part.strip()) for part in m.group(2).split(",")) + '"', html)
+    return html
+
+
+def case_page(name, year, summary):
+    slug = case_slug(name)
+    path = f"work/{slug}.html"
+    jsonld = ld(crumbs_ld([("Home", ""), ("Work", "work.html"), (plain(name), path)]))
+    html = head(f"{name} — Case study | AX-Channels", f"{plain(summary)}", "page", path=path, jsonld=jsonld,
+                robots="noindex, follow") + tabs("work", False) + f'''
+  <main id="main">
+    <!-- ============ CASE STUDY (placeholder) ============ -->
+    <section class="page-hero" aria-labelledby="case-title">
+      <div class="container">
+        <nav class="crumbs reveal" aria-label="Breadcrumb" style="margin-bottom: 24px">
+          <ol><li><a href="index.html">Home</a></li> <li><a href="work.html">Work</a></li> <li aria-current="page">{name}</li></ol>
+        </nav>
+        <div class="section-head" style="margin-bottom: 0">
+          <p class="eyebrow reveal">Case study · {year}</p>
+          <h1 class="page-title reveal" id="case-title" data-fit>{esc_lines([name])}</h1>
+          <div class="section-aside reveal">
+            <p class="lede">{summary}</p>
+            <a class="btn btn--line" href="work.html">Back to work {NE}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TODO: case study body ============ -->
+    <section class="section" aria-labelledby="todo-title">
+      <div class="container">
+        <div class="todo-note">
+          <p class="label" id="todo-title">TODO: case study content</p>
+          <p>TODO: The brief. What the client needed and why.</p>
+          <p>TODO: What we did. Process, key decisions and deliverables.</p>
+          <p>TODO: The outcome. Only real, client-approved results.</p>
+          <p>TODO: Images. Screens or mockups of the final work.</p>
+        </div>
+      </div>
+    </section>
+''' + contact() + foot(False)
+    return path, relocate(html)
 
 
 def testimonials(service=None, limit=6):
@@ -796,4 +835,8 @@ if __name__ == "__main__":
     write("services.html", service_pages.overview(sys.modules[__name__]))
     for slug, html in service_pages.build(sys.modules[__name__]):
         write(f"{slug}.html", html)
+    (ROOT / "work").mkdir(exist_ok=True)
+    for name, year, _tags, summary, *_rest in CASES:
+        path, html = case_page(name, year, summary)
+        write(path, html)
     write("sitemap.xml", sitemap())
