@@ -25,8 +25,9 @@ Then open http://localhost:8080.
   - `saas-dashboard-design.html`
   - `mobile-app-design.html`
   - `branding-graphic-design.html`
-- `work/meridian-capital.html`, `work/umoya-mobility.html`, `work/altitude-health.html` — case-study placeholders. Each has the project name, year, a one-line summary and a "Back to work" link; the body is marked TODO. They are `noindex` and left out of the sitemap until written.
-- `work/finos.html` — the FINOS case study (content in `tools/finos_case.py`). Its seven laptop mockups (sources in `assets/raw/finos/`, built as `assets/img/finos-*.webp`) and its share image `og-finos.jpg` are used on this page only. Client, year and results are TODO comments until confirmed.
+- `work/meridian-capital.html`, `work/umoya-mobility.html` — case-study placeholders. Each has the project name, year, a one-line summary and a "Back to work" link; the body is marked TODO. They are `noindex` and left out of the sitemap until written.
+- `work/finos.html` — the FINOS case study (content in `tools/finos_case.py`). FINOS is AX-Channels' own product, designed 2025–2026. Its seven laptop mockups (sources in `assets/raw/finos/`, built as `assets/img/finos-*.webp`) and its share image `og-finos.jpg` are used on this page only. Results are a TODO comment until there are real ones.
+- `work/finos-prototype.html` — the FINOS interactive prototype, published unchanged from the uploaded file. It is self-contained (no third-party requests) and kept out of search via `robots.txt`.
 - `sitemap.xml`, `robots.txt` — for search engines
 
 The Services tab opens a mega menu on hover or keyboard focus (desktop), listing the five service pages; clicking it, or tapping it on a phone, opens `services.html`.

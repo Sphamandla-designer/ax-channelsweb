@@ -2,7 +2,8 @@
 
 Every statement here is taken from the FINOS mockups and the interactive
 prototype (its own copy, screens and governance rules). Nothing about a client,
-dates or results is stated: those are TODO comments until confirmed.
+results are stated: confirmed facts are that FINOS is AX-Channels' own product,
+designed 2025–2026, with AX-Channels responsible for UX, UI and interaction design.
 The FINOS mockup images are used on this page only.
 """
 
@@ -46,7 +47,8 @@ def page(b):
     jsonld = b.ld(
         {"@type": "CreativeWork", "name": "FINOS — product design case study", "url": f"{b.SITE}/{path}",
          "image": f"{b.SITE}/assets/img/og-finos.jpg", "creator": {"@id": f"{b.SITE}/#studio"},
-         "about": "Product design for FINOS, a personal finance and wealth web application"},
+         "about": "Product design for FINOS, a personal finance and wealth web application",
+         "dateCreated": "2025", "copyrightHolder": {"@id": f"{b.SITE}/#studio"}},
         b.crumbs_ld([("Home", ""), ("Work", "work.html"), ("FINOS", path)]),
     )
     rows = [
@@ -89,7 +91,6 @@ def page(b):
                'imagesizes="calc(100vw - 32px)" fetchpriority="high">')
     html = b.head(title, desc, "page", preload, path=path, og_image="og-finos.jpg", jsonld=jsonld) + b.tabs("work", False) + f'''
   <main id="main">
-    <!-- TODO: confirm the client (or that FINOS is an AX-Channels product), the project year and any results before adding them below -->
     <!-- ============ HERO ============ -->
     <section class="page-hero" aria-labelledby="case-title">
       <div class="container">
@@ -101,9 +102,12 @@ def page(b):
           <h1 class="page-title reveal" id="case-title" data-fit>{b.esc_lines(["FINOS.", "Money, explained."], 1)}</h1>
           <div class="section-aside reveal">
             <p class="lede">A financial command centre that connects accounts, investments and commitments, explains what matters, and helps people make big decisions with confidence.</p>
+            <a class="btn btn--line" href="work/finos-prototype.html" target="_blank" rel="noopener">Open the interactive prototype {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
         <dl class="toolset cs-meta reveal">
+          <div><dt>Client</dt><dd>AX-Channels (our own product)</dd></div>
+          <div><dt>Year</dt><dd>2025–2026</dd></div>
           <div><dt>Product</dt><dd>Personal finance and wealth platform</dd></div>
           <div><dt>Platform</dt><dd>Web application, desktop</dd></div>
           <div><dt>Our role</dt><dd>UX, UI and interaction design</dd></div>
@@ -124,7 +128,7 @@ def page(b):
         </div>
         <div class="story-cols">
           <p class="reveal">Most finance tools are good at showing balances, charts and transactions. They are less good at saying what changed, whether it matters and what to do next. And as AI enters financial products, a new question appears: who is allowed to act, and who answers for it?</p>
-          <p class="reveal" style="--d: 1">FINOS is designed around that gap. It brings accounts, cash flow, commitments, documents and investments into one place, explains them in plain language, lets people test big decisions before they make them, and gives AI agents useful work to do without ever taking the decision away from a person.</p>
+          <p class="reveal" style="--d: 1">FINOS is our own product, designed around that gap. It brings accounts, cash flow, commitments, documents and investments into one place, explains them in plain language, lets people test big decisions before they make them, and gives AI agents useful work to do without ever taking the decision away from a person.</p>
         </div>
       </div>
     </section>
@@ -207,7 +211,10 @@ def page(b):
         <div class="section-head">
           <p class="eyebrow reveal">Where it stands</p>
           <h2 class="section-title reveal" id="status-title" data-fit>{b.esc_lines(["A complete, clickable", "product prototype."], 1)}</h2>
-          <div class="section-aside reveal"><p class="lede">FINOS exists as an interactive prototype with 27 connected screens, running on fictional demo data. No real accounts are connected.</p></div>
+          <div class="section-aside reveal">
+            <p class="lede">FINOS exists as an interactive prototype with 27 connected screens, running on fictional demo data. No real accounts are connected.</p>
+            <a class="btn" href="work/finos-prototype.html" target="_blank" rel="noopener">Open the interactive prototype {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
         </div>
         <!-- TODO: add real outcomes here once available (testing results, launch, client feedback). Do not add estimated metrics. -->
         <ul class="includes reveal" aria-label="What the prototype covers">
@@ -217,6 +224,7 @@ def page(b):
           <li><h3>Ready for handoff</h3><p>Consistent components and states across every screen for a development team to build from.</p></li>
         </ul>
         <div class="btn-row" style="margin-top: 40px">
+          <a class="btn" href="work/finos-prototype.html" target="_blank" rel="noopener">Open the prototype {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn btn--line" href="work.html">Back to work {b.NE}</a>
           <a class="btn btn--line" href="saas-dashboard-design.html">SaaS &amp; dashboard design {b.NE}</a>
         </div>
