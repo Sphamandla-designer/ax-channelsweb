@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261212"
+V = "20261213"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -374,7 +374,7 @@ def home():
                 <ul class="out" aria-label="Services">{''.join(f'<li>{t}</li>' for t in tg)}</ul>
                 <p class="case-desc">{desc}</p>
                 <dl class="facts">
-                  <div><dt>Delivered</dt><dd>{deliv}</dd></div>
+                  <div><dt>{"Delivered" if name == "FINOS" else "Scope"}</dt><dd>{deliv}</dd></div>
                   <div><dt>Channel</dt><dd>{chan}</dd></div>
                 </dl>
                 <a href="work/{case_slug(name)}.html" class="btn">{"Read the case study" if name == "FINOS" else "View project"}<span class="sr-only">: {name}</span> {NE}</a>
