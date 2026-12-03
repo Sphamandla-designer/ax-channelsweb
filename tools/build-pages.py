@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261211"
+V = "20261212"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -332,15 +332,15 @@ SERVICES = [
      "Build a brand"),
 ]
 CASES = [
+    ("FINOS", "2025–2026", ["Fintech product", "SaaS dashboard", "Interactive prototype"],
+     "Our own financial command centre: it explains what matters, models big decisions and keeps AI agents under human approval.",
+     "Interactive prototype (27 screens), product mockups and case study", "SaaS · Web application", DASH, ""),
     ("Meridian Capital", "2025", ["Corporate website", "Brand identity", "CMS"],
      "A financial services brand that needed to look as established online as it is in the boardroom.",
-     "CMS-powered corporate site, identity system and brand guidelines", "Web · Desktop &amp; mobile", browser("meridiancapital.co.za"), ""),
+     "CMS-powered corporate site, identity system and brand guidelines", "Web · Desktop &amp; mobile", browser("meridiancapital.co.za"), " paper"),
     ("Umoya Mobility", "2025", ["Mobile app UI/UX", "Design system", "Prototyping"],
      "A mobility service made simple enough to book, track and pay for in a few taps.",
-     "iOS &amp; Android flows, interactive prototypes and developer handoff", "Mobile · iOS &amp; Android", PHONE + PHONE2, " paper"),
-    ("Altitude Health", "2024", ["Enterprise dashboard", "Data visualisation", "Design system"],
-     "Operations teams needed one clear view of patients, staff and reporting instead of five spreadsheets.",
-     "Operations dashboard, role-based views, reporting and a component library", "SaaS · Web application", DASH, ""),
+     "iOS &amp; Android flows, interactive prototypes and developer handoff", "Mobile · iOS &amp; Android", PHONE + PHONE2, ""),
 ]
 
 
@@ -377,9 +377,9 @@ def home():
                   <div><dt>Delivered</dt><dd>{deliv}</dd></div>
                   <div><dt>Channel</dt><dd>{chan}</dd></div>
                 </dl>
-                <a href="work/{case_slug(name)}.html" class="btn">View project<span class="sr-only">: {name}</span> {NE}</a>
+                <a href="work/{case_slug(name)}.html" class="btn">{"Read the case study" if name == "FINOS" else "View project"}<span class="sr-only">: {name}</span> {NE}</a>
               </div>
-              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass">Concept preview</span></div>
+              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass">{"Case study" if name == "FINOS" else "Concept preview"}</span></div>
             </div>
           </li>''')
     preload = ('\n  <link rel="preload" as="image" href="assets/img/hero-sunlit-720.webp" '
@@ -484,7 +484,7 @@ def home():
           <p class="eyebrow reveal">Selected work</p>
           <h2 class="title reveal" id="work-title" data-fit><span class="ln"><span>Purposeful work,</span></span><span class="ln"><span><i>every channel.</i><sup>(03)</sup></span></span></h2>
           <div class="section-aside reveal">
-            <p class="lede">Three projects, three channels: a corporate website, a mobile app and an enterprise dashboard.</p>
+            <p class="lede">Three projects, three channels: our own fintech product, a corporate website and a mobile app.</p>
             <a href="work.html" class="btn btn--line">View all projects {NE}</a>
           </div>
         </div>
@@ -638,7 +638,7 @@ def about():
 
 # ================================================================ WORK
 WORK = [
-    ("00", "FINOS", "Prototype", "saas product", "Fintech product design · SaaS dashboard · Interactive prototype",
+    ("00", "FINOS", "2025–2026", "saas product", "Fintech product design · SaaS dashboard · Interactive prototype",
      "<strong>Financial command centre:</strong> 27-screen prototype with decision modelling and human-approved AI agents", DASH, True),
     ("01", "Vela Energy", "2025", "web brand", "Corporate website · Brand identity · Campaign graphics",
      "<strong>Full digital presence:</strong> CMS-powered corporate site, identity system, guidelines and launch communication assets", browser("velaenergy.co.za"), False),
@@ -667,7 +667,7 @@ def work():
         cards.append(f'''
           <a href="{href}" class="work-card reveal{' featured' if featured else ''}" data-cat="{cat}">
             <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({pos:02d})</span><span class="badge badge--glass">{'Featured · ' if featured else ''}{status}</span><span class="btn hover-cta">{cta} {NE}</span></div>
-            <div class="work-meta"><h3>{name}</h3> <span class="badge"><span class="sr-only">{"Year" if year.isdigit() else "Status"}: </span>{year}</span><p>{svc}</p><p class="result">{result}</p></div>
+            <div class="work-meta"><h3>{name}</h3> <span class="badge"><span class="sr-only">{"Year" if year[:4].isdigit() else "Status"}: </span>{year}</span><p>{svc}</p><p class="result">{result}</p></div>
           </a>''')
     filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; dashboards"), ("mobile", "Mobile"), ("brand", "Branding")]
     return head("Work — AX-Channels® Digital Design Studio, South Africa",
@@ -842,6 +842,8 @@ if __name__ == "__main__":
         write(f"{slug}.html", html)
     (ROOT / "work").mkdir(exist_ok=True)
     for name, year, _tags, summary, *_rest in CASES:
+        if name == "FINOS":
+            continue  # has its own full case study (tools/finos_case.py)
         path, html = case_page(name, year, summary)
         write(path, html)
     import finos_case  # noqa: E402

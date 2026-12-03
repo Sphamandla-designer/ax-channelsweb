@@ -96,7 +96,7 @@ SERVICES = [
             ("Production-ready UI", "Mobile and desktop screens with every state designed."),
             ("A design system and handoff", "Components, styles and specifications for developers."),
         ],
-        "work": ["03", "06", "07"],
+        "work": ["00", "03", "07"],
         "faq": [
             ("What is the difference between UI and UX design?", "UX design is how the product works: the structure, flows and decisions that make a task easy. UI design is how it looks and feels on screen: layout, typography, components and states. We do both, and the UI follows from the UX."),
             ("Do I need UX design if I already have a developer?", "Usually, yes. Developers build what is specified. UX design decides what should be specified, which saves rework on problems that would otherwise only appear after launch."),
@@ -146,7 +146,7 @@ SERVICES = [
             ("Data visualisation guidelines", "Which chart answers which question, applied consistently."),
             ("A documented component library", "So new features stay consistent as the product grows."),
         ],
-        "work": ["06", "03", "02"],
+        "work": ["00", "06", "03"],
         "faq": [
             ("Can you redesign an existing system without disrupting users?", "Yes. We can phase changes, starting with the workflows that cause the most friction, and keep familiar patterns where they work so teams do not have to relearn everything."),
             ("Do you design for different user roles?", "Yes. Role-based design is part of every dashboard project: we map what each role needs to see and do, and design the views and permissions around that."),
@@ -302,8 +302,8 @@ def page(b, n, s):
     for ref in s["work"]:
         _ref, pname, year, _cat, svc, result, mock, _f = work_by_ref[ref]
         cards.append(f'''
-            <a href="work.html" class="work-card reveal">
-              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({[w[0] for w in b.WORK].index(ref) + 1:02d})</span><span class="badge badge--glass">Concept preview</span></div>
+            <a href="{'work/finos.html' if ref == '00' else 'work.html'}" class="work-card reveal">
+              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({[w[0] for w in b.WORK].index(ref) + 1:02d})</span><span class="badge badge--glass">{'Case study' if ref == '00' else 'Concept preview'}</span></div>
               <div class="work-meta"><h3>{pname}</h3><span class="badge">{year}</span><p>{svc}</p></div>
             </a>''')
     faq = "".join(f'''
