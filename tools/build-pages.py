@@ -77,9 +77,7 @@ ORG = {
     "email": EMAIL,
     "telephone": PHONE_CALL,
     "areaServed": {"@type": "Country", "name": "South Africa"},
-    "address": {"@type": "PostalAddress", "addressLocality": "Ermelo", "addressRegion": "Mpumalanga", "addressCountry": "ZA"},
-    "geo": {"@type": "GeoCoordinates", "latitude": -26.3910875, "longitude": 28.9882144},
-    "hasMap": GOOGLE_MAPS,
+    "address": {"@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA"},
     "sameAs": [GOOGLE_MAPS],
     "contactPoint": [
         {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE_CALL, "areaServed": "ZA", "availableLanguage": "en"},
@@ -158,7 +156,7 @@ def head(title, desc, page_cls, preload="", path="", og_image="og.jpg", jsonld="
 '''
 
 
-def tabs(active, home, cta=True):
+def tabs(active, home, cta=True, contact_href="#contact"):
     h = "" if home else "index.html"
     items = [("Home", f"{h}#home" if home else "index.html", "home"),
              ("About", "about.html", "about"),
@@ -193,7 +191,7 @@ def tabs(active, home, cta=True):
       <a class="tab tab--brand" href="{'#home' if home else 'index.html'}" aria-label="AX-Channels home">AX-Channels<sup>®</sup></a>
       {''.join(links)}
     </nav>
-    {f'<a class="btn tabs-cta" href="#contact">Start a project {NE}</a>' if cta else ''}
+    {f'<a class="btn tabs-cta" href="{contact_href}">Start a project {NE}</a>' if cta else ''}
   </header>
 '''
 
@@ -233,42 +231,64 @@ def contact(surface="", headline=None, actions="", eyebrow="Start a project", in
 '''
 
 
-def foot(home):
+# Footer social profiles: (name, url). The Social column appears once this list has entries.
+SOCIAL = []
+FOOT_SERVICES = [
+    ("website-design-development", "Website Design &amp; Development"),
+    ("ui-ux-design", "UI/UX &amp; Product Design"),
+    ("mobile-app-design", "Mobile App Design"),
+    ("saas-dashboard-design", "SaaS &amp; Enterprise Systems"),
+    ("branding-graphic-design", "Branding &amp; Digital Identity"),
+]
+
+
+def foot(home, contact_href="#contact"):
+    social = ""
+    if SOCIAL:
+        links = "".join(f'<li><a href="{url}" target="_blank" rel="noopener">{name}<span class="sr-only"> (opens in a new tab)</span></a></li>'
+                        for name, url in SOCIAL)
+        social = f'''
+        <nav aria-label="Social">
+          <p class="eyebrow">Social</p>
+          <ul>{links}</ul>
+        </nav>'''
     return f'''  </main>
 
   <footer class="foot">
     <div class="container">
-      <div class="foot__grid">
+      <div class="foot__grid{' foot__grid--social' if SOCIAL else ''}">
         <div class="foot__brand">
           <p class="foot__name reveal">AX-Channels<sup>®</sup></p>
-          <p>Digital experiences, thoughtfully designed. A design studio based in Ermelo, Mpumalanga, working with clients nationwide and remotely.</p>
+          <p class="foot__tag">Digital design &amp; development for businesses with something to build.</p>
+          <p>We help businesses shape their digital presence, products and systems through thoughtful design and practical execution.</p>
         </div>
-        <nav aria-label="Studio">
-          <p class="eyebrow">Studio</p>
+        <nav aria-label="Explore">
+          <p class="eyebrow">Explore</p>
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="work.html">Work</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="work.html">Our Work</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="{contact_href}">Contact</a></li>
           </ul>
         </nav>
-        <nav aria-label="Services">
-          <p class="eyebrow">Services</p>
-          <ul>{''.join(f'<li><a href="{slug}.html">{name}</a></li>' for slug, name in SERVICE_LINKS)}</ul>
+        <nav aria-label="Our services">
+          <p class="eyebrow">Our services</p>
+          <ul>{''.join(f'<li><a href="{slug}.html">{name}</a></li>' for slug, name in FOOT_SERVICES)}</ul>
         </nav>
         <div>
-          <p class="eyebrow">Contact</p>
+          <p class="eyebrow">Get in touch</p>
           <ul>
-            <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: 060 938 1313</a></li>
-            <li><a href="tel:+27601020774">Call: 060 102 0774</a></li>
-            <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
-            <li><a {REVIEWS_LINK}>Google reviews<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="mailto:hello@axchannels.co.za">Email: hello@axchannels.co.za</a></li>
+            <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: 060 938 1313<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li class="foot__fact">Based in Johannesburg, Gauteng</li>
+            <li class="foot__fact">Working with businesses across South Africa</li>
           </ul>
-        </div>
+        </div>{social}
       </div>
       <div class="strip strip--foot">
-        <span>© <span data-year>2026</span> AX-Channels®</span>
-        <span>Ermelo, Mpumalanga · Nationwide &amp; remote</span>
+        <span>© <span data-year>2026</span> AX-Channels. All rights reserved.</span>
+        <span class="foot__legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
         <a href="#main">Back to top <span class="glyph">{svg('<path d="M8 13V3M4 7l4-4 4 4"/>', "", 10)}</span></a>
       </div>
     </div>
@@ -428,7 +448,7 @@ def home():
     proof_quotes = f'<ul class="quotes">{quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
     title = "AX-Channels® — Digital Design &amp; Development Studio, South Africa"
     desc = ("South African digital design studio: website design and development, UI/UX, mobile apps, "
-            "SaaS dashboards, enterprise systems and branding. Ermelo-based, working nationwide.")
+            "SaaS dashboards, enterprise systems and branding. Johannesburg-based, working across South Africa.")
     return head(title, desc, "home", "", "", jsonld=ld(ORG, {"@type": "WebSite", "name": "AX-Channels", "url": f"{SITE}/"})) + tabs("home", True) + f'''
   <main id="main">
     <!-- ============ HERO ============ -->
@@ -449,7 +469,7 @@ def home():
       </div>
       <div class="strip">
         <span>AX-Channels® · Digital design studio</span>
-        <span>Ermelo, Mpumalanga · Nationwide &amp; remote</span>
+        <span>Johannesburg, Gauteng · Working across South Africa</span>
         <a href="#about">Scroll down <span class="glyph">{svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "", 10)}</span></a>
       </div>
     </section>
@@ -684,7 +704,7 @@ def about():
         </figure>
         <dl class="toolset reveal">
           <div><dt>Industry</dt><dd>Digital design &amp; technology</dd></div>
-          <div><dt>Location</dt><dd>Ermelo, Mpumalanga, South Africa</dd></div>
+          <div><dt>Location</dt><dd>Johannesburg, Gauteng, South Africa</dd></div>
           <div><dt>Service area</dt><dd>Nationwide and remote</dd></div>
           <div><dt>Experience</dt><dd>Over three years in digital design</dd></div>
           <div><dt>Specialisation</dt><dd>UX, UI and digital solutions</dd></div>
@@ -919,7 +939,7 @@ def testimonials_section(items, home):
 
 
 def sitemap():
-    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("work/finos.html", "0.8")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
+    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("work/finos.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><priority>{pr}</priority></url>\n" for p, pr in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
@@ -945,4 +965,7 @@ if __name__ == "__main__":
     import finos_case  # noqa: E402
     path, html = finos_case.page(sys.modules[__name__])
     write(path, html)
+    import legal_pages  # noqa: E402
+    for path, html in legal_pages.build(sys.modules[__name__]):
+        write(path, html)
     write("sitemap.xml", sitemap())
