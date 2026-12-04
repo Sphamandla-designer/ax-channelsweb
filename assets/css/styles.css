@@ -958,16 +958,9 @@ html.lenis { scroll-behavior: auto; }
 .intro__more { display: grid; gap: 12px; max-width: 48ch; }
 .intro__more p { color: var(--fg2); font-size: 1rem; line-height: 1.6; }
 
-/* Approach: photograph beside the four steps */
-.approach { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: stretch; }
-.approach__visual { position: relative; min-height: 100%; aspect-ratio: 1400 / 1005; overflow: hidden; border-radius: var(--r); background: var(--rule); }
-.approach__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
-.approach__steps { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.approach__list { border-top: 1px solid var(--fg); }
-.approach__list > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 16px; padding: 20px 0 22px; border-bottom: 1px solid var(--hair); }
-.approach__no { grid-row: span 2; font: 600 0.8125rem/1.6 var(--font); color: var(--fg2); font-variant-numeric: tabular-nums; }
-.approach__list h3 { font: 500 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.1 var(--font); letter-spacing: -0.045em; }
-.approach__list p { color: var(--fg2); font-size: 0.9375rem; line-height: 1.5; max-width: 40ch; }
+/* Approach: one full-width photograph */
+.approach { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r); background: var(--rule); }
+.approach img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 12%; }
 
 /* Selected work: one featured project, shown properly */
 .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: stretch; }
@@ -1036,15 +1029,14 @@ html.lenis { scroll-behavior: auto; }
 }
 @media (max-width: 899px) {
   .home-t { max-width: none; }
-  .approach { grid-template-columns: 1fr; }
-  .approach__visual { min-height: 0; }
+  .approach { aspect-ratio: 4 / 3; }
   .svc-row a { grid-template-columns: 40px minmax(0, 1fr) 44px; }
   .svc-row__body { grid-column: 2 / -1; grid-row: 2; }
   .svc-row__go { grid-column: 3; grid-row: 1; }
 }
 @media (max-width: 599px) {
   .why { grid-template-columns: 1fr; }
-  .approach__visual { aspect-ratio: 4 / 5; }
+  .approach { aspect-ratio: 4 / 5; }
   .why__item, .why__item:nth-child(n) { padding: 24px 0 28px; border-left: 0; }
   .svc-row a { grid-template-columns: 32px minmax(0, 1fr) 44px; gap: 10px 14px; }
   .steps--4 { grid-template-columns: 1fr; }

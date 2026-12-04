@@ -457,7 +457,7 @@ def home():
     <section class="section intro" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">Our approach</p>
+          <p class="eyebrow reveal">About AX-Channels</p>
           <h2 class="home-t reveal" id="about-title">Better solutions start with <i>better understanding.</i></h2>
           <div class="section-aside reveal">
             <p class="lede">Every business has its own way of working, its own customers and its own challenges. A digital solution should reflect that.</p>
@@ -469,20 +469,9 @@ def home():
             <a href="about.html" class="btn btn--line">About the studio {NE}</a>
           </div>
         </div>
-        <div class="approach">
-          <figure class="approach__visual reveal">
-            {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 899px) 100vw, 50vw", 'loading="lazy"')}
-          </figure>
-          <div class="approach__steps">
-            <p class="eyebrow reveal" id="approach-steps">Our approach</p>
-            <ol class="approach__list" aria-labelledby="approach-steps">
-              <li class="reveal" style="--d: 0"><span class="approach__no">01</span><h3>Listen</h3><p>Understand your business, your vision and the people you serve.</p></li>
-              <li class="reveal" style="--d: 1"><span class="approach__no">02</span><h3>Identify</h3><p>Explore the challenges, requirements and opportunities that matter.</p></li>
-              <li class="reveal" style="--d: 2"><span class="approach__no">03</span><h3>Shape</h3><p>Determine the right direction, scope and solution before creating.</p></li>
-              <li class="reveal" style="--d: 3"><span class="approach__no">04</span><h3>Deliver</h3><p>Design, develop and refine the solution with you throughout the process.</p></li>
-            </ol>
-          </div>
-        </div>
+        <figure class="approach reveal">
+          {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
+        </figure>
       </div>
     </section>
 
