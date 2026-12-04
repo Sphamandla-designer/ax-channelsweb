@@ -424,7 +424,7 @@ def home():
     why = "".join(f'<li class="why__item reveal" style="--d: {i % 3}"><span class="why__no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
                   for i, (t, d) in enumerate(HOME_WHY))
     from testimonials import TESTIMONIALS
-    proof_quotes = f'<ul class="quotes">{home_quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
+    proof_quotes = f'<ul class="quotes">{quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
     title = "AX-Channels® — Digital Design &amp; Development Studio, South Africa"
     desc = ("South African digital design studio: website design and development, UI/UX, mobile apps, "
             "SaaS dashboards, enterprise systems and branding. Ermelo-based, working nationwide.")
@@ -858,7 +858,7 @@ def case_page(name, year, summary):
 def testimonials(service=None, limit=6):
     """Testimonial section, or nothing while tools/testimonials.py has no real reviews."""
     from testimonials import TESTIMONIALS
-    items = [t for t in TESTIMONIALS if not t.get("home_only")]
+    items = TESTIMONIALS
     if service:
         tagged = [t for t in items if service in t.get("services", [])]
         general = [t for t in items if not t.get("services")]
@@ -870,22 +870,7 @@ def testimonials(service=None, limit=6):
 
 
 def quote_cards(items):
-    cards = []
-    for n, t in enumerate(items):
-        meta = " · ".join(x for x in (t.get("detail"), t.get("date")) if x)
-        cards.append(f'''
-          <li class="quote-card{' paper' if n % 2 else ''} reveal" style="--d: {n % 3}">
-            <figure>
-              <span class="quote-card__stars">{STARS}<span class="label">{t.get("source", "Google")} review</span></span>
-              <blockquote><p>{t["quote"]}</p></blockquote>
-              <figcaption><strong>{t["name"]}</strong>{f'<span>{meta}</span>' if meta else ''}</figcaption>
-            </figure>
-          </li>''')
-    return "".join(cards)
-
-
-def home_quote_cards(items):
-    """Home page review cards: client, quote and reviewer, with no star rating shown."""
+    """Review cards: 5-star rating, client, quote and reviewer."""
     return "".join(f'''
           <li class="quote-card{' paper' if n % 2 else ''} reveal" style="--d: {n % 3}">
             <figure>
@@ -908,7 +893,7 @@ def testimonials_section(items, home):
           <p class="eyebrow reveal">What clients say</p>
           {title}
           <div class="section-aside reveal">
-            <p class="rating-sum"><strong>{RATING}</strong>{STARS}<span>{REVIEW_COUNT} Google reviews</span></p>
+            <p class="rating-sum"><strong>{RATING}</strong><span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span><span>{REVIEW_COUNT} Google reviews</span></p>
             <a class="btn btn--line" {REVIEWS_LINK}>Read all reviews on Google {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
