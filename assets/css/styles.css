@@ -472,6 +472,8 @@ button.tab { cursor: pointer; }
 .todo-note .label { color: var(--text); }
 .say__by strong { color: var(--fg); font-weight: 500; }
 .say .lede { margin-inline: auto; }
+.say__intro { display: grid; gap: 16px; justify-items: center; max-width: 60ch; }
+.say__intro > p:not(.lede) { color: var(--fg2); font-size: 1rem; line-height: 1.6; max-width: 56ch; }
 
 /* --------------------------------------------------------------------------
    Contact rows

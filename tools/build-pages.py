@@ -198,17 +198,18 @@ def tabs(active, home, cta=True):
 '''
 
 
-def contact(surface="", headline=None, actions=""):
+def contact(surface="", headline=None, actions="", eyebrow="Start a project", intro="",
+            note="We reply within 24 working hours."):
     headline = headline or "Let's build meaningful work. <i>Tell us what you are making, and we will help you take the next step.</i>"
+    note_html = f'\n          <p class="say__note reveal">{note}</p>' if note else ""
     return f'''
     <!-- ============ CONTACT ============ -->
     <section class="section contact{surface}" id="contact" aria-labelledby="contact-title">
       <div class="channels-art channels-art--contact" data-channels="dark" data-seed="11" data-lines="36" aria-hidden="true"></div>
       <div class="container">
         <div class="say">
-          <p class="eyebrow reveal">Start a project</p>
-          <h2 class="say__t reveal" id="contact-title">{headline}</h2>
-          <p class="say__note reveal">We reply within 24 working hours.</p>{actions}
+          <p class="eyebrow reveal">{eyebrow}</p>
+          <h2 class="say__t reveal" id="contact-title">{headline}</h2>{intro}{note_html}{actions}
         </div>
         <ul class="talk reveal" aria-label="Ways to contact us">
           <li><a class="row" href="{WA}" target="_blank" rel="noopener">
@@ -578,8 +579,21 @@ def home():
         {proof_quotes}
       </div>
     </section>
-''' + contact(headline="Have a project in mind? <i>Tell us what your business needs. We'll help you identify the right solution, scope and next steps.</i>",
-              actions=f'<div class="btn-row reveal"><a class="btn" href="{BRIEF_MAIL}">Start a project {NE}<span class="sr-only"> (opens an email with a short brief)</span></a></div>') + foot(True)
+''' + contact(
+        eyebrow="Let's talk about your project",
+        headline="Let's work out <i>what your business needs.</i>",
+        intro='''
+          <div class="say__intro reveal">
+            <p class="lede">Whether you have a clear project in mind, a challenge you're trying to solve or an idea you're still exploring, we'd like to hear about it.</p>
+            <p>Tell us a little about your business and what you're hoping to achieve. We'll take the time to understand your needs, discuss the right direction and outline practical next steps.</p>
+          </div>''',
+        note="",
+        actions=f'''
+          <div class="btn-row reveal">
+            <a class="btn" href="{BRIEF_MAIL}">Discuss your project {NE}<span class="sr-only"> (opens an email with a short brief)</span></a>
+            <a class="btn btn--line" href="{WA}" target="_blank" rel="noopener">WhatsApp AX-Channels {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <p class="say__note reveal">No pressure to have everything figured out. A conversation is a good place to start.</p>''') + foot(True)
 
 
 # ================================================================ ABOUT
