@@ -259,8 +259,7 @@ def foot(home, contact_href="#contact"):
       <div class="foot__grid{' foot__grid--social' if SOCIAL else ''}">
         <div class="foot__brand">
           <p class="foot__name reveal">AX-Channels<sup>®</sup></p>
-          <p class="foot__tag">Digital design &amp; development for businesses with something to build.</p>
-          <p>We help businesses shape their digital presence, products and systems through thoughtful design and practical execution.</p>
+          <p>Digital design and development for businesses across South Africa.</p>
         </div>
         <nav aria-label="Explore">
           <p class="eyebrow">Explore</p>
@@ -272,17 +271,16 @@ def foot(home, contact_href="#contact"):
             <li><a href="{contact_href}">Contact</a></li>
           </ul>
         </nav>
-        <nav aria-label="Our services">
-          <p class="eyebrow">Our services</p>
+        <nav aria-label="Services">
+          <p class="eyebrow">Services</p>
           <ul>{''.join(f'<li><a href="{slug}.html">{name}</a></li>' for slug, name in FOOT_SERVICES)}</ul>
         </nav>
         <div>
-          <p class="eyebrow">Get in touch</p>
+          <p class="eyebrow">Contact</p>
           <ul>
-            <li><a href="mailto:hello@axchannels.co.za">Email: hello@axchannels.co.za</a></li>
-            <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: 060 938 1313<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li class="foot__fact">Based in Johannesburg, Gauteng</li>
-            <li class="foot__fact">Working with businesses across South Africa</li>
+            <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
+            <li><a href="{WA}" target="_blank" rel="noopener">060 938 1313<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a></li>
+            <li class="foot__fact">Johannesburg, Gauteng, South Africa</li>
           </ul>
         </div>{social}
       </div>
@@ -369,31 +367,47 @@ CASES = [
 # Services as presented on the home page (names follow the studio's positioning;
 # each links to its existing service page). Only what the service pages offer.
 HOME_SERVICES = [
-    ("website-design-development", "Website design &amp; development",
-     "Corporate and business websites, landing pages and e-commerce, designed and built to be fast, clear and easy for your team to update.",
-     ["Corporate sites", "Landing pages", "E-commerce", "CMS"]),
-    ("ui-ux-design", "UI/UX &amp; product design",
-     "Research, user journeys, wireframes, interface design and design systems for products people understand the first time they use them.",
-     ["Research", "User journeys", "Wireframes", "Design systems"]),
-    ("mobile-app-design", "Mobile applications",
-     "App architecture, flows, interfaces and interactive prototypes for iOS and Android, handed over ready for development.",
-     ["iOS &amp; Android", "User flows", "Prototypes", "Developer handoff"]),
-    ("saas-dashboard-design", "SaaS &amp; enterprise systems",
-     "Business dashboards, ERP and operational interfaces, and custom platforms that make complex information and workflows manageable.",
-     ["Dashboards", "ERP interfaces", "Workflows", "Role-based access"]),
-    ("branding-graphic-design", "Branding &amp; digital identity",
-     "Visual identities, brand systems and guidelines, with the digital assets your business uses every day.",
-     ["Logo &amp; identity", "Brand guidelines", "Digital assets"]),
+    ("website-design-development", "Website Design &amp; Development",
+     "Websites designed around your business and the people you want to reach.",
+     "We design and develop professional websites that communicate your value, present your services clearly and make it easier for customers to engage with your business.",
+     "Includes corporate websites, landing pages, e-commerce websites, redesigns and improvements."),
+    ("ui-ux-design", "UI/UX &amp; Product Design",
+     "Clear, usable experiences for digital products.",
+     "We help shape digital products through research, user journeys, wireframes, interface design and interactive prototypes. Designs are developed with user needs, business requirements and implementation in mind.",
+     "Includes UX research and discovery, user flows, wireframes, UI design, prototyping, design systems and developer handoff."),
+    ("mobile-app-design", "Mobile App Design",
+     "Mobile experiences planned and designed before development.",
+     "We design mobile applications around user needs and business requirements, giving development teams a clear foundation to build from.",
+     "Includes mobile UX/UI, app journeys and structure, interactive prototypes, iOS and Android interface design, and developer handoff."),
+    ("saas-dashboard-design", "SaaS &amp; Enterprise Systems",
+     "Interfaces that make complex software easier to use.",
+     "We design interfaces for software products and operational systems, helping businesses organise information, simplify workflows and make functionality easier to navigate.",
+     "Includes SaaS interfaces, ERP and business dashboards, operational systems, data visualisation, enterprise UX/UI and design systems."),
+    ("branding-graphic-design", "Branding &amp; Digital Identity",
+     "A consistent identity across your business touchpoints.",
+     "We help businesses establish and present their identity through considered visual systems that work across digital platforms and business communications.",
+     "Includes brand identity, logo design, brand guidelines, business stationery and digital brand assets."),
 ]
 HOME_PROCESS = [
-    ("Discovery", "We learn how your business works, who your audience is and what the project has to achieve, then agree the requirements and scope.",
-     ["Goals", "Requirements", "Scope"]),
-    ("Strategy &amp; design", "We define the structure, the user journeys and the visual direction, and review each stage with you before moving on.",
-     ["Structure", "Wireframes", "UI design"]),
-    ("Development", "Approved designs become working products: we build websites, and prepare specifications and components for app and platform developers.",
-     ["Build", "Specifications", "Handoff"]),
-    ("Delivery &amp; support", "We test, launch and hand over everything you need, and support the project after launch where that is agreed.",
-     ["Testing", "Launch", "Support where agreed"]),
+    ("Discover", "We start by understanding your business, goals, customers and project requirements."),
+    ("Define", "We establish the scope, recommended approach, deliverables, timeline and costs before work begins."),
+    ("Design", "We develop the structure, user experience and visual direction. You review the work and provide feedback at agreed stages."),
+    ("Build or hand off", "For website projects, we develop and test the agreed solution. For mobile apps and digital products, we prepare the designs, prototypes and documentation for developer handoff."),
+    ("Deliver and support", "We complete the agreed deliverables and explain what has been provided. Ongoing support and improvements can be arranged where needed."),
+]
+HOME_EXPECT = [
+    ("Business understanding", "We consider your objectives and requirements before deciding what to create."),
+    ("A collaborative process", "You're involved in important decisions, with opportunities to review the work and provide feedback."),
+    ("Clear communication", "We keep you informed about progress, decisions and what happens next."),
+]
+# Selected work: (link or None, name, type, description)
+HOME_WORK = [
+    (None, "CMAXX WiFi Solutions", "Business website design and development.",
+     "A corporate website presenting connectivity, infrastructure and technology services."),
+    ("work/finos.html", "FINOS", "Independent fintech SaaS concept.",
+     "A product design exploration focused on financial information, dashboards and digital experiences."),
+    (None, "Lash Ramush Investment", "Fleet logistics mobile app UX/UI design.",
+     "A mobile product design project, with an interactive prototype prepared as the design deliverable."),
 ]
 HOME_WHY = [
     ("We start with your business", "We take time to understand your goals, customers and requirements before recommending a solution. The work should make sense for your business, not just look good in a presentation."),
@@ -424,7 +438,7 @@ def hero_stage():
           <div class="stage__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{lead}</div>
           <div class="stage__site"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{site}</div>
           <div class="stage__phone">{phone}</div>
-          <figcaption class="stage__cap">FINOS, our own fintech product · the AX-Channels website</figcaption>
+          <figcaption class="stage__cap">FINOS, an independent fintech concept · the AX-Channels website</figcaption>
         </figure>'''
 
 
@@ -434,14 +448,22 @@ def home():
             <a href="{slug}.html">
               <span class="svc-row__no">{n:02d}</span>
               <h3 class="svc-row__t">{name}</h3>
-              <span class="svc-row__body"><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{" · ".join(tags)}</span></span>
+              <span class="svc-row__body"><span class="svc-row__lead">{lead}</span><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{inc}</span></span>
               <span class="svc-row__go">{NE}</span>
             </a>
-          </li>''' for n, (slug, name, desc, tags) in enumerate(HOME_SERVICES, 1))
+          </li>''' for n, (slug, name, lead, desc, inc) in enumerate(HOME_SERVICES, 1))
+    def work_row(n, href, name, kind, desc):
+        inner = (f'<span class="svc-row__no">{n:02d}</span><h3 class="svc-row__t">{name}</h3>'
+                 f'<span class="svc-row__body"><span class="svc-row__lead">{kind}</span><span class="svc-row__d">{desc}</span></span>')
+        if href:
+            return (f'\n          <li class="svc-row reveal" style="--d: {n % 3}"><a href="{href}">{inner}'
+                    f'<span class="svc-row__go">{NE}<span class="sr-only"> (case study)</span></span></a></li>')
+        return f'\n          <li class="svc-row reveal" style="--d: {n % 3}"><div class="svc-row__in">{inner}</div></li>'
+    work_rows = "".join(work_row(n, *w) for n, w in enumerate(HOME_WORK, 1))
+    expect = "".join(f'<li class="why__item reveal" style="--d: {i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(HOME_EXPECT))
     steps = "".join(
-        f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
-        f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
-        for i, (t, d, outs) in enumerate(HOME_PROCESS))
+        f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
+        for i, (t, d) in enumerate(HOME_PROCESS))
     why = "".join(f'<li class="why__item reveal" style="--d: {i % 3}"><span class="why__no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
                   for i, (t, d) in enumerate(HOME_WHY))
     from testimonials import TESTIMONIALS
@@ -456,11 +478,15 @@ def home():
       <div class="hero__panel panel paper">
         <div class="hero__text">
           <p class="eyebrow reveal">Digital design &amp; development studio · South Africa</p>
-          <h1 class="hero__t reveal" id="hero-title">Digital products and experiences, <i>built around your business.</i></h1>
-          <p class="lede reveal">We help businesses turn their goals, challenges, and customer needs into thoughtful digital solutions. From websites we design and develop to mobile apps, SaaS platforms, and enterprise systems we design for development, every project starts with understanding what your business actually needs.</p>
+          <h1 class="hero__t reveal" id="hero-title">Digital solutions <i>shaped around your business.</i></h1>
+          <p class="lede reveal">We help businesses turn their goals, challenges and customer needs into thoughtful digital solutions. From websites we design and develop to mobile apps, SaaS platforms and enterprise systems we design for development, every project starts with understanding what your business actually needs.</p>
           <div class="btn-row reveal">
-            <a class="btn" href="#contact">Start a project {NE}</a>
+            <a class="btn" href="#contact">Discuss your project {NE}</a>
             <a class="btn btn--line" href="#work">Explore our work {NE}</a>
+          </div>
+          <div class="hero__meta reveal">
+            <p>Based in Johannesburg, Gauteng. Working with businesses across South Africa.</p>
+            <p class="hero__caps"><span class="sr-only">Services: </span>Website Design &amp; Development · UI/UX &amp; Product Design · Mobile App Design · SaaS &amp; Enterprise Systems · Branding &amp; Digital Identity</p>
           </div>
         </div>
         <div class="hero__visual reveal">
@@ -478,14 +504,13 @@ def home():
     <section class="section intro" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">About AX-Channels</p>
-          <h2 class="home-t reveal" id="about-title">Better solutions start with <i>better understanding.</i></h2>
+          <p class="eyebrow reveal">Our approach</p>
+          <h2 class="home-t reveal" id="about-title">Good digital work <i>starts with understanding.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">Every business has its own way of working, its own customers and its own challenges. A digital solution should reflect that.</p>
+            <p class="lede">Your business has its own goals, customers and ways of working. The right digital solution should take all of that into account.</p>
             <div class="intro__more">
-              <p>At AX-Channels, we don't believe in jumping straight into design or recommending technology for the sake of it. We start by listening, asking the right questions and understanding what you're trying to achieve.</p>
-              <p>That understanding guides the decisions we make — from the structure of a website to the experience of a mobile app or the complexity of a business system.</p>
-              <p>Our goal is to create digital solutions that make sense for your business, serve the people who use them and support where you want to go.</p>
+              <p>Before recommending a direction, we take time to understand what you're trying to achieve, where the challenges are and what your customers need.</p>
+              <p>That understanding shapes how we approach the work, from the structure of a business website to the experience of a mobile app or the interface of a complex business system.</p>
             </div>
             <a href="about.html" class="btn btn--line">About the studio {NE}</a>
           </div>
@@ -493,6 +518,10 @@ def home():
         <figure class="approach reveal">
           {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
         </figure>
+        <div class="expect">
+          <p class="eyebrow reveal" id="expect-title">What you can expect</p>
+          <ul class="why why--3" aria-labelledby="expect-title">{expect}</ul>
+        </div>
       </div>
     </section>
 
@@ -501,16 +530,18 @@ def home():
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Selected work</p>
-          <h2 class="home-t reveal" id="work-title">Digital solutions <i>shaped around your business.</i></h2>
+          <h2 class="home-t reveal" id="work-title">Digital projects shaped <i>around different business needs.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">We help businesses turn their goals, challenges and customer needs into thoughtful digital solutions.</p>
+            <p class="lede">Explore a selection of client projects and independent concepts across websites, mobile applications and digital products.</p>
           </div>
         </div>
+        <ol class="svc-index work-index" aria-label="Selected projects">{work_rows}
+        </ol>
         <article class="feature" aria-labelledby="finos-title">
           <div class="feature__body">
-            <p class="feature__meta reveal"><span>Fintech product · SaaS web application</span><span>2025–2026</span></p>
+            <p class="feature__meta reveal"><span>Independent fintech SaaS concept</span><span>2025–2026</span></p>
             <h3 class="feature__t reveal" id="finos-title">FINOS</h3>
-            <p class="feature__d reveal">Our own financial command centre. It connects accounts, investments and commitments, explains what matters and helps people make big decisions with confidence.</p>
+            <p class="feature__d reveal">A product design exploration focused on financial information, dashboards and digital experiences.</p>
             <dl class="facts reveal">
               <div><dt>Challenge</dt><dd>Financial data is easy to show and hard to act on. People need to know what changed, what it means and what to do next.</dd></div>
               <div><dt>Objective</dt><dd>Turn numbers into decisions people can defend, with AI agents that prepare work and people who approve it.</dd></div>
@@ -527,8 +558,7 @@ def home():
           </figure>
         </article>
         <div class="work-next reveal">
-          <p><strong>Client case studies are in preparation.</strong> <span>The Work page shows concept previews of the kinds of projects we take on.</span></p>
-          <a href="work.html" class="btn btn--line">Visit the Work page {NE}</a>
+          <a href="work.html" class="btn">Explore our work {NE}</a>
         </div>
       </div>
     </section>
@@ -538,9 +568,9 @@ def home():
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">What we do</p>
-          <h2 class="home-t reveal" id="services-title">Everything you need to build <i>better digital experiences.</i></h2>
+          <h2 class="home-t reveal" id="services-title">Digital design <i>and development services.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">Five services that work on their own or together, from a single landing page to a complete business platform.</p>
+            <p class="lede">From establishing your online presence to designing the systems behind your business, we bring together the skills needed to plan and deliver considered digital solutions.</p>
             <a href="services.html" class="btn btn--line">View all services {NE}</a>
           </div>
         </div>
@@ -553,13 +583,14 @@ def home():
     <section class="section panel paper" id="process" aria-labelledby="process-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">How we work</p>
-          <h2 class="home-t reveal" id="process-title">From the first conversation <i>to the final product.</i></h2>
+          <p class="eyebrow reveal">Our process</p>
+          <h2 class="home-t reveal" id="process-title">A clear process <i>from first conversation to delivery.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">Four stages, agreed at the start, so you always know what happens next and what you will receive.</p>
+            <p class="lede">Every project needs a clear direction. We work collaboratively, agree on expectations early and keep you involved at important stages.</p>
           </div>
         </div>
-        <ol class="steps steps--4 reveal">{steps}</ol>
+        <ol class="steps steps--4 steps--5 reveal">{steps}</ol>
+        <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
       </div>
     </section>
 
@@ -589,10 +620,10 @@ def home():
         <div class="feedback reveal">
           <div class="feedback__text">
             <p class="eyebrow">Client experiences</p>
-            <h2 class="home-t" id="reviews-title">Good work is remembered. <i>Good partnerships are recommended.</i></h2>
+            <h2 class="home-t" id="reviews-title">What clients say <i>about working with us.</i></h2>
           </div>
           <div class="feedback__aside">
-            <p class="lede">We value the trust our clients place in us and the relationships built throughout each project. Their feedback reflects the care, communication and commitment we aim to bring to every engagement.</p>
+            <p class="lede">We value the trust clients place in us. Their feedback helps reflect the importance we place on communication, understanding their needs and delivering the agreed work.</p>
             <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
@@ -601,11 +632,11 @@ def home():
     </section>
 ''' + contact(
         eyebrow="Let's talk about your project",
-        headline="Let's work out <i>what your business needs.</i>",
+        headline="Have a project in mind? <i>Let's talk.</i>",
         intro='''
           <div class="say__intro reveal">
             <p class="lede">Whether you have a clear project in mind, a challenge you're trying to solve or an idea you're still exploring, we'd like to hear about it.</p>
-            <p>Tell us a little about your business and what you're hoping to achieve. We'll take the time to understand your needs, discuss the right direction and outline practical next steps.</p>
+            <p>Tell us a little about your business and what you're hoping to achieve. We'll discuss your requirements, explore the right direction and outline practical next steps.</p>
           </div>''',
         note="",
         actions=f'''
