@@ -545,6 +545,9 @@ def home():
     <!-- ============ WHY ============ -->
     <section class="section" id="why" aria-labelledby="why-title">
       <div class="container">
+        <figure class="why-visual reveal">
+          {img("work-street", [720, 1435], 1435, 750, "A woman in a wide-brimmed hat walking down a narrow, softly lit street, in black and white", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
+        </figure>
         <div class="section-head">
           <p class="eyebrow reveal">The AX-Channels difference</p>
           <h2 class="home-t reveal" id="why-title">A thoughtful approach. <i>A partner who stays involved.</i></h2>

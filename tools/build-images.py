@@ -25,6 +25,8 @@ IMAGES = {
     "hero-sunlit":      ("beautiful-african-woman-monochrome-portrait.jpg", [480, 720, 1000], 58),
     # home about + services
     "portrait-acrylic": ("masters/portrait-acrylic.webp", [640, 1024, 1400], 60),
+    # home: full-width photograph opening the AX-Channels difference section
+    "work-street":      ("masters/work-street.webp",      [720, 1435], 62),
     "service-web":      ("service-web.jpg",               [640, 1000], 60),
     "service-ux":       ("service-ux.jpg",                [640], 62),
     "service-saas":     ("service-saas.jpg",              [640, 1000], 60),

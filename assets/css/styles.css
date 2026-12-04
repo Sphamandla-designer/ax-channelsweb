@@ -962,6 +962,12 @@ html.lenis { scroll-behavior: auto; }
 .approach { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r); background: var(--rule); }
 .approach img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 12%; }
 
+/* The AX-Channels difference: a full-width photograph that opens the section
+   and fades into it, so it reads as part of the section rather than a break */
+.why-visual { position: relative; aspect-ratio: 21 / 9; overflow: hidden; border-radius: var(--r); background: var(--rule); margin-bottom: clamp(32px, 4vw, 56px); }
+.why-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 15%; }
+.why-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 10, 10, 0) 45%, rgba(10, 10, 10, 0.85)); pointer-events: none; }
+
 /* Selected work: one featured project, shown properly */
 .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: stretch; }
 .feature__body { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding-block: 8px; }
@@ -1030,6 +1036,7 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 899px) {
   .home-t { max-width: none; }
   .approach { aspect-ratio: 4 / 3; }
+  .why-visual { aspect-ratio: 16 / 9; }
   .svc-row a { grid-template-columns: 40px minmax(0, 1fr) 44px; }
   .svc-row__body { grid-column: 2 / -1; grid-row: 2; }
   .svc-row__go { grid-column: 3; grid-row: 1; }
@@ -1037,6 +1044,8 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 599px) {
   .why { grid-template-columns: 1fr; }
   .approach { aspect-ratio: 4 / 5; }
+  .why-visual { aspect-ratio: 4 / 5; }
+  .why-visual img { object-position: 68% 50%; }
   .why__item, .why__item:nth-child(n) { padding: 24px 0 28px; border-left: 0; }
   .svc-row a { grid-template-columns: 32px minmax(0, 1fr) 44px; gap: 10px 14px; }
   .steps--4 { grid-template-columns: 1fr; }
