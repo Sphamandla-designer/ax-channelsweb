@@ -41,8 +41,6 @@ IMAGES = {
     # home page: genuine interface captures (see assets/raw/captures/README.md)
     "home-finos-command":   ("captures/finos-ui-command.png",   [960, 1600], 76),
     "home-finos-decision":  ("captures/finos-ui-decision.png",  [960, 1600], 76),
-    "home-finos-cashflow":  ("captures/finos-ui-cashflow.png",  [640, 1000], 76),
-    "home-finos-portfolio": ("captures/finos-ui-portfolio.png", [640, 1000], 76),
     "home-finos-mobile":    ("captures/finos-ui-mobile.png",    [360, 560], 78),
     "home-ax-site":         ("captures/ax-site-web.png",        [800, 1200], 74),
     # about page

@@ -403,7 +403,7 @@ def hero_stage():
           <div class="stage__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{lead}</div>
           <div class="stage__site"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{site}</div>
           <div class="stage__phone">{phone}</div>
-          <figcaption class="stage__cap">FINOS, a self-initiated product concept (demo data) · the AX-Channels website</figcaption>
+          <figcaption class="stage__cap">FINOS, our own fintech product · the AX-Channels website</figcaption>
         </figure>'''
 
 
@@ -436,7 +436,7 @@ def home():
         <div class="hero__text">
           <p class="eyebrow reveal">Digital design &amp; development studio · South Africa</p>
           <h1 class="hero__t reveal" id="hero-title">Digital products and experiences, <i>built around your business.</i></h1>
-          <p class="lede reveal">We design and develop websites, mobile applications and business systems that help South African businesses communicate better, work smarter and serve their customers.</p>
+          <p class="lede reveal">We help businesses turn their goals, challenges, and customer needs into thoughtful digital solutions. From websites we design and develop to mobile apps, SaaS platforms, and enterprise systems we design for development, every project starts with understanding what your business actually needs.</p>
           <div class="btn-row reveal">
             <a class="btn" href="#contact">Start a project {NE}</a>
             <a class="btn btn--line" href="#work">Explore our work {NE}</a>
@@ -482,20 +482,20 @@ def home():
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Selected work</p>
-          <h2 class="home-t reveal" id="work-title">Digital experiences, <i>brought to life.</i></h2>
+          <h2 class="home-t reveal" id="work-title">Digital solutions <i>shaped around your business.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">We show work in detail: the problem, the decisions and what was made. Client case studies will be added here as projects are completed and cleared for publication.</p>
+            <p class="lede">We help businesses turn their goals, challenges and customer needs into thoughtful digital solutions.</p>
           </div>
         </div>
         <article class="feature" aria-labelledby="finos-title">
           <div class="feature__body">
-            <p class="feature__meta reveal"><span class="badge">Self-initiated concept</span><span>Fintech product · SaaS web application</span><span>2025–2026</span></p>
+            <p class="feature__meta reveal"><span>Fintech product · SaaS web application</span><span>2025–2026</span></p>
             <h3 class="feature__t reveal" id="finos-title">FINOS</h3>
-            <p class="feature__d reveal">A product concept we initiated ourselves, not a client commission. FINOS is a financial command centre that connects accounts, investments and commitments, explains what matters and helps people make big decisions with confidence.</p>
+            <p class="feature__d reveal">Our own financial command centre. It connects accounts, investments and commitments, explains what matters and helps people make big decisions with confidence.</p>
             <dl class="facts reveal">
               <div><dt>Challenge</dt><dd>Financial data is easy to show and hard to act on. People need to know what changed, what it means and what to do next.</dd></div>
               <div><dt>Objective</dt><dd>Turn numbers into decisions people can defend, with AI agents that prepare work and people who approve it.</dd></div>
-              <div><dt>What we made</dt><dd>UX, UI and interaction design: an interactive prototype with 27 screens running on fictional demo data, product mockups and a full case study.</dd></div>
+              <div><dt>Deliverables</dt><dd>UX, UI and interaction design: an interactive prototype with 27 screens, product mockups and a full case study.</dd></div>
             </dl>
             <div class="btn-row reveal">
               <a href="work/finos.html" class="btn">Read the case study<span class="sr-only">: FINOS</span> {NE}</a>
@@ -505,13 +505,8 @@ def home():
           <figure class="feature__visual reveal">
             <div class="feature__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{shot_img("home-finos-decision", [960, 1600], 0.625, "FINOS Decision Room asking whether a R1,500,000 property can be bought without compromising financial goals, with an assessment and a recommendation", "(max-width: 1099px) 110vw, 52vw")}</div>
             <div class="feature__phone">{shot_img("home-finos-mobile", [360, 560], 844 / 390, "FINOS on a phone", "(max-width: 599px) 30vw, 160px")}</div>
-            <figcaption class="badge badge--glass">Self-initiated concept · demo data</figcaption>
           </figure>
         </article>
-        <ul class="feature__strip" aria-label="More FINOS screens">
-          <li class="reveal"><figure><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{shot_img("home-finos-cashflow", [640, 1000], 0.625, "FINOS Cash Flow: twelve months of income and expenses with six projected months shaded", "(max-width: 599px) 92vw, 46vw")}<figcaption>Cash Flow: history and projection, clearly separated</figcaption></figure></li>
-          <li class="reveal" style="--d: 1"><figure><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{shot_img("home-finos-portfolio", [640, 1000], 0.625, "FINOS Portfolio: performance over a year, allocation, risk and a FINOS insight", "(max-width: 599px) 92vw, 46vw")}<figcaption>Portfolio: performance, allocation and risk in one view</figcaption></figure></li>
-        </ul>
         <div class="work-next reveal">
           <p><strong>Client case studies are in preparation.</strong> <span>The Work page shows concept previews of the kinds of projects we take on.</span></p>
           <a href="work.html" class="btn btn--line">Visit the Work page {NE}</a>
