@@ -889,6 +889,7 @@ def home_quote_cards(items):
     return "".join(f'''
           <li class="quote-card{' paper' if n % 2 else ''} reveal" style="--d: {n % 3}">
             <figure>
+              <span class="quote-card__stars"><span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
               <h3 class="quote-card__client">{t.get("company", t["name"])}</h3>
               <blockquote><p>{t["quote"]}</p></blockquote>
               <figcaption><strong>{t["name"]}{f" — {t['detail']}" if t.get("detail") else ""}</strong></figcaption>

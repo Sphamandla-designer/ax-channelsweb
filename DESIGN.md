@@ -12,7 +12,8 @@ Update this file when you change the code.
 1. **A black frame with grey paper.** The page is near-black (`--black`).
    Featured content sits on light grey paper panels (`.panel.paper`) inset
    by `--edge` from the viewport.
-2. **Monochrome only.** Black, white and greys in the UI: no accent colour,
+2. **Monochrome only.** Black, white and greys in the UI: no accent colour
+   (one exception: review star ratings use orange `#dc520a`, `.stars--rate`),
    gradients or glows. Colour comes only from photography, which shows the
    work and the people, not the interface.
 3. **One tight neo-grotesk.** Inter for everything, set tight. Archivo
