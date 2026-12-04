@@ -696,6 +696,7 @@ button.tab { cursor: pointer; }
 .quote-card blockquote p::after { content: "\201D"; }
 .quote-card figcaption { display: grid; align-content: start; gap: 4px; min-height: 64px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 0.9375rem; }
 .quote-card figcaption strong { font-weight: 600; }
+.quote-card__client { font: 600 0.8125rem/1.3 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--fg2); }
 .quote-card figcaption span { color: var(--fg2); font-size: 0.875rem; }
 @media (max-width: 1099px) { .quotes { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 899px) { .quotes { grid-template-columns: 1fr; } }

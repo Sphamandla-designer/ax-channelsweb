@@ -424,7 +424,7 @@ def home():
     why = "".join(f'<li class="why__item reveal" style="--d: {i % 3}"><span class="why__no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
                   for i, (t, d) in enumerate(HOME_WHY))
     from testimonials import TESTIMONIALS
-    proof_quotes = f'<ul class="quotes">{quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
+    proof_quotes = f'<ul class="quotes">{home_quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
     title = "AX-Channels® — Digital Design &amp; Development Studio, South Africa"
     desc = ("South African digital design studio: website design and development, UI/UX, mobile apps, "
             "SaaS dashboards, enterprise systems and branding. Ermelo-based, working nationwide.")
@@ -567,11 +567,11 @@ def home():
       <div class="container">
         <div class="feedback reveal">
           <div class="feedback__text">
-            <p class="eyebrow">Client feedback</p>
-            <h2 class="home-t" id="reviews-title">Built on trust <i>and collaboration.</i></h2>
+            <p class="eyebrow">Client experiences</p>
+            <h2 class="home-t" id="reviews-title">Good work is remembered. <i>Good partnerships are recommended.</i></h2>
           </div>
           <div class="feedback__aside">
-            <p class="lede">We would rather you hear it from our clients. Their reviews are published, unedited, on our Google Business Profile.</p>
+            <p class="lede">We value the trust our clients place in us and the relationships built throughout each project. Their feedback reflects the care, communication and commitment we aim to bring to every engagement.</p>
             <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
@@ -858,7 +858,7 @@ def case_page(name, year, summary):
 def testimonials(service=None, limit=6):
     """Testimonial section, or nothing while tools/testimonials.py has no real reviews."""
     from testimonials import TESTIMONIALS
-    items = TESTIMONIALS
+    items = [t for t in TESTIMONIALS if not t.get("home_only")]
     if service:
         tagged = [t for t in items if service in t.get("services", [])]
         general = [t for t in items if not t.get("services")]
@@ -882,6 +882,18 @@ def quote_cards(items):
             </figure>
           </li>''')
     return "".join(cards)
+
+
+def home_quote_cards(items):
+    """Home page review cards: client, quote and reviewer, with no star rating shown."""
+    return "".join(f'''
+          <li class="quote-card{' paper' if n % 2 else ''} reveal" style="--d: {n % 3}">
+            <figure>
+              <h3 class="quote-card__client">{t.get("company", t["name"])}</h3>
+              <blockquote><p>{t["quote"]}</p></blockquote>
+              <figcaption><strong>{t["name"]}{f" — {t['detail']}" if t.get("detail") else ""}</strong></figcaption>
+            </figure>
+          </li>''' for n, t in enumerate(items))
 
 
 def testimonials_section(items, home):
