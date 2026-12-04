@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261214"
+V = "20261215"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -386,13 +386,25 @@ BRIEF_MAIL = ("mailto:hello@axchannels.co.za?subject=New%20project%20enquiry&bod
               "Business%20name%3A%0D%0AWhat%20you%20need%3A%0D%0AWho%20it%20is%20for%3A%0D%0AIdeal%20timeline%3A%0D%0A")
 
 
+def shot_img(name, widths, ratio, alt, sizes, extra='loading="lazy"'):
+    w = widths[-1]
+    return img(name, widths, w, round(w * ratio), alt, sizes, extra)
+
+
 def hero_stage():
-    """Art-directed composition of interface mockups: one per kind of work we do."""
-    return f'''<div class="stage" aria-hidden="true" data-stage>
-          <div class="stage__layer stage__web" style="--depth: 0.5">{browser("yourbusiness.co.za")}<span class="badge badge--glass">Website</span></div>
-          <div class="stage__layer stage__dash" style="--depth: 1">{DASH}<span class="badge badge--glass">Dashboard</span></div>
-          <div class="stage__layer stage__app" style="--depth: 1.6">{PHONE}<span class="badge badge--glass">Mobile app</span></div>
-        </div>'''
+    """Art-directed composition of genuine screens: FINOS leads, a phone view and a website support it."""
+    lead = shot_img("home-finos-command", [960, 1600], 0.625,
+                    "FINOS Command Center: net worth, liquid assets, investments and debt, a list of items that need attention and a FINOS briefing",
+                    "(max-width: 1099px) 120vw, 66vw", 'fetchpriority="high"')
+    phone = shot_img("home-finos-mobile", [360, 560], 844 / 390, "FINOS Command Center on a phone", "(max-width: 599px) 32vw, 180px")
+    site = shot_img("home-ax-site", [800, 1200], 0.625, "The AX-Channels website: the website design and development service page",
+                    "(max-width: 599px) 50vw, 26vw")
+    return f'''<figure class="stage" data-stage>
+          <div class="stage__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{lead}</div>
+          <div class="stage__site"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{site}</div>
+          <div class="stage__phone">{phone}</div>
+          <figcaption class="stage__cap">FINOS, a self-initiated product concept (demo data) · the AX-Channels website</figcaption>
+        </figure>'''
 
 
 def home():
@@ -468,30 +480,36 @@ def home():
           <p class="eyebrow reveal">Selected work</p>
           <h2 class="home-t reveal" id="work-title">Digital experiences, <i>brought to life.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">We show work in detail: the problem, the decisions and what was delivered. New case studies are added as client projects are cleared for publication.</p>
+            <p class="lede">We show work in detail: the problem, the decisions and what was made. Client case studies will be added here as projects are completed and cleared for publication.</p>
           </div>
         </div>
         <article class="feature" aria-labelledby="finos-title">
           <div class="feature__body">
-            <p class="feature__meta reveal"><span>01</span><span>Fintech product · SaaS web application</span><span>2025–2026</span></p>
+            <p class="feature__meta reveal"><span class="badge">Self-initiated concept</span><span>Fintech product · SaaS web application</span><span>2025–2026</span></p>
             <h3 class="feature__t reveal" id="finos-title">FINOS</h3>
-            <p class="feature__d reveal">Our own financial command centre. It connects accounts, investments and commitments, explains what matters and helps people make big decisions with confidence.</p>
+            <p class="feature__d reveal">A product concept we initiated ourselves, not a client commission. FINOS is a financial command centre that connects accounts, investments and commitments, explains what matters and helps people make big decisions with confidence.</p>
             <dl class="facts reveal">
               <div><dt>Challenge</dt><dd>Financial data is easy to show and hard to act on. People need to know what changed, what it means and what to do next.</dd></div>
               <div><dt>Objective</dt><dd>Turn numbers into decisions people can defend, with AI agents that prepare work and people who approve it.</dd></div>
-              <div><dt>Delivered</dt><dd>UX, UI and interaction design: an interactive prototype with 27 screens, product mockups and a full case study.</dd></div>
+              <div><dt>What we made</dt><dd>UX, UI and interaction design: an interactive prototype with 27 screens running on fictional demo data, product mockups and a full case study.</dd></div>
             </dl>
             <div class="btn-row reveal">
               <a href="work/finos.html" class="btn">Read the case study<span class="sr-only">: FINOS</span> {NE}</a>
               <a href="work/finos-prototype.html" class="btn btn--line" target="_blank" rel="noopener">Open the prototype {NE}<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
           </div>
-          <a class="feature__visual reveal" href="work/finos.html" tabindex="-1" aria-hidden="true">
-            <div class="case-visual">{DASH}<span class="badge badge--glass">Case study</span></div>
-          </a>
+          <figure class="feature__visual reveal">
+            <div class="feature__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{shot_img("home-finos-decision", [960, 1600], 0.625, "FINOS Decision Room asking whether a R1,500,000 property can be bought without compromising financial goals, with an assessment and a recommendation", "(max-width: 1099px) 110vw, 52vw")}</div>
+            <div class="feature__phone">{shot_img("home-finos-mobile", [360, 560], 844 / 390, "FINOS on a phone", "(max-width: 599px) 30vw, 160px")}</div>
+            <figcaption class="badge badge--glass">Self-initiated concept · demo data</figcaption>
+          </figure>
         </article>
+        <ul class="feature__strip" aria-label="More FINOS screens">
+          <li class="reveal"><figure><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{shot_img("home-finos-cashflow", [640, 1000], 0.625, "FINOS Cash Flow: twelve months of income and expenses with six projected months shaded", "(max-width: 599px) 92vw, 46vw")}<figcaption>Cash Flow: history and projection, clearly separated</figcaption></figure></li>
+          <li class="reveal" style="--d: 1"><figure><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{shot_img("home-finos-portfolio", [640, 1000], 0.625, "FINOS Portfolio: performance over a year, allocation, risk and a FINOS insight", "(max-width: 599px) 92vw, 46vw")}<figcaption>Portfolio: performance, allocation and risk in one view</figcaption></figure></li>
+        </ul>
         <div class="work-next reveal">
-          <p><strong>More case studies are in preparation.</strong> <span>The Work page shows concept previews of the kinds of projects we take on.</span></p>
+          <p><strong>Client case studies are in preparation.</strong> <span>The Work page shows concept previews of the kinds of projects we take on.</span></p>
           <a href="work.html" class="btn btn--line">Visit the Work page {NE}</a>
         </div>
       </div>
@@ -523,7 +541,7 @@ def home():
             <p class="lede">Four stages, agreed at the start, so you always know what happens next and what you will receive.</p>
           </div>
         </div>
-        <ol class="steps steps--out steps--4">{steps}</ol>
+        <ol class="steps steps--4 reveal">{steps}</ol>
       </div>
     </section>
 
@@ -541,12 +559,12 @@ def home():
     <!-- ============ SOCIAL PROOF ============ -->
     <section class="section" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
-        <div class="proof reveal">
-          <div class="proof__text">
+        <div class="feedback reveal">
+          <div class="feedback__text">
             <p class="eyebrow">Client feedback</p>
             <h2 class="home-t" id="reviews-title">Built on trust <i>and collaboration.</i></h2>
           </div>
-          <div class="proof__aside">
+          <div class="feedback__aside">
             <p class="lede">We would rather you hear it from our clients. Their reviews are published, unedited, on our Google Business Profile.</p>
             <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>

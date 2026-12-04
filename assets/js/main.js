@@ -167,7 +167,7 @@
     });
   }
   if (motion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    $$('.case-card, .work-card, .feature').forEach((card) => {
+    $$('.case-card, .work-card').forEach((card) => {
       const mock = $('.case-visual > div', card);
       if (!mock) return;
       card.addEventListener('pointermove', (e) => {
@@ -177,18 +177,6 @@
       });
       card.addEventListener('pointerleave', () => { mock.style.setProperty('--ry', '0deg'); mock.style.setProperty('--rx', '0deg'); });
     });
-  }
-
-  /* ---------- Home hero: the interface layers drift with the pointer (fine pointers only) ---------- */
-  const heroStage = $('[data-stage]');
-  if (heroStage && motion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const zone = heroStage.closest('.hero') || heroStage;
-    zone.addEventListener('pointermove', (e) => {
-      const r = heroStage.getBoundingClientRect();
-      heroStage.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * -14).toFixed(1));
-      heroStage.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(1));
-    });
-    zone.addEventListener('pointerleave', () => { heroStage.style.setProperty('--mx', 0); heroStage.style.setProperty('--my', 0); });
   }
 
   /* ---------- Statement: words light from dim to text as you scroll ---------- */
