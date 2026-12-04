@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261213"
+V = "20261214"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = "+27609381313"
@@ -198,7 +198,7 @@ def tabs(active, home, cta=True):
 '''
 
 
-def contact(surface="", headline=None):
+def contact(surface="", headline=None, actions=""):
     headline = headline or "Let's build meaningful work. <i>Tell us what you are making, and we will help you take the next step.</i>"
     return f'''
     <!-- ============ CONTACT ============ -->
@@ -208,7 +208,7 @@ def contact(surface="", headline=None):
         <div class="say">
           <p class="eyebrow reveal">Start a project</p>
           <h2 class="say__t reveal" id="contact-title">{headline}</h2>
-          <p class="say__note reveal">We reply within 24 working hours.</p>
+          <p class="say__note reveal">We reply within 24 working hours.</p>{actions}
         </div>
         <ul class="talk reveal" aria-label="Ways to contact us">
           <li><a class="row" href="{WA}" target="_blank" rel="noopener">
@@ -344,165 +344,218 @@ CASES = [
 ]
 
 
+# ---------------------------------------------------------------- home: content
+# Services as presented on the home page (names follow the studio's positioning;
+# each links to its existing service page). Only what the service pages offer.
+HOME_SERVICES = [
+    ("website-design-development", "Website design &amp; development",
+     "Corporate and business websites, landing pages and e-commerce, designed and built to be fast, clear and easy for your team to update.",
+     ["Corporate sites", "Landing pages", "E-commerce", "CMS"]),
+    ("ui-ux-design", "UI/UX &amp; product design",
+     "Research, user journeys, wireframes, interface design and design systems for products people understand the first time they use them.",
+     ["Research", "User journeys", "Wireframes", "Design systems"]),
+    ("mobile-app-design", "Mobile applications",
+     "App architecture, flows, interfaces and interactive prototypes for iOS and Android, handed over ready for development.",
+     ["iOS &amp; Android", "User flows", "Prototypes", "Developer handoff"]),
+    ("saas-dashboard-design", "SaaS &amp; enterprise systems",
+     "Business dashboards, ERP and operational interfaces, and custom platforms that make complex information and workflows manageable.",
+     ["Dashboards", "ERP interfaces", "Workflows", "Role-based access"]),
+    ("branding-graphic-design", "Branding &amp; digital identity",
+     "Visual identities, brand systems and guidelines, with the digital assets your business uses every day.",
+     ["Logo &amp; identity", "Brand guidelines", "Digital assets"]),
+]
+HOME_PROCESS = [
+    ("Discovery", "We learn how your business works, who your audience is and what the project has to achieve, then agree the requirements and scope.",
+     ["Goals", "Requirements", "Scope"]),
+    ("Strategy &amp; design", "We define the structure, the user journeys and the visual direction, and review each stage with you before moving on.",
+     ["Structure", "Wireframes", "UI design"]),
+    ("Development", "Approved designs become working products: we build websites, and prepare specifications and components for app and platform developers.",
+     ["Build", "Specifications", "Handoff"]),
+    ("Delivery &amp; support", "We test, launch and hand over everything you need, and support the project after launch where that is agreed.",
+     ["Testing", "Launch", "Support where agreed"]),
+]
+HOME_WHY = [
+    ("Business-focused thinking", "We start from what the project has to achieve for your business, and design towards that."),
+    ("Design and technical understanding", "We design with the build in mind, so what you approve is what can actually be made."),
+    ("Transparent communication", "You know what we are working on, what we need from you and what happens next."),
+    ("Clear project scopes", "What is included is agreed before work starts, so deliverables never come as a surprise."),
+    ("Thoughtful execution", "Accessibility, responsive layouts and loading speed are part of the work, not extras."),
+    ("Solutions that fit", "We recommend what your requirements call for, whether that is a landing page or a full platform."),
+]
+BRIEF_MAIL = ("mailto:hello@axchannels.co.za?subject=New%20project%20enquiry&body="
+              "Business%20name%3A%0D%0AWhat%20you%20need%3A%0D%0AWho%20it%20is%20for%3A%0D%0AIdeal%20timeline%3A%0D%0A")
+
+
+def hero_stage():
+    """Art-directed composition of interface mockups: one per kind of work we do."""
+    return f'''<div class="stage" aria-hidden="true" data-stage>
+          <div class="stage__layer stage__web" style="--depth: 0.5">{browser("yourbusiness.co.za")}<span class="badge badge--glass">Website</span></div>
+          <div class="stage__layer stage__dash" style="--depth: 1">{DASH}<span class="badge badge--glass">Dashboard</span></div>
+          <div class="stage__layer stage__app" style="--depth: 1.6">{PHONE}<span class="badge badge--glass">Mobile app</span></div>
+        </div>'''
+
+
 def home():
-    hero_img = img("hero-sunlit", [480, 720, 1000], 1000, 1500, "A designer with eyes closed, face tilted into a shaft of sunlight",
-                   "(max-width: 899px) 92vw, 36vw", 'fetchpriority="high"')
-    services_slides = "".join(
-        f'<figure class="sv-slide{" is-active" if n == 0 else ""}" data-sv-slide style="--pos: {pos}">'
-        + img(name, ws, w, h, "", "(max-width: 899px) 92vw, 46vw") + "</figure>"
-        for n, (name, ws, w, h, pos, *_r) in enumerate(SERVICES))
-    services_panels = []
-    for n, (name, ws, w, h, pos, title, alt, desc, tags_, cta) in enumerate(SERVICES, 1):
-        services_panels.append(f'''
-            <article class="service reveal{" is-active" if n == 1 else ""}" data-service aria-labelledby="svc-{n}">
-              <figure class="service-media" style="--pos: {pos}">{img(name, ws, w, h, alt, "92vw")}</figure>
-              <span class="service-no">({n:02d}) / 05</span>
-              <h3 id="svc-{n}"><a class="svc-link" href="{SERVICE_LINKS[n - 1][0]}.html">{title}</a></h3>
-              <p class="svc-desc">{desc}</p>
-              <p class="label">What's included</p>
-              <ul class="tags" aria-label="What's included">{''.join(f'<li>{t}</li>' for t in tags_)}</ul>
-              <div class="btn-row"><a href="{SERVICE_LINKS[n - 1][0]}.html" class="btn">Explore {lower_first(SERVICE_LINKS[n - 1][1])} {NE}</a></div>
-            </article>''')
-    cases = []
-    for i, (name, year, tg, desc, deliv, chan, mock, surf) in enumerate(CASES):
-        cases.append(f'''
-          <li class="case" style="--i: {i}">
-            <div class="case-card{surf}">
-              <div class="case-body">
-                <div class="case-top"><span class="case-no">({i + 1:02d}) / 03</span> <span class="badge"><span class="sr-only">Year: </span>{year}</span></div>
-                <h3 class="case-title">{name}</h3>
-                <ul class="out" aria-label="Services">{''.join(f'<li>{t}</li>' for t in tg)}</ul>
-                <p class="case-desc">{desc}</p>
-                <dl class="facts">
-                  <div><dt>{"Delivered" if name == "FINOS" else "Scope"}</dt><dd>{deliv}</dd></div>
-                  <div><dt>Channel</dt><dd>{chan}</dd></div>
-                </dl>
-                <a href="work/{case_slug(name)}.html" class="btn">{"Read the case study" if name == "FINOS" else "View project"}<span class="sr-only">: {name}</span> {NE}</a>
-              </div>
-              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass">{"Case study" if name == "FINOS" else "Concept preview"}</span></div>
-            </div>
-          </li>''')
-    preload = ('\n  <link rel="preload" as="image" href="assets/img/hero-sunlit-720.webp" '
-               'imagesrcset="assets/img/hero-sunlit-480.webp 480w, assets/img/hero-sunlit-720.webp 720w, assets/img/hero-sunlit-1000.webp 1000w" '
-               'imagesizes="(max-width: 899px) 92vw, 36vw" fetchpriority="high">')
-    return head("AX-Channels® — Digital Experiences. Thoughtfully Designed.",
-                "South African digital design studio for UX, UI, websites, mobile apps, SaaS dashboards and brand identity. Working nationwide and remotely.",
-                "home", preload, "", jsonld=ld(ORG, {"@type": "WebSite", "name": "AX-Channels", "url": f"{SITE}/"})) + tabs("home", True) + f'''
+    svc_rows = "".join(f'''
+          <li class="svc-row reveal" style="--d: {n % 3}">
+            <a href="{slug}.html">
+              <span class="svc-row__no">{n:02d}</span>
+              <h3 class="svc-row__t">{name}</h3>
+              <span class="svc-row__body"><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{" · ".join(tags)}</span></span>
+              <span class="svc-row__go">{NE}</span>
+            </a>
+          </li>''' for n, (slug, name, desc, tags) in enumerate(HOME_SERVICES, 1))
+    steps = "".join(
+        f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
+        f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
+        for i, (t, d, outs) in enumerate(HOME_PROCESS))
+    why = "".join(f'<li class="why__item reveal" style="--d: {i % 3}"><span class="why__no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
+                  for i, (t, d) in enumerate(HOME_WHY))
+    from testimonials import TESTIMONIALS
+    proof_quotes = f'<ul class="quotes">{quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
+    title = "AX-Channels® — Digital Design &amp; Development Studio, South Africa"
+    desc = ("South African digital design studio: website design and development, UI/UX, mobile apps, "
+            "SaaS dashboards, enterprise systems and branding. Ermelo-based, working nationwide.")
+    return head(title, desc, "home", "", "", jsonld=ld(ORG, {"@type": "WebSite", "name": "AX-Channels", "url": f"{SITE}/"})) + tabs("home", True) + f'''
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero__panel panel paper">
         <div class="hero__text">
-          <p class="eyebrow reveal">Digital design studio · South Africa</p>
-          <h1 class="title title--hero reveal" id="hero-title" data-fit>{esc_lines(["Digital", "experiences.", "Thoughtfully", "designed."], 2)}</h1>
-          <p class="lede reveal">We help South African businesses turn ideas, operational requirements and business challenges into functional, intuitive and visually refined digital experiences.</p>
+          <p class="eyebrow reveal">Digital design &amp; development studio · South Africa</p>
+          <h1 class="hero__t reveal" id="hero-title">Digital products and experiences, <i>built around your business.</i></h1>
+          <p class="lede reveal">We design and develop websites, mobile applications and business systems that help South African businesses communicate better, work smarter and serve their customers.</p>
           <div class="btn-row reveal">
             <a class="btn" href="#contact">Start a project {NE}</a>
-            <a class="btn btn--line" href="work.html">See the work {NE}</a>
+            <a class="btn btn--line" href="#work">Explore our work {NE}</a>
           </div>
-          <a class="rating reveal" {REVIEWS_LINK}>{STARS}<span><strong>{RATING}</strong> on Google · {REVIEW_COUNT} client reviews</span>{REVIEWS_SR}</a>
         </div>
-        <figure class="hero__photo">
-          {hero_img}
-          <figcaption class="plate">
-            <span class="plate__name">AX-Channels<sup>®</sup></span>
-            <span class="plate__bars" aria-hidden="true"><i></i><i></i></span>
-            <span class="plate__meta"><span>UX · UI · Digital solutions</span></span>
-          </figcaption>
-        </figure>
-        <div class="hero__side">
-          <div class="channels-art channels-art--hero" data-channels="light" data-seed="3" data-lines="24" data-spread="0.75" data-swell="0.2" aria-hidden="true"></div>
+        <div class="hero__visual reveal">
+          {hero_stage()}
         </div>
       </div>
       <div class="strip">
         <span>AX-Channels® · Digital design studio</span>
-        <span>South Africa · Nationwide &amp; remote</span>
+        <span>Ermelo, Mpumalanga · Nationwide &amp; remote</span>
         <a href="#about">Scroll down <span class="glyph">{svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "", 10)}</span></a>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" aria-labelledby="about-title">
+    <!-- ============ STUDIO ============ -->
+    <section class="section intro" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">About AX-Channels</p>
-          <h2 class="title reveal" id="about-title" data-fit>{esc_lines(["Design that solves", "the problem."], 1)}</h2>
+          <p class="eyebrow reveal">The studio</p>
+          <h2 class="home-t reveal" id="about-title">Good digital experiences start with <i>understanding the problem.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">A South African digital design studio specialising in UX, UI and digital solutions. With over three years in digital design, we turn ideas, operational requirements and business challenges into functional, intuitive and visually refined experiences.</p>
-            <a href="about.html" class="btn btn--line">More about the studio {NE}</a>
+            <p class="lede">AX-Channels is a digital design and development studio in Ermelo, Mpumalanga, working with businesses across South Africa. Before we design anything, we learn how your business works and what your customers need from it.</p>
+            <a href="about.html" class="btn btn--line">About the studio {NE}</a>
           </div>
         </div>
-
-        <div class="media-wrap reveal" data-cine="pull">
-          <figure class="band">
-            {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A designer holding a sheet of acrylic marked with brush strokes, during a studio session", "calc(100vw - 32px)", 'loading="lazy"', "55% 30%")}
-            <span class="badge badge--glass">Studio · South Africa</span>
-          </figure>
-        </div>
-
-        <ol class="cards" aria-label="How we think">
-          <li class="card reveal" style="--d: 0"><span class="card__no">01</span><h3>UX-first mindset</h3><p>We prioritise usability, clarity and functionality rather than treating design as purely visual work.</p></li>
-          <li class="card paper reveal" style="--d: 1"><span class="card__no">02</span><h3>Business-focused thinking</h3><p>We consider the commercial and operational objectives behind every project, so every design decision has a purpose.</p></li>
-          <li class="card reveal" style="--d: 2"><span class="card__no">03</span><h3>Practical execution</h3><p>Clear communication, structured processes, realistic scopes and deliverables that can actually be implemented.</p></li>
+        <ol class="joins" aria-label="What we bring together">
+          <li class="reveal" style="--d: 0"><span class="joins__no">01</span><h3>Business requirements</h3><p>What the project has to achieve, and the constraints it works within.</p></li>
+          <li class="reveal" style="--d: 1"><span class="joins__no">02</span><h3>User experience</h3><p>How people find, understand and complete what they came to do.</p></li>
+          <li class="reveal" style="--d: 2"><span class="joins__no">03</span><h3>Design</h3><p>An interface and identity that make the right things clear.</p></li>
+          <li class="reveal" style="--d: 3"><span class="joins__no">04</span><h3>Technology</h3><p>Decisions made with the build in mind, so the design works in practice.</p></li>
         </ol>
-      </div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
-    <section class="services section panel paper" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Our services</p>
-          <h2 class="title reveal" id="services-title" data-fit><span class="ln"><span>Everything your</span></span><span class="ln"><span><i>brand needs.</i><sup>(05)</sup></span></span></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Five service lines, one standard. Strategic design, practical technology and user-centred execution, with a clear list of what every engagement includes.</p>
-            <div class="btn-row">
-              <a href="{wa_link("your services")}" class="btn" target="_blank" rel="noopener">Discuss on WhatsApp {NE}<span class="sr-only"> (opens in a new tab)</span></a>
-              <a href="services.html" class="btn btn--line">View all services {NE}</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="services-stage" data-services>
-          <div class="services-visual" aria-hidden="true">
-            <div class="sv-frame">
-              {services_slides}
-              <div class="sv-bars">{'<i></i>' * 5}</div>
-              <div class="sv-cap"><span class="sv-count" data-sv-count>01 / 05</span><span class="sv-label" data-sv-label>Website design &amp; development</span></div>
-            </div>
-          </div>
-          <div class="services-list">{''.join(services_panels)}
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="section" id="work" aria-labelledby="work-title">
+    <section class="section panel paper" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Selected work</p>
-          <h2 class="title reveal" id="work-title" data-fit><span class="ln"><span>Purposeful work,</span></span><span class="ln"><span><i>every channel.</i><sup>(03)</sup></span></span></h2>
+          <h2 class="home-t reveal" id="work-title">Digital experiences, <i>brought to life.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">Three projects, three channels: our own fintech product, a corporate website and a mobile app.</p>
-            <a href="work.html" class="btn btn--line">View all projects {NE}</a>
+            <p class="lede">We show work in detail: the problem, the decisions and what was delivered. New case studies are added as client projects are cleared for publication.</p>
           </div>
         </div>
-        <ol class="case-stack" aria-label="Selected projects">{''.join(cases)}
+        <article class="feature" aria-labelledby="finos-title">
+          <div class="feature__body">
+            <p class="feature__meta reveal"><span>01</span><span>Fintech product · SaaS web application</span><span>2025–2026</span></p>
+            <h3 class="feature__t reveal" id="finos-title">FINOS</h3>
+            <p class="feature__d reveal">Our own financial command centre. It connects accounts, investments and commitments, explains what matters and helps people make big decisions with confidence.</p>
+            <dl class="facts reveal">
+              <div><dt>Challenge</dt><dd>Financial data is easy to show and hard to act on. People need to know what changed, what it means and what to do next.</dd></div>
+              <div><dt>Objective</dt><dd>Turn numbers into decisions people can defend, with AI agents that prepare work and people who approve it.</dd></div>
+              <div><dt>Delivered</dt><dd>UX, UI and interaction design: an interactive prototype with 27 screens, product mockups and a full case study.</dd></div>
+            </dl>
+            <div class="btn-row reveal">
+              <a href="work/finos.html" class="btn">Read the case study<span class="sr-only">: FINOS</span> {NE}</a>
+              <a href="work/finos-prototype.html" class="btn btn--line" target="_blank" rel="noopener">Open the prototype {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+          <a class="feature__visual reveal" href="work/finos.html" tabindex="-1" aria-hidden="true">
+            <div class="case-visual">{DASH}<span class="badge badge--glass">Case study</span></div>
+          </a>
+        </article>
+        <div class="work-next reveal">
+          <p><strong>More case studies are in preparation.</strong> <span>The Work page shows concept previews of the kinds of projects we take on.</span></p>
+          <a href="work.html" class="btn btn--line">Visit the Work page {NE}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">What we do</p>
+          <h2 class="home-t reveal" id="services-title">Everything you need to build <i>better digital experiences.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">Five services that work on their own or together, from a single landing page to a complete business platform.</p>
+            <a href="services.html" class="btn btn--line">View all services {NE}</a>
+          </div>
+        </div>
+        <ol class="svc-index" aria-label="Services">{svc_rows}
         </ol>
       </div>
     </section>
 
-''' + testimonials() + '''
-    <!-- ============ COMMITMENT ============ -->
-    <section class="section panel paper" aria-labelledby="commitment-title">
-      <div class="container say">
-        <p class="eyebrow reveal" id="commitment-title">Our commitment</p>
-        <blockquote class="say__t" data-light>Every business has different objectives, challenges and users. We do not believe in applying the same solution to every project.</blockquote>
-        <p class="say__by reveal"><strong>Understand, recommend, deliver.</strong><span>We value transparency, collaboration, quality and long-term relationships.</span></p>
+    <!-- ============ PROCESS ============ -->
+    <section class="section panel paper" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">How we work</p>
+          <h2 class="home-t reveal" id="process-title">From the first conversation <i>to the final product.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">Four stages, agreed at the start, so you always know what happens next and what you will receive.</p>
+          </div>
+        </div>
+        <ol class="steps steps--out steps--4">{steps}</ol>
       </div>
     </section>
-''' + contact() + foot(True)
+
+    <!-- ============ WHY ============ -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Why AX-Channels</p>
+          <h2 class="home-t reveal" id="why-title">A practical partner for <i>your next digital project.</i></h2>
+        </div>
+        <ul class="why">{why}</ul>
+      </div>
+    </section>
+
+    <!-- ============ SOCIAL PROOF ============ -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="proof reveal">
+          <div class="proof__text">
+            <p class="eyebrow">Client feedback</p>
+            <h2 class="home-t" id="reviews-title">Built on trust <i>and collaboration.</i></h2>
+          </div>
+          <div class="proof__aside">
+            <p class="lede">We would rather you hear it from our clients. Their reviews are published, unedited, on our Google Business Profile.</p>
+            <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        {proof_quotes}
+      </div>
+    </section>
+''' + contact(headline="Have a project in mind? <i>Tell us what your business needs. We'll help you identify the right solution, scope and next steps.</i>",
+              actions=f'<div class="btn-row reveal"><a class="btn" href="{BRIEF_MAIL}">Start a project {NE}<span class="sr-only"> (opens an email with a short brief)</span></a></div>') + foot(True)
 
 
 # ================================================================ ABOUT
@@ -789,9 +842,10 @@ def testimonials(service=None, limit=6):
     items = items[:limit]
     if not items:
         return ""
-    home = service is None
-    title = (f'<h2 class="title title--md reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>' if home
-             else f'<h2 class="section-title reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>')
+    return testimonials_section(items, service is None)
+
+
+def quote_cards(items):
     cards = []
     for n, t in enumerate(items):
         meta = " · ".join(x for x in (t.get("detail"), t.get("date")) if x)
@@ -803,6 +857,12 @@ def testimonials(service=None, limit=6):
               <figcaption><strong>{t["name"]}</strong>{f'<span>{meta}</span>' if meta else ''}</figcaption>
             </figure>
           </li>''')
+    return "".join(cards)
+
+
+def testimonials_section(items, home):
+    title = (f'<h2 class="title title--md reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>' if home
+             else f'<h2 class="section-title reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>')
     return f'''
     <!-- ============ TESTIMONIALS ============ -->
     <section class="section" id="reviews" aria-labelledby="reviews-title">
@@ -815,7 +875,7 @@ def testimonials(service=None, limit=6):
             <a class="btn btn--line" {REVIEWS_LINK}>Read all reviews on Google {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
-        <ul class="quotes">{''.join(cards)}
+        <ul class="quotes">{quote_cards(items)}
         </ul>
       </div>
     </section>
