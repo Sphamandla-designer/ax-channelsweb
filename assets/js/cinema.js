@@ -35,8 +35,8 @@
   if (hero) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     tl.to('.hero__panel', { scale: 0.94, transformOrigin: '50% 0%', ease: 'none' }, 0)
-      .to('.hero__photo img', { scale: 1.16, ease: 'none' }, 0)
-      .to('.hero__text, .hero__side', { yPercent: -8, opacity: 0.35, ease: 'none' }, 0);
+      .to('.hero__visual .stage', { yPercent: 6, ease: 'none' }, 0)
+      .to('.hero__text', { yPercent: -8, opacity: 0.35, ease: 'none' }, 0);
   }
 
   /* ---------- pull: the photo starts full width and settles into its frame ---------- */

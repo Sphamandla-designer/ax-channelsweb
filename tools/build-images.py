@@ -5,7 +5,8 @@ Each image is exported at a few widths (never upscaled) as
 assets/img/<name>-<width>.webp, so pages can serve the smallest file a
 screen needs through srcset. Run from the repository root:
 
-    python3 tools/build-images.py
+    python3 tools/build-images.py              # everything
+    python3 tools/build-images.py name [name]  # only these
 
 Requires Pillow with WebP support (pip install pillow).
 """
@@ -24,6 +25,8 @@ IMAGES = {
     "hero-sunlit":      ("beautiful-african-woman-monochrome-portrait.jpg", [480, 720, 1000], 58),
     # home about + services
     "portrait-acrylic": ("masters/portrait-acrylic.webp", [640, 1024, 1400], 60),
+    # home: full-width photograph opening the AX-Channels difference section
+    "work-street":      ("masters/work-street.webp",      [720, 1435], 62),
     "service-web":      ("service-web.jpg",               [640, 1000], 60),
     "service-ux":       ("service-ux.jpg",                [640], 62),
     "service-saas":     ("service-saas.jpg",              [640, 1000], 60),
@@ -37,6 +40,11 @@ IMAGES = {
     "finos-transactions": ("finos/Mockup Ribbon 10.png", [800, 1400], 72),
     "finos-risk":         ("finos/Mockup Ribbon 11.png", [800, 1400], 72),
     "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400, 2000], 70),
+    # home page: genuine interface captures (see assets/raw/captures/README.md)
+    "home-finos-command":   ("captures/finos-ui-command.png",   [960, 1600], 76),
+    "home-finos-decision":  ("captures/finos-ui-decision.png",  [960, 1600], 76),
+    "home-finos-mobile":    ("captures/finos-ui-mobile.png",    [360, 560], 78),
+    "home-ax-site":         ("captures/ax-site-web.png",        [800, 1200], 74),
     # about page
     "portrait-smile":   ("masters/portrait-smile.webp",   [640, 834], 62),
     "portrait-sunlit":  ("masters/portrait-sunlit.webp",  [640, 933], 60),
@@ -61,5 +69,8 @@ def build(name, src, widths, quality, smooth=0):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    import sys
+    only = sys.argv[1:]  # optional: build just these names, leaving every other file untouched
     for name, spec in IMAGES.items():
-        build(name, *spec)
+        if not only or name in only:
+            build(name, *spec)

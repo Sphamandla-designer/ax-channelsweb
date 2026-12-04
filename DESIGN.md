@@ -12,7 +12,8 @@ Update this file when you change the code.
 1. **A black frame with grey paper.** The page is near-black (`--black`).
    Featured content sits on light grey paper panels (`.panel.paper`) inset
    by `--edge` from the viewport.
-2. **Monochrome only.** Black, white and greys in the UI: no accent colour,
+2. **Monochrome only.** Black, white and greys in the UI: no accent colour
+   (one exception: review star ratings use orange `#dc520a`, `.stars--rate`),
    gradients or glows. Colour comes only from photography, which shows the
    work and the people, not the interface.
 3. **One tight neo-grotesk.** Inter for everything, set tight. Archivo
@@ -68,8 +69,10 @@ Both families are self-hosted variable WOFF2 (latin subset, OFL) in
 
 | Style | Spec | Where |
 | --- | --- | --- |
-| `.title` | `500 clamp(3rem, 1.2rem + 5.6vw, 6.75rem)/0.86`, `-0.07em`, UPPERCASE | Home section titles |
-| `.title--hero` | `.title` at `clamp(2.75rem, .5rem + 4.7vw, 5.875rem)` | Home hero |
+| `.title` | `500 clamp(3rem, 1.2rem + 5.6vw, 6.75rem)/0.86`, `-0.07em`, UPPERCASE | Large uppercase titles (testimonials) |
+| `.title--hero` | `.title` at `clamp(2.75rem, .5rem + 4.7vw, 5.875rem)` | (no longer used on the home page) |
+| `.hero__t` | `500 clamp(2.5rem, .9rem + 4.1vw, 5.25rem)/0.98`, `-0.06em`, sentence case, max 13ch | Home hero headline |
+| `.home-t` | `500 clamp(2.25rem, 1.2rem + 3.2vw, 4.5rem)/1.02`, `-0.055em`, sentence case, max 17ch | Home section titles |
 | `.page-title` | `500 clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem)/0.92`, `-0.065em`, UPPERCASE | About / Work page titles |
 | `.section-title` | `400 clamp(1.75rem, 1.2rem + 1.9vw, 3rem)/1.06`, `-0.045em`, sentence case | Inner-page section titles |
 | `.say__t` | `300 clamp(1.75rem, 1rem + 3vw, 3.75rem)/1.13`, centred, balanced | Commitment statement, contact headline |
@@ -84,6 +87,10 @@ Rules: page titles are uppercase 500; inner section titles are light and in
 sentence case. Every title is set as unbroken `.ln` lines, and `main.js`
 shrinks a title only if a line would overflow. Dim the second clause rather
 than adding a subtitle.
+
+The home page uses full-sentence headlines (`.hero__t`, `.home-t`), so they are
+set in sentence case and wrap naturally instead of being forced onto `.ln`
+lines; uppercase stays for page titles, project names and labels.
 
 ---
 

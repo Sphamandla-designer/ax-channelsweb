@@ -40,6 +40,8 @@ The Services tab opens a mega menu on hover or keyboard focus (desktop), listing
 - `tools/build-images.py` — builds `assets/img/` from `assets/raw/`
 - `tools/build-pages.py` — writes every HTML page and `sitemap.xml` from shared parts (tabs, contact, footer)
 - `tools/service_pages.py` — the content of the five service pages
+- `tools/legal_pages.py` — the Privacy Policy and Terms of Service pages (drafts: review before publishing)
+- Footer social links: add `(name, url)` pairs to `SOCIAL` in `tools/build-pages.py`; the Social column appears once the list has entries
 
 ## Editing pages
 
