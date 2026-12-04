@@ -232,7 +232,11 @@ def contact(surface="", headline=None, actions="", eyebrow="Start a project", in
 
 
 # Footer social profiles: (name, url). The Social column appears once this list has entries.
-SOCIAL = []
+SOCIAL = [
+    ("LinkedIn", "https://www.linkedin.com/company/ax-channels-design-studio/"),
+    # Facebook: add ("Facebook", "<full page URL with ?id=...>") once the complete link is known
+    ("Instagram", "https://www.instagram.com/axchannels_webdesign/"),
+]
 FOOT_SERVICES = [
     ("website-design-development", "Website Design &amp; Development"),
     ("ui-ux-design", "UI/UX &amp; Product Design"),
