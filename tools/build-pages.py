@@ -375,12 +375,12 @@ HOME_PROCESS = [
      ["Testing", "Launch", "Support where agreed"]),
 ]
 HOME_WHY = [
-    ("Business-focused thinking", "We start from what the project has to achieve for your business, and design towards that."),
-    ("Design and technical understanding", "We design with the build in mind, so what you approve is what can actually be made."),
-    ("Transparent communication", "You know what we are working on, what we need from you and what happens next."),
-    ("Clear project scopes", "What is included is agreed before work starts, so deliverables never come as a surprise."),
-    ("Thoughtful execution", "Accessibility, responsive layouts and loading speed are part of the work, not extras."),
-    ("Solutions that fit", "We recommend what your requirements call for, whether that is a landing page or a full platform."),
+    ("We start with your business", "We take time to understand your goals, customers and requirements before recommending a solution. The work should make sense for your business, not just look good in a presentation."),
+    ("You stay involved", "We believe good outcomes come from collaboration. You'll have opportunities to review the work, share feedback and participate in important decisions throughout the project."),
+    ("Communication comes standard", "You shouldn't have to chase your service provider for updates. We keep you informed about progress, decisions and next steps so you know where your project stands."),
+    ("Design with purpose", "We consider usability, structure, visual clarity and technical requirements together. Every design decision should serve a reason and contribute to the experience."),
+    ("Clear expectations and ownership", "We establish the scope, deliverables and responsibilities upfront, then work towards what we've agreed. If something changes, we communicate it clearly."),
+    ("A relationship beyond delivery", "We value long-term working relationships. Where ongoing support is agreed, we're available to help your digital solution evolve as your business grows."),
 ]
 BRIEF_MAIL = ("mailto:hello@axchannels.co.za?subject=New%20project%20enquiry&body="
               "Business%20name%3A%0D%0AWhat%20you%20need%3A%0D%0AWho%20it%20is%20for%3A%0D%0AIdeal%20timeline%3A%0D%0A")
@@ -546,8 +546,14 @@ def home():
     <section class="section" id="why" aria-labelledby="why-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">Why AX-Channels</p>
-          <h2 class="home-t reveal" id="why-title">A practical partner for <i>your next digital project.</i></h2>
+          <p class="eyebrow reveal">The AX-Channels difference</p>
+          <h2 class="home-t reveal" id="why-title">A thoughtful approach. <i>A partner who stays involved.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">Choosing a digital partner is about more than finding someone who can deliver the work. It's about finding a team that understands what you're trying to achieve, communicates clearly and takes responsibility for the details.</p>
+            <div class="intro__more">
+              <p>At AX-Channels, we combine business understanding, considered design and practical execution to make the process as valuable as the final result.</p>
+            </div>
+          </div>
         </div>
         <ul class="why">{why}</ul>
       </div>
