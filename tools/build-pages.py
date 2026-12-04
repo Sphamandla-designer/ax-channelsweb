@@ -458,9 +458,13 @@ def home():
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">The studio</p>
-          <h2 class="home-t reveal" id="about-title">Good digital experiences start with <i>understanding the problem.</i></h2>
+          <h2 class="home-t reveal" id="about-title">Before we design, <i>we listen.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">AX-Channels is a digital design and development studio in Ermelo, Mpumalanga, working with businesses across South Africa. Before we design anything, we learn how your business works and what your customers need from it.</p>
+            <p class="lede">Every business has its own goals, customers and challenges. Understanding those differences helps us make better decisions about what to create.</p>
+            <div class="intro__more">
+              <p>At AX-Channels, we take the time to understand your business, explore the problem and identify the right direction before moving into design and development.</p>
+              <p>Whether you need a website, a digital product or a better interface for your business systems, our focus is on creating something purposeful, practical and aligned with your objectives.</p>
+            </div>
             <a href="about.html" class="btn btn--line">About the studio {NE}</a>
           </div>
         </div>

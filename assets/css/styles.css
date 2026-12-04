@@ -953,6 +953,11 @@ html.lenis { scroll-behavior: auto; }
 .hero__visual { min-width: 0; padding: calc(var(--line) - var(--edge) + var(--tabs-h) + 14px) var(--edge) var(--edge) 0; display: flex; }
 
 
+/* Studio: the introduction's supporting paragraphs */
+.intro .section-head { align-items: start; }
+.intro__more { display: grid; gap: 12px; max-width: 48ch; }
+.intro__more p { color: var(--fg2); font-size: 1rem; line-height: 1.6; }
+
 /* Studio: four things brought together */
 .joins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--fg); }
 .joins > li { display: grid; align-content: start; gap: 10px; padding: 24px 24px 8px; border-left: 1px solid var(--hair); }
