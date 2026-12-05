@@ -1,23 +1,24 @@
 """Privacy Policy and Terms of Service pages.
 
 DRAFTS: written for AX-Channels to review (ideally with a legal adviser)
-before the site is published. They describe the site as it is built: no
-forms, no cookies, no analytics, and every asset served from the site
+before the site is published. They describe the site as it is built: an
+enquiry form that only opens WhatsApp, no cookies, no analytics, and every asset served from the site
 itself. Update them if that changes (for example, adding analytics or a
 contact form).
 """
 
-UPDATED = "4 December 2026"
+UPDATED = "5 December 2026"
 
 PRIVACY = [
     ("Who we are", [
-        "AX-Channels is a digital design and development studio based in Johannesburg, Gauteng, South Africa. "
+        "AX-Channels is a digital design and development studio based in Johannesburg, Gauteng and Ermelo, Mpumalanga, South Africa. "
         "This policy explains how we handle personal information when you visit axchannels.co.za or contact us, "
         "in line with the Protection of Personal Information Act, 2013 (POPIA).",
     ]),
     ("What we collect", [
-        "<strong>When you browse the website.</strong> The website has no contact forms, no analytics and no "
-        "advertising, and it does not set cookies. Its fonts, images and scripts are served from the site itself. "
+        "<strong>When you browse the website.</strong> The website has no analytics and no advertising, and it does "
+        "not set cookies. Its enquiry form does not send or store anything itself: it opens WhatsApp with the details "
+        "you typed, and nothing is sent until you press send in WhatsApp. Its fonts, images and scripts are served from the site itself. "
         "Like any website, our hosting provider may keep standard technical logs (such as IP address, browser type "
         "and the pages requested) to run and secure the service.",
         "<strong>When you contact us.</strong> If you email, call or message us on WhatsApp, we receive the details "
@@ -62,7 +63,7 @@ PRIVACY = [
 TERMS = [
     ("About these terms", [
         "These terms apply to your use of axchannels.co.za, the website of AX-Channels, a digital design and "
-        "development studio based in Johannesburg, Gauteng, South Africa. By using the website you agree to them.",
+        "development studio based in Johannesburg, Gauteng and Ermelo, Mpumalanga, South Africa. By using the website you agree to them.",
     ]),
     ("Information on the website", [
         "The website describes our services and work in general terms. It is not an offer, a quote or a contract. "

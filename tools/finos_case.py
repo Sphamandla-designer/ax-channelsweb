@@ -98,7 +98,7 @@ def page(b):
           <ol><li><a href="index.html">Home</a></li> <li><a href="work.html">Work</a></li> <li aria-current="page">FINOS</li></ol>
         </nav>
         <div class="section-head">
-          <p class="eyebrow reveal">Case study · Fintech product design</p>
+          <p class="eyebrow reveal">Independent concept · Fintech product design</p>
           <h1 class="page-title reveal" id="case-title" data-fit>{b.esc_lines(["FINOS.", "Money, explained."], 1)}</h1>
           <div class="section-aside reveal">
             <p class="lede">A financial command centre that connects accounts, investments and commitments, explains what matters, and helps people make big decisions with confidence.</p>

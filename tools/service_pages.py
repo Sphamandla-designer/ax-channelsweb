@@ -1,10 +1,14 @@
 """The five service pages: content and layout.
 
-Content rules: no invented prices, timelines, client names or metrics.
+Content rules: no invented timelines, client names or metrics. Prices come
+only from tools/pricing.py (confirmed by the owner); related work only from
+the confirmed projects in tools/build-pages.py.
 Everything here restates the AX-Channels company profile or describes how a
 piece of work is done. Pages are built by tools/build-pages.py.
 """
 from urllib.parse import quote
+
+from pricing import PRICING, RELATED, show_price, starting_price
 
 SERVICES = [
     {
@@ -48,7 +52,7 @@ SERVICES = [
         ],
         "work": ["01", "02", "04"],
         "faq": [
-            ("How much does a website cost?", "It depends on the number of pages, the features you need (such as e-commerce or bookings) and how much content has to be written. Send us a short brief on WhatsApp or by email and we will come back with a proposal for your scope."),
+            ("How much does a website cost?", "Website packages are listed in the pricing section above: Starter Website R2,999, Business Website R5,999 and Advanced Website from R8,999. Complex e-commerce, booking systems and custom integrations are quoted separately."),
             ("Can you redesign my existing website?", "Yes. We start by reviewing your current site, what visitors do on it and what is holding it back, then decide with you whether to refresh it or rebuild it."),
             ("Will I be able to update the website myself?", "Yes, if you need to. A CMS-powered site lets your team edit pages, posts, products and images, and we show you how before handover."),
             ("Will my website work well on mobile phones?", "Every site we design is responsive, and we design the mobile layout on purpose rather than shrinking the desktop one, because many visitors arrive on a phone."),
@@ -255,7 +259,7 @@ SERVICES = [
     },
 ]
 
-CHAPTERS = [("overview", "Overview"), ("included", "Included"), ("process", "Process"), ("for", "Who it's for"),
+CHAPTERS = [("overview", "Overview"), ("included", "Included"), ("pricing", "Pricing"), ("process", "Process"), ("for", "Who it's for"),
             ("work", "Work"), ("faq", "FAQ"), ("contact", "Contact")]
 
 
@@ -268,8 +272,7 @@ def page(b, n, s):
     slug, short = b.SERVICE_LINKS[n]
     name, ws, w, h, pos, _t, alt, *_r = b.SERVICES[n]
     url = f"{b.SITE}/{slug}.html"
-    wa = "https://wa.me/27609381313?text=" + quote(f"Hi AX-Channels, I'd like to talk about {plain(short).lower()}.")
-    work_by_ref = {row[0]: row for row in b.WORK}
+    wa = f"{b.WA_BASE}?text=" + quote(f"Hi AX-Channels, I'd like to talk about {plain(short).lower()}.")
 
     jsonld = b.ld(
         {
@@ -298,14 +301,30 @@ def page(b, n, s):
         for i, (t, d, outs) in enumerate(s["process"]))
     audience = "".join(f'<li><h3>{t}</h3><p>{d}</p><span class="badge">{tag}</span></li>' for t, d, tag in s["for"])
     deliver = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in s["deliverables"])
-    cards = []
-    for ref in s["work"]:
-        _ref, pname, year, _cat, svc, result, mock, _f = work_by_ref[ref]
-        cards.append(f'''
-            <a href="{'work/finos.html' if ref == '00' else 'work.html'}" class="work-card reveal">
-              <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({[w[0] for w in b.WORK].index(ref) + 1:02d})</span><span class="badge badge--glass">{'Case study' if ref == '00' else 'Concept preview'}</span></div>
-              <div class="work-meta"><h3>{pname}</h3><span class="badge">{year}</span><p>{svc}</p></div>
-            </a>''')
+    cards = "".join(b.project_card(k) for k in RELATED[slug])
+    pr = PRICING[slug]
+    price_cards = "".join(f'''
+          <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
+            <div class="price__top"><h3>{b.esc(pname)}</h3>{'<span class="badge">Recommended</span>' if rec else ''}</div>
+            <p class="price__amt">{show_price(price)}</p>
+            <ul class="price__list" aria-label="{b.esc(pname)} includes">{"".join(f"<li>{b.esc(x)}</li>" for x in items)}</ul>
+            <a class="btn{' ' if rec else ' btn--line'}" href="{b.wa_msg(f"Hi AX-Channels, I'm interested in the {pname} package ({pr['service']}).")}" target="_blank" rel="noopener">Ask about {b.esc(pname)} {b.NE}<span class="sr-only"> (opens WhatsApp in a new tab)</span></a>
+          </li>''' for i, (pname, price, rec, items) in enumerate(pr["packages"]))
+    pricing = f'''
+    <!-- ============ PRICING ============ -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Pricing</p>
+          <h2 class="section-title reveal" id="pricing-title">{b.esc(pr["service"])} pricing.</h2>
+          <div class="section-aside reveal"><p class="lede">{pr["lede"]}</p></div>
+        </div>
+        <ol class="cards prices" aria-label="{b.esc(pr["service"])} packages">{price_cards}
+        </ol>{f'''
+        <p class="price__note reveal">{pr["note"]}</p>''' if pr["note"] else ""}
+      </div>
+    </section>
+'''
     faq = "".join(f'''
           <details class="acc__row">
             <summary><span class="acc__no">{i + 1:02d}</span><span class="acc__q">{q}</span><span class="acc__pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10"/><path class="v" d="M8 3v10"/></svg></span></summary>
@@ -337,10 +356,9 @@ def page(b, n, s):
             <a class="btn" href="{wa}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="btn btn--line" href="#included">See what's included {b.svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "i i--down")}</a>
           </div>
-          <ul class="proof reveal" aria-label="Why clients trust us">
-            <li><a {b.REVIEWS_LINK}>{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span>{b.REVIEWS_SR}</a></li>
-            <li><strong>3+ years</strong> in digital design</li>
-            <li><strong>Nationwide</strong> &amp; remote</li>
+          <ul class="proof reveal" aria-label="About AX-Channels">
+            <li><a {b.REVIEWS_LINK}>Read our Google reviews{b.REVIEWS_SR}</a></li>
+            <li><strong>Johannesburg and Ermelo</strong>&nbsp;· nationwide &amp; remote</li>
           </ul>
         </div>
         <figure class="band svc-hero__media reveal">
@@ -375,7 +393,7 @@ def page(b, n, s):
         <ul class="includes reveal" aria-label="Services included">{included}</ul>
       </div>
     </section>
-
+''' + pricing + f'''
     <!-- ============ PROCESS ============ -->
     <section class="section" id="process" aria-labelledby="process-title">
       <div class="container">
@@ -425,11 +443,11 @@ def page(b, n, s):
           <p class="eyebrow reveal">Related work</p>
           <h2 class="section-title reveal" id="related-title" data-fit>{b.esc_lines(["Projects in", "this channel."], 1)}</h2>
           <div class="section-aside reveal">
-            <p class="lede">Concept previews of projects in the same channel.</p>
+            <p class="lede">Client projects and concepts related to this service.</p>
             <a class="btn btn--line" href="work.html">View all work {b.NE}</a>
           </div>
         </div>
-        <div class="work-grid work-grid--3">{''.join(cards)}
+        <div class="work-grid work-grid--3">{cards}
         </div>
       </div>
     </section>
@@ -481,7 +499,7 @@ GOALS = [
 OVERVIEW_FAQ = [
     ("Can you combine services in one project?", "Yes. Many projects span more than one channel, such as a brand identity and the website that launches it, or a dashboard and its mobile app. We scope them together so the result is consistent."),
     ("How do we get started?", "Send a short message on WhatsApp, call or email us with what you are making and what you need. We will set up a conversation to understand the project, then come back with a proposal."),
-    ("How much do your services cost?", "Every project is scoped to what it needs, so cost depends on the service, the size of the work and the deliverables. Once we understand your brief, we send a proposal for your scope."),
+    ("How much do your services cost?", "Each service page lists its packages and prices. Website and branding packages are fixed for the scope listed; UI/UX, mobile app and SaaS prices are starting points, and we confirm a quotation once the scope is agreed."),
     ("Do you work with clients across South Africa?", "Yes. We are remote-first and work nationwide through calls, video meetings, WhatsApp and shared design files."),
     ("What makes AX-Channels different?", "A UX-first mindset, business-focused thinking and practical execution: every design decision is tied to a goal, and every deliverable can actually be implemented."),
 ]
@@ -513,7 +531,7 @@ def overview(b):
         cards.append(f'''
           <li class="case-card svc-card{surface} reveal" style="--i: {n}">
             <div class="case-body">
-              <div class="case-top"><span class="case-no">({n + 1:02d}) / 05</span><span class="badge">{len(s["included"])} services included</span></div>
+              <div class="case-top"><span class="case-no">({n + 1:02d}) / 05</span><span class="badge">{starting_price(slug)}</span></div>
               <h2 class="case-title"><a class="svc-link" href="{slug}.html">{short}</a></h2>
               <p class="case-desc">{s["lede"]}</p>
               <ul class="out" aria-label="Included">{tags}</ul>
@@ -562,10 +580,9 @@ def overview(b):
             </div>
           </div>
         </div>
-        <ul class="proof reveal" aria-label="Why clients trust us" style="margin-top: 40px">
-          <li><a {b.REVIEWS_LINK}>{b.STARS}<span><strong>{b.RATING}</strong> on Google · {b.REVIEW_COUNT} reviews</span>{b.REVIEWS_SR}</a></li>
-          <li><strong>3+ years</strong> in digital design</li>
-          <li><strong>Nationwide</strong> &amp; remote</li>
+        <ul class="proof reveal" aria-label="About AX-Channels" style="margin-top: 40px">
+          <li><a {b.REVIEWS_LINK}>Read our Google reviews{b.REVIEWS_SR}</a></li>
+          <li><strong>Johannesburg and Ermelo</strong>&nbsp;· nationwide &amp; remote</li>
         </ul>
       </div>
     </section>

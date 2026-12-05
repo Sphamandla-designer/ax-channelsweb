@@ -280,6 +280,32 @@
     else window.addEventListener('load', start, { once: true });
   }
 
+  /* ---------- Enquiry form: validate, then open WhatsApp with the details filled in ---------- */
+  $$('form[data-wa-form]').forEach((form) => {
+    const required = $$('[required]', form);
+    const errFor = (field) => document.getElementById(field.getAttribute('aria-describedby'));
+    const setError = (field, on) => {
+      const err = errFor(field);
+      if (on) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+      if (err) err.hidden = !on;
+    };
+    required.forEach((f) => f.addEventListener('input', () => { if (f.value.trim()) setError(f, false); }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const invalid = required.filter((f) => !f.value.trim());
+      required.forEach((f) => setError(f, invalid.includes(f)));
+      if (invalid.length) { invalid[0].focus(); return; }
+      const v = (name) => (form.elements[name] ? form.elements[name].value.trim() : '');
+      const lines = ["Hi AX-Channels, I'd like to discuss a project.", '', 'Name: ' + v('name')];
+      if (v('business')) lines.push('Business: ' + v('business'));
+      lines.push('Service: ' + v('service'), '', 'About the project:', v('project'));
+      const url = form.dataset.waForm + '?text=' + encodeURIComponent(lines.join('\n'));
+      // No 'noopener' feature: window.open would then return null and hide a blocked popup.
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null; else window.location.href = url;
+    });
+  });
+
   /* ---------- Footer year ---------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
 

@@ -13,17 +13,20 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261215"
+V = "20261216"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
-PHONE_WA = "+27609381313"
+PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
+WA_BASE = "https://wa.me/27601020774"
+PHONE_TEXT = "060 102 0774"
+LOCATIONS = "Johannesburg and Ermelo"
 EMAIL = "hello@axchannels.co.za"
 
 # Google Business Profile: "AX-Channels - Web design Ermelo"
 GOOGLE_REVIEWS = ("https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/"
                   "data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs")
 GOOGLE_MAPS = "https://maps.google.com/?cid=11304528832109460642"  # permanent link to the listing
-RATING, REVIEW_COUNT = "5.0", 16  # as shown on the profile; update here when it changes
+# No rating or review count is published: neither is confirmed (owner, 5 Dec 2026).
 REVIEWS_LINK = f'href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener"'
 # appended inside review links: the visible words stay the start of the accessible name
 REVIEWS_SR = '<span class="sr-only"> (opens Google reviews in a new tab)</span>'
@@ -51,7 +54,19 @@ def wa_link(topic=None):
     """WhatsApp link with a pre-filled message, optionally about one service."""
     from urllib.parse import quote
     msg = f"Hi AX-Channels, I'd like to talk about {topic}." if topic else "Hi AX-Channels, I'd like to talk about a project."
-    return "https://wa.me/27609381313?text=" + quote(msg)
+    return f"{WA_BASE}?text=" + quote(msg)
+
+
+def esc(text):
+    """Escape plain text for HTML."""
+    import html
+    return html.escape(text, quote=False)
+
+
+def wa_msg(msg):
+    """WhatsApp link with an exact pre-filled message."""
+    from urllib.parse import quote
+    return f"{WA_BASE}?text=" + quote(msg)
 
 
 ACRONYMS = ("UI/UX", "SaaS")
@@ -77,12 +92,13 @@ ORG = {
     "email": EMAIL,
     "telephone": PHONE_CALL,
     "areaServed": {"@type": "Country", "name": "South Africa"},
-    "address": {"@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA"},
-    "sameAs": [GOOGLE_MAPS],
-    "contactPoint": [
-        {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE_CALL, "areaServed": "ZA", "availableLanguage": "en"},
-        {"@type": "ContactPoint", "contactType": "customer support", "telephone": PHONE_WA, "contactOption": "WhatsApp", "areaServed": "ZA", "availableLanguage": "en"},
+    "address": [
+        {"@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA"},
+        {"@type": "PostalAddress", "addressLocality": "Ermelo", "addressRegion": "Mpumalanga", "addressCountry": "ZA"},
     ],
+    "sameAs": [GOOGLE_MAPS],
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE_CALL,
+                     "description": "WhatsApp and calls", "areaServed": "ZA", "availableLanguage": "en"},
 }
 
 
@@ -96,7 +112,7 @@ def ld(*objs):
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": n, "name": name, "item": f"{SITE}/{href}"} for n, (name, href) in enumerate(items, 1)]}
-WA = "https://wa.me/27609381313?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project."
+WA = "https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project."
 
 # 16x16 icons, stroke 1.7, round caps and joins
 def svg(body, cls="i", size=13):
@@ -211,14 +227,9 @@ def contact(surface="", headline=None, actions="", eyebrow="Start a project", in
         </div>
         <ul class="talk reveal" aria-label="Ways to contact us">
           <li><a class="row" href="{WA}" target="_blank" rel="noopener">
-            <span class="label">Message</span>
-            <span class="talk__value"><strong>WhatsApp: 060 938 1313</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
-            <span class="btn"><span class="txt">Message us</span> {NE}<span class="sr-only"> (opens in a new tab)</span></span>
-          </a></li>
-          <li><a class="row" href="tel:+27601020774">
-            <span class="label">Phone</span>
-            <span class="talk__value"><strong>Call: 060 102 0774</strong><span class="talk__note">Speak to the studio directly about your project.</span></span>
-            <span class="btn btn--line"><span class="txt">Call us</span> {NE}</span>
+            <span class="label">WhatsApp or call</span>
+            <span class="talk__value"><strong>WhatsApp or call: {PHONE_TEXT}</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
+            <span class="btn"><span class="txt">WhatsApp AX-Channels</span> {NE}<span class="sr-only"> (opens in a new tab)</span></span>
           </a></li>
           <li><a class="row" href="mailto:hello@axchannels.co.za">
             <span class="label">Email</span>
@@ -283,8 +294,8 @@ def foot(home, contact_href="#contact"):
           <p class="eyebrow">Contact</p>
           <ul>
             <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
-            <li><a href="{WA}" target="_blank" rel="noopener">060 938 1313<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a></li>
-            <li class="foot__fact">Johannesburg, Gauteng, South Africa</li>
+            <li><a href="{WA}" target="_blank" rel="noopener">{PHONE_TEXT}<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a></li>
+            <li class="foot__fact">Johannesburg and Ermelo, South Africa</li>
           </ul>
         </div>{social}
       </div>
@@ -295,7 +306,7 @@ def foot(home, contact_href="#contact"):
       </div>
     </div>
 
-    <a class="btn wa-fab" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp us: chat with AX-Channels on 060 938 1313 (opens in a new tab)">{I_WA}<span class="txt">WhatsApp us</span> {NE}</a>
+    <a class="btn wa-fab" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp us: chat with AX-Channels on 060 102 0774 (opens in a new tab)">{I_WA}<span class="txt">WhatsApp us</span> {NE}</a>
   </footer>
 
 
@@ -354,10 +365,8 @@ SERVICES = [
      ["Logo design", "Brand identity systems", "Brand guidelines", "Marketing &amp; promotional graphics", "Digital communication assets", "Stationery &amp; visual materials"],
      "Build a brand"),
 ]
-CASES = [
-    ("FINOS", "2025–2026", ["Fintech product", "SaaS dashboard", "Interactive prototype"],
-     "Our own financial command centre: it explains what matters, models big decisions and keeps AI agents under human approval.",
-     "Interactive prototype (27 screens), product mockups and case study", "SaaS · Web application", DASH, ""),
+# Unconfirmed placeholder pages kept on disk only (unlinked, noindex, out of the sitemap).
+LEGACY_CASES = [
     ("Meridian Capital", "2025", ["Corporate website", "Brand identity", "CMS"],
      "A financial services brand that needed to look as established online as it is in the boardroom.",
      "CMS-powered corporate site, identity system and brand guidelines", "Web · Desktop &amp; mobile", browser("meridiancapital.co.za"), " paper"),
@@ -372,57 +381,30 @@ CASES = [
 # each links to its existing service page). Only what the service pages offer.
 HOME_SERVICES = [
     ("website-design-development", "Website Design &amp; Development",
-     "Websites designed around your business and the people you want to reach.",
-     "We design and develop professional websites that communicate your value, present your services clearly and make it easier for customers to engage with your business.",
-     "Includes corporate websites, landing pages, e-commerce websites, redesigns and improvements."),
+     "Professional websites that present your services clearly and make it easy for customers to get in touch.",
+     "Includes corporate and business websites, landing pages, e-commerce websites, redesigns and improvements."),
     ("ui-ux-design", "UI/UX &amp; Product Design",
-     "Clear, usable experiences for digital products.",
-     "We help shape digital products through research, user journeys, wireframes, interface design and interactive prototypes. Designs are developed with user needs, business requirements and implementation in mind.",
-     "Includes UX research and discovery, user flows, wireframes, UI design, prototyping, design systems and developer handoff."),
+     "Digital products shaped around user needs, business requirements and implementation.",
+     "Includes discovery, user flows, wireframes, UI design, interactive prototypes, design systems and developer handoff."),
     ("mobile-app-design", "Mobile App Design",
      "Mobile experiences planned and designed before development.",
-     "We design mobile applications around user needs and business requirements, giving development teams a clear foundation to build from.",
-     "Includes mobile UX/UI, app journeys and structure, interactive prototypes, iOS and Android interface design, and developer handoff."),
+     "Includes app UX/UI, app structure and journeys, interactive prototypes, iOS and Android interface design, and developer handoff."),
     ("saas-dashboard-design", "SaaS &amp; Enterprise Systems",
-     "Interfaces that make complex software easier to use.",
-     "We design interfaces for software products and operational systems, helping businesses organise information, simplify workflows and make functionality easier to navigate.",
-     "Includes SaaS interfaces, ERP and business dashboards, operational systems, data visualisation, enterprise UX/UI and design systems."),
+     "Interfaces that make complex software and operational systems easier to use.",
+     "Includes SaaS interfaces, ERP and business dashboards, operational systems, data visualisation and design systems."),
     ("branding-graphic-design", "Branding &amp; Digital Identity",
-     "A consistent identity across your business touchpoints.",
-     "We help businesses establish and present their identity through considered visual systems that work across digital platforms and business communications.",
-     "Includes brand identity, logo design, brand guidelines, business stationery and digital brand assets."),
+     "Consistent identities across digital platforms and business communications.",
+     "Includes brand identity, logos, brand guidelines, business stationery and digital brand assets."),
 ]
 HOME_PROCESS = [
-    ("Discover", "We start by understanding your business, goals, customers and project requirements."),
-    ("Define", "We establish the scope, recommended approach, deliverables, timeline and costs before work begins."),
-    ("Design", "We develop the structure, user experience and visual direction. You review the work and provide feedback at agreed stages."),
-    ("Build or hand off", "For website projects, we develop and test the agreed solution. For mobile apps and digital products, we prepare the designs, prototypes and documentation for developer handoff."),
-    ("Deliver and support", "We complete the agreed deliverables and explain what has been provided. Ongoing support and improvements can be arranged where needed."),
+    ("Discover", "We learn about your business, goals, customers and requirements."),
+    ("Define", "We agree the scope, approach, deliverables, timeline and cost before work begins."),
+    ("Design", "We develop the structure, user experience and visual direction, with review points for your feedback."),
+    ("Build or hand off", "Websites are developed and tested. App and product designs are handed to your developers with prototypes and documentation."),
+    ("Deliver and support", "We hand over the agreed deliverables and explain what you have. Ongoing support can be arranged."),
 ]
-HOME_EXPECT = [
-    ("Business understanding", "We consider your objectives and requirements before deciding what to create."),
-    ("A collaborative process", "You're involved in important decisions, with opportunities to review the work and provide feedback."),
-    ("Clear communication", "We keep you informed about progress, decisions and what happens next."),
-]
-# Selected work: (link or None, name, type, description)
-HOME_WORK = [
-    (None, "CMAXX WiFi Solutions", "Business website design and development.",
-     "A corporate website presenting connectivity, infrastructure and technology services."),
-    ("work/finos.html", "FINOS", "Independent fintech SaaS concept.",
-     "A product design exploration focused on financial information, dashboards and digital experiences."),
-    (None, "Lash Ramush Investment", "Fleet logistics mobile app UX/UI design.",
-     "A mobile product design project, with an interactive prototype prepared as the design deliverable."),
-]
-HOME_WHY = [
-    ("We start with your business", "We take time to understand your goals, customers and requirements before recommending a solution. The work should make sense for your business, not just look good in a presentation."),
-    ("You stay involved", "We believe good outcomes come from collaboration. You'll have opportunities to review the work, share feedback and participate in important decisions throughout the project."),
-    ("Communication comes standard", "You shouldn't have to chase your service provider for updates. We keep you informed about progress, decisions and next steps so you know where your project stands."),
-    ("Design with purpose", "We consider usability, structure, visual clarity and technical requirements together. Every design decision should serve a reason and contribute to the experience."),
-    ("Clear expectations and ownership", "We establish the scope, deliverables and responsibilities upfront, then work towards what we've agreed. If something changes, we communicate it clearly."),
-    ("A relationship beyond delivery", "We value long-term working relationships. Where ongoing support is agreed, we're available to help your digital solution evolve as your business grows."),
-]
-BRIEF_MAIL = ("mailto:hello@axchannels.co.za?subject=New%20project%20enquiry&body="
-              "Business%20name%3A%0D%0AWhat%20you%20need%3A%0D%0AWho%20it%20is%20for%3A%0D%0AIdeal%20timeline%3A%0D%0A")
+FORM_SERVICES = ["Website Design &amp; Development", "UI/UX &amp; Product Design", "Mobile App Design",
+                 "SaaS &amp; Enterprise Systems", "Branding &amp; Digital Identity", "Not sure yet"]
 
 
 def shot_img(name, widths, ratio, alt, sizes, extra='loading="lazy"'):
@@ -438,12 +420,44 @@ def hero_stage():
     phone = shot_img("home-finos-mobile", [360, 560], 844 / 390, "FINOS Command Center on a phone", "(max-width: 599px) 32vw, 180px")
     site = shot_img("home-ax-site", [800, 1200], 0.625, "The AX-Channels website: the website design and development service page",
                     "(max-width: 599px) 50vw, 26vw")
-    return f'''<figure class="stage" data-stage>
+    return f'''<!-- OWNER: lead this composition with CMAXX website screens (desktop and mobile) once they are supplied. -->
+        <figure class="stage" data-stage>
           <div class="stage__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{lead}</div>
           <div class="stage__site"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{site}</div>
           <div class="stage__phone">{phone}</div>
-          <figcaption class="stage__cap">FINOS, an independent fintech concept · the AX-Channels website</figcaption>
+          <figcaption class="stage__cap">FINOS, our independent product concept, and the AX-Channels website</figcaption>
         </figure>'''
+
+
+def enquiry_form():
+    """WhatsApp enquiry form (assets/js/main.js builds the message and opens wa.me)."""
+    opts = "".join(f'<option>{o}</option>' for o in FORM_SERVICES)
+    return f'''
+          <form class="enquiry reveal" data-wa-form="{WA_BASE}" novalidate aria-labelledby="enquiry-title">
+            <h3 class="sr-only" id="enquiry-title">Project enquiry</h3>
+            <div class="field">
+              <label for="f-name">Your name <span class="field__req">(required)</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__err" id="f-name-err" hidden>Please enter your name.</p>
+            </div>
+            <div class="field">
+              <label for="f-biz">Business name <span class="field__opt">(optional)</span></label>
+              <input id="f-biz" name="business" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="f-svc">Service needed</label>
+              <select id="f-svc" name="service">{opts}</select>
+            </div>
+            <div class="field field--wide">
+              <label for="f-msg">About your project <span class="field__req">(required)</span></label>
+              <textarea id="f-msg" name="project" rows="5" required aria-describedby="f-msg-err"></textarea>
+              <p class="field__err" id="f-msg-err" hidden>Please tell us a little about your project.</p>
+            </div>
+            <div class="field field--wide enquiry__foot">
+              <button class="btn" type="submit">Continue in WhatsApp {NE}<span class="sr-only"> (opens in a new tab)</span></button>
+              <p class="enquiry__help">This opens WhatsApp with your details filled in. Your message is sent when you press send in WhatsApp. Prefer email? Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+            </div>
+          </form>'''
 
 
 def home():
@@ -452,44 +466,35 @@ def home():
             <a href="{slug}.html">
               <span class="svc-row__no">{n:02d}</span>
               <h3 class="svc-row__t">{name}</h3>
-              <span class="svc-row__body"><span class="svc-row__lead">{lead}</span><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{inc}</span></span>
+              <span class="svc-row__body"><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{inc}</span></span>
               <span class="svc-row__go">{NE}</span>
             </a>
-          </li>''' for n, (slug, name, lead, desc, inc) in enumerate(HOME_SERVICES, 1))
-    def work_row(n, href, name, kind, desc):
-        inner = (f'<span class="svc-row__no">{n:02d}</span><h3 class="svc-row__t">{name}</h3>'
-                 f'<span class="svc-row__body"><span class="svc-row__lead">{kind}</span><span class="svc-row__d">{desc}</span></span>')
-        if href:
-            return (f'\n          <li class="svc-row reveal" style="--d: {n % 3}"><a href="{href}">{inner}'
-                    f'<span class="svc-row__go">{NE}<span class="sr-only"> (case study)</span></span></a></li>')
-        return f'\n          <li class="svc-row reveal" style="--d: {n % 3}"><div class="svc-row__in">{inner}</div></li>'
-    work_rows = "".join(work_row(n, *w) for n, w in enumerate(HOME_WORK, 1))
-    expect = "".join(f'<li class="why__item reveal" style="--d: {i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(HOME_EXPECT))
+          </li>''' for n, (slug, name, desc, inc) in enumerate(HOME_SERVICES, 1))
     steps = "".join(
         f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
         for i, (t, d) in enumerate(HOME_PROCESS))
-    why = "".join(f'<li class="why__item reveal" style="--d: {i % 3}"><span class="why__no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
-                  for i, (t, d) in enumerate(HOME_WHY))
+    work_cards = "".join(project_card(k) for k in ("cmaxx", "lash", "finos"))
     from testimonials import TESTIMONIALS
     proof_quotes = f'<ul class="quotes">{quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
-    title = "AX-Channels® — Digital Design &amp; Development Studio, South Africa"
-    desc = ("South African digital design studio: website design and development, UI/UX, mobile apps, "
-            "SaaS dashboards, enterprise systems and branding. Johannesburg-based, working across South Africa.")
+    title = "AX-Channels | Web Design &amp; UI/UX Studio, South Africa"
+    desc = ("AX-Channels designs and develops websites and designs mobile apps and SaaS interfaces for businesses "
+            "in Johannesburg, Ermelo and across South Africa.")
+    hero_wa = wa_msg("Hi AX-Channels, I'd like to discuss a project.")
     return head(title, desc, "home", "", "", jsonld=ld(ORG, {"@type": "WebSite", "name": "AX-Channels", "url": f"{SITE}/"})) + tabs("home", True) + f'''
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero__panel panel paper">
         <div class="hero__text">
-          <p class="eyebrow reveal">Digital design &amp; development studio · South Africa</p>
-          <h1 class="hero__t reveal" id="hero-title">Digital solutions <i>shaped around your business.</i></h1>
-          <p class="lede reveal">We help businesses turn their goals, challenges and customer needs into thoughtful digital solutions. From websites we design and develop to mobile apps, SaaS platforms and enterprise systems we design for development, every project starts with understanding what your business actually needs.</p>
+          <p class="eyebrow reveal">Digital design &amp; development studio, South Africa</p>
+          <h1 class="hero__t reveal" id="hero-title">Websites and digital products <i>for South African businesses.</i></h1>
+          <p class="lede reveal">We design and develop business websites, and design mobile apps, dashboards and software interfaces for teams that need them. Every project starts with understanding what your business needs, and the scope and cost are agreed before work begins.</p>
           <div class="btn-row reveal">
-            <a class="btn" href="#contact">Discuss your project {NE}</a>
+            <a class="btn" href="{hero_wa}" target="_blank" rel="noopener">Discuss your project {NE}<span class="sr-only"> (opens WhatsApp in a new tab)</span></a>
             <a class="btn btn--line" href="#work">Explore our work {NE}</a>
           </div>
           <div class="hero__meta reveal">
-            <p>Based in Johannesburg, Gauteng. Working with businesses across South Africa.</p>
+            <p>Based in Johannesburg and Ermelo. Working with businesses across South Africa.</p>
             <p class="hero__caps"><span class="sr-only">Services: </span>Website Design &amp; Development · UI/UX &amp; Product Design · Mobile App Design · SaaS &amp; Enterprise Systems · Branding &amp; Digital Identity</p>
           </div>
         </div>
@@ -497,35 +502,13 @@ def home():
           {hero_stage()}
         </div>
       </div>
-      <div class="strip">
-        <span>AX-Channels® · Digital design studio</span>
-        <span>Johannesburg, Gauteng · Working across South Africa</span>
-        <a href="#about">Scroll down <span class="glyph">{svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "", 10)}</span></a>
-      </div>
-    </section>
-
-    <!-- ============ APPROACH ============ -->
-    <section class="section intro" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Our approach</p>
-          <h2 class="home-t reveal" id="about-title">Good digital work <i>starts with understanding.</i></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Your business has its own goals, customers and ways of working. The right digital solution should take all of that into account.</p>
-            <div class="intro__more">
-              <p>Before recommending a direction, we take time to understand what you're trying to achieve, where the challenges are and what your customers need.</p>
-              <p>That understanding shapes how we approach the work, from the structure of a business website to the experience of a mobile app or the interface of a complex business system.</p>
-            </div>
-            <a href="about.html" class="btn btn--line">About the studio {NE}</a>
-          </div>
-        </div>
-        <figure class="approach reveal">
-          {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
-        </figure>
-        <div class="expect">
-          <p class="eyebrow reveal" id="expect-title">What you can expect</p>
-          <ul class="why why--3" aria-labelledby="expect-title">{expect}</ul>
-        </div>
+      <!-- ============ TRUST STRIP ============ -->
+      <div class="container trust-strip">
+        <ul class="proof reveal" aria-label="About AX-Channels">
+          <li><span>Website clients include <strong>MP Sikhosana Inc, SkyPro Connect and CMAXX WiFi Solutions</strong></span></li>
+          <li><a {REVIEWS_LINK}>Read our Google reviews{REVIEWS_SR}</a></li>
+          <li>Johannesburg and Ermelo</li>
+        </ul>
       </div>
     </section>
 
@@ -534,35 +517,15 @@ def home():
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Selected work</p>
-          <h2 class="home-t reveal" id="work-title">Digital projects shaped <i>around different business needs.</i></h2>
+          <h2 class="home-t reveal" id="work-title">Client projects and <i>an independent product concept.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">Explore a selection of client projects and independent concepts across websites, mobile applications and digital products.</p>
+            <p class="lede">Websites for South African businesses, a fleet logistics app designed for a client, and FINOS, our own fintech product concept.</p>
           </div>
         </div>
-        <ol class="svc-index work-index" aria-label="Selected projects">{work_rows}
-        </ol>
-        <article class="feature" aria-labelledby="finos-title">
-          <div class="feature__body">
-            <p class="feature__meta reveal"><span>Independent fintech SaaS concept</span><span>2025–2026</span></p>
-            <h3 class="feature__t reveal" id="finos-title">FINOS</h3>
-            <p class="feature__d reveal">A product design exploration focused on financial information, dashboards and digital experiences.</p>
-            <dl class="facts reveal">
-              <div><dt>Challenge</dt><dd>Financial data is easy to show and hard to act on. People need to know what changed, what it means and what to do next.</dd></div>
-              <div><dt>Objective</dt><dd>Turn numbers into decisions people can defend, with AI agents that prepare work and people who approve it.</dd></div>
-              <div><dt>Deliverables</dt><dd>UX, UI and interaction design: an interactive prototype with 27 screens, product mockups and a full case study.</dd></div>
-            </dl>
-            <div class="btn-row reveal">
-              <a href="work/finos.html" class="btn">Read the case study<span class="sr-only">: FINOS</span> {NE}</a>
-              <a href="work/finos-prototype.html" class="btn btn--line" target="_blank" rel="noopener">Open the prototype {NE}<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </div>
-          <figure class="feature__visual reveal">
-            <div class="feature__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{shot_img("home-finos-decision", [960, 1600], 0.625, "FINOS Decision Room asking whether a R1,500,000 property can be bought without compromising financial goals, with an assessment and a recommendation", "(max-width: 1099px) 110vw, 52vw")}</div>
-            <div class="feature__phone">{shot_img("home-finos-mobile", [360, 560], 844 / 390, "FINOS on a phone", "(max-width: 599px) 30vw, 160px")}</div>
-          </figure>
-        </article>
+        <div class="work-grid work-grid--3">{work_cards}
+        </div>
         <div class="work-next reveal">
-          <a href="work.html" class="btn">Explore our work {NE}</a>
+          <a href="work.html" class="btn">See all work {NE}</a>
         </div>
       </div>
     </section>
@@ -575,11 +538,29 @@ def home():
           <h2 class="home-t reveal" id="services-title">Digital design <i>and development services.</i></h2>
           <div class="section-aside reveal">
             <p class="lede">From establishing your online presence to designing the systems behind your business, we bring together the skills needed to plan and deliver considered digital solutions.</p>
+            <p class="svc-note">Packages and prices are listed on each service page.</p>
             <a href="services.html" class="btn btn--line">View all services {NE}</a>
           </div>
         </div>
         <ol class="svc-index" aria-label="Services">{svc_rows}
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ CLIENT EXPERIENCES ============ -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="feedback reveal">
+          <div class="feedback__text">
+            <p class="eyebrow">Client experiences</p>
+            <h2 class="home-t" id="reviews-title">What clients say <i>about working with us.</i></h2>
+          </div>
+          <div class="feedback__aside">
+            <p class="lede">Feedback from businesses we have designed websites and brands for, as posted on our Google Business Profile.</p>
+            <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        {proof_quotes}
       </div>
     </section>
 
@@ -589,49 +570,9 @@ def home():
         <div class="section-head">
           <p class="eyebrow reveal">Our process</p>
           <h2 class="home-t reveal" id="process-title">A clear process <i>from first conversation to delivery.</i></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Every project needs a clear direction. We work collaboratively, agree on expectations early and keep you involved at important stages.</p>
-          </div>
         </div>
         <ol class="steps steps--4 steps--5 reveal">{steps}</ol>
         <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
-      </div>
-    </section>
-
-    <!-- ============ WHY ============ -->
-    <section class="section" id="why" aria-labelledby="why-title">
-      <div class="container">
-        <figure class="why-visual reveal">
-          {img("work-street", [720, 1435], 1435, 750, "A woman in a wide-brimmed hat walking down a narrow, softly lit street, in black and white", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
-        </figure>
-        <div class="section-head">
-          <p class="eyebrow reveal">The AX-Channels difference</p>
-          <h2 class="home-t reveal" id="why-title">A thoughtful approach. <i>A partner who stays involved.</i></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Choosing a digital partner is about more than finding someone who can deliver the work. It's about finding a team that understands what you're trying to achieve, communicates clearly and takes responsibility for the details.</p>
-            <div class="intro__more">
-              <p>At AX-Channels, we combine business understanding, considered design and practical execution to make the process as valuable as the final result.</p>
-            </div>
-          </div>
-        </div>
-        <ul class="why">{why}</ul>
-      </div>
-    </section>
-
-    <!-- ============ SOCIAL PROOF ============ -->
-    <section class="section" id="reviews" aria-labelledby="reviews-title">
-      <div class="container">
-        <div class="feedback reveal">
-          <div class="feedback__text">
-            <p class="eyebrow">Client experiences</p>
-            <h2 class="home-t" id="reviews-title">What clients say <i>about working with us.</i></h2>
-          </div>
-          <div class="feedback__aside">
-            <p class="lede">We value the trust clients place in us. Their feedback helps reflect the importance we place on communication, understanding their needs and delivering the agreed work.</p>
-            <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-        {proof_quotes}
       </div>
     </section>
 ''' + contact(
@@ -639,22 +580,15 @@ def home():
         headline="Have a project in mind? <i>Let's talk.</i>",
         intro='''
           <div class="say__intro reveal">
-            <p class="lede">Whether you have a clear project in mind, a challenge you're trying to solve or an idea you're still exploring, we'd like to hear about it.</p>
-            <p>Tell us a little about your business and what you're hoping to achieve. We'll discuss your requirements, explore the right direction and outline practical next steps.</p>
-          </div>''',
-        note="",
-        actions=f'''
-          <div class="btn-row reveal">
-            <a class="btn" href="{BRIEF_MAIL}">Discuss your project {NE}<span class="sr-only"> (opens an email with a short brief)</span></a>
-            <a class="btn btn--line" href="{WA}" target="_blank" rel="noopener">WhatsApp AX-Channels {NE}<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-          <p class="say__note reveal">No pressure to have everything figured out. A conversation is a good place to start.</p>''') + foot(True)
+            <p class="lede">Whether you have a clear project in mind or an idea you're still exploring, tell us a little about your business and what you need. We'll come back to you with practical next steps.</p>
+          </div>''' + enquiry_form(),
+        note="") + foot(True)
 
 
 # ================================================================ ABOUT
 def about():
     return head("About — AX-Channels® Digital Design Studio, South Africa",
-                "AX-Channels is a South African digital design studio with over three years in UX, UI, websites, mobile apps, SaaS dashboards and branding.",
+                "AX-Channels is a South African digital design and development studio in Johannesburg and Ermelo: websites, UI/UX, mobile app design, SaaS interfaces and branding.",
                 "page", path="about.html", jsonld=ld({"@type": "AboutPage", "name": "About AX-Channels", "url": f"{SITE}/about.html", "about": {"@id": f"{SITE}/#studio"}}, crumbs_ld([("Home", ""), ("About", "about.html")]))) + tabs("about", False) + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
@@ -687,7 +621,7 @@ def about():
         </div>
         <div class="story-cols">
           <p class="reveal">They should solve problems, simplify interactions, support business operations and make everyday tasks easier for the people who use them. That belief shapes every website, application and system we design.</p>
-          <p class="reveal" style="--d: 1">Our work spans business websites, mobile applications, enterprise software and SaaS dashboard systems, alongside branding and visual identity. With over three years in digital design, we combine strategic thinking, user-centred design and practical digital execution to create solutions that serve both business objectives and user needs.</p>
+          <p class="reveal" style="--d: 1">Our work spans business websites, mobile applications, enterprise software and SaaS dashboard systems, alongside branding and visual identity. We combine strategic thinking, user-centred design and practical digital execution to create solutions that serve both business objectives and user needs.</p>
         </div>
       </div>
     </section>
@@ -739,9 +673,8 @@ def about():
         </figure>
         <dl class="toolset reveal">
           <div><dt>Industry</dt><dd>Digital design &amp; technology</dd></div>
-          <div><dt>Location</dt><dd>Johannesburg, Gauteng, South Africa</dd></div>
+          <div><dt>Location</dt><dd>Johannesburg, Gauteng and Ermelo, Mpumalanga</dd></div>
           <div><dt>Service area</dt><dd>Nationwide and remote</dd></div>
-          <div><dt>Experience</dt><dd>Over three years in digital design</dd></div>
           <div><dt>Specialisation</dt><dd>UX, UI and digital solutions</dd></div>
           <div><dt>Working model</dt><dd>Remote-first, structured and transparent</dd></div>
         </dl>
@@ -783,51 +716,65 @@ def about():
 
 
 # ================================================================ WORK
-WORK = [
-    ("00", "FINOS", "2025–2026", "saas product", "Fintech product design · SaaS dashboard · Interactive prototype",
-     "<strong>Financial command centre:</strong> 27-screen prototype with decision modelling and human-approved AI agents", DASH, True),
-    ("01", "Vela Energy", "2025", "web brand", "Corporate website · Brand identity · Campaign graphics",
-     "<strong>Full digital presence:</strong> CMS-powered corporate site, identity system, guidelines and launch communication assets", browser("velaenergy.co.za"), False),
-    ("02", "Meridian Capital", "2025", "web brand", "Corporate website · Brand identity",
-     "<strong>Corporate site</strong> with CMS, identity system and guidelines", browser("meridiancapital.co.za"), False),
-    ("03", "Umoya Mobility", "2025", "mobile product", "Mobile app UI/UX · Design system",
-     "<strong>iOS &amp; Android</strong> flows, prototypes and developer handoff", PHONE, False),
-    ("04", "Kasi Kitchen", "2024", "web", "E-commerce website",
-     "<strong>Online store:</strong> checkout flow, catalogue and promotional graphics", browser("kasikitchen.co.za"), False),
-    ("05", "Thandi &amp; Co.", "2024", "brand web", "Brand identity · Landing page",
-     "<strong>Identity system:</strong> logo, guidelines and launch landing page", browser("thandiandco.co.za"), False),
-    ("06", "Altitude Health", "2024", "saas product", "Enterprise dashboard · Design system",
-     "<strong>Operations dashboard:</strong> role-based views, reporting and a component library", DASH, False),
-    ("07", "Lumen Skin", "2023", "brand web mobile", "Brand · E-commerce · Mobile",
-     "<strong>Launch package:</strong> identity, online store and mobile app UI", PHONE, False),
-]
+# Confirmed projects only (owner, 5 Dec 2026). Never add unconfirmed work.
+# key: (name, label, scope, description, link or None, data-cat, visual)
+# visual: ("img", name, widths, ratio, alt) or ("plate", label)
+PROJECTS = {
+    "cmaxx": ("CMAXX WiFi Solutions", "Client project", "Business website design and development.",
+              "A corporate website presenting connectivity, infrastructure and technology services.",
+              "work/cmaxx.html", "web", ("plate", "Business website")),
+    "lash": ("Lash Ramush Investment", "Client project", "Fleet logistics mobile app UX/UI design and interactive prototype.",
+             "A mobile app designed for fleet logistics, delivered as an interactive prototype for development.",
+             "work/lash-ramush.html", "mobile product", ("plate", "Fleet logistics app")),
+    "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
+              "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
+              "work/finos.html", "saas product",
+              ("img", "home-finos-command", [960, 1600], 0.625, "FINOS Command Center: net worth, accounts, investments and items that need attention")),
+    "mpsik": ("MP Sikhosana Inc", "Client project", "Law firm website.", "", None, "web", ("plate", "Law firm website")),
+    "skypro": ("SkyPro Connect", "Client project", "Website, business cards and company portfolio.", "", None, "web brand", ("plate", "Website and brand")),
+    "famous": ("Famous Kitchen", "Client project", "Business website.", "", None, "web", ("plate", "Business website")),
+    "nonkosi": ("Nonkosi Architecture", "Client project", "Architecture practice website.", "", None, "web", ("plate", "Architecture website")),
+}
+PLATE_NOTE = {
+    "cmaxx": "OWNER: replace this plate with CMAXX desktop and mobile screenshots (no staging-domain URL visible).",
+    "lash": "OWNER: replace this plate with Lash Ramush screens, client logo removed and real data replaced with sample data.",
+}
+
+
+def project_card(key, sizes="(max-width: 899px) 92vw, 30vw"):
+    """One project card (homepage, Work page, service pages). Equal weight; linked only when a page exists."""
+    name, label, scope, desc, href, cat, visual = PROJECTS[key]
+    if visual[0] == "img":
+        _k, iname, widths, ratio, alt = visual
+        media = f'<div class="case-visual case-visual--shot">{shot_img(iname, widths, ratio, alt, sizes)}</div>'
+    else:
+        note = PLATE_NOTE.get(key, f"OWNER: optional screenshots for {plain(name)} can replace this plate.")
+        media = (f'<!-- {note} -->\n            <div class="case-visual case-visual--plate" aria-hidden="true"><span>{visual[1]}</span></div>')
+    meta = (f'<div class="work-meta"><h3>{name}</h3><span class="badge">{label}</span><p>{scope}</p>'
+            + (f'<p class="result">{desc}</p>' if desc else "") + '</div>')
+    tag, attrs = ("a", f'href="{href}" ') if href else ("div", "")
+    return f'''
+          <{tag} {attrs}class="work-card reveal" data-cat="{cat}">
+            {media}
+            {meta}
+          </{tag}>'''
 
 
 def work():
-    cards = []
-    for pos, (ref, name, year, cat, svc, result, mock, featured) in enumerate(WORK, 1):
-        case = name == "FINOS"  # the one project with a full case study
-        href = "work/finos.html" if case else "#contact"
-        status = "Case study" if case else "Concept preview"
-        cta = "Read the case study" if case else "Discuss a similar project"
-        cards.append(f'''
-          <a href="{href}" class="work-card reveal{' featured' if featured else ''}" data-cat="{cat}">
-            <div class="case-visual" aria-hidden="true">{mock}<span class="badge badge--glass ref">({pos:02d})</span><span class="badge badge--glass">{'Featured · ' if featured else ''}{status}</span><span class="btn hover-cta">{cta} {NE}</span></div>
-            <div class="work-meta"><h3>{name}</h3> <span class="badge"><span class="sr-only">{"Year" if year[:4].isdigit() else "Status"}: </span>{year}</span><p>{svc}</p><p class="result">{result}</p></div>
-          </a>''')
+    cards = "".join(project_card(k) for k in PROJECTS)
     filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; dashboards"), ("mobile", "Mobile"), ("brand", "Branding")]
-    return head("Work — AX-Channels® Digital Design Studio, South Africa",
-                "Selected websites, UI/UX, SaaS dashboards, mobile apps and brand identity projects by AX-Channels, a South African digital design studio.",
-                "page", path="work.html", jsonld=ld({"@type": "CollectionPage", "name": "Selected work — AX-Channels", "url": f"{SITE}/work.html"}, crumbs_ld([("Home", ""), ("Work", "work.html")]))) + tabs("work", False) + f'''
+    return head("Work — Client projects and concepts | AX-Channels",
+                "Websites and brands for South African businesses, a fleet logistics app designed for a client, and FINOS, AX-Channels' own product concept.",
+                "page", path="work.html", jsonld=ld({"@type": "CollectionPage", "name": "Work — AX-Channels", "url": f"{SITE}/work.html"}, crumbs_ld([("Home", ""), ("Work", "work.html")]))) + tabs("work", False) + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
     <section class="page-hero" aria-labelledby="work-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">Selected work</p>
-          <h1 class="page-title reveal" id="work-title" data-fit>{esc_lines(["Purposeful work,", "every channel."], 1)}</h1>
+          <p class="eyebrow reveal">Our work</p>
+          <h1 class="page-title reveal" id="work-title" data-fit>{esc_lines(["Client work", "and concepts."], 1)}</h1>
           <div class="section-aside reveal">
-            <p class="lede">Websites, product interfaces, SaaS and enterprise dashboards, mobile apps and brand identities for South African businesses.</p>
+            <p class="lede">Websites and brands for South African businesses, a fleet logistics app designed for a client, and FINOS, our own product concept. Each project is labelled as client work or a concept.</p>
           </div>
         </div>
         <div class="filters reveal" role="group" aria-label="Filter projects">
@@ -840,7 +787,7 @@ def work():
     <section class="section" aria-labelledby="projects-title">
       <div class="container">
         <h2 class="sr-only" id="projects-title">Projects</h2>
-        <div class="work-grid" data-work-grid>{''.join(cards)}
+        <div class="work-grid work-grid--3" data-work-grid>{cards}
         </div>
         <p class="work-empty" data-work-empty hidden>No projects in this category yet.</p>
       </div>
@@ -889,7 +836,7 @@ def case_page(name, year, summary):
     path = f"work/{slug}.html"
     jsonld = ld(crumbs_ld([("Home", ""), ("Work", "work.html"), (plain(name), path)]))
     html = head(f"{name} — Case study | AX-Channels", f"{plain(summary)}", "page", path=path, jsonld=jsonld,
-                robots="noindex, follow") + tabs("work", False) + f'''
+                robots="noindex, nofollow") + tabs("work", False) + f'''
   <main id="main">
     <!-- ============ CASE STUDY (placeholder) ============ -->
     <section class="page-hero" aria-labelledby="case-title">
@@ -908,18 +855,7 @@ def case_page(name, year, summary):
       </div>
     </section>
 
-    <!-- ============ TODO: case study body ============ -->
-    <section class="section" aria-labelledby="todo-title">
-      <div class="container">
-        <div class="todo-note">
-          <p class="label" id="todo-title">TODO: case study content</p>
-          <p>TODO: The brief. What the client needed and why.</p>
-          <p>TODO: What we did. Process, key decisions and deliverables.</p>
-          <p>TODO: The outcome. Only real, client-approved results.</p>
-          <p>TODO: Images. Screens or mockups of the final work.</p>
-        </div>
-      </div>
-    </section>
+    <!-- Unconfirmed placeholder project: unlinked and noindex. Owner to decide whether to delete this page. -->
 ''' + contact() + foot(False)
     return path, relocate(html)
 
@@ -962,8 +898,7 @@ def testimonials_section(items, home):
           <p class="eyebrow reveal">What clients say</p>
           {title}
           <div class="section-aside reveal">
-            <p class="rating-sum"><strong>{RATING}</strong><span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span><span>{REVIEW_COUNT} Google reviews</span></p>
-            <a class="btn btn--line" {REVIEWS_LINK}>Read all reviews on Google {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
         <ul class="quotes">{quote_cards(items)}
@@ -974,7 +909,7 @@ def testimonials_section(items, home):
 
 
 def sitemap():
-    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("work/finos.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
+    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("work/finos.html", "0.8"), ("work/cmaxx.html", "0.8"), ("work/lash-ramush.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><priority>{pr}</priority></url>\n" for p, pr in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
@@ -992,14 +927,15 @@ if __name__ == "__main__":
     for slug, html in service_pages.build(sys.modules[__name__]):
         write(f"{slug}.html", html)
     (ROOT / "work").mkdir(exist_ok=True)
-    for name, year, _tags, summary, *_rest in CASES:
-        if name == "FINOS":
-            continue  # has its own full case study (tools/finos_case.py)
+    for name, year, _tags, summary, *_rest in LEGACY_CASES:
         path, html = case_page(name, year, summary)
         write(path, html)
     import finos_case  # noqa: E402
     path, html = finos_case.page(sys.modules[__name__])
     write(path, html)
+    import client_cases  # noqa: E402
+    for path, html in client_cases.build(sys.modules[__name__]):
+        write(path, html)
     import legal_pages  # noqa: E402
     for path, html in legal_pages.build(sys.modules[__name__]):
         write(path, html)
