@@ -306,6 +306,138 @@
     });
   });
 
+  /* ---------- Latest achievements: figures count up once, when first in view ---------- */
+  $$('[data-stats]').forEach((list) => {
+    const nums = $$('[data-count]', list);
+    const fmt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const run = () => {
+      list.classList.add('is-counted');
+      if (!motion) return;
+      nums.forEach((el, i) => {
+        const end = Number(el.dataset.count);
+        const t0 = performance.now() + i * 140;
+        const step = (t) => {
+          const p = Math.min(1, Math.max(0, (t - t0) / 1600));
+          el.textContent = fmt(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    const watch = motion ? io((entries, obs) => entries.forEach((en) => {
+      if (en.isIntersecting) { obs.disconnect(); run(); }
+    }), { threshold: 0.35 }) : null;
+    if (watch) { nums.forEach((el) => { el.textContent = '0'; }); watch.observe(list); } else run();
+  });
+
+  /* ---------- Client reviews: spotlight with a reviewer list (tabs); auto-advances, pausable ---------- */
+  $$('[data-reviews]').forEach((rv) => {
+    const items = $$('[data-rv-item]', rv);
+    const tabs = $$('[data-rv-tab]', rv);
+    const pause = $('[data-rv-pause]', rv);
+    if (tabs.length < 2) return;
+    rv.classList.add('is-live');
+    let cur = 0;
+    let userPaused = false, hold = false, offscreen = true;
+    const show = (i, focus) => {
+      cur = (i + items.length) % items.length;
+      items.forEach((it, n) => {
+        const on = n === cur;
+        it.classList.toggle('is-active', on);
+        it.toggleAttribute('inert', !on);
+      });
+      tabs.forEach((t, n) => {
+        const on = n === cur;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const bar = $('.rv__bar i', t);
+        if (on && bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      });
+      if (focus) tabs[cur].focus();
+    };
+    tabs.forEach((t, n) => {
+      t.addEventListener('click', () => show(n));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); show(cur + k, true); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); show(items.length - 1, true); }
+      });
+      const bar = $('.rv__bar i', t);
+      if (bar) bar.addEventListener('animationend', () => { if (n === cur && rv.classList.contains('is-auto')) show(cur + 1); });
+    });
+    show(0);
+    if (!motion || !pause) return;
+    rv.classList.add('is-auto');
+    pause.hidden = false;
+    const sync = () => rv.classList.toggle('is-paused', userPaused || hold || offscreen);
+    pause.addEventListener('click', () => {
+      userPaused = !userPaused;
+      pause.textContent = userPaused ? 'Play' : 'Pause';
+      sync();
+    });
+    rv.addEventListener('pointerenter', () => { hold = true; sync(); });
+    rv.addEventListener('pointerleave', () => { hold = false; sync(); });
+    rv.addEventListener('focusin', () => { hold = true; sync(); });
+    rv.addEventListener('focusout', (e) => { if (!rv.contains(e.relatedTarget)) { hold = false; sync(); } });
+    const vis = io((entries) => entries.forEach((en) => { offscreen = !en.isIntersecting; sync(); }), { threshold: 0.3 });
+    if (vis) vis.observe(rv); else { offscreen = false; }
+    sync();
+  });
+
+  /* ---------- Headlines: split into words that rise out of a mask (CSS animates on .is-in) ---------- */
+  if (motion) {
+    $$('.hero__t, .home-t, .interlude__t, .section-title:not([data-fit])').forEach((el) => {
+      if (el.classList.contains('is-split')) return;
+      const label = el.textContent.replace(/\s+/g, ' ').trim();
+      let i = 0;
+      const walk = (node) => {
+        Array.from(node.childNodes).forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              const w = document.createElement('span');
+              w.className = 'w';
+              w.setAttribute('aria-hidden', 'true');
+              const inner = document.createElement('span');
+              inner.textContent = part;
+              inner.style.setProperty('--i', i++);
+              w.appendChild(inner);
+              frag.appendChild(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1 && !n.classList.contains('sr-only')) walk(n);
+        });
+      };
+      walk(el);
+      el.setAttribute('aria-label', label);
+      el.classList.add('is-split');
+      if (!el.classList.contains('reveal')) {
+        el.classList.add('reveal');
+        if (revealIO) revealIO.observe(el); else el.classList.add('is-in');
+      }
+    });
+  }
+
+  /* ---------- Marquee: drift speeds up with scroll velocity, eases back ---------- */
+  $$('[data-marquee]').forEach((m) => {
+    const track = $('.marquee__track', m);
+    if (!motion || !track || !track.getAnimations) return;
+    const anim = track.getAnimations()[0];
+    if (!anim) return;
+    let lastY = scrollY, rate = 1;
+    const tick = () => {
+      const v = Math.abs(scrollY - lastY);
+      lastY = scrollY;
+      rate += ((1 + Math.min(v / 6, 5)) - rate) * 0.08;
+      anim.playbackRate = rate;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
   /* ---------- Footer year ---------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
 

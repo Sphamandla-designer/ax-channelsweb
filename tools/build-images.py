@@ -18,37 +18,38 @@ RAW = ROOT / "assets" / "raw"
 OUT = ROOT / "assets" / "img"
 
 # name: (source, widths, quality[, grain-smoothing radius])
+# Quality is set high (78-90) so photographs stay crisp on high-density screens.
 # Smoothing removes film grain from textures, which WebP otherwise spends
 # most of its bytes on; it is invisible at display size.
 IMAGES = {
     # home hero: the tall portrait in the middle column of the paper panel
-    "hero-sunlit":      ("beautiful-african-woman-monochrome-portrait.jpg", [480, 720, 1000], 58),
+    "hero-sunlit":      ("beautiful-african-woman-monochrome-portrait.jpg", [480, 720, 1000, 1400, 2000], 82),
     # home about + services
-    "portrait-acrylic": ("masters/portrait-acrylic.webp", [640, 1024, 1400], 60),
+    "portrait-acrylic": ("creative-portrait-beautiful-woman.jpg", [640, 1024, 1400, 2000, 2800], 80),
     # home: full-width photograph opening the AX-Channels difference section
     "work-street":      ("masters/work-street.webp",      [720, 1435], 62),
-    "service-web":      ("service-web.jpg",               [640, 1000], 60),
-    "service-ux":       ("service-ux.jpg",                [640], 62),
-    "service-saas":     ("service-saas.jpg",              [640, 1000], 60),
-    "service-mobile":   ("service-mobile.jpg",            [640, 1000], 58),
-    "service-brand":    ("service-brand.jpg",             [640, 1000], 58),
+    "service-web":      ("service-web.jpg",               [640, 1000], 88),
+    "service-ux":       ("service-ux.jpg",                [640, 707], 90),
+    "service-saas":     ("service-saas.jpg",              [640, 1000], 88),
+    "service-mobile":   ("service-mobile.jpg",            [640, 1000, 1600, 2000], 80),
+    "service-brand":    ("service-brand.jpg",             [640, 1000, 1600, 2000], 80),
     # FINOS case study (work/finos.html only): laptop mockups, 4:3
-    "finos-command":      ("finos/Mockup 18.png",        [800, 1400, 2000], 70),
-    "finos-cashflow":     ("finos/Mockup 16.png",        [800, 1400], 70),
-    "finos-scenario":     ("finos/Mockup 19.png",        [800, 1400], 70),
-    "finos-decision":     ("finos/Mockup 28.png",        [800, 1400, 2000], 70),
-    "finos-transactions": ("finos/Mockup Ribbon 10.png", [800, 1400], 72),
-    "finos-risk":         ("finos/Mockup Ribbon 11.png", [800, 1400], 72),
-    "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400, 2000], 70),
+    "finos-command":      ("finos/Mockup 18.png",        [800, 1400, 2000], 84),
+    "finos-cashflow":     ("finos/Mockup 16.png",        [800, 1400], 84),
+    "finos-scenario":     ("finos/Mockup 19.png",        [800, 1400], 84),
+    "finos-decision":     ("finos/Mockup 28.png",        [800, 1400, 2000], 84),
+    "finos-transactions": ("finos/Mockup Ribbon 10.png", [800, 1400], 84),
+    "finos-risk":         ("finos/Mockup Ribbon 11.png", [800, 1400], 84),
+    "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400, 2000], 84),
     # home page: genuine interface captures (see assets/raw/captures/README.md)
-    "home-finos-command":   ("captures/finos-ui-command.png",   [960, 1600], 76),
+    "home-finos-command":   ("captures/finos-ui-command.png",   [960, 1600, 2400], 86),
     "home-finos-decision":  ("captures/finos-ui-decision.png",  [960, 1600], 76),
     "home-finos-mobile":    ("captures/finos-ui-mobile.png",    [360, 560], 78),
     "home-ax-site":         ("captures/ax-site-web.png",        [800, 1200], 74),
     # about page
-    "portrait-smile":   ("masters/portrait-smile.webp",   [640, 834], 62),
-    "portrait-sunlit":  ("masters/portrait-sunlit.webp",  [640, 933], 60),
-    "city-aerial":      ("masters/city-aerial.webp",      [480, 800], 54, 0.6),
+    "portrait-smile":   ("medium-shot-beautiful-african-woman-posing.jpg", [640, 834, 1200, 1600], 80),
+    "portrait-sunlit":  ("masters/portrait-sunlit.webp",  [640, 933], 88),
+    "city-aerial":      ("aerial-shot-urban-city-black-white.jpg", [480, 800, 1200, 1600, 2176], 72, 0.5),
 }
 
 

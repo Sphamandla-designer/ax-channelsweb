@@ -35,9 +35,61 @@
   if (hero) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     tl.to('.hero__panel', { scale: 0.94, transformOrigin: '50% 0%', ease: 'none' }, 0)
-      .to('.hero__visual .stage', { yPercent: 6, ease: 'none' }, 0)
+      .to('.hero-photo img', { yPercent: 9, scale: 1.12, ease: 'none' }, 0)
       .to('.hero__text', { yPercent: -8, opacity: 0.35, ease: 'none' }, 0);
   }
+
+  /* ---------- Scroll progress: a hairline across the top ---------- */
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
+
+  /* ---------- Project cards: the picture drifts inside its frame ---------- */
+  $$('.work-card__media .case-visual').forEach((frame) => {
+    const pic = frame.querySelector('img, span');
+    if (!pic) return;
+    gsap.fromTo(pic, { yPercent: -6, scale: 1.12 }, {
+      yPercent: 6, scale: 1.12, ease: 'none',
+      scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  });
+
+  /* ---------- Approach photo: the picture inside pushes in while the frame pulls back ---------- */
+  $$('.approach img').forEach((img) => {
+    gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: 'none',
+      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* ---------- Interlude: the photograph opens out to the full screen, then the line arrives ---------- */
+  $$('[data-interlude]').forEach((sec) => {
+    const frame = $('.interlude__frame', sec);
+    const pic = $('img', sec);
+    const text = $('.interlude__text', sec);
+    mm.add(DESKTOP, () => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, pin: true, start: 'top top', end: '+=110%', scrub: 0.8 } });
+      tl.fromTo(frame, { clipPath: 'inset(16% 24% 16% 24% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+        .fromTo(pic, { scale: 1.35 }, { scale: 1, ease: 'power2.out', duration: 1.2 }, 0)
+        .fromTo(text, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, ease: 'power3.out', duration: 0.5 }, 0.65);
+    });
+    mm.add('(max-width: 1099px)', () => {
+      gsap.fromTo(pic, { scale: 1.25, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  });
+
+  /* ---------- Case pages: the title plate drifts as you scroll ---------- */
+  $$('.case-visual--wide > span').forEach((span) => {
+    gsap.fromTo(span, { yPercent: -30 }, { yPercent: 30, ease: 'none',
+      scrollTrigger: { trigger: span.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* ---------- Section panels: paper panels rise and widen into place ---------- */
+  $$('.home main > .section.panel').forEach((panel) => {
+    gsap.fromTo(panel, { scale: 0.96, borderRadius: 18 }, { scale: 1, borderRadius: 4, ease: 'none', transformOrigin: '50% 0%',
+      scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 35%', scrub: true } });
+  });
 
   /* ---------- pull: the photo starts full width and settles into its frame ---------- */
   $$('[data-cine="pull"]').forEach((el) => {
@@ -146,10 +198,10 @@
     });
   });
 
-  /* ---------- Goal finder: a photo of the service follows the cursor (fine pointers) ---------- */
-  const goals = $$('.goal-list a[data-preview]');
-  const goalList = $('.goal-list');
-  if (goals.length && goalList && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  /* ---------- Goal finder and service rows: a photo of the service follows the cursor (fine pointers) ---------- */
+  const previewList = (list, offsetX) => {
+    const links = $$('a[data-preview]', list);
+    if (!links.length) return;
     const fig = document.createElement('figure');
     fig.className = 'goal-preview';
     fig.setAttribute('aria-hidden', 'true');
@@ -161,18 +213,22 @@
     const xTo = gsap.quickTo(fig, 'x', { duration: 0.55, ease: 'power3' });
     const yTo = gsap.quickTo(fig, 'y', { duration: 0.55, ease: 'power3' });
     let shown = false;
-    // the photo sits beside the cursor, clear of the text
-    const place = (e) => { const x = e.clientX + 240, y = e.clientY; if (!shown) gsap.set(fig, { x, y }); xTo(x); yTo(y); };
-    goalList.addEventListener('pointermove', place);
-    goals.forEach((a) => a.addEventListener('pointerenter', (e) => {
-      if (pic.getAttribute('src') !== a.dataset.preview) pic.src = a.dataset.preview;
+    const place = (e) => { const x = e.clientX + offsetX, y = e.clientY; if (!shown) gsap.set(fig, { x, y }); xTo(x); yTo(y); };
+    list.addEventListener('pointermove', place);
+    links.forEach((a) => a.addEventListener('pointerenter', (e) => {
+      const src = (window.axBase || '') + a.dataset.preview;
+      if (pic.getAttribute('src') !== src) pic.src = src;
       place(e); shown = true;
       gsap.to(fig, { autoAlpha: 1, scale: 1, rotation: gsap.utils.random(-4, 4), duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
     }));
-    goalList.addEventListener('pointerleave', () => {
+    list.addEventListener('pointerleave', () => {
       shown = false;
       gsap.to(fig, { autoAlpha: 0, scale: 0.6, duration: 0.3, ease: 'power2.in', overwrite: 'auto' });
     });
+  };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.goal-list').forEach((l) => previewList(l, 240));
+    $$('.svc-index').forEach((l) => previewList(l, 220));
   }
 
   /* ---------- About hero: the portrait pushes in as you scroll away ---------- */

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261216"
+V = "20261218"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -348,7 +348,7 @@ SERVICES = [
      "Professional websites that help businesses establish their digital presence, communicate their value and connect with their audiences.",
      ["Business &amp; corporate websites", "Landing pages", "E-commerce &amp; online stores", "Website redesigns", "CMS-powered websites", "Responsive experiences"],
      "Start a website project"),
-    ("service-ux", [640], 640, 550, "60% 40%", "UI/UX &amp; product design", "Portrait wearing a mixed-reality headset against a blue background",
+    ("service-ux", [640, 707], 707, 608, "60% 40%", "UI/UX &amp; product design", "Portrait wearing a mixed-reality headset against a blue background",
      "User-centred digital products with an emphasis on usability, functionality, consistency and intuitive interactions.",
      ["UI design", "UX design", "User flows &amp; journey mapping", "Wireframing &amp; prototyping", "Information architecture", "Design systems", "Interface audits"],
      "Design a product"),
@@ -356,11 +356,11 @@ SERVICES = [
      "Structured digital systems that help businesses manage information, workflows, operations and everyday business activities.",
      ["SaaS platform interfaces", "Enterprise dashboards", "Business management interfaces", "Admin &amp; operational dashboards", "Workflow &amp; process design", "Data visualisation", "Role-based experiences"],
      "Plan a dashboard system"),
-    ("service-mobile", [640, 1000], 1000, 1407, "50% 35%", "Mobile application design", "Portrait holding a glowing neon heart against a yellow background",
+    ("service-mobile", [640, 1000, 1600, 2000], 2000, 2814, "50% 35%", "Mobile application design", "Portrait holding a glowing neon heart against a yellow background",
      "Mobile application experiences that make digital services and products easier to access and use.",
      ["Mobile app UI/UX", "App architecture &amp; user flows", "Interactive prototypes", "Responsive interface systems", "Design systems &amp; developer handoff"],
      "Design a mobile app"),
-    ("service-brand", [640, 1000], 1000, 819, "55% 25%", "Branding &amp; graphic design", "Portrait with a sculpted silver costume and white hair",
+    ("service-brand", [640, 1000, 1600, 2000], 2000, 1639, "55% 25%", "Branding &amp; graphic design", "Portrait with a sculpted silver costume and white hair",
      "A consistent visual identity across your digital and communication channels, from the logo to everyday assets.",
      ["Logo design", "Brand identity systems", "Brand guidelines", "Marketing &amp; promotional graphics", "Digital communication assets", "Stationery &amp; visual materials"],
      "Build a brand"),
@@ -418,21 +418,36 @@ def shot_img(name, widths, ratio, alt, sizes, extra='loading="lazy"'):
     return img(name, widths, w, round(w * ratio), alt, sizes, extra)
 
 
-def hero_stage():
-    """Art-directed composition of genuine screens: FINOS leads, a phone view and a website support it."""
-    lead = shot_img("home-finos-command", [960, 1600], 0.625,
-                    "FINOS Command Center: net worth, liquid assets, investments and debt, a list of items that need attention and a FINOS briefing",
-                    "(max-width: 1099px) 120vw, 66vw", 'fetchpriority="high"')
-    phone = shot_img("home-finos-mobile", [360, 560], 844 / 390, "FINOS Command Center on a phone", "(max-width: 599px) 32vw, 180px")
-    site = shot_img("home-ax-site", [800, 1200], 0.625, "The AX-Channels website: the website design and development service page",
-                    "(max-width: 599px) 50vw, 26vw")
-    return f'''<!-- OWNER: lead this composition with CMAXX website screens (desktop and mobile) once they are supplied. -->
-        <figure class="stage" data-stage>
-          <div class="stage__lead"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{lead}</div>
-          <div class="stage__site"><span class="win" aria-hidden="true"><i></i><i></i><i></i></span>{site}</div>
-          <div class="stage__phone">{phone}</div>
-          <figcaption class="stage__cap">FINOS, our independent product concept, and the AX-Channels website</figcaption>
+def hero_photo():
+    """Hero photograph (stock portrait from assets/raw, built by tools/build-images.py)."""
+    return f'''<figure class="hero-photo">
+          {img("hero-sunlit", [480, 720, 1000, 1400, 2000], 2000, 3000, "Black-and-white portrait of a woman with her eyes closed, her face lifted into a shaft of sunlight", "(max-width: 899px) 100vw, 50vw", 'fetchpriority="high"')}
         </figure>'''
+
+
+# Owner-supplied figures (5 Dec 2026). Publish exactly as given.
+ACHIEVEMENTS = [
+    ("25", "%", "Reduction in customer support tickets"),
+    ("50", "%", "Increase in task success"),
+    ("60", "%", "Less design-to-development friction"),
+    ("1,500", "+", "Household surveys and interviews across 22+ Johannesburg communities"),
+]
+
+
+def achievements():
+    """Latest achievements band: shares the About section's rule grid and type scale."""
+    items = "".join(
+        f'<li class="stat reveal" style="--d: {i}"><p class="stat__n"><span data-count="{n.replace(",", "")}">{n}</span><span class="stat__u">{u}</span></p><p class="stat__l">{l}</p></li>'
+        for i, (n, u, l) in enumerate(ACHIEVEMENTS))
+    return f'''
+    <!-- ============ LATEST ACHIEVEMENTS ============ -->
+    <section class="section achieve" id="achievements" aria-labelledby="achieve-title">
+      <div class="container">
+        <h2 class="eyebrow reveal" id="achieve-title">Latest achievements</h2>
+        <ul class="stats" data-stats>{items}</ul>
+      </div>
+    </section>
+'''
 
 
 def enquiry_form():
@@ -466,11 +481,40 @@ def enquiry_form():
           </form>'''
 
 
+SVC_IMG = {"website-design-development": "service-web", "ui-ux-design": "service-ux", "mobile-app-design": "service-mobile",
+           "saas-dashboard-design": "service-saas", "branding-graphic-design": "service-brand"}
+MARQUEE = ["Websites", "UI/UX design", "Mobile apps", "SaaS &amp; dashboards", "Branding"]
+
+
+def interlude():
+    """Full-bleed photograph between Services and Client experiences; cinema.js opens it out as you scroll."""
+    return f'''
+    <!-- ============ INTERLUDE ============ -->
+    <section class="interlude" aria-labelledby="interlude-title" data-interlude>
+      <div class="interlude__frame">
+        {img("city-aerial", [480, 800, 1200, 1600, 2176], 2176, 2720, "Aerial view of a city grid in black and white", "100vw", 'loading="lazy"')}
+      </div>
+      <div class="interlude__text">
+        <p class="eyebrow">Johannesburg · Ermelo</p>
+        <h2 class="interlude__t" id="interlude-title">Based in Johannesburg and Ermelo. <i>Working with businesses across South Africa.</i></h2>
+      </div>
+    </section>
+'''
+
+
+def marquee():
+    """Decorative moving band of the service lines (aria-hidden: the services are listed above)."""
+    run = "".join(f'<span>{m}</span><i></i>' for m in MARQUEE)
+    return f'''
+    <div class="marquee" aria-hidden="true" data-marquee><div class="marquee__track"><div>{run}</div><div>{run}</div></div></div>
+'''
+
+
 def home():
     expect = "".join(f'<li class="why__item reveal" style="--d: {i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(HOME_EXPECT))
     svc_rows = "".join(f'''
           <li class="svc-row reveal" style="--d: {n % 3}">
-            <a href="{slug}.html">
+            <a href="{slug}.html" data-preview="assets/img/{SVC_IMG[slug]}-640.webp">
               <span class="svc-row__no">{n:02d}</span>
               <h3 class="svc-row__t">{name}</h3>
               <span class="svc-row__body"><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{inc}</span></span>
@@ -482,7 +526,7 @@ def home():
         for i, (t, d) in enumerate(HOME_PROCESS))
     work_cards = "".join(project_card(k) for k in ("cmaxx", "lash", "finos"))
     from testimonials import TESTIMONIALS
-    proof_quotes = f'<ul class="quotes">{quote_cards(TESTIMONIALS[:6])}\n        </ul>' if TESTIMONIALS else ""
+    proof_quotes = testimonials_section(TESTIMONIALS[:6], False) if TESTIMONIALS else ""
     title = "AX-Channels | Web Design &amp; UI/UX Studio, South Africa"
     desc = ("AX-Channels designs and develops websites and designs mobile apps and SaaS interfaces for businesses "
             "in Johannesburg, Ermelo and across South Africa.")
@@ -506,19 +550,11 @@ def home():
           </div>
         </div>
         <div class="hero__visual reveal">
-          {hero_stage()}
+          {hero_photo()}
         </div>
       </div>
-      <!-- ============ TRUST STRIP ============ -->
-      <div class="container trust-strip">
-        <ul class="proof reveal" aria-label="About AX-Channels">
-          <li><span>Website clients include <strong>MP Sikhosana Inc, SkyPro Connect and CMAXX WiFi Solutions</strong></span></li>
-          <li><a {REVIEWS_LINK}>Read our Google reviews{REVIEWS_SR}</a></li>
-          <li>Johannesburg and Ermelo</li>
-        </ul>
-      </div>
     </section>
-
+''' + achievements() + f'''
     <!-- ============ APPROACH ============ -->
     <section class="section intro" id="about" aria-labelledby="about-title">
       <div class="container">
@@ -534,8 +570,8 @@ def home():
             <a href="about.html" class="btn btn--line">About the studio {NE}</a>
           </div>
         </div>
-        <figure class="approach reveal">
-          {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
+        <figure class="approach reveal" data-cine="pull">
+          {img("portrait-acrylic", [640, 1024, 1400, 2000, 2800], 2800, 2009, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
         </figure>
         <div class="expect">
           <p class="eyebrow reveal" id="expect-title">What you can expect</p>
@@ -579,23 +615,7 @@ def home():
       </div>
     </section>
 
-    <!-- ============ CLIENT EXPERIENCES ============ -->
-    <section class="section" id="reviews" aria-labelledby="reviews-title">
-      <div class="container">
-        <div class="feedback reveal">
-          <div class="feedback__text">
-            <p class="eyebrow">Client experiences</p>
-            <h2 class="home-t" id="reviews-title">What clients say <i>about working with us.</i></h2>
-          </div>
-          <div class="feedback__aside">
-            <p class="lede">Feedback from businesses we have designed websites and brands for, as posted on our Google Business Profile.</p>
-            <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-        {proof_quotes}
-      </div>
-    </section>
-
+''' + interlude() + proof_quotes + f'''
     <!-- ============ PROCESS ============ -->
     <section class="section panel paper" id="process" aria-labelledby="process-title">
       <div class="container">
@@ -607,7 +627,7 @@ def home():
         <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
       </div>
     </section>
-''' + contact(
+''' + marquee() + contact(
         eyebrow="Let's talk about your project",
         headline="Have a project in mind? <i>Let's talk.</i>",
         intro='''
@@ -618,6 +638,11 @@ def home():
 
 
 # ================================================================ ABOUT
+def about_reviews():
+    from testimonials import TESTIMONIALS
+    return testimonials_section(TESTIMONIALS[:6], False) if TESTIMONIALS else ""
+
+
 def about():
     return head("About — AX-Channels® Digital Design Studio, South Africa",
                 "AX-Channels is a South African digital design and development studio in Johannesburg and Ermelo: websites, UI/UX, mobile app design, SaaS interfaces and branding.",
@@ -638,7 +663,7 @@ def about():
           </div>
         </div>
         <figure class="band reveal">
-          {img("portrait-smile", [640, 834], 834, 1400, "A smiling designer in profile, lit from the side", "calc(100vw - 32px)", 'fetchpriority="high"', "50% 34%")}
+          {img("portrait-smile", [640, 834, 1200, 1600], 1600, 2687, "A smiling designer in profile, lit from the side", "calc(100vw - 32px)", 'fetchpriority="high"', "50% 34%")}
           <span class="badge badge--glass">Who we are</span>
         </figure>
       </div>
@@ -658,6 +683,7 @@ def about():
       </div>
     </section>
 
+''' + achievements() + f'''
     <!-- ============ MISSION & VISION ============ -->
     <section class="section" aria-label="Mission and vision">
       <div class="container bento">
@@ -718,7 +744,7 @@ def about():
       <div class="container split-media">
         <div>
           <figure class="band reveal" data-cine="push">
-            {img("city-aerial", [480, 800], 800, 1000, "Aerial view of a city grid in monochrome", "(max-width: 899px) 92vw, 40vw", 'loading="lazy"', "50% 50%")}
+            {img("city-aerial", [480, 800, 1200, 1600], 1600, 2000, "Aerial view of a city grid in monochrome", "(max-width: 899px) 92vw, 40vw", 'loading="lazy"', "50% 50%")}
             <span class="badge badge--glass">Where we work</span>
           </figure>
         </div>
@@ -744,7 +770,7 @@ def about():
         <p class="say__by reveal"><strong>Understand, recommend, deliver.</strong><span>We value transparency, collaboration, quality and long-term relationships.</span></p>
       </div>
     </section>
-''' + contact() + foot(False)
+''' + about_reviews() + contact() + foot(False)
 
 
 # ================================================================ WORK
@@ -761,7 +787,7 @@ PROJECTS = {
     "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
               "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
               "work/finos.html", "saas product",
-              ("img", "home-finos-command", [960, 1600], 0.625, "FINOS Command Center: net worth, accounts, investments and items that need attention")),
+              ("img", "home-finos-command", [960, 1600, 2400], 0.625, "FINOS Command Center: net worth, accounts, investments and items that need attention")),
     "mpsik": ("MP Sikhosana Inc", "Client project", "Law firm website.", "", None, "web", ("plate", "Law firm website")),
     "skypro": ("SkyPro Connect", "Client project", "Website, business cards and company portfolio.", "", None, "web brand", ("plate", "Website and brand")),
     "famous": ("Famous Kitchen", "Client project", "Business website.", "", None, "web", ("plate", "Business website")),
@@ -773,23 +799,38 @@ PLATE_NOTE = {
 }
 
 
+KIND = {"web": "Website", "mobile": "Mobile app", "saas": "SaaS product", "brand": "Branding"}
+
+
 def project_card(key, sizes="(max-width: 899px) 92vw, 30vw"):
-    """One project card (homepage, Work page, service pages). Equal weight; linked only when a page exists."""
+    """Project card (homepage, Work page, service pages): media, label, name, scope and,
+    when a case page exists, a "Read case study" button. Cards share one height per row."""
     name, label, scope, desc, href, cat, visual = PROJECTS[key]
     if visual[0] == "img":
         _k, iname, widths, ratio, alt = visual
         media = f'<div class="case-visual case-visual--shot">{shot_img(iname, widths, ratio, alt, sizes)}</div>'
     else:
         note = PLATE_NOTE.get(key, f"OWNER: optional screenshots for {plain(name)} can replace this plate.")
-        media = (f'<!-- {note} -->\n            <div class="case-visual case-visual--plate" aria-hidden="true"><span>{visual[1]}</span></div>')
-    meta = (f'<div class="work-meta"><h3>{name}</h3><span class="badge">{label}</span><p>{scope}</p>'
-            + (f'<p class="result">{desc}</p>' if desc else "") + '</div>')
-    tag, attrs = ("a", f'href="{href}" ') if href else ("div", "")
+        media = (f'<!-- {note} -->\n              <div class="case-visual case-visual--plate" aria-hidden="true"><span>{visual[1]}</span></div>')
+    kind = " · ".join(KIND[c] for c in cat.split() if c in KIND)
+    if href:
+        media = f'<a class="work-card__media" href="{href}" tabindex="-1" aria-hidden="true">{media}</a>'
+        title = f'<a href="{href}">{name}</a>'
+        cta = f'<a class="btn btn--line work-card__cta" href="{href}">Read case study {NE}<span class="sr-only">: {plain(name)}</span></a>'
+    else:
+        media = f'<div class="work-card__media">{media}</div>'
+        title, cta = name, ""
+    more = f'<p class="work-card__desc">{desc}</p>' if desc else ""
     return f'''
-          <{tag} {attrs}class="work-card reveal" data-cat="{cat}">
+          <article class="work-card reveal" data-cat="{cat}">
             {media}
-            {meta}
-          </{tag}>'''
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">{label}</span><span class="work-card__kind">{kind}</span></p>
+              <h3 class="work-card__t">{title}</h3>
+              <p class="work-card__scope">{scope}</p>{more}
+              {cta}
+            </div>
+          </article>'''
 
 
 def work():
@@ -906,35 +947,54 @@ def testimonials(service=None, limit=6):
     return testimonials_section(items, service is None)
 
 
-def quote_cards(items):
-    """Review cards: 5-star rating, client, quote and reviewer."""
-    return "".join(f'''
-          <li class="quote-card{' paper' if n % 2 else ''} reveal" style="--d: {n % 3}">
-            <figure>
-              <span class="quote-card__stars"><span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
-              <h3 class="quote-card__client">{t.get("company", t["name"])}</h3>
-              <blockquote><p>{t["quote"]}</p></blockquote>
-              <figcaption><strong>{t["name"]}{f" — {t['detail']}" if t.get("detail") else ""}</strong></figcaption>
-            </figure>
-          </li>''' for n, t in enumerate(items))
+def detail(t):
+    return f"<span>{t['detail']}</span>" if t.get("detail") else ""
 
 
-def testimonials_section(items, home):
-    title = (f'<h2 class="title title--md reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>' if home
-             else f'<h2 class="section-title reveal" id="reviews-title" data-fit>{esc_lines(["What clients", "say about us."], 1)}</h2>')
+def reviews_block(items):
+    """Client reviews: a spotlight quote with a reviewer list. With JS and motion it auto-advances
+    (pausable); without JS every review is shown in full."""
+    stars = f'<span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span>'
+    panels = "".join(f'''
+            <div class="rv__item" id="rv-{n}" role="tabpanel" aria-labelledby="rv-tab-{n}" data-rv-item><figure>
+              <span class="rv__meta">{stars}<span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
+              <blockquote class="rv__q"><p>{t["quote"]}</p></blockquote>
+              <figcaption class="rv__by"><strong>{t["name"]}</strong>{detail(t)}</figcaption>
+            </figure></div>''' for n, t in enumerate(items))
+    tabs_ = "".join(f'''
+            <button class="rv__tab" type="button" role="tab" id="rv-tab-{n}" aria-controls="rv-{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}" data-rv-tab>
+              <span class="rv__no">{n + 1:02d}</span>
+              <span class="rv__who"><strong>{t.get("company", t["name"])}</strong><span>{t["name"]}</span></span>
+              <span class="rv__bar" aria-hidden="true"><i></i></span>
+            </button>''' for n, t in enumerate(items))
+    nav = (f'''
+          <div class="rv__side">
+            <div class="rv__tabs" role="tablist" aria-label="Client reviews">{tabs_}
+            </div>
+            <button class="rv__pause" type="button" data-rv-pause hidden>Pause</button>
+          </div>''' if len(items) > 1 else "")
     return f'''
-    <!-- ============ TESTIMONIALS ============ -->
+        <div class="rv reveal{' rv--solo' if len(items) == 1 else ''}" data-reviews>
+          <div class="rv__stage">{panels}
+          </div>{nav}
+        </div>'''
+
+
+def testimonials_section(items, home=False):
+    """Client experiences section: the same heading and reviews spotlight on every page."""
+    title = '<h2 class="home-t reveal" id="reviews-title">What clients say <i>about working with us.</i></h2>'
+    return f'''
+    <!-- ============ CLIENT EXPERIENCES ============ -->
     <section class="section" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">What clients say</p>
+          <p class="eyebrow reveal">Client experiences</p>
           {title}
           <div class="section-aside reveal">
+            <p class="lede">Feedback from businesses we have designed websites and brands for, as posted on our Google Business Profile.</p>
             <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
-        </div>
-        <ul class="quotes">{quote_cards(items)}
-        </ul>
+        </div>{reviews_block(items)}
       </div>
     </section>
 '''

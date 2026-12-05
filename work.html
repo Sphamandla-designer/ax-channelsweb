@@ -26,7 +26,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261216">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261218">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Work — AX-Channels", "url": "https://axchannels.co.za/work.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://axchannels.co.za/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://axchannels.co.za/work.html"}]}</script>
@@ -75,40 +75,75 @@
       <div class="container">
         <h2 class="sr-only" id="projects-title">Projects</h2>
         <div class="work-grid work-grid--3" data-work-grid>
-          <a href="work/cmaxx.html" class="work-card reveal" data-cat="web">
-            <!-- OWNER: replace this plate with CMAXX desktop and mobile screenshots (no staging-domain URL visible). -->
-            <div class="case-visual case-visual--plate" aria-hidden="true"><span>Business website</span></div>
-            <div class="work-meta"><h3>CMAXX WiFi Solutions</h3><span class="badge">Client project</span><p>Business website design and development.</p><p class="result">A corporate website presenting connectivity, infrastructure and technology services.</p></div>
-          </a>
-          <a href="work/lash-ramush.html" class="work-card reveal" data-cat="mobile product">
-            <!-- OWNER: replace this plate with Lash Ramush screens, client logo removed and real data replaced with sample data. -->
-            <div class="case-visual case-visual--plate" aria-hidden="true"><span>Fleet logistics app</span></div>
-            <div class="work-meta"><h3>Lash Ramush Investment</h3><span class="badge">Client project</span><p>Fleet logistics mobile app UX/UI design and interactive prototype.</p><p class="result">A mobile app designed for fleet logistics, delivered as an interactive prototype for development.</p></div>
-          </a>
-          <a href="work/finos.html" class="work-card reveal" data-cat="saas product">
-            <div class="case-visual case-visual--shot"><img src="assets/img/home-finos-command-1600.webp" srcset="assets/img/home-finos-command-960.webp 960w, assets/img/home-finos-command-1600.webp 1600w" sizes="(max-width: 899px) 92vw, 30vw" width="1600" height="1000" alt="FINOS Command Center: net worth, accounts, investments and items that need attention" loading="lazy" decoding="async"></div>
-            <div class="work-meta"><h3>FINOS</h3><span class="badge">Independent concept</span><p>Fintech SaaS product design.</p><p class="result">Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.</p></div>
-          </a>
-          <div class="work-card reveal" data-cat="web">
-            <!-- OWNER: optional screenshots for MP Sikhosana Inc can replace this plate. -->
-            <div class="case-visual case-visual--plate" aria-hidden="true"><span>Law firm website</span></div>
-            <div class="work-meta"><h3>MP Sikhosana Inc</h3><span class="badge">Client project</span><p>Law firm website.</p></div>
-          </div>
-          <div class="work-card reveal" data-cat="web brand">
-            <!-- OWNER: optional screenshots for SkyPro Connect can replace this plate. -->
-            <div class="case-visual case-visual--plate" aria-hidden="true"><span>Website and brand</span></div>
-            <div class="work-meta"><h3>SkyPro Connect</h3><span class="badge">Client project</span><p>Website, business cards and company portfolio.</p></div>
-          </div>
-          <div class="work-card reveal" data-cat="web">
-            <!-- OWNER: optional screenshots for Famous Kitchen can replace this plate. -->
-            <div class="case-visual case-visual--plate" aria-hidden="true"><span>Business website</span></div>
-            <div class="work-meta"><h3>Famous Kitchen</h3><span class="badge">Client project</span><p>Business website.</p></div>
-          </div>
-          <div class="work-card reveal" data-cat="web">
-            <!-- OWNER: optional screenshots for Nonkosi Architecture can replace this plate. -->
-            <div class="case-visual case-visual--plate" aria-hidden="true"><span>Architecture website</span></div>
-            <div class="work-meta"><h3>Nonkosi Architecture</h3><span class="badge">Client project</span><p>Architecture practice website.</p></div>
-          </div>
+          <article class="work-card reveal" data-cat="web">
+            <a class="work-card__media" href="work/cmaxx.html" tabindex="-1" aria-hidden="true"><!-- OWNER: replace this plate with CMAXX desktop and mobile screenshots (no staging-domain URL visible). -->
+              <div class="case-visual case-visual--plate" aria-hidden="true"><span>Business website</span></div></a>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Client project</span><span class="work-card__kind">Website</span></p>
+              <h3 class="work-card__t"><a href="work/cmaxx.html">CMAXX WiFi Solutions</a></h3>
+              <p class="work-card__scope">Business website design and development.</p><p class="work-card__desc">A corporate website presenting connectivity, infrastructure and technology services.</p>
+              <a class="btn btn--line work-card__cta" href="work/cmaxx.html">Read case study <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only">: CMAXX WiFi Solutions</span></a>
+            </div>
+          </article>
+          <article class="work-card reveal" data-cat="mobile product">
+            <a class="work-card__media" href="work/lash-ramush.html" tabindex="-1" aria-hidden="true"><!-- OWNER: replace this plate with Lash Ramush screens, client logo removed and real data replaced with sample data. -->
+              <div class="case-visual case-visual--plate" aria-hidden="true"><span>Fleet logistics app</span></div></a>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Client project</span><span class="work-card__kind">Mobile app</span></p>
+              <h3 class="work-card__t"><a href="work/lash-ramush.html">Lash Ramush Investment</a></h3>
+              <p class="work-card__scope">Fleet logistics mobile app UX/UI design and interactive prototype.</p><p class="work-card__desc">A mobile app designed for fleet logistics, delivered as an interactive prototype for development.</p>
+              <a class="btn btn--line work-card__cta" href="work/lash-ramush.html">Read case study <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only">: Lash Ramush Investment</span></a>
+            </div>
+          </article>
+          <article class="work-card reveal" data-cat="saas product">
+            <a class="work-card__media" href="work/finos.html" tabindex="-1" aria-hidden="true"><div class="case-visual case-visual--shot"><img src="assets/img/home-finos-command-2400.webp" srcset="assets/img/home-finos-command-960.webp 960w, assets/img/home-finos-command-1600.webp 1600w, assets/img/home-finos-command-2400.webp 2400w" sizes="(max-width: 899px) 92vw, 30vw" width="2400" height="1500" alt="FINOS Command Center: net worth, accounts, investments and items that need attention" loading="lazy" decoding="async"></div></a>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Independent concept</span><span class="work-card__kind">SaaS product</span></p>
+              <h3 class="work-card__t"><a href="work/finos.html">FINOS</a></h3>
+              <p class="work-card__scope">Fintech SaaS product design.</p><p class="work-card__desc">Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.</p>
+              <a class="btn btn--line work-card__cta" href="work/finos.html">Read case study <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only">: FINOS</span></a>
+            </div>
+          </article>
+          <article class="work-card reveal" data-cat="web">
+            <div class="work-card__media"><!-- OWNER: optional screenshots for MP Sikhosana Inc can replace this plate. -->
+              <div class="case-visual case-visual--plate" aria-hidden="true"><span>Law firm website</span></div></div>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Client project</span><span class="work-card__kind">Website</span></p>
+              <h3 class="work-card__t">MP Sikhosana Inc</h3>
+              <p class="work-card__scope">Law firm website.</p>
+              
+            </div>
+          </article>
+          <article class="work-card reveal" data-cat="web brand">
+            <div class="work-card__media"><!-- OWNER: optional screenshots for SkyPro Connect can replace this plate. -->
+              <div class="case-visual case-visual--plate" aria-hidden="true"><span>Website and brand</span></div></div>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Client project</span><span class="work-card__kind">Website · Branding</span></p>
+              <h3 class="work-card__t">SkyPro Connect</h3>
+              <p class="work-card__scope">Website, business cards and company portfolio.</p>
+              
+            </div>
+          </article>
+          <article class="work-card reveal" data-cat="web">
+            <div class="work-card__media"><!-- OWNER: optional screenshots for Famous Kitchen can replace this plate. -->
+              <div class="case-visual case-visual--plate" aria-hidden="true"><span>Business website</span></div></div>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Client project</span><span class="work-card__kind">Website</span></p>
+              <h3 class="work-card__t">Famous Kitchen</h3>
+              <p class="work-card__scope">Business website.</p>
+              
+            </div>
+          </article>
+          <article class="work-card reveal" data-cat="web">
+            <div class="work-card__media"><!-- OWNER: optional screenshots for Nonkosi Architecture can replace this plate. -->
+              <div class="case-visual case-visual--plate" aria-hidden="true"><span>Architecture website</span></div></div>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Client project</span><span class="work-card__kind">Website</span></p>
+              <h3 class="work-card__t">Nonkosi Architecture</h3>
+              <p class="work-card__scope">Architecture practice website.</p>
+              
+            </div>
+          </article>
         </div>
         <p class="work-empty" data-work-empty hidden>No projects in this category yet.</p>
       </div>
@@ -201,6 +236,6 @@
   </footer>
 
 
-  <script src="assets/js/main.js?v=20261216" defer></script>
+  <script src="assets/js/main.js?v=20261218" defer></script>
 </body>
 </html>

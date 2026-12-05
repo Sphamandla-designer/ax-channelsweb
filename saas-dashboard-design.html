@@ -27,7 +27,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/img/service-saas-1000.webp" imagesrcset="assets/img/service-saas-640.webp 640w, assets/img/service-saas-1000.webp 1000w" imagesizes="(max-width: 899px) 92vw, 40vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261216">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261218">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://axchannels.co.za/saas-dashboard-design.html#service", "name": "SaaS & enterprise dashboards", "serviceType": "SaaS and enterprise dashboard design", "description": "SaaS and enterprise dashboard design: admin dashboards, workflows, data visualisation and role-based interfaces. South Africa, nationwide and remote.", "url": "https://axchannels.co.za/saas-dashboard-design.html", "provider": {"@type": "ProfessionalService", "@id": "https://axchannels.co.za/#studio", "name": "AX-Channels", "url": "https://axchannels.co.za/", "logo": "https://axchannels.co.za/favicon.svg", "image": "https://axchannels.co.za/assets/img/og.jpg", "description": "A South African digital design studio specialising in UX, UI and digital solutions: websites, mobile apps, SaaS and enterprise dashboards, and brand identity.", "email": "hello@axchannels.co.za", "telephone": "+27601020774", "areaServed": {"@type": "Country", "name": "South Africa"}, "address": [{"@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA"}, {"@type": "PostalAddress", "addressLocality": "Ermelo", "addressRegion": "Mpumalanga", "addressCountry": "ZA"}], "sameAs": ["https://maps.google.com/?cid=11304528832109460642"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+27601020774", "description": "WhatsApp and calls", "areaServed": "ZA", "availableLanguage": "en"}}, "areaServed": {"@type": "Country", "name": "South Africa"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "SaaS & enterprise dashboards", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "SaaS platform interfaces", "description": "Products with onboarding, settings, billing and the core workspace."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Enterprise dashboards", "description": "One clear view of the metrics and records a team needs to act on."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Business management interfaces", "description": "Tools for orders, clients, staff, stock and the records behind them."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Admin & operational dashboards", "description": "Back-office screens designed for speed, bulk actions and accuracy."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Workflow & process design", "description": "Multi-step processes mapped and simplified before they become screens."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Data visualisation", "description": "Charts and tables chosen for the decision they support."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Role-based experiences", "description": "Different views and permissions for each role, from operator to manager."}}]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you redesign an existing system without disrupting users?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can phase changes, starting with the workflows that cause the most friction, and keep familiar patterns where they work so teams do not have to relearn everything."}}, {"@type": "Question", "name": "Do you design for different user roles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Role-based design is part of every dashboard project: we map what each role needs to see and do, and design the views and permissions around that."}}, {"@type": "Question", "name": "Can you work with our developers and existing technology?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design within your platform's constraints and hand over components and specifications your developers can implement."}}, {"@type": "Question", "name": "How do you handle a lot of data on one screen?", "acceptedAnswer": {"@type": "Answer", "text": "By deciding what each user needs to act on first, then using hierarchy, filters, sensible defaults and the right chart or table for each question."}}, {"@type": "Question", "name": "Is the work done remotely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We run discovery, reviews and handoff remotely with teams across South Africa, using video calls and shared design files."}}]}</script>
@@ -196,56 +196,80 @@
           </div>
         </div>
         <div class="work-grid work-grid--3">
-          <a href="work/finos.html" class="work-card reveal" data-cat="saas product">
-            <div class="case-visual case-visual--shot"><img src="assets/img/home-finos-command-1600.webp" srcset="assets/img/home-finos-command-960.webp 960w, assets/img/home-finos-command-1600.webp 1600w" sizes="(max-width: 899px) 92vw, 30vw" width="1600" height="1000" alt="FINOS Command Center: net worth, accounts, investments and items that need attention" loading="lazy" decoding="async"></div>
-            <div class="work-meta"><h3>FINOS</h3><span class="badge">Independent concept</span><p>Fintech SaaS product design.</p><p class="result">Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.</p></div>
-          </a>
-          <a href="work/lash-ramush.html" class="work-card reveal" data-cat="mobile product">
-            <!-- OWNER: replace this plate with Lash Ramush screens, client logo removed and real data replaced with sample data. -->
-            <div class="case-visual case-visual--plate" aria-hidden="true"><span>Fleet logistics app</span></div>
-            <div class="work-meta"><h3>Lash Ramush Investment</h3><span class="badge">Client project</span><p>Fleet logistics mobile app UX/UI design and interactive prototype.</p><p class="result">A mobile app designed for fleet logistics, delivered as an interactive prototype for development.</p></div>
-          </a>
+          <article class="work-card reveal" data-cat="saas product">
+            <a class="work-card__media" href="work/finos.html" tabindex="-1" aria-hidden="true"><div class="case-visual case-visual--shot"><img src="assets/img/home-finos-command-2400.webp" srcset="assets/img/home-finos-command-960.webp 960w, assets/img/home-finos-command-1600.webp 1600w, assets/img/home-finos-command-2400.webp 2400w" sizes="(max-width: 899px) 92vw, 30vw" width="2400" height="1500" alt="FINOS Command Center: net worth, accounts, investments and items that need attention" loading="lazy" decoding="async"></div></a>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Independent concept</span><span class="work-card__kind">SaaS product</span></p>
+              <h3 class="work-card__t"><a href="work/finos.html">FINOS</a></h3>
+              <p class="work-card__scope">Fintech SaaS product design.</p><p class="work-card__desc">Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.</p>
+              <a class="btn btn--line work-card__cta" href="work/finos.html">Read case study <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only">: FINOS</span></a>
+            </div>
+          </article>
+          <article class="work-card reveal" data-cat="mobile product">
+            <a class="work-card__media" href="work/lash-ramush.html" tabindex="-1" aria-hidden="true"><!-- OWNER: replace this plate with Lash Ramush screens, client logo removed and real data replaced with sample data. -->
+              <div class="case-visual case-visual--plate" aria-hidden="true"><span>Fleet logistics app</span></div></a>
+            <div class="work-card__body">
+              <p class="work-card__top"><span class="badge">Client project</span><span class="work-card__kind">Mobile app</span></p>
+              <h3 class="work-card__t"><a href="work/lash-ramush.html">Lash Ramush Investment</a></h3>
+              <p class="work-card__scope">Fleet logistics mobile app UX/UI design and interactive prototype.</p><p class="work-card__desc">A mobile app designed for fleet logistics, delivered as an interactive prototype for development.</p>
+              <a class="btn btn--line work-card__cta" href="work/lash-ramush.html">Read case study <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only">: Lash Ramush Investment</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
 
-    <!-- ============ TESTIMONIALS ============ -->
+    <!-- ============ CLIENT EXPERIENCES ============ -->
     <section class="section" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">What clients say</p>
-          <h2 class="section-title reveal" id="reviews-title" data-fit><span class="ln"><span>What clients</span></span> <span class="ln"><span><i>say about us.</i></span></span></h2>
+          <p class="eyebrow reveal">Client experiences</p>
+          <h2 class="home-t reveal" id="reviews-title">What clients say <i>about working with us.</i></h2>
           <div class="section-aside reveal">
+            <p class="lede">Feedback from businesses we have designed websites and brands for, as posted on our Google Business Profile.</p>
             <a class="btn btn--line" href="https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs" target="_blank" rel="noopener">Read our Google reviews <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
-        <ul class="quotes">
-          <li class="quote-card reveal" style="--d: 0">
-            <figure>
-              <span class="quote-card__stars"><span class="stars stars--rate" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
-              <h3 class="quote-card__client">SkyPro Connect</h3>
-              <blockquote><p>The website, our business cards, and our company portfolio were designed and executed as per our vision. I am really impressed and 100% satisfied.</p></blockquote>
-              <figcaption><strong>Paballo — Director, SkyPro Connect</strong></figcaption>
-            </figure>
-          </li>
-          <li class="quote-card paper reveal" style="--d: 1">
-            <figure>
-              <span class="quote-card__stars"><span class="stars stars--rate" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
-              <h3 class="quote-card__client">MP Sikhosana Inc</h3>
-              <blockquote><p>I used the services to create a website for my law firm, and I was very impressed with the efficiency of service I received. I did not have to follow up on anything. I was kept up to date regarding progress. Overall, the service was 10/10. I would highly recommend them.</p></blockquote>
-              <figcaption><strong>Mbali — Director, MP Sikhosana Inc</strong></figcaption>
-            </figure>
-          </li>
-          <li class="quote-card reveal" style="--d: 2">
-            <figure>
-              <span class="quote-card__stars"><span class="stars stars--rate" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
-              <h3 class="quote-card__client">Sinethemba</h3>
-              <blockquote><p>Best web design service I reserved for my business website. I highly recommend AX-Channels.</p></blockquote>
-              <figcaption><strong>Sinethemba</strong></figcaption>
-            </figure>
-          </li>
-        </ul>
+        <div class="rv reveal" data-reviews>
+          <div class="rv__stage">
+            <div class="rv__item" id="rv-0" role="tabpanel" aria-labelledby="rv-tab-0" data-rv-item><figure>
+              <span class="rv__meta"><span class="stars stars--rate" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
+              <blockquote class="rv__q"><p>The website, our business cards, and our company portfolio were designed and executed as per our vision. I am really impressed and 100% satisfied.</p></blockquote>
+              <figcaption class="rv__by"><strong>Paballo</strong><span>Director, SkyPro Connect</span></figcaption>
+            </figure></div>
+            <div class="rv__item" id="rv-1" role="tabpanel" aria-labelledby="rv-tab-1" data-rv-item><figure>
+              <span class="rv__meta"><span class="stars stars--rate" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
+              <blockquote class="rv__q"><p>I used the services to create a website for my law firm, and I was very impressed with the efficiency of service I received. I did not have to follow up on anything. I was kept up to date regarding progress. Overall, the service was 10/10. I would highly recommend them.</p></blockquote>
+              <figcaption class="rv__by"><strong>Mbali</strong><span>Director, MP Sikhosana Inc</span></figcaption>
+            </figure></div>
+            <div class="rv__item" id="rv-2" role="tabpanel" aria-labelledby="rv-tab-2" data-rv-item><figure>
+              <span class="rv__meta"><span class="stars stars--rate" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg></span><span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
+              <blockquote class="rv__q"><p>Best web design service I reserved for my business website. I highly recommend AX-Channels.</p></blockquote>
+              <figcaption class="rv__by"><strong>Sinethemba</strong></figcaption>
+            </figure></div>
+          </div>
+          <div class="rv__side">
+            <div class="rv__tabs" role="tablist" aria-label="Client reviews">
+            <button class="rv__tab" type="button" role="tab" id="rv-tab-0" aria-controls="rv-0" aria-selected="true" tabindex="0" data-rv-tab>
+              <span class="rv__no">01</span>
+              <span class="rv__who"><strong>SkyPro Connect</strong><span>Paballo</span></span>
+              <span class="rv__bar" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="rv__tab" type="button" role="tab" id="rv-tab-1" aria-controls="rv-1" aria-selected="false" tabindex="-1" data-rv-tab>
+              <span class="rv__no">02</span>
+              <span class="rv__who"><strong>MP Sikhosana Inc</strong><span>Mbali</span></span>
+              <span class="rv__bar" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="rv__tab" type="button" role="tab" id="rv-tab-2" aria-controls="rv-2" aria-selected="false" tabindex="-1" data-rv-tab>
+              <span class="rv__no">03</span>
+              <span class="rv__who"><strong>Sinethemba</strong><span>Sinethemba</span></span>
+              <span class="rv__bar" aria-hidden="true"><i></i></span>
+            </button>
+            </div>
+            <button class="rv__pause" type="button" data-rv-pause hidden>Pause</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -363,6 +387,6 @@
   </footer>
 
 
-  <script src="assets/js/main.js?v=20261216" defer></script>
+  <script src="assets/js/main.js?v=20261218" defer></script>
 </body>
 </html>
