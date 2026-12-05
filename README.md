@@ -15,7 +15,7 @@ Then open http://localhost:8080.
 
 ## Structure
 
-- `index.html` — homepage (hero, trust strip, selected work, services, client experiences, process, contact with enquiry form)
+- `index.html` — homepage (hero, latest achievements, about, selected work, services, client experiences, process, contact with enquiry form)
 - `about.html` — about page (who we are, what we do, mission & vision, what sets us apart, how we work, who we work with)
 - `work.html` — work page (filterable grid of client projects and the FINOS concept, what every project includes)
 - `services.html` — services overview (all five services, "Not sure which you need?" goal finder, process, FAQ)

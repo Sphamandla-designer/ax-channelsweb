@@ -162,9 +162,10 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Chips** (`.chip`): 44px outlined filters; pressed = filled.
 - **Tags** (`.tags li`): 40px, `--raised` fill. **Output tags** (`.out li`): 30px, translucent.
 - **Badge** (`.badge`): 999px inverted pill; `.badge--glass` over imagery.
-- **Hero** (`.hero__panel`): paper panel, grid `1fr 36% 1fr`. Text column
-  (label, title, lede, buttons, location and services line), the portrait on `#050505` with the
-  **plate** (Archivo name, twin rules, meta), and a service list.
+- **Hero** (`.hero__panel`): paper panel, two columns. Text column (label,
+  title, lede, buttons, location and services line) and a full-height
+  photograph (`.hero-photo`, the stock portrait `hero-sunlit`) that fades in
+  from a slight zoom.
 - **Strip** (`.strip`): 62px band, Archivo 700 `.6875rem` at 122% in
   `--mute`, first item in `--text`, "Scroll down" with an 18px round glyph.
   Repeated at the foot of the page.
@@ -187,23 +188,32 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - FAQ (`.acc`): 80px rows with a tabular index, a light question in `--mute` (`--text` and `translateX(8px)` when hovered or open) and a 44px ± disc that fills and rotates when open.
   - Other services (`.link-list`): 76px rows with a north-east arrow.
 - **Services overview** (`services.html`): service cards (`.svc-card`) alternating dark and paper, each with tags, "Explore service" and "Ask on WhatsApp"; a goal finder (`.goal-list`) mapping what a visitor wants to achieve to a service.
-- **Trust strip** (`.trust-strip .proof`): a row of short, confirmed facts
-  directly under the homepage hero (clients, the Google reviews link,
-  locations), divided by `--hair` rules. Only confirmed facts go here: no
-  ratings, counts or years unless the owner confirms them. (The older
-  `.trust` rating badge styles remain in the stylesheet but are unused.)
-- **Project card** (`.work-card` built by `project_card()` in
-  `tools/build-pages.py`): a visual, then the name, a `.badge` reading
-  "Client project" or "Independent concept", the scope, and an optional
-  one-line description. It is a link only when a case page exists;
-  otherwise it is a plain `div`. Homepage: three equal cards
-  (`.work-grid--3`); the work page uses the same cards with the filters.
-- **Title plate** (`.case-visual--plate`): a light `#f2f2f2` mat with one
-  short uppercase Archivo label (for example "Business website"). It stands
-  in for screenshots the site does not have yet and never imitates a
-  screen. `.case-visual--wide` is the 21:9 (4:3 under 900px) version on case
-  pages. Replace a plate with `.case-visual--shot` (a cover image) once real,
-  approved screens exist.
+- **Latest achievements** (`.achieve` / `.stats`): an eyebrow and four figures
+  on the same rule grid as the About section's "What you can expect" (`.why`):
+  a `--fg` top rule that draws in, `--hair` column dividers, large tabular
+  numbers with the unit in `#77777c`, and a `--fg2` label. Figures count up
+  once when first in view (`[data-stats]`, motion only). Used on the homepage
+  and the About page. Figures are owner-supplied (`ACHIEVEMENTS` in
+  `tools/build-pages.py`); publish exactly as given.
+- **Project card** (`.work-card`, `project_card()` in `tools/build-pages.py`):
+  an `article` tile (`--card`, or `#f2f2f2` on paper) with an inset media
+  frame, then a badge ("Client project" / "Independent concept") and a
+  category label, the uppercase name, the scope, an optional description and,
+  when a case page exists, a "Read case study" line button pinned to the
+  bottom so cards in a row align. On hover the card lifts and the image
+  scales slightly. Used on the homepage, the Work page and service pages.
+- **Title plate** (`.case-visual--plate`): a dark mat (radial gradient with a
+  faint vertical grid) and one short uppercase Archivo label. It stands in for
+  screenshots the site does not have yet and never imitates a screen.
+  `.case-visual--wide` is the 21:9 (4:3 under 900px) version on case pages.
+  Replace a plate with `.case-visual--shot` once real, approved screens exist.
+- **Client reviews** (`.rv`, `reviews_block()`): the "Client experiences"
+  section on the homepage, About page and service pages. A spotlight quote
+  (orange stars, light 300-weight quote, reviewer) beside a list of
+  reviewers built as tabs with a 2px progress bar. With motion it advances
+  every 8 seconds, pauses on hover or focus and off-screen, and has a
+  Pause/Play button; stars pop in and the quote rises from a blur. Arrow,
+  Home and End keys move between reviewers. Without JS every review is shown.
 - **Pricing cards** (`.prices` / `.card.price`): on service pages only, in a
   `#pricing` section after "What's included". Three cards: name, amount
   (`.price__amt`, tabular, inherits the card's ink), a dashed list
@@ -274,6 +284,27 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 | **FAQ glide** | Answers open by height instead of jumping (user-triggered, so the one height animation allowed) | FAQs | CSS `::details-content` + `interpolate-size`; instant elsewhere |
 
 Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scroll, so the `position: sticky` sections keep working. On phones there is no pinning, no film strip and no smooth scrolling.
+
+**Additions (Dec 2026).**
+- *Masked headlines*: `main.js` splits `.hero__t`, `.home-t`, `.interlude__t` and
+  `.section-title` (without `data-fit`) into words that rise out of a mask,
+  38ms apart, when the heading arrives. The heading keeps an `aria-label`
+  with the full text; the word spans are `aria-hidden`.
+- *Hero*: the photograph fades in from a slight zoom, then drifts and scales
+  as the panel recedes on scroll.
+- *Interlude* (`.interlude`, home): a full-bleed city photograph. On desktop
+  it is pinned while it opens from a framed inset (`clip-path`) to the full
+  screen and the line rises in; on smaller screens it drifts (parallax).
+- *Marquee* (`.marquee`, home, decorative and `aria-hidden`): the service
+  lines drift past, alternating solid and outlined; scrolling speeds it up.
+- *Project cards*: the picture drifts inside its frame as the card passes.
+- *Service rows* (home) and the goal finder: a photo of the service follows
+  the cursor (fine pointers only).
+- *Panels*: paper panels on the homepage widen into place as they arrive.
+- *Scroll progress*: a 2px line across the top of the window.
+
+Everything here runs only with `.motion` (and the cinematic layer only when
+it loads); with reduced motion, the site is complete and static.
 
 ### 8.5 Generated artwork: "Laminar Channels"
 
