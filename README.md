@@ -15,9 +15,9 @@ Then open http://localhost:8080.
 
 ## Structure
 
-- `index.html` — homepage (hero panel, about, services, selected work, commitment, contact)
+- `index.html` — homepage (hero, trust strip, selected work, services, client experiences, process, contact with enquiry form)
 - `about.html` — about page (who we are, what we do, mission & vision, what sets us apart, how we work, who we work with)
-- `work.html` — work page (filterable project grid with concept previews, what every project includes)
+- `work.html` — work page (filterable grid of client projects and the FINOS concept, what every project includes)
 - `services.html` — services overview (all five services, "Not sure which you need?" goal finder, process, FAQ)
 - Service pages, one per service line:
   - `website-design-development.html`
@@ -25,14 +25,15 @@ Then open http://localhost:8080.
   - `saas-dashboard-design.html`
   - `mobile-app-design.html`
   - `branding-graphic-design.html`
-- `work/meridian-capital.html`, `work/umoya-mobility.html` — case-study placeholders. Each has the project name, year, a one-line summary and a "Back to work" link; the body is marked TODO. They are `noindex` and left out of the sitemap until written.
+- `work/cmaxx.html`, `work/lash-ramush.html` — client project pages (content in `tools/client_cases.py`). They show title plates until approved screenshots are supplied; see the OWNER comments in the HTML.
+- `work/meridian-capital.html`, `work/umoya-mobility.html` — legacy placeholder pages, kept so their URLs still work. They are `noindex, nofollow`, not linked from any page and left out of the sitemap.
 - `work/finos.html` — the FINOS case study (content in `tools/finos_case.py`). FINOS is AX-Channels' own product, designed 2025–2026. Its seven laptop mockups (sources in `assets/raw/finos/`, built as `assets/img/finos-*.webp`) and its share image `og-finos.jpg` are used on this page only. Results are a TODO comment until there are real ones.
 - `work/finos-prototype.html` — the FINOS interactive prototype, published unchanged from the uploaded file. It is self-contained (no third-party requests) and kept out of search via `robots.txt`.
 - `sitemap.xml`, `robots.txt` — for search engines
 
 The Services tab opens a mega menu on hover or keyboard focus (desktop), listing the five service pages; clicking it, or tapping it on a phone, opens `services.html`.
 - `assets/css/styles.css` — design tokens and components
-- `assets/js/main.js` — tab highlight, reveals, title fitting, services stage, work stack, statement, work filters, WhatsApp button
+- `assets/js/main.js` — tab highlight, reveals, title fitting, services stage, work stack, statement, work filters, enquiry form (opens WhatsApp), WhatsApp button
 - `assets/fonts/` — self-hosted Inter and Archivo (latin, OFL)
 - `DESIGN.md` — the design system
 - `assets/img/` — optimised, responsive WebP images (generated, see below)
@@ -40,6 +41,8 @@ The Services tab opens a mega menu on hover or keyboard focus (desktop), listing
 - `tools/build-images.py` — builds `assets/img/` from `assets/raw/`
 - `tools/build-pages.py` — writes every HTML page and `sitemap.xml` from shared parts (tabs, contact, footer)
 - `tools/service_pages.py` — the content of the five service pages
+- `tools/pricing.py` — confirmed service pricing, shown on the service pages only (publish exactly as given)
+- `tools/client_cases.py` — the CMAXX and Lash Ramush project pages
 - `tools/legal_pages.py` — the Privacy Policy and Terms of Service pages (drafts: review before publishing)
 - Footer social links: add `(name, url)` pairs to `SOCIAL` in `tools/build-pages.py`; the Social column appears once the list has entries
 
@@ -80,14 +83,13 @@ Real client reviews go in `tools/testimonials.py`, copied word for word from Goo
 
 | Channel | Number | Link |
 |---|---|---|
-| WhatsApp | 060 938 1313 | `https://wa.me/27609381313` |
-| Phone calls | 060 102 0774 | `tel:+27601020774` |
+| WhatsApp and calls | 060 102 0774 | `https://wa.me/27601020774`, `tel:+27601020774` |
 | Email | hello@axchannels.co.za | `mailto:` |
-| Google reviews | 5.0 · 16 reviews | Google Business Profile "AX-Channels - Web design Ermelo" |
+| Google reviews | (no rating shown) | Google Business Profile "AX-Channels - Web design Ermelo" |
 
-The reviews link, the permanent Maps link and the rating shown on the site are set once in `tools/build-pages.py` (`GOOGLE_REVIEWS`, `GOOGLE_MAPS`, `RATING`, `REVIEW_COUNT`). Update the rating there when it changes and rebuild. The rating is shown as text only: Google does not allow review markup that a business adds about itself.
+The number, the WhatsApp link and the locations ("Johannesburg and Ermelo") are set once in `tools/build-pages.py` (`PHONE_TEXT`, `PHONE_CALL`, `WA_BASE`, `LOCATIONS`). The reviews link and the permanent Maps link are `GOOGLE_REVIEWS` and `GOOGLE_MAPS`. No rating or review count is shown until the owner confirms a current figure.
 
-Each page ends with the same three contact cards (WhatsApp first), the footer lists all three, and a floating "WhatsApp us" button appears after the hero and hides at the contact section.
+Each page ends with the contact section (WhatsApp or call first, then email); the homepage adds an enquiry form that opens WhatsApp with the details filled in. The footer lists the number and email, and a floating "WhatsApp us" button appears after the hero and hides at the contact section.
 
 ## Images and performance
 

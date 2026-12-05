@@ -163,7 +163,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Tags** (`.tags li`): 40px, `--raised` fill. **Output tags** (`.out li`): 30px, translucent.
 - **Badge** (`.badge`): 999px inverted pill; `.badge--glass` over imagery.
 - **Hero** (`.hero__panel`): paper panel, grid `1fr 36% 1fr`. Text column
-  (label, title, lede, buttons, rating), the portrait on `#050505` with the
+  (label, title, lede, buttons, location and services line), the portrait on `#050505` with the
   **plate** (Archivo name, twin rules, meta), and a service list.
 - **Strip** (`.strip`): 62px band, Archivo 700 `.6875rem` at 122% in
   `--mute`, first item in `--text`, "Scroll down" with an 18px round glyph.
@@ -187,6 +187,38 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - FAQ (`.acc`): 80px rows with a tabular index, a light question in `--mute` (`--text` and `translateX(8px)` when hovered or open) and a 44px ± disc that fills and rotates when open.
   - Other services (`.link-list`): 76px rows with a north-east arrow.
 - **Services overview** (`services.html`): service cards (`.svc-card`) alternating dark and paper, each with tags, "Explore service" and "Ask on WhatsApp"; a goal finder (`.goal-list`) mapping what a visitor wants to achieve to a service.
+- **Trust strip** (`.trust-strip .proof`): a row of short, confirmed facts
+  directly under the homepage hero (clients, the Google reviews link,
+  locations), divided by `--hair` rules. Only confirmed facts go here: no
+  ratings, counts or years unless the owner confirms them. (The older
+  `.trust` rating badge styles remain in the stylesheet but are unused.)
+- **Project card** (`.work-card` built by `project_card()` in
+  `tools/build-pages.py`): a visual, then the name, a `.badge` reading
+  "Client project" or "Independent concept", the scope, and an optional
+  one-line description. It is a link only when a case page exists;
+  otherwise it is a plain `div`. Homepage: three equal cards
+  (`.work-grid--3`); the work page uses the same cards with the filters.
+- **Title plate** (`.case-visual--plate`): a light `#f2f2f2` mat with one
+  short uppercase Archivo label (for example "Business website"). It stands
+  in for screenshots the site does not have yet and never imitates a
+  screen. `.case-visual--wide` is the 21:9 (4:3 under 900px) version on case
+  pages. Replace a plate with `.case-visual--shot` (a cover image) once real,
+  approved screens exist.
+- **Pricing cards** (`.prices` / `.card.price`): on service pages only, in a
+  `#pricing` section after "What's included". Three cards: name, amount
+  (`.price__amt`, tabular, inherits the card's ink), a dashed list
+  (`.price__list`) and an "Ask about …" WhatsApp button. The recommended
+  package is the inverted `.card.paper.price--rec` with a "Recommended"
+  badge. "R8,999+" displays as "From R8,999". An optional `.price__note`
+  follows the cards. Figures live in `tools/pricing.py` and are published
+  exactly as confirmed.
+- **Enquiry form** (`.enquiry`, `form[data-wa-form]`): the homepage contact
+  section. Name and project are required; business is optional; service is
+  a select. Fields are 44px minimum, `--card2` fill, `--rule2` border.
+  Errors use `aria-invalid` and a `.field__err` message linked by
+  `aria-describedby`, and focus moves to the first invalid field. On submit
+  it opens WhatsApp with the details filled in; it never sends or stores
+  anything itself. Three columns, two under 900px, one under 600px.
 - **Footer** (`.foot`): uppercase name block, three link columns (44px
   targets, `--mute` → `--text`), then `.strip--foot`.
 
