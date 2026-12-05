@@ -396,6 +396,12 @@ HOME_SERVICES = [
      "Consistent identities across digital platforms and business communications.",
      "Includes brand identity, logos, brand guidelines, business stationery and digital brand assets."),
 ]
+HOME_EXPECT = [
+    ("Business understanding", "We consider your objectives and requirements before deciding what to create."),
+    ("A collaborative process", "You're involved in important decisions, with opportunities to review the work and provide feedback."),
+    ("Clear communication", "We keep you informed about progress, decisions and what happens next."),
+]
+
 HOME_PROCESS = [
     ("Discover", "We learn about your business, goals, customers and requirements."),
     ("Define", "We agree the scope, approach, deliverables, timeline and cost before work begins."),
@@ -461,6 +467,7 @@ def enquiry_form():
 
 
 def home():
+    expect = "".join(f'<li class="why__item reveal" style="--d: {i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(HOME_EXPECT))
     svc_rows = "".join(f'''
           <li class="svc-row reveal" style="--d: {n % 3}">
             <a href="{slug}.html">
@@ -509,6 +516,31 @@ def home():
           <li><a {REVIEWS_LINK}>Read our Google reviews{REVIEWS_SR}</a></li>
           <li>Johannesburg and Ermelo</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ APPROACH ============ -->
+    <section class="section intro" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">About AX-Channels</p>
+          <h2 class="home-t reveal" id="about-title">Good digital work <i>starts with understanding.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">Your business has its own goals, customers and ways of working. The right digital solution should take all of that into account.</p>
+            <div class="intro__more">
+              <p>Before recommending a direction, we take time to understand what you're trying to achieve, where the challenges are and what your customers need.</p>
+              <p>That understanding shapes how we approach the work, from the structure of a business website to the experience of a mobile app or the interface of a complex business system.</p>
+            </div>
+            <a href="about.html" class="btn btn--line">About the studio {NE}</a>
+          </div>
+        </div>
+        <figure class="approach reveal">
+          {img("portrait-acrylic", [640, 1024, 1400], 1400, 1005, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
+        </figure>
+        <div class="expect">
+          <p class="eyebrow reveal" id="expect-title">What you can expect</p>
+          <ul class="why why--3" aria-labelledby="expect-title">{expect}</ul>
+        </div>
       </div>
     </section>
 
