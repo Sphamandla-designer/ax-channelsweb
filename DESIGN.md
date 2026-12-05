@@ -222,8 +222,11 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   badge. "R8,999+" displays as "From R8,999". An optional `.price__note`
   follows the cards. Figures live in `tools/pricing.py` and are published
   exactly as confirmed.
+- **Contact page** (`contact.html`): page hero, then the enquiry form beside a
+  sticky details list (`.contact-details`: WhatsApp or call, email,
+  locations, reviews, social), then the process and client reviews.
 - **Enquiry form** (`.enquiry`, `form[data-wa-form]`): the homepage contact
-  section. Name and project are required; business is optional; service is
+  section and the Contact page. Name and project are required; business is optional; service is
   a select. Fields are 44px minimum, `--card2` fill, `--rule2` border.
   Errors use `aria-invalid` and a `.field__err` message linked by
   `aria-describedby`, and focus moves to the first invalid field. On submit
@@ -295,8 +298,8 @@ Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scro
 - *Interlude* (`.interlude`, home): a full-bleed city photograph. On desktop
   it is pinned while it opens from a framed inset (`clip-path`) to the full
   screen and the line rises in; on smaller screens it drifts (parallax).
-- *Marquee* (`.marquee`, home, decorative and `aria-hidden`): the service
-  lines drift past, alternating solid and outlined; scrolling speeds it up.
+- *Marquee* (`.marquee`, decorative and `aria-hidden`): available but not
+  currently used on any page.
 - *Project cards*: the picture drifts inside its frame as the card passes.
 - *Service rows* (home) and the goal finder: a photo of the service follows
   the cursor (fine pointers only).
