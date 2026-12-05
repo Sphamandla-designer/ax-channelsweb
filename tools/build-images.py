@@ -53,8 +53,14 @@ IMAGES = {
 }
 
 
+# Mirrored horizontally (the hero portrait faces left, towards the headline).
+MIRROR = {"hero-sunlit"}
+
+
 def build(name, src, widths, quality, smooth=0):
     im = ImageOps.exif_transpose(Image.open(RAW / src)).convert("RGB")
+    if name in MIRROR:
+        im = ImageOps.mirror(im)
     made = []
     for w in widths:
         w = min(w, im.width)

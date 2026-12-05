@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261218"
+V = "20261219"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -177,7 +177,8 @@ def tabs(active, home, cta=True, contact_href="#contact"):
     items = [("Home", f"{h}#home" if home else "index.html", "home"),
              ("About", "about.html", "about"),
              ("Services", "services.html", "services"),
-             ("Work", "work.html", "work")]
+             ("Work", "work.html", "work"),
+             ("Contact", "contact.html", "contact")]
     links = []
     for label, href, key in items:
         cur = ' is-active" aria-current="page' if key == active else ""
@@ -283,7 +284,7 @@ def foot(home, contact_href="#contact"):
             <li><a href="about.html">About</a></li>
             <li><a href="work.html">Our Work</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="{contact_href}">Contact</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
         <nav aria-label="Services">
@@ -546,7 +547,6 @@ def home():
           </div>
           <div class="hero__meta reveal">
             <p>Based in Johannesburg and Ermelo. Working with businesses across South Africa.</p>
-            <p class="hero__caps"><span class="sr-only">Services: </span>Website Design &amp; Development · UI/UX &amp; Product Design · Mobile App Design · SaaS &amp; Enterprise Systems · Branding &amp; Digital Identity</p>
           </div>
         </div>
         <div class="hero__visual reveal">
@@ -627,7 +627,7 @@ def home():
         <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
       </div>
     </section>
-''' + marquee() + contact(
+''' + contact(
         eyebrow="Let's talk about your project",
         headline="Have a project in mind? <i>Let's talk.</i>",
         intro='''
@@ -635,6 +635,70 @@ def home():
             <p class="lede">Whether you have a clear project in mind or an idea you're still exploring, tell us a little about your business and what you need. We'll come back to you with practical next steps.</p>
           </div>''' + enquiry_form(),
         note="") + foot(True)
+
+
+# ================================================================ CONTACT
+def contact_page():
+    jsonld = ld({"@type": "ContactPage", "name": "Contact AX-Channels", "url": f"{SITE}/contact.html", "about": {"@id": f"{SITE}/#studio"}},
+                crumbs_ld([("Home", ""), ("Contact", "contact.html")]))
+    steps = "".join(
+        f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
+        for i, (t, d) in enumerate(HOME_PROCESS))
+    social = "".join(f'<li><a href="{url}" target="_blank" rel="noopener">{name}<span class="sr-only"> (opens in a new tab)</span></a></li>'
+                     for name, url in SOCIAL)
+    hello = wa_msg("Hi AX-Channels, I'd like to discuss a project.")
+    return head("Contact — AX-Channels | Web Design &amp; UI/UX Studio, South Africa",
+                "Contact AX-Channels about a website, app, dashboard or brand project. WhatsApp or call 060 102 0774, or email hello@axchannels.co.za. Johannesburg and Ermelo.",
+                "page", path="contact.html", jsonld=jsonld) + tabs("contact", False, contact_href="#enquiry") + f'''
+  <main id="main">
+    <!-- ============ PAGE HERO ============ -->
+    <section class="page-hero" aria-labelledby="contact-page-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Contact</p>
+          <h1 class="page-title reveal" id="contact-page-title" data-fit>{esc_lines(["Let's talk about", "your project."], 1)}</h1>
+          <div class="section-aside reveal">
+            <p class="lede">Whether you have a clear project in mind or an idea you're still exploring, tell us a little about your business and what you need. We'll come back to you with practical next steps.</p>
+            <div class="btn-row">
+              <a class="btn" href="{hello}" target="_blank" rel="noopener">WhatsApp us {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="btn btn--line" href="mailto:{EMAIL}">Email us {NE}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENQUIRY ============ -->
+    <section class="section contact-page" id="enquiry" aria-labelledby="enquiry-head">
+      <div class="container contact-grid">
+        <div class="contact-grid__form">
+          <p class="eyebrow reveal">Project enquiry</p>
+          <h2 class="home-t reveal" id="enquiry-head">Tell us about <i>your project.</i></h2>{enquiry_form()}
+        </div>
+        <aside class="contact-details reveal" aria-label="Contact details">
+          <dl>
+            <div><dt>WhatsApp or call</dt><dd><a href="{WA}" target="_blank" rel="noopener">{PHONE_TEXT}<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a><span>The quickest way to start a conversation.</span></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a><span>Send a brief, a question or a request for a quote.</span></dd></div>
+            <div><dt>Locations</dt><dd><strong>Johannesburg, Gauteng</strong><strong>Ermelo, Mpumalanga</strong><span>Working with businesses across South Africa, in person or remotely.</span></dd></div>
+            <div><dt>Reviews</dt><dd><a {REVIEWS_LINK}>Read our Google reviews{REVIEWS_SR}</a></dd></div>
+            <div><dt>Social</dt><dd><ul class="contact-social">{social}</ul></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ WHAT HAPPENS NEXT ============ -->
+    <section class="section panel paper" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">What happens next</p>
+          <h2 class="home-t reveal" id="process-title">A clear process <i>from first conversation to delivery.</i></h2>
+        </div>
+        <ol class="steps steps--4 steps--5 reveal">{steps}</ol>
+        <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
+      </div>
+    </section>
+''' + about_reviews() + foot(False)
 
 
 # ================================================================ ABOUT
@@ -1001,7 +1065,7 @@ def testimonials_section(items, home=False):
 
 
 def sitemap():
-    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("work/finos.html", "0.8"), ("work/cmaxx.html", "0.8"), ("work/lash-ramush.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
+    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("contact.html", "0.8"), ("work/finos.html", "0.8"), ("work/cmaxx.html", "0.8"), ("work/lash-ramush.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><priority>{pr}</priority></url>\n" for p, pr in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
@@ -1012,7 +1076,7 @@ def write(fname, html):
 
 
 if __name__ == "__main__":
-    for fname, fn in (("index.html", home), ("about.html", about), ("work.html", work)):
+    for fname, fn in (("index.html", home), ("about.html", about), ("work.html", work), ("contact.html", contact_page)):
         write(fname, fn())
     import service_pages  # noqa: E402  (imports this module's shared parts)
     write("services.html", service_pages.overview(sys.modules[__name__]))

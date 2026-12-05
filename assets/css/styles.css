@@ -1378,3 +1378,34 @@ html.lenis { scroll-behavior: auto; }
 
 /* Service rows: the photo of the service follows the cursor (cinema.js, fine pointers) */
 .svc-index { position: relative; }
+
+/* ================================================================
+   Hero spacing and Contact page (Dec 2026)
+   ================================================================ */
+/* Hero: the text column is sized to its content, so the photograph sits close to the copy */
+.hero__panel { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); }
+.hero__text .lede { max-width: 44ch; }
+@media (max-width: 1099px) { .hero__panel { grid-template-columns: 1fr; } }
+
+/* Contact page: form on the left, details on the right */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.contact-grid__form { display: grid; gap: 20px; }
+.contact-grid__form .home-t { margin-bottom: 12px; }
+.contact-grid .enquiry { max-width: none; }
+.contact-details { position: sticky; top: calc(var(--line) + var(--tabs-h) + 24px); }
+.contact-details dl { display: grid; border-top: 1px solid var(--fg); }
+.contact-details dl > div { display: grid; gap: 8px; padding: 20px 0 22px; border-bottom: 1px solid var(--hair); }
+.contact-details dt { font: 600 0.8125rem/1.3 var(--font); text-transform: uppercase; color: var(--fg2); }
+.contact-details dd { display: grid; gap: 4px; }
+.contact-details dd a, .contact-details dd strong { font: 500 clamp(1.125rem, 1rem + 0.5vw, 1.5rem)/1.25 var(--font); letter-spacing: -0.03em; color: var(--fg); }
+.contact-details dd a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.contact-details dd a:hover { text-decoration-thickness: 2px; }
+.contact-details dd span:not(.sr-only) { color: var(--fg2); font-size: 0.9375rem; line-height: 1.5; }
+.contact-social { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+@media (max-width: 899px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-details { position: static; }
+}
+.contact-grid .enquiry { grid-template-columns: 1fr 1fr; }
+.contact-grid .enquiry .field:nth-child(4) { grid-column: 1 / -1; }
+@media (max-width: 599px) { .contact-grid .enquiry { grid-template-columns: 1fr; } }
