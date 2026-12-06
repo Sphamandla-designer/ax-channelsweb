@@ -59,6 +59,34 @@ Contrast: `#f2f2f2` on `#0a0a0a` 17.7:1 · `#9a9a9e` on `#0a0a0a` 7.1:1 ·
 `#1b1b20` on `#e3e3e3` 13.4:1 · `#55555a` on `#e3e3e3` 5.8:1. Keep every
 body-size pair above 4.5:1.
 
+### 2.1 Signal red
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--signal` | `#e0301e` (`--signal-rgb: 224, 48, 30`) | The signal: where you are, and what is live right now |
+
+The studio's idea is many carriers sharing one channel. Red is the signal
+travelling through it. It is the only colour on the site, and it has one
+meaning: **you are here / this is happening now**. Every use answers "where am
+I?" or "what is moving?":
+
+| Where | What it marks |
+| --- | --- |
+| Header tabs, service-page chapters | A 6px dot on the current page and the current section |
+| Scroll progress (top of the window), chapter bar | How far through the page you are |
+| Held process (`.steps__progress`), process gates (`.has-gates`) | The step you have reached |
+| Illustration glints (`illustrations.js`), the centre carrier of the Laminar Channels canvases (`channels.js`) | The signal moving through the channel |
+
+Rules:
+- Never on text, never as a fill or background, never as decoration. If it
+  does not mark position or a live state, it is not red.
+- One signal per view where possible: a dot, a line or a glint, not blocks.
+- Not for errors. Form errors stay ink with a "!" and bold weight, so red
+  never means two things.
+- Star ratings are neutral (`--fg`); they used to be orange.
+- Contrast (non-text, 3:1 minimum): `#e0301e` on `#0a0a0a` 4.4:1 · on
+  `#161618` 4.0:1 · on `#e3e3e3` 3.5:1 · on `#fff` 4.6:1.
+
 ---
 
 ## 3. Typography
@@ -269,19 +297,17 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 
 | Move | What happens | Where | How |
 | --- | --- | --- | --- |
-| **Aperture** | An image opens from a thin vertical slit (the "channel") to its frame; the photo settles from 118% | Home hero portrait, About hero, service page heroes | CSS keyframes with fill `backwards` (above the fold, no wait for JS) |
-| **Pull-back** | A photo starts full width and settles into its frame as it scrolls in | Home studio photo (`data-cine="pull"`) | ScrollTrigger scrub |
-| **Push** | A photo drifts and settles inside its frame while it passes | About photos (`data-cine="push"`) | ScrollTrigger scrub |
-| **Hero pull-away** | The hero panel scales to 94% while the portrait pushes in and the text recedes | Home hero | ScrollTrigger scrub |
+| **Aperture** | An image opens from a thin vertical slit (the "channel") to its frame; the photo settles from 118% | Any `.page-hero .band` photo (none at present: heroes now carry illustrations, §8.6) | CSS keyframes with fill `backwards` |
+| **Pull-back** | A photo starts full width and settles into its frame as it scrolls in | `data-cine="pull"` (unused since the home studio photo was removed) | ScrollTrigger scrub |
+| **Push** | A photo drifts and settles inside its frame while it passes | `data-cine="push"` (unused since the About photos were removed) | ScrollTrigger scrub |
+| **Hero pull-away** | The hero panel scales to 94% while the text recedes | Home hero | ScrollTrigger scrub |
 | **Film strip** | Selected work pins and slides sideways; each mockup turns to face the camera as it arrives | Home, desktop ≥ 1100px | ScrollTrigger pin + `containerAnimation` (`ease: "none"`) |
 | **Colour arrival** | Service photos arrive in black and white and flood into colour | Home services stage | CSS `filter: grayscale()` (the one filter animation allowed: a single element at a time) |
 | **End credits** | Contact rows draw their lines and rise one after another | Contact on every page | CSS, when the list enters |
 | **Cut** | Pages change with a quick fade-out and a clip-in from the top | Every page | CSS cross-document view transitions; the tabs stay still |
-| **Hero drift** | The service photo pushes in and drifts as you scroll away | Service page heroes | ScrollTrigger scrub |
 | **Deck** | Service cards stack; each covered card recedes to 93% as the next lands | Services overview, desktop | CSS sticky + ScrollTrigger scrub |
 | **Held process** | The process is pinned while a 2px line draws across the steps and each step lights as it is reached | Service pages and overview, desktop | ScrollTrigger pin + timeline |
-| **Cursor preview** | A photo of the matching service follows the cursor over the goal finder | Services overview, fine pointers | `gsap.quickTo` |
-| **Portrait push** | The About hero portrait pushes in as you scroll away | About | ScrollTrigger scrub |
+| **Cursor preview** | The matching `svc-*` illustration follows the cursor over the goal finder and the home service rows | Services overview and home, fine pointers | `gsap.quickTo` |
 | **Focus list** | "Five things" is pinned while a line draws across it; one point at a time lights up and the previous one steps back | About (`.steps--focus`), desktop | ScrollTrigger pin + timeline |
 | **Filter flip** | Filtering glides remaining cards to their new places; leaving cards fade and shrink, entering cards fade in | Work | GSAP Flip, loaded on the Work page only; leaving cards float and are clipped to the grid |
 | **FAQ glide** | Answers open by height instead of jumping (user-triggered, so the one height animation allowed) | FAQs | CSS `::details-content` + `interpolate-size`; instant elsewhere |
@@ -293,15 +319,16 @@ Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scro
   `.section-title` (without `data-fit`) into words that rise out of a mask,
   38ms apart, when the heading arrives. The heading keeps an `aria-label`
   with the full text; the word spans are `aria-hidden`.
-- *Hero*: the photograph fades in from a slight zoom, then drifts and scales
-  as the panel recedes on scroll.
-- *Interlude* (`.interlude`, home): a full-bleed city photograph. On desktop
-  it is pinned while it opens from a framed inset (`clip-path`) to the full
-  screen and the line rises in; on smaller screens it drifts (parallax).
+- *Hero*: the live Laminar Channels field (§8.5), which parts around the
+  pointer on desktop.
+- *Interlude* (`.interlude--illo`, home): the headline over `about-two-cities`
+  on black, at the drawing's own height; the drawing is scroll-linked (§8.6).
+  The pinned photo treatment (`[data-interlude]`) remains in `cinema.js` but no
+  page uses it.
 - *Marquee* (`.marquee`, decorative and `aria-hidden`): available but not
   currently used on any page.
 - *Project cards*: the picture drifts inside its frame as the card passes.
-- *Service rows* (home) and the goal finder: a photo of the service follows
+- *Service rows* (home) and the goal finder: the service's illustration follows
   the cursor (fine pointers only).
 - *Panels*: paper panels on the homepage widen into place as they arrive.
 - *Scroll progress*: a 2px line across the top of the window.
@@ -313,9 +340,90 @@ it loads); with reduced motion, the site is complete and static.
 
 `assets/js/channels.js` (about 2.4KB compressed) draws silver carrier lines that pinch and widen as one bundle without ever crossing: many channels sharing one path. The philosophy and parameters are in `assets/art/LAMINAR-CHANNELS.md`.
 
-- **Hosts:** `<div class="channels-art" data-channels="dark|light" data-seed …>`. They sit in the contact section on every page (silver on black, seed 11) and in the home hero's right column (ink on paper, seed 3), masked so they fade out under the text.
+- **Hosts:** `<div data-channels="dark|light" data-seed data-lines data-spread data-pinch data-swell data-speed data-ink [data-interactive]>`. One sits in the contact section on every page (`.channels-art--contact`, silver on black, seed 11). The home hero's right column is `.hero-art` (ink on paper, seed 7, 30 lines, pinch 0.3, `data-ink="0.95"`), the only live canvas above the fold.
+- **Pointer parting** (`data-interactive`, home hero): on a fine pointer, carriers within about 120px of the cursor bend away from it, so the bundle parts and closes again when the pointer leaves. The pointer position and the effect's strength are smoothed (lerp 0.12 per frame). The push is `tanh(dy/22) · exp(−dy²/120²)` scaled by the horizontal falloff; it is monotonic in y, so carriers keep their order and never cross. Touch devices get no pointer-following.
 - **Behaviour:** seeded, so a page always draws the same piece. It animates at about 30fps on screens ≥ 900px only while visible, and sleeps in background tabs. Phones, reduced motion, data saver and 2G get a single still frame.
-- **Share images:** `assets/img/og.jpg` (1200×630) is rendered from the same artwork with the headline. Service pages share a JPEG crop of their photo (`og-service-*.jpg`). JPEG is used because WhatsApp does not reliably show WebP previews.
+- **Share images:** see §8.6.
+
+### 8.6 Line illustrations
+
+Drawn line illustrations in the Laminar Channels language replace the stock photographs. Sources are the owner's files in `assets/art/illustrations/src/` (`<stem>-dark.svg` and `<stem>-light.svg`, 1600×1000; `og-template-dark.svg` 1200×630). The generator that drew them is not in the repository, so `assets/art/illustrations/build.py` post-processes them by rule. Do not hand-edit its output; change the rule and run it again:
+
+```
+python3 assets/art/illustrations/build.py
+```
+
+**Files.** For each stem, `svg/<stem>.svg` (themeable, inlined by the pages), `svg/<stem>-dark.svg` and `svg/<stem>-light.svg` (fixed colours, for `<img>`: noscript fallbacks, cursor previews and the mega menu). Every file is 23KB or less.
+
+| Stem | Used on |
+| --- | --- |
+| `about-two-cities` | Home interlude, About hero |
+| `process-gates` | Home process (above the steps), About "How we work" |
+| `svc-web`, `svc-ux`, `svc-mobile`, `svc-saas`, `svc-brand` | Service page heroes, services overview cards, goal finder and home service-row previews (`-dark`), mega menu (`svc-saas-dark`) |
+| `contact-message` | Contact page hero |
+| `work-gallery` | Work page hero |
+| `404-frayed` | `404.html` |
+| `journal-*` | Not used. Kept for a future journal. |
+
+**Theming.** Strokes and fills are `currentColor` with `stroke-opacity`/`fill-opacity`; the background is transparent; panels are `var(--illo-panel)` and occluding shapes (phone screen, card faces, message bubble) `var(--illo-bg)`. The `svc-brand` palette swatches keep their fixed greys. `.illo-wrap` sets the ink: on black `color: #e8e8ec; --illo-panel: #141416; --illo-bg: var(--black)`, inside `.paper` `color: #0e0e10; --illo-panel: #d8d8d9; --illo-bg: var(--paper)`.
+
+**Hooks** (added by `build.py`; ids are prefixed with the stem, so files never collide):
+
+- `g.ch-bundle[data-order]`: a bundle of carriers, numbered left to right.
+- `path.ch`: one carrier. `path.ch-core` is the brightest one in its bundle.
+- `.ui`: frame strokes (windows, phone, cards, rings, bubble).
+- `line.bar`: text bars and skeleton rows.
+- `.dot`: dots.
+- `circle.ring[data-gate]`: `process-gates` rings, 0 to 4.
+- `text.illo-tx`: labels. Not `.label`, which the site already styles.
+
+**Size rules.** Coordinates are rounded to whole pixels, and each carrier keeps only the points needed to stay within 0.45px of the drawn line (Ramer–Douglas–Peucker). `work-gallery` draws one bundle inside four clip paths, so the bundle is defined once in `<defs>` and reused with `<use>` (233KB → 18KB).
+
+**Art rules applied.** `process-gates`: rings at radius 70 and 82; numbers 34px; names 28px.
+
+**Art rules not applied.** These three need the generator, not a post-process:
+
+- The bright seam where the `about-two-cities` bundles merge.
+- The pinch of the `svc-brand` mark.
+- The `work-gallery` route through the bottom-left frame.
+
+**Markup.** The generator's `illo(stem, alt, tone, cls, attrs)` writes `<div class="illo-wrap" data-illo="<stem>">`. It holds a `<noscript>` `<img>` of the `-dark` or `-light` file (`tone`) and has `aspect-ratio: 16/10`, so nothing shifts while the drawing loads. Wrappers inside `.illo-band`, the interlude and `.illo-gates` fade out at the left and right edges, because the lines run off the drawing.
+
+- **Decorative** (no `alt`): the wrapper is `aria-hidden="true"`.
+- **Meaningful** (`about-two-cities`, `process-gates`): the inline SVG gets `role="img"` and a `<title>`.
+
+`.illo-gates` shows only the band of the drawing that holds the gates (`aspect-ratio: 16/5.4`).
+
+**Motion** (`assets/js/illustrations.js`, no dependencies). `main.js` loads it as soon as a page has a `[data-illo]`, since the drawings are content. It fetches each file once (cached), inlines it and removes the noscript.
+
+All motion needs `html.motion` and no reduced-motion preference. It animates only `transform`, `opacity` and `stroke-dashoffset`, with the site easing (`--ease`). With reduced motion, or without scripts, every drawing is static and complete.
+
+- **Entrance.** Plays once, when 30% of the drawing is in view, in about 2.2s at most. The animations are created paused, so nothing flashes before it starts.
+  - `.ui` strokes draw in: 600ms, 60ms apart, compressed for long lists so the total holds.
+  - `.bar` elements scale from their left end: 400ms, 30ms apart, starting at 300ms.
+  - Bundles draw in `data-order`: core first, then carriers up to 12ms apart, 1.3s each.
+  - `.dot` elements fade in last, from 1.5s.
+
+  Bundles use per-path dash-drawing. A clip sweep was not needed: no drawing has more than 55 carriers, and lengths are measured once with `getTotalLength()`. `svc-saas` draws its chart bands bottom to top, so the KPI sparklines come last.
+- **Idle loops.** Each starts only after its entrance has finished. Only the most visible loop runs, none runs while the hero canvas is in view, and all pause off screen and in background tabs.
+
+  | Stem | Idle loop |
+  | --- | --- |
+  | `svc-web` | The hero's channel drifts 40px over 12s; a glint runs the core every 8s |
+  | `svc-mobile` | The in-app channel drifts; the first list row pulses |
+  | `svc-ux` | A pulse runs screen 1 → 2, then down one branch to screen 3, alternating branches, every 6s |
+  | `svc-saas` | A glint runs the top chart band every 8s |
+  | `svc-brand` | The mark breathes (scaleY 0.94 over 6s, about its centre); the card's channel drifts |
+  | `contact-message` | The typing dots pulse in turn |
+  | `404-frayed` | The frayed ends flicker, in random order |
+
+  A drifting bundle that has a clip path moves its lines, not the group, so the clip stays put.
+- **Scroll-linked.** Driven by one passive, rAF-throttled scroll listener. Progress runs from 0, when the drawing's top is at 85% of the viewport, to 1, as its middle passes the upper third. Scrubbing back reverses it.
+  - `about-two-cities`: the incoming bundles draw toward the merge (0 to 0.6), then the outgoing channel draws out (0.5 to 1).
+  - `process-gates`: a glint travels the core. Each ring's opacity rises as the glint passes, and the matching step in `[data-steps]` gets `.is-active`, which draws a 2px rule over it. Other steps are not dimmed, so contrast is unchanged.
+  - `work-gallery`: the lines move 30px vertically against the frames.
+
+**Share images.** `node assets/art/illustrations/og.js` renders a 1200×630 JPEG for each page in `og-pages.json` to `assets/img/og/<key>.jpg`. Each image is the template, the AX-Channels® wordmark (Archivo 700, 122%), a kicker and the page title. The page generator reads the same JSON and sets `og:image`, `og:image:alt`, `twitter:image` and `twitter:image:alt`. The key is the page path: `index` → `home`, `work/cmaxx.html` → `work-cmaxx`. Pages without their own image (legal pages, 404, unlisted pages) use `home.jpg`. The images are JPEG because WhatsApp does not reliably show WebP or SVG previews.
 
 ## 9. Accessibility
 
@@ -331,8 +439,9 @@ tab say so to screen readers. The animated statement keeps its full text in
 
 **Do:** put content on `--black` with paper panels for emphasis; use `.btn`
 with an arrow; start every section on `--line`; gate motion behind
-`.motion`; let photography carry the colour.
+`.motion`; keep red for the signal alone (§2.1).
 
-**Don't:** add an accent colour, gradient or glow; use pill-shaped buttons;
+**Don't:** add a second accent colour, or use `--signal` as decoration,
+text colour or a fill; add a gradient or glow; use pill-shaped buttons;
 add a third typeface; set a page title in sentence case or an inner section
 title in uppercase; cap content in a centred container; add a light theme.

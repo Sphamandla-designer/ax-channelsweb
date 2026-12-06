@@ -263,6 +263,7 @@ CHAPTERS = [("overview", "Overview"), ("included", "Included"), ("pricing", "Pri
             ("work", "Work"), ("faq", "FAQ"), ("contact", "Contact")]
 
 
+
 def plain(html):
     """Text for structured data: unescape the entities used in the copy."""
     return html.replace("&amp;", "&").replace("<i>", "").replace("</i>", "")
@@ -333,12 +334,10 @@ def page(b, n, s):
     others = "".join(f'<li><a href="{sl}.html"><span>{nm}</span>{b.NE}</a></li>' for sl, nm in b.SERVICE_LINKS if sl != slug)
     others += f'<li><a href="services.html"><span>All services</span>{b.NE}</a></li>'
     chapters = "".join(f'<a href="#{cid}">{label}</a>' for cid, label in CHAPTERS)
-    hero_img = b.img(name, ws, w, h, alt, "(max-width: 899px) 92vw, 40vw", 'fetchpriority="high"', pos)
-    preload_srcset = ", ".join(f"assets/img/{name}-{x}.webp {x}w" for x in ws)
-    preload = (f'\n  <link rel="preload" as="image" href="assets/img/{name}-{ws[-1]}.webp" imagesrcset="{preload_srcset}" '
-               f'imagesizes="(max-width: 899px) 92vw, 40vw" fetchpriority="high">')
+    stem = b.SERVICE_BLURBS[slug][1]
+    preload = ""
 
-    return b.head(s["title"], s["desc"], "page svc", preload, f"{slug}.html", f"og-{name}.jpg", jsonld) + b.tabs("services", False, cta=False) + f'''
+    return b.head(s["title"], s["desc"], "page svc", preload, f"{slug}.html", jsonld=jsonld) + b.tabs("services", False, cta=False) + f'''
   <nav class="chapters" aria-label="On this page">{chapters}<i class="chapters__bar" aria-hidden="true"></i></nav>
 
   <main id="main">
@@ -361,10 +360,9 @@ def page(b, n, s):
             <li><strong>Johannesburg and Ermelo</strong>&nbsp;· nationwide &amp; remote</li>
           </ul>
         </div>
-        <figure class="band svc-hero__media reveal">
-          {hero_img}
-          <span class="badge badge--glass">{short}</span>
-        </figure>
+        <div class="svc-hero__media">
+          {b.illo(stem)}
+        </div>
       </div>
     </section>
 
@@ -539,10 +537,10 @@ def overview(b):
                 <a class="btn" href="{slug}.html">Explore service {b.NE}</a>
               </div>
             </div>
-            <figure class="band svc-card__media">{b.img(name, ws, w, h, alt, "(max-width: 1099px) 92vw, 50vw", 'loading="lazy"', pos)}</figure>
+            <div class="svc-card__media">{b.illo(b.SERVICE_BLURBS[slug][1], "", "light" if surface else "dark")}</div>
           </li>''')
     goals = "".join(
-        f'<li><a href="{b.SERVICE_LINKS[i][0]}.html" data-preview="assets/img/{b.SERVICES[i][0]}-640.webp"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
+        f'<li><a href="{b.SERVICE_LINKS[i][0]}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[b.SERVICE_LINKS[i][0]][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
         for g, i in GOALS)
     process = "".join(
         f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'

@@ -46,7 +46,7 @@ def page(b):
     desc = "How AX-Channels designed FINOS, a financial command centre that explains what matters, models decisions and keeps AI agents under human approval."
     jsonld = b.ld(
         {"@type": "CreativeWork", "name": "FINOS — product design case study", "url": f"{b.SITE}/{path}",
-         "image": f"{b.SITE}/assets/img/og-finos.jpg", "creator": {"@id": f"{b.SITE}/#studio"},
+         "image": b.og_url("work/finos.html"), "creator": {"@id": f"{b.SITE}/#studio"},
          "about": "Product design for FINOS, a personal finance and wealth web application",
          "dateCreated": "2025", "copyrightHolder": {"@id": f"{b.SITE}/#studio"}},
         b.crumbs_ld([("Home", ""), ("Work", "work.html"), ("FINOS", path)]),
@@ -89,7 +89,7 @@ def page(b):
     preload = ('\n  <link rel="preload" as="image" href="assets/img/finos-investments-1400.webp" '
                'imagesrcset="assets/img/finos-investments-800.webp 800w, assets/img/finos-investments-1400.webp 1400w, assets/img/finos-investments-2000.webp 2000w" '
                'imagesizes="calc(100vw - 32px)" fetchpriority="high">')
-    html = b.head(title, desc, "page", preload, path=path, og_image="og-finos.jpg", jsonld=jsonld) + b.tabs("work", False) + f'''
+    html = b.head(title, desc, "page", preload, path=path, jsonld=jsonld) + b.tabs("work", False) + f'''
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="page-hero" aria-labelledby="case-title">

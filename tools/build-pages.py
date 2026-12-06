@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261219"
+V = "20261221"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -42,11 +42,11 @@ SERVICE_LINKS = [
 
 # one-line summaries (mega menu and the services overview) and the image for each service
 SERVICE_BLURBS = {
-    "website-design-development": ("Corporate sites, landing pages, e-commerce and CMS websites.", "service-web"),
-    "ui-ux-design": ("User flows, wireframes, prototypes and design systems.", "service-ux"),
-    "saas-dashboard-design": ("Admin, operational and role-based dashboards.", "service-saas"),
-    "mobile-app-design": ("iOS and Android app UI/UX, flows and prototypes.", "service-mobile"),
-    "branding-graphic-design": ("Logos, identity systems, guidelines and graphics.", "service-brand"),
+    "website-design-development": ("Corporate sites, landing pages, e-commerce and CMS websites.", "svc-web"),
+    "ui-ux-design": ("User flows, wireframes, prototypes and design systems.", "svc-ux"),
+    "saas-dashboard-design": ("Admin, operational and role-based dashboards.", "svc-saas"),
+    "mobile-app-design": ("iOS and Android app UI/UX, flows and prototypes.", "svc-mobile"),
+    "branding-graphic-design": ("Logos, identity systems, guidelines and graphics.", "svc-brand"),
 }
 
 
@@ -87,7 +87,7 @@ ORG = {
     "name": "AX-Channels",
     "url": f"{SITE}/",
     "logo": f"{SITE}/favicon.svg",
-    "image": f"{SITE}/assets/img/og.jpg",
+    "image": f"{SITE}/assets/img/og/home.jpg",
     "description": "A South African digital design studio specialising in UX, UI and digital solutions: websites, mobile apps, SaaS and enterprise dashboards, and brand identity.",
     "email": EMAIL,
     "telephone": PHONE_CALL,
@@ -134,8 +134,24 @@ def esc_lines(lines, dim_from=None):
     return " ".join(out)  # the space keeps words apart in extracted text; .ln is display:block
 
 
-def head(title, desc, page_cls, preload="", path="", og_image="og.jpg", jsonld="", robots="index, follow, max-image-preview:large"):
+# Share images: assets/img/og/<key>.jpg, rendered by assets/art/illustrations/og.js from og-pages.json
+OG_PAGES = json.loads((ROOT / "assets/art/illustrations/og-pages.json").read_text())
+
+
+def og_key(path):
+    """og-pages.json key for a page path: index -> home, work/cmaxx.html -> work-cmaxx; home when there is none."""
+    key = path.replace(".html", "").replace("/", "-") or "home"
+    return key if key in OG_PAGES else "home"
+
+
+def og_url(path):
+    return f"{SITE}/assets/img/og/{og_key(path)}.jpg"
+
+
+def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, follow, max-image-preview:large"):
     url = f"{SITE}/{path}"
+    og = OG_PAGES[og_key(path)]
+    og_alt = esc(f"AX-Channels: {og['title']}")
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -151,15 +167,16 @@ def head(title, desc, page_cls, preload="", path="", og_image="og.jpg", jsonld="
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{SITE}/assets/img/{og_image}">
+  <meta property="og:image" content="{og_url(path)}">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{title}">
+  <meta property="og:image:alt" content="{og_alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
-  <meta name="twitter:image" content="{SITE}/assets/img/{og_image}">
+  <meta name="twitter:image" content="{og_url(path)}">
+  <meta name="twitter:image:alt" content="{og_alt}">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -196,8 +213,7 @@ def tabs(active, home, cta=True, contact_href="#contact"):
           <div class="mega__head"><p class="eyebrow">Services</p><a class="btn btn--line" href="services.html">All services {NE}</a></div>
           <ul class="mega__list">{items_html}</ul>
           <a class="mega__feature" href="services.html#choose">
-            <!-- TODO image: this card reuses the SaaS service photo (service-saas-640.webp); replace it with its own image -->
-            <img src="assets/img/service-saas-640.webp" width="640" height="523" alt="" loading="lazy" decoding="async">
+            <img src="{ILLO_DIR}/svc-saas-dark.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
           </a>
         </div>
@@ -414,16 +430,28 @@ FORM_SERVICES = ["Website Design &amp; Development", "UI/UX &amp; Product Design
                  "SaaS &amp; Enterprise Systems", "Branding &amp; Digital Identity", "Not sure yet"]
 
 
+ILLO_DIR = "assets/art/illustrations/svg"
+
+
+def illo(stem, alt="", tone="dark", cls="", attrs=""):
+    """Line illustration. assets/js/illustrations.js fetches svg/<stem>.svg and inlines it, so it
+    takes the colours of the section it sits in and can animate. Without scripts, the noscript
+    image shows the fixed dark or light file (tone). alt="" marks it decorative: the wrapper is
+    aria-hidden. With alt, illustrations.js gives the inline SVG role="img" and a <title>."""
+    extra = f' data-illo-alt="{alt}"' if alt else ' aria-hidden="true"'
+    return (f'<div class="illo-wrap{" " + cls if cls else ""}" data-illo="{stem}"{extra}{attrs}>'
+            f'<noscript><img src="{ILLO_DIR}/{stem}-{tone}.svg" alt="{alt}" width="1600" height="1000"></noscript></div>')
+
+
 def shot_img(name, widths, ratio, alt, sizes, extra='loading="lazy"'):
     w = widths[-1]
     return img(name, widths, w, round(w * ratio), alt, sizes, extra)
 
 
-def hero_photo():
-    """Hero photograph (stock portrait from assets/raw, built by tools/build-images.py)."""
-    return f'''<figure class="hero-photo">
-          {img("hero-sunlit", [480, 720, 1000, 1400, 2000], 2000, 3000, "Black-and-white portrait of a woman with her eyes closed, her face lifted into a shaft of sunlight", "(max-width: 899px) 100vw, 50vw", 'fetchpriority="high"')}
-        </figure>'''
+def hero_art():
+    """Hero artwork: the Laminar Channels field, drawn live by assets/js/channels.js. The bundle
+    parts around the pointer on desktop (data-interactive); phones and reduced motion get a still frame."""
+    return '<div class="hero-art" data-channels="light" data-seed="7" data-lines="30" data-spread="0.7" data-pinch="0.3" data-ink="0.95" data-interactive aria-hidden="true"></div>'
 
 
 # Owner-supplied figures (5 Dec 2026). Publish exactly as given.
@@ -482,18 +510,19 @@ def enquiry_form():
           </form>'''
 
 
-SVC_IMG = {"website-design-development": "service-web", "ui-ux-design": "service-ux", "mobile-app-design": "service-mobile",
-           "saas-dashboard-design": "service-saas", "branding-graphic-design": "service-brand"}
+SVC_IMG = {"website-design-development": "svc-web", "ui-ux-design": "svc-ux", "mobile-app-design": "svc-mobile",
+           "saas-dashboard-design": "svc-saas", "branding-graphic-design": "svc-brand"}
 MARQUEE = ["Websites", "UI/UX design", "Mobile apps", "SaaS &amp; dashboards", "Branding"]
 
 
 def interlude():
-    """Full-bleed photograph between Services and Client experiences; cinema.js opens it out as you scroll."""
+    """Full-width band on black between Services and Client experiences: the two cities' channels
+    merge into one as you scroll (assets/js/illustrations.js)."""
     return f'''
     <!-- ============ INTERLUDE ============ -->
-    <section class="interlude" aria-labelledby="interlude-title" data-interlude>
+    <section class="interlude interlude--illo" aria-labelledby="interlude-title">
       <div class="interlude__frame">
-        {img("city-aerial", [480, 800, 1200, 1600, 2176], 2176, 2720, "Aerial view of a city grid in black and white", "100vw", 'loading="lazy"')}
+        {illo("about-two-cities", "Two bundles of lines, one from Johannesburg and one from Ermelo, merging into a single channel", attrs=' data-illo-scroll')}
       </div>
       <div class="interlude__text">
         <p class="eyebrow">Johannesburg · Ermelo</p>
@@ -515,7 +544,7 @@ def home():
     expect = "".join(f'<li class="why__item reveal" style="--d: {i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(HOME_EXPECT))
     svc_rows = "".join(f'''
           <li class="svc-row reveal" style="--d: {n % 3}">
-            <a href="{slug}.html" data-preview="assets/img/{SVC_IMG[slug]}-640.webp">
+            <a href="{slug}.html" data-preview="{ILLO_DIR}/{SVC_IMG[slug]}-dark.svg">
               <span class="svc-row__no">{n:02d}</span>
               <h3 class="svc-row__t">{name}</h3>
               <span class="svc-row__body"><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{inc}</span></span>
@@ -550,7 +579,7 @@ def home():
           </div>
         </div>
         <div class="hero__visual reveal">
-          {hero_photo()}
+          {hero_art()}
         </div>
       </div>
     </section>
@@ -570,9 +599,6 @@ def home():
             <a href="about.html" class="btn btn--line">About the studio {NE}</a>
           </div>
         </div>
-        <figure class="approach reveal" data-cine="pull">
-          {img("portrait-acrylic", [640, 1024, 1400, 2000, 2800], 2800, 2009, "A woman holding up a clear glass pane marked with loose orange brushstrokes", "(max-width: 1439px) 100vw, 1400px", 'loading="lazy"')}
-        </figure>
         <div class="expect">
           <p class="eyebrow reveal" id="expect-title">What you can expect</p>
           <ul class="why why--3" aria-labelledby="expect-title">{expect}</ul>
@@ -623,7 +649,8 @@ def home():
           <p class="eyebrow reveal">Our process</p>
           <h2 class="home-t reveal" id="process-title">A clear process <i>from first conversation to delivery.</i></h2>
         </div>
-        <ol class="steps steps--4 steps--5 reveal">{steps}</ol>
+        {illo("process-gates", "Five stages, Discover, Define, Design, Build and Deliver, as gates along one channel", "light", "illo-gates", ' data-illo-scroll data-steps="#process-steps"')}
+        <ol class="steps steps--4 steps--5 reveal" id="process-steps">{steps}</ol>
         <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
       </div>
     </section>
@@ -664,6 +691,9 @@ def contact_page():
               <a class="btn btn--line" href="mailto:{EMAIL}">Email us {NE}</a>
             </div>
           </div>
+        </div>
+        <div class="illo-band">
+          {illo("contact-message")}
         </div>
       </div>
     </section>
@@ -726,10 +756,9 @@ def about():
             </div>
           </div>
         </div>
-        <figure class="band reveal">
-          {img("portrait-smile", [640, 834, 1200, 1600], 1600, 2687, "A smiling designer in profile, lit from the side", "calc(100vw - 32px)", 'fetchpriority="high"', "50% 34%")}
-          <span class="badge badge--glass">Who we are</span>
-        </figure>
+        <div class="illo-band">
+          {illo("about-two-cities", "Two bundles of lines, one from Johannesburg and one from Ermelo, merging into a single channel", attrs=' data-illo-scroll')}
+        </div>
       </div>
     </section>
 
@@ -789,10 +818,9 @@ def about():
           <h2 class="section-title reveal" id="craft-title" data-fit>{esc_lines(["Understand first.", "Then design."], 1)}</h2>
           <div class="section-aside reveal"><p class="lede">Good design begins with identifying the problem: business requirements, user needs and implementation realities, considered together.</p></div>
         </div>
-        <figure class="band reveal" data-cine="push">
-          {img("portrait-sunlit", [640, 933], 933, 1400, "A designer with eyes closed, face tilted into a shaft of sunlight", "calc(100vw - 32px)", 'loading="lazy"', "50% 28%")}
-          <span class="badge badge--glass">The craft</span>
-        </figure>
+        <div class="illo-band">
+          {illo("process-gates", "Five stages, Discover, Define, Design, Build and Deliver, as gates along one channel", attrs=' data-illo-scroll')}
+        </div>
         <dl class="toolset reveal">
           <div><dt>Industry</dt><dd>Digital design &amp; technology</dd></div>
           <div><dt>Location</dt><dd>Johannesburg, Gauteng and Ermelo, Mpumalanga</dd></div>
@@ -805,13 +833,7 @@ def about():
 
     <!-- ============ WHO WE WORK WITH ============ -->
     <section class="section" aria-labelledby="clients-title">
-      <div class="container split-media">
-        <div>
-          <figure class="band reveal" data-cine="push">
-            {img("city-aerial", [480, 800, 1200, 1600], 1600, 2000, "Aerial view of a city grid in monochrome", "(max-width: 899px) 92vw, 40vw", 'loading="lazy"', "50% 50%")}
-            <span class="badge badge--glass">Where we work</span>
-          </figure>
-        </div>
+      <div class="container">
         <div>
           <p class="eyebrow reveal">Who we work with</p>
           <h2 class="section-title reveal" id="clients-title" style="margin-top: 24px" data-fit>{esc_lines(["Businesses at", "every stage."], 1)}</h2>
@@ -913,6 +935,9 @@ def work():
           <div class="section-aside reveal">
             <p class="lede">Websites and brands for South African businesses, a fleet logistics app designed for a client, and FINOS, our own product concept. Each project is labelled as client work or a concept.</p>
           </div>
+        </div>
+        <div class="illo-band">
+          {illo("work-gallery")}
         </div>
         <div class="filters reveal" role="group" aria-label="Filter projects">
           {''.join(f'<button type="button" class="chip" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{l}</button>' for k, l in filters)}
@@ -1070,13 +1095,42 @@ def sitemap():
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 
+def not_found():
+    """404 page. Served at any depth, so links are made root-relative (the site lives at the domain root)."""
+    html = head("Page not found — AX-Channels", "This page has moved or doesn't exist.", "page", path="404.html",
+                robots="noindex") + tabs("", False, contact_href="contact.html") + f'''
+  <main id="main">
+    <section class="page-hero nf" aria-labelledby="nf-title">
+      <div class="container">
+        <div class="illo-band illo-band--nf">
+          {illo("404-frayed", "")}
+        </div>
+        <div class="section-head">
+          <p class="eyebrow reveal">Error 404</p>
+          <h1 class="page-title reveal" id="nf-title">Page not found.</h1>
+          <div class="section-aside reveal">
+            <p class="lede">This page has moved or doesn't exist.</p>
+            <div class="btn-row">
+              <a href="index.html" class="btn">Go to the home page {NE}</a>
+              <a href="work.html" class="btn btn--line">See our work {NE}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+''' + foot(False, contact_href="contact.html")
+    return relocate(html, "/")
+
+
 def write(fname, html):
     (ROOT / fname).write_text(html)
     print("wrote", fname)
 
 
 if __name__ == "__main__":
-    for fname, fn in (("index.html", home), ("about.html", about), ("work.html", work), ("contact.html", contact_page)):
+    for fname, fn in (("index.html", home), ("about.html", about), ("work.html", work), ("contact.html", contact_page),
+                      ("404.html", not_found)):
         write(fname, fn())
     import service_pages  # noqa: E402  (imports this module's shared parts)
     write("services.html", service_pages.overview(sys.modules[__name__]))
