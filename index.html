@@ -27,12 +27,14 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261221">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261222">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script>(function(){var h=document.documentElement,s;try{s=sessionStorage;if(s.getItem('ax-pl'))return;s.setItem('ax-pl','1')}catch(e){return}h.classList.add('is-loading');var t0=Date.now(),done=function(){if(h.classList.contains('is-loaded'))return;h.classList.add('is-loaded');document.dispatchEvent(new Event('ax:ready'));setTimeout(function(){h.classList.remove('is-loading','is-loaded')},1300)};document.addEventListener('DOMContentLoaded',function(){setTimeout(done,Math.max(0,900-(Date.now()-t0)))});setTimeout(done,3500)})();</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://axchannels.co.za/#studio", "name": "AX-Channels", "url": "https://axchannels.co.za/", "logo": "https://axchannels.co.za/favicon.svg", "image": "https://axchannels.co.za/assets/img/og/home.jpg", "description": "A South African digital design studio specialising in UX, UI and digital solutions: websites, mobile apps, SaaS and enterprise dashboards, and brand identity.", "email": "hello@axchannels.co.za", "telephone": "+27601020774", "areaServed": {"@type": "Country", "name": "South Africa"}, "address": [{"@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA"}, {"@type": "PostalAddress", "addressLocality": "Ermelo", "addressRegion": "Mpumalanga", "addressCountry": "ZA"}], "sameAs": ["https://maps.google.com/?cid=11304528832109460642"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+27601020774", "description": "WhatsApp and calls", "areaServed": "ZA", "availableLanguage": "en"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AX-Channels", "url": "https://axchannels.co.za/"}</script>
 </head>
 <body class="home">
+  <div class="preloader" aria-hidden="true"><p class="preloader__mark">AX-Channels<sup>®</sup></p><span class="preloader__line"><i></i></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -164,46 +166,66 @@
             <a href="services.html" class="btn btn--line">View all services <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
         </div>
-        <ol class="svc-index" aria-label="Services">
-          <li class="svc-row reveal" style="--d: 1">
-            <a href="website-design-development.html" data-preview="assets/art/illustrations/svg/svc-web-dark.svg">
-              <span class="svc-row__no">01</span>
-              <h3 class="svc-row__t">Website Design &amp; Development</h3>
-              <span class="svc-row__body"><span class="svc-row__d">Professional websites that present your services clearly and make it easy for customers to get in touch.</span><span class="svc-row__tags">Includes corporate and business websites, landing pages, e-commerce websites, redesigns and improvements.</span></span>
-              <span class="svc-row__go"><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-            </a>
+        <ol class="svc-cards" aria-label="Services">
+          <li class="case-card svc-card reveal" style="--i: 0">
+            <div class="case-body">
+              <div class="case-top"><span class="case-no">(01) / 05</span><span class="badge">From R2,999</span></div>
+              <h3 class="case-title"><a class="svc-link" href="website-design-development.html">Website Design &amp; Development</a></h3>
+              <p class="case-desc">Professional websites that present your services clearly and make it easy for customers to get in touch.</p>
+              <ul class="out" aria-label="Included"><li>Corporate and business websites</li><li>Landing pages</li><li>E-commerce websites</li><li>Redesigns</li><li>Improvements</li></ul>
+              <div class="btn-row">
+                <a class="btn" href="website-design-development.html">Explore service <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+              </div>
+            </div>
+            <div class="svc-card__media"><div class="illo-wrap" data-illo="svc-web" aria-hidden="true"><noscript><img src="assets/art/illustrations/svg/svc-web-dark.svg" alt="" width="1600" height="1000"></noscript></div></div>
           </li>
-          <li class="svc-row reveal" style="--d: 2">
-            <a href="ui-ux-design.html" data-preview="assets/art/illustrations/svg/svc-ux-dark.svg">
-              <span class="svc-row__no">02</span>
-              <h3 class="svc-row__t">UI/UX &amp; Product Design</h3>
-              <span class="svc-row__body"><span class="svc-row__d">Digital products shaped around user needs, business requirements and implementation.</span><span class="svc-row__tags">Includes discovery, user flows, wireframes, UI design, interactive prototypes, design systems and developer handoff.</span></span>
-              <span class="svc-row__go"><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-            </a>
+          <li class="case-card svc-card paper reveal" style="--i: 1">
+            <div class="case-body">
+              <div class="case-top"><span class="case-no">(02) / 05</span><span class="badge">From R3,500</span></div>
+              <h3 class="case-title"><a class="svc-link" href="ui-ux-design.html">UI/UX &amp; Product Design</a></h3>
+              <p class="case-desc">Digital products shaped around user needs, business requirements and implementation.</p>
+              <ul class="out" aria-label="Included"><li>Discovery</li><li>User flows</li><li>Wireframes</li><li>UI design</li><li>Interactive prototypes</li><li>Design systems</li><li>Developer handoff</li></ul>
+              <div class="btn-row">
+                <a class="btn" href="ui-ux-design.html">Explore service <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+              </div>
+            </div>
+            <div class="svc-card__media"><div class="illo-wrap" data-illo="svc-ux" aria-hidden="true"><noscript><img src="assets/art/illustrations/svg/svc-ux-light.svg" alt="" width="1600" height="1000"></noscript></div></div>
           </li>
-          <li class="svc-row reveal" style="--d: 0">
-            <a href="mobile-app-design.html" data-preview="assets/art/illustrations/svg/svc-mobile-dark.svg">
-              <span class="svc-row__no">03</span>
-              <h3 class="svc-row__t">Mobile App Design</h3>
-              <span class="svc-row__body"><span class="svc-row__d">Mobile experiences planned and designed before development.</span><span class="svc-row__tags">Includes app UX/UI, app structure and journeys, interactive prototypes, iOS and Android interface design, and developer handoff.</span></span>
-              <span class="svc-row__go"><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-            </a>
+          <li class="case-card svc-card reveal" style="--i: 2">
+            <div class="case-body">
+              <div class="case-top"><span class="case-no">(03) / 05</span><span class="badge">From R5,999</span></div>
+              <h3 class="case-title"><a class="svc-link" href="mobile-app-design.html">Mobile App Design</a></h3>
+              <p class="case-desc">Mobile experiences planned and designed before development.</p>
+              <ul class="out" aria-label="Included"><li>App UX/UI</li><li>App structure and journeys</li><li>Interactive prototypes</li><li>IOS and Android interface design</li><li>Developer handoff</li></ul>
+              <div class="btn-row">
+                <a class="btn" href="mobile-app-design.html">Explore service <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+              </div>
+            </div>
+            <div class="svc-card__media"><div class="illo-wrap" data-illo="svc-mobile" aria-hidden="true"><noscript><img src="assets/art/illustrations/svg/svc-mobile-dark.svg" alt="" width="1600" height="1000"></noscript></div></div>
           </li>
-          <li class="svc-row reveal" style="--d: 1">
-            <a href="saas-dashboard-design.html" data-preview="assets/art/illustrations/svg/svc-saas-dark.svg">
-              <span class="svc-row__no">04</span>
-              <h3 class="svc-row__t">SaaS &amp; Enterprise Systems</h3>
-              <span class="svc-row__body"><span class="svc-row__d">Interfaces that make complex software and operational systems easier to use.</span><span class="svc-row__tags">Includes SaaS interfaces, ERP and business dashboards, operational systems, data visualisation and design systems.</span></span>
-              <span class="svc-row__go"><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-            </a>
+          <li class="case-card svc-card paper reveal" style="--i: 3">
+            <div class="case-body">
+              <div class="case-top"><span class="case-no">(04) / 05</span><span class="badge">From R4,999</span></div>
+              <h3 class="case-title"><a class="svc-link" href="saas-dashboard-design.html">SaaS &amp; Enterprise Systems</a></h3>
+              <p class="case-desc">Interfaces that make complex software and operational systems easier to use.</p>
+              <ul class="out" aria-label="Included"><li>SaaS interfaces</li><li>ERP and business dashboards</li><li>Operational systems</li><li>Data visualisation</li><li>Design systems</li></ul>
+              <div class="btn-row">
+                <a class="btn" href="saas-dashboard-design.html">Explore service <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+              </div>
+            </div>
+            <div class="svc-card__media"><div class="illo-wrap" data-illo="svc-saas" aria-hidden="true"><noscript><img src="assets/art/illustrations/svg/svc-saas-light.svg" alt="" width="1600" height="1000"></noscript></div></div>
           </li>
-          <li class="svc-row reveal" style="--d: 2">
-            <a href="branding-graphic-design.html" data-preview="assets/art/illustrations/svg/svc-brand-dark.svg">
-              <span class="svc-row__no">05</span>
-              <h3 class="svc-row__t">Branding &amp; Digital Identity</h3>
-              <span class="svc-row__body"><span class="svc-row__d">Consistent identities across digital platforms and business communications.</span><span class="svc-row__tags">Includes brand identity, logos, brand guidelines, business stationery and digital brand assets.</span></span>
-              <span class="svc-row__go"><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-            </a>
+          <li class="case-card svc-card reveal" style="--i: 4">
+            <div class="case-body">
+              <div class="case-top"><span class="case-no">(05) / 05</span><span class="badge">From R1,999</span></div>
+              <h3 class="case-title"><a class="svc-link" href="branding-graphic-design.html">Branding &amp; Digital Identity</a></h3>
+              <p class="case-desc">Consistent identities across digital platforms and business communications.</p>
+              <ul class="out" aria-label="Included"><li>Brand identity</li><li>Logos</li><li>Brand guidelines</li><li>Business stationery</li><li>Digital brand assets</li></ul>
+              <div class="btn-row">
+                <a class="btn" href="branding-graphic-design.html">Explore service <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+              </div>
+            </div>
+            <div class="svc-card__media"><div class="illo-wrap" data-illo="svc-brand" aria-hidden="true"><noscript><img src="assets/art/illustrations/svg/svc-brand-dark.svg" alt="" width="1600" height="1000"></noscript></div></div>
           </li>
         </ol>
       </div>
@@ -211,9 +233,9 @@
 
 
     <!-- ============ INTERLUDE ============ -->
-    <section class="interlude interlude--illo" aria-labelledby="interlude-title">
+    <section class="interlude" aria-labelledby="interlude-title" data-interlude>
       <div class="interlude__frame">
-        <div class="illo-wrap" data-illo="about-two-cities" data-illo-alt="Two bundles of lines, one from Johannesburg and one from Ermelo, merging into a single channel" data-illo-scroll><noscript><img src="assets/art/illustrations/svg/about-two-cities-dark.svg" alt="Two bundles of lines, one from Johannesburg and one from Ermelo, merging into a single channel" width="1600" height="1000"></noscript></div>
+        <img src="assets/img/city-aerial-2176.webp" srcset="assets/img/city-aerial-480.webp 480w, assets/img/city-aerial-800.webp 800w, assets/img/city-aerial-1200.webp 1200w, assets/img/city-aerial-1600.webp 1600w, assets/img/city-aerial-2176.webp 2176w" sizes="100vw" width="2176" height="2720" alt="Aerial view of a city grid in black and white" loading="lazy" decoding="async">
       </div>
       <div class="interlude__text">
         <p class="eyebrow">Johannesburg · Ermelo</p>
@@ -281,7 +303,6 @@
           <p class="eyebrow reveal">Our process</p>
           <h2 class="home-t reveal" id="process-title">A clear process <i>from first conversation to delivery.</i></h2>
         </div>
-        <div class="illo-wrap illo-gates" data-illo="process-gates" data-illo-alt="Five stages, Discover, Define, Design, Build and Deliver, as gates along one channel" data-illo-scroll data-steps="#process-steps"><noscript><img src="assets/art/illustrations/svg/process-gates-light.svg" alt="Five stages, Discover, Define, Design, Build and Deliver, as gates along one channel" width="1600" height="1000"></noscript></div>
         <ol class="steps steps--4 steps--5 reveal" id="process-steps"><li class="reveal" style="--d: 0"><span class="step-no">01</span><h3>Discover</h3><p>We learn about your business, goals, customers and requirements.</p></li><li class="reveal" style="--d: 1"><span class="step-no">02</span><h3>Define</h3><p>We agree the scope, approach, deliverables, timeline and cost before work begins.</p></li><li class="reveal" style="--d: 2"><span class="step-no">03</span><h3>Design</h3><p>We develop the structure, user experience and visual direction, with review points for your feedback.</p></li><li class="reveal" style="--d: 3"><span class="step-no">04</span><h3>Build or hand off</h3><p>Websites are developed and tested. App and product designs are handed to your developers with prototypes and documentation.</p></li><li class="reveal" style="--d: 4"><span class="step-no">05</span><h3>Deliver and support</h3><p>We hand over the agreed deliverables and explain what you have. Ongoing support can be arranged.</p></li></ol>
         <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
       </div>
@@ -384,6 +405,6 @@
   </footer>
 
 
-  <script src="assets/js/main.js?v=20261221" defer></script>
+  <script src="assets/js/main.js?v=20261222" defer></script>
 </body>
 </html>

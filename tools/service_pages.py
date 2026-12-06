@@ -271,7 +271,6 @@ def plain(html):
 
 def page(b, n, s):
     slug, short = b.SERVICE_LINKS[n]
-    name, ws, w, h, pos, _t, alt, *_r = b.SERVICES[n]
     url = f"{b.SITE}/{slug}.html"
     wa = f"{b.WA_BASE}?text=" + quote(f"Hi AX-Channels, I'd like to talk about {plain(short).lower()}.")
 
@@ -519,26 +518,31 @@ def faq_html(items):
           </details>''' for i, (q, a) in enumerate(items))
 
 
-def overview(b):
-    url = f"{b.SITE}/services.html"
-    cards = []
-    for n, (s, (slug, short)) in enumerate(zip(SERVICES, b.SERVICE_LINKS)):
-        name, ws, w, h, pos, _t, alt, *_r = b.SERVICES[n]
-        surface = " paper" if n % 2 else ""
-        tags = "".join(f"<li>{t}</li>" for t, _ in s["included"])
-        cards.append(f'''
+def service_card(b, n, slug, title, desc, tags, hx="h2"):
+    """One service card (services overview, and "What we do" on the home page): number, starting
+    price, title, description, included tags and the service illustration. Alternate cards are paper."""
+    surface = " paper" if n % 2 else ""
+    tag_html = "".join(f"<li>{t}</li>" for t in tags)
+    return f'''
           <li class="case-card svc-card{surface} reveal" style="--i: {n}">
             <div class="case-body">
               <div class="case-top"><span class="case-no">({n + 1:02d}) / 05</span><span class="badge">{starting_price(slug)}</span></div>
-              <h2 class="case-title"><a class="svc-link" href="{slug}.html">{short}</a></h2>
-              <p class="case-desc">{s["lede"]}</p>
-              <ul class="out" aria-label="Included">{tags}</ul>
+              <{hx} class="case-title"><a class="svc-link" href="{slug}.html">{title}</a></{hx}>
+              <p class="case-desc">{desc}</p>
+              <ul class="out" aria-label="Included">{tag_html}</ul>
               <div class="btn-row">
                 <a class="btn" href="{slug}.html">Explore service {b.NE}</a>
               </div>
             </div>
             <div class="svc-card__media">{b.illo(b.SERVICE_BLURBS[slug][1], "", "light" if surface else "dark")}</div>
-          </li>''')
+          </li>'''
+
+
+def overview(b):
+    url = f"{b.SITE}/services.html"
+    cards = []
+    for n, (s, (slug, short)) in enumerate(zip(SERVICES, b.SERVICE_LINKS)):
+        cards.append(service_card(b, n, slug, short, s["lede"], [t for t, _ in s["included"]], "h2"))
     goals = "".join(
         f'<li><a href="{b.SERVICE_LINKS[i][0]}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[b.SERVICE_LINKS[i][0]][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
         for g, i in GOALS)

@@ -28,7 +28,7 @@ Then open http://localhost:8080.
   - `branding-graphic-design.html`
 - `work/cmaxx.html`, `work/lash-ramush.html` — client project pages (content in `tools/client_cases.py`). They show title plates until approved screenshots are supplied; see the OWNER comments in the HTML.
 - `work/meridian-capital.html`, `work/umoya-mobility.html` — legacy placeholder pages, kept so their URLs still work. They are `noindex, nofollow`, not linked from any page and left out of the sitemap.
-- `work/finos.html` — the FINOS case study (content in `tools/finos_case.py`). FINOS is AX-Channels' own product, designed 2025–2026. Its seven laptop mockups (sources in `assets/raw/finos/`, built as `assets/img/finos-*.webp`) and its share image `og-finos.jpg` are used on this page only. Results are a TODO comment until there are real ones.
+- `work/finos.html` — the FINOS case study (content in `tools/finos_case.py`). FINOS is AX-Channels' own product, designed 2025–2026. Its seven laptop mockups (sources in `assets/raw/finos/`, built as `assets/img/finos-*.webp`) are used on this page only; its share image is `assets/img/og/work-finos.jpg`. Results are a TODO comment until there are real ones.
 - `work/finos-prototype.html` — the FINOS interactive prototype, published unchanged from the uploaded file. It is self-contained (no third-party requests) and kept out of search via `robots.txt`.
 - `sitemap.xml`, `robots.txt` — for search engines
 
@@ -105,7 +105,7 @@ The script writes `assets/img/<name>-<width>.webp` (WebP, quality 50–62). Text
 
 Other rules:
 
-- The hero is one preloaded portrait (14–60 KB depending on screen).
+- The hero has no photograph: it is the Laminar Channels field drawn live by `assets/js/channels.js`.
 - Fonts are self-hosted latin subsets (86 KB together), so pages make no third-party requests.
 - Everything below the fold uses `loading="lazy"` and `decoding="async"`; images inside hidden elements are never downloaded.
 - The cinematic layer (`assets/js/cinema.js` with GSAP, ScrollTrigger and, on desktop, Lenis) loads only after the page has finished. It is skipped for reduced motion, data saver and 2G. It adds about 50 KB compressed (about 125 KB uncompressed). See `assets/js/vendor/README.md` for versions and licences, and DESIGN.md §8.4 for the effects.
@@ -113,7 +113,7 @@ Other rules:
   - LCP is 2.0–3.1 s on every page, CLS 0.00–0.01
   - a full homepage visit with every effect downloads about 0.29 MB (2 MB before the optimisation work)
 - Above-the-fold entrances are pure CSS, so hero text paints on the first frame. Only Inter is preloaded.
-- Share previews use JPEG (`assets/img/og.jpg`, `og-service-*.jpg`) because WhatsApp does not reliably show WebP.
+- Share previews are 1200×630 JPEGs in `assets/img/og/` (rendered by `node assets/art/illustrations/og.js`), because WhatsApp does not reliably show WebP or SVG.
 
 ## Design system
 

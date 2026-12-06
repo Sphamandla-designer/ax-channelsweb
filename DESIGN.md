@@ -76,6 +76,7 @@ I?" or "what is moving?":
 | Scroll progress (top of the window), chapter bar | How far through the page you are |
 | Held process (`.steps__progress`), process gates (`.has-gates`) | The step you have reached |
 | Illustration glints (`illustrations.js`), the centre carrier of the Laminar Channels canvases (`channels.js`) | The signal moving through the channel |
+| Preloader line (§8.7) | The page loading |
 
 Rules:
 - Never on text, never as a fill or background, never as decoration. If it
@@ -140,7 +141,7 @@ lines; uppercase stays for page titles, project names and labels.
 | --- | --- |
 | ≤ 1199 | Hero columns rebalance |
 | ≤ 1099 | Work stack stops being sticky and puts the mockup first; cards stack; values 2 columns; footer 2 columns |
-| ≤ 899 | `--edge` 8, `--line` 16; hero single column (portrait below the text, service list hidden); section heads stack; services show inline images |
+| ≤ 899 | `--edge` 8, `--line` 16; hero single column (channels field below the text, 16:9); section heads stack; service cards put the illustration above the text |
 | ≤ 599 | Tabs `0 11px` at 13px, brand tab and "Start a project" hidden; titles `clamp(2.75rem, 16vw, 4.25rem)`; buttons in rows go full width |
 
 ---
@@ -191,9 +192,14 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Tags** (`.tags li`): 40px, `--raised` fill. **Output tags** (`.out li`): 30px, translucent.
 - **Badge** (`.badge`): 999px inverted pill; `.badge--glass` over imagery.
 - **Hero** (`.hero__panel`): paper panel, two columns. Text column (label,
-  title, lede, buttons, location and services line) and a full-height
-  photograph (`.hero-photo`, the stock portrait `hero-sunlit`) that fades in
-  from a slight zoom.
+  title, lede, buttons, location line) and the live Laminar Channels field
+  (`.hero-art`, §8.5): a 4:3 box, at most 760px wide and `min(520px, 60svh)`
+  tall, centred against the text. Stacked (≤ 899px) it is 16:9 (4:3 on phones).
+- **Service cards** (`.svc-cards > .svc-card`, `service_card()` in
+  `tools/service_pages.py`): number, starting price, title, description,
+  included tags, "Explore service" and the service illustration; alternate
+  cards are paper; on desktop they stack like a deck. Used on the services
+  overview and for "What we do" on the home page (with the home copy).
 - **Strip** (`.strip`): 62px band, Archivo 700 `.6875rem` at 122% in
   `--mute`, first item in `--text`, "Scroll down" with an 18px round glyph.
   Repeated at the foot of the page.
@@ -276,8 +282,8 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 
 - `.reveal` elements fade and rise 22px once, via IntersectionObserver.
 - Titles rise line by line (`.ln > span` from `110%`, second line +110ms).
-- Hero: the portrait is revealed by `clip-path` from the bottom (1500ms) and
-  the plate rises after 500ms.
+- Hero: the text rises in as the preloader lifts (§8.7); the channels field
+  draws live beside it.
 - Services: slides cross by `clip-path`; story bars fill with reading progress.
 - Work stack: a covered panel scales down up to 5%; mockups tilt toward the pointer.
 - One `requestAnimationFrame` scroll loop drives everything scroll-linked.
@@ -298,8 +304,8 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 | Move | What happens | Where | How |
 | --- | --- | --- | --- |
 | **Aperture** | An image opens from a thin vertical slit (the "channel") to its frame; the photo settles from 118% | Any `.page-hero .band` photo (none at present: heroes now carry illustrations, §8.6) | CSS keyframes with fill `backwards` |
-| **Pull-back** | A photo starts full width and settles into its frame as it scrolls in | `data-cine="pull"` (unused since the home studio photo was removed) | ScrollTrigger scrub |
-| **Push** | A photo drifts and settles inside its frame while it passes | `data-cine="push"` (unused since the About photos were removed) | ScrollTrigger scrub |
+| **Pull-back** | A photo starts full width and settles into its frame as it scrolls in | `data-cine="pull"` (not used at present) | ScrollTrigger scrub |
+| **Push** | A photo drifts and settles inside its frame while it passes | About "Where we work" city photo (`data-cine="push"`) | ScrollTrigger scrub |
 | **Hero pull-away** | The hero panel scales to 94% while the text recedes | Home hero | ScrollTrigger scrub |
 | **Film strip** | Selected work pins and slides sideways; each mockup turns to face the camera as it arrives | Home, desktop ≥ 1100px | ScrollTrigger pin + `containerAnimation` (`ease: "none"`) |
 | **Colour arrival** | Service photos arrive in black and white and flood into colour | Home services stage | CSS `filter: grayscale()` (the one filter animation allowed: a single element at a time) |
@@ -307,7 +313,7 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 | **Cut** | Pages change with a quick fade-out and a clip-in from the top | Every page | CSS cross-document view transitions; the tabs stay still |
 | **Deck** | Service cards stack; each covered card recedes to 93% as the next lands | Services overview, desktop | CSS sticky + ScrollTrigger scrub |
 | **Held process** | The process is pinned while a 2px line draws across the steps and each step lights as it is reached | Service pages and overview, desktop | ScrollTrigger pin + timeline |
-| **Cursor preview** | The matching `svc-*` illustration follows the cursor over the goal finder and the home service rows | Services overview and home, fine pointers | `gsap.quickTo` |
+| **Cursor preview** | The matching `svc-*` illustration follows the cursor over the goal finder | Services overview, fine pointers | `gsap.quickTo` |
 | **Focus list** | "Five things" is pinned while a line draws across it; one point at a time lights up and the previous one steps back | About (`.steps--focus`), desktop | ScrollTrigger pin + timeline |
 | **Filter flip** | Filtering glides remaining cards to their new places; leaving cards fade and shrink, entering cards fade in | Work | GSAP Flip, loaded on the Work page only; leaving cards float and are clipped to the grid |
 | **FAQ glide** | Answers open by height instead of jumping (user-triggered, so the one height animation allowed) | FAQs | CSS `::details-content` + `interpolate-size`; instant elsewhere |
@@ -321,15 +327,16 @@ Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scro
   with the full text; the word spans are `aria-hidden`.
 - *Hero*: the live Laminar Channels field (§8.5), which parts around the
   pointer on desktop.
-- *Interlude* (`.interlude--illo`, home): the headline over `about-two-cities`
-  on black, at the drawing's own height; the drawing is scroll-linked (§8.6).
-  The pinned photo treatment (`[data-interlude]`) remains in `cinema.js` but no
-  page uses it.
+- *Interlude* (`.interlude[data-interlude]`, home, "Johannesburg · Ermelo"):
+  the full-bleed city photograph (`city-aerial`). On desktop it is pinned
+  while it opens from a framed inset (`clip-path`) to the full screen and the
+  line rises in; on smaller screens it drifts (parallax). The same photograph
+  is the About page's "Where we work" band (`data-cine="push"`).
 - *Marquee* (`.marquee`, decorative and `aria-hidden`): available but not
   currently used on any page.
 - *Project cards*: the picture drifts inside its frame as the card passes.
-- *Service rows* (home) and the goal finder: the service's illustration follows
-  the cursor (fine pointers only).
+- *Goal finder* (services overview): the service's illustration follows the
+  cursor (fine pointers only).
 - *Panels*: paper panels on the homepage widen into place as they arrive.
 - *Scroll progress*: a 2px line across the top of the window.
 
@@ -357,11 +364,10 @@ python3 assets/art/illustrations/build.py
 
 | Stem | Used on |
 | --- | --- |
-| `about-two-cities` | Home interlude, About hero |
-| `process-gates` | Home process (above the steps), About "How we work" |
-| `svc-web`, `svc-ux`, `svc-mobile`, `svc-saas`, `svc-brand` | Service page heroes, services overview cards, goal finder and home service-row previews (`-dark`), mega menu (`svc-saas-dark`) |
-| `contact-message` | Contact page hero |
-| `work-gallery` | Work page hero |
+| `about-two-cities` | About hero |
+| `process-gates` | About "How we work" (scroll-linked glint) |
+| `svc-web`, `svc-ux`, `svc-mobile`, `svc-saas`, `svc-brand` | Service page heroes, service cards (services overview and home "What we do"), goal finder (`-dark`), mega menu (`svc-saas-dark`) |
+| `contact-message`, `work-gallery` | Not used at present (the Work and Contact heroes have no visual). Kept, with their motion, for later. |
 | `404-frayed` | `404.html` |
 | `journal-*` | Not used. Kept for a future journal. |
 
@@ -424,6 +430,25 @@ All motion needs `html.motion` and no reduced-motion preference. It animates onl
   - `work-gallery`: the lines move 30px vertically against the frames.
 
 **Share images.** `node assets/art/illustrations/og.js` renders a 1200×630 JPEG for each page in `og-pages.json` to `assets/img/og/<key>.jpg`. Each image is the template, the AX-Channels® wordmark (Archivo 700, 122%), a kicker and the page title. The page generator reads the same JSON and sets `og:image`, `og:image:alt`, `twitter:image` and `twitter:image:alt`. The key is the page path: `index` → `home`, `work/cmaxx.html` → `work-cmaxx`. Pages without their own image (legal pages, 404, unlisted pages) use `home.jpg`. The images are JPEG because WhatsApp does not reliably show WebP or SVG previews.
+
+### 8.7 Preloader
+
+A black panel with the AX-Channels® wordmark and a 2px track in which the
+signal line fills while the page loads, then lifts away (translateY −100%,
+900ms, `--ease`).
+
+- **When:** once per browser session, on the first page opened
+  (`sessionStorage` `ax-pl`). Moving between pages never replays it.
+- **How long:** at least about 0.9s, so it never flashes; it lifts as soon as
+  the document is ready (`DOMContentLoaded`, not the full `load`, so slow
+  images never hold it) and never stays longer than 3.5s.
+- **Reveals:** `main.js` holds the scroll reveals until the panel starts to
+  lift (`ax:ready`), so the hero's entrance plays as the page is uncovered.
+- **Code:** `PRELOAD_JS` (inline in `<head>`, in `tools/build-pages.py`) adds
+  `html.is-loading` and later `.is-loaded`; the markup is the first element
+  in `<body>` (`.preloader`, `aria-hidden`). Without scripts or session
+  storage it never appears. With reduced motion the line does not animate and
+  the panel fades instead of sliding.
 
 ## 9. Accessibility
 
