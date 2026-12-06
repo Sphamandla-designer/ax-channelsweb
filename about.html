@@ -27,12 +27,14 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261221">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261222">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script>(function(){var h=document.documentElement,s;try{s=sessionStorage;if(s.getItem('ax-pl'))return;s.setItem('ax-pl','1')}catch(e){return}h.classList.add('is-loading');var t0=Date.now(),done=function(){if(h.classList.contains('is-loaded'))return;h.classList.add('is-loaded');document.dispatchEvent(new Event('ax:ready'));setTimeout(function(){h.classList.remove('is-loading','is-loaded')},1300)};document.addEventListener('DOMContentLoaded',function(){setTimeout(done,Math.max(0,900-(Date.now()-t0)))});setTimeout(done,3500)})();</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About AX-Channels", "url": "https://axchannels.co.za/about.html", "about": {"@id": "https://axchannels.co.za/#studio"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://axchannels.co.za/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://axchannels.co.za/about.html"}]}</script>
 </head>
 <body class="page">
+  <div class="preloader" aria-hidden="true"><p class="preloader__mark">AX-Channels<sup>®</sup></p><span class="preloader__line"><i></i></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -153,7 +155,13 @@
 
     <!-- ============ WHO WE WORK WITH ============ -->
     <section class="section" aria-labelledby="clients-title">
-      <div class="container">
+      <div class="container split-media">
+        <div>
+          <figure class="band reveal" data-cine="push">
+            <img src="assets/img/city-aerial-1600.webp" srcset="assets/img/city-aerial-480.webp 480w, assets/img/city-aerial-800.webp 800w, assets/img/city-aerial-1200.webp 1200w, assets/img/city-aerial-1600.webp 1600w" sizes="(max-width: 899px) 92vw, 40vw" width="1600" height="2000" alt="Aerial view of a city grid in monochrome" loading="lazy" decoding="async" style="--pos: 50% 50%">
+            <span class="badge badge--glass">Where we work</span>
+          </figure>
+        </div>
         <div>
           <p class="eyebrow reveal">Who we work with</p>
           <h2 class="section-title reveal" id="clients-title" style="margin-top: 24px" data-fit><span class="ln"><span>Businesses at</span></span> <span class="ln"><span><i>every stage.</i></span></span></h2>
@@ -300,6 +308,6 @@
   </footer>
 
 
-  <script src="assets/js/main.js?v=20261221" defer></script>
+  <script src="assets/js/main.js?v=20261222" defer></script>
 </body>
 </html>

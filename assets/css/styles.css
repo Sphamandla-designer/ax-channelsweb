@@ -1228,7 +1228,8 @@ html.lenis { scroll-behavior: auto; }
 @keyframes hero-photo-in { from { opacity: 0; transform: scale(1.08); } }
 
 /* Latest achievements: the About section's rule grid at a larger scale */
-.achieve { padding-block: clamp(56px, 7vw, 104px) 0; }
+.achieve { padding-block: clamp(56px, 7vw, 104px); }
+.achieve + .intro { border-top: 1px solid var(--hair); }
 .achieve .eyebrow { margin-bottom: 20px; }
 .stats { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .stats::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--fg); transform-origin: left; }
@@ -1428,7 +1429,7 @@ html.lenis { scroll-behavior: auto; }
 .illo-wrap > svg, .illo-wrap img { display: block; width: 100%; height: 100%; }
 .illo-wrap svg text { font-family: var(--font); }
 /* lines run off the drawing's edges; fade them out rather than cut them */
-.illo-band .illo-wrap, .interlude--illo .illo-wrap, .illo-gates {
+.illo-band .illo-wrap, .illo-gates {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -1436,16 +1437,12 @@ html.lenis { scroll-behavior: auto; }
 .illo-band--nf { max-width: 960px; margin: 0 0 clamp(16px, 2vw, 32px); }
 
 /* home hero: the live channels field */
-.hero-art { position: relative; flex: 1; min-height: 540px; overflow: hidden;
+.hero__visual:has(.hero-art) { align-items: center; justify-content: center; }
+.hero-art { position: relative; flex: 1; width: 100%; max-width: 760px; aspect-ratio: 4 / 3; max-height: min(520px, 60svh); overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); }
 .hero-art canvas { position: absolute; inset: 0; display: block; }
 .hero-art[data-interactive] { cursor: crosshair; }
 
-/* interlude: headline over the two cities, on black, at the drawing's own height */
-.interlude--illo, .cinema .interlude--illo { height: auto; display: grid; background: var(--black); }
-.interlude--illo .interlude__frame { position: relative; inset: auto; order: 2; }
-.interlude--illo .interlude__frame::after { display: none; }
-.interlude--illo .interlude__text { position: relative; order: 1; padding-bottom: 0; }
 
 /* process gates sit above the steps; the matching step lights as the glint passes */
 .illo-gates { margin-bottom: clamp(8px, 2vw, 24px); aspect-ratio: 16 / 5.4; }
@@ -1464,14 +1461,34 @@ html.lenis { scroll-behavior: auto; }
 .goal-preview img { object-fit: contain; background: var(--black); }
 
 @media (max-width: 899px) {
-  .hero-art { min-height: 0; aspect-ratio: 4 / 3; }
+  .hero-art { aspect-ratio: 16 / 9; max-height: 420px; }
   .illo-gates { -webkit-mask-image: none; mask-image: none; }
 }
 @media (max-width: 599px) {
-  .hero-art { aspect-ratio: 1; }
+  .hero-art { aspect-ratio: 4 / 3; }
 }
 
 /* Signal red, "you are here": a dot on the current page tab and the current chapter */
 .tab.is-active::before, .chapters a.is-active::before {
   content: ""; flex: none; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--signal);
 }
+
+/* Preloader (first page of a session; DESIGN.md §8.7): the wordmark, and the signal
+   line filling while the page loads. It lifts away when the page is ready. */
+.preloader { display: none; }
+html.is-loading .preloader {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-content: center; justify-items: center; gap: 22px;
+  background: var(--black); color: var(--text);
+  transition: transform 900ms var(--ease), visibility 0s linear 900ms;
+}
+html.is-loading:not(.is-loaded) { overflow: hidden; }
+.preloader__mark { font: 700 clamp(1.25rem, 1rem + 1.4vw, 2rem)/1 var(--wide); font-stretch: 122%; letter-spacing: 0.01em; text-transform: uppercase; }
+.preloader__mark sup { font-size: 0.45em; vertical-align: 0.9em; margin-left: 2px; }
+.preloader__line { position: relative; display: block; width: min(220px, 50vw); height: 2px; overflow: hidden; background: var(--rule); }
+.preloader__line i { position: absolute; inset: 0; background: var(--signal); transform-origin: left; transform: scaleX(0.15); }
+.motion .preloader__line i { animation: preload-fill 2400ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+@keyframes preload-fill { to { transform: scaleX(0.9); } }
+html.is-loaded .preloader__line i { animation: none; transform: scaleX(1); transition: transform 300ms var(--ease); }
+html.is-loaded .preloader { transform: translateY(-100%); visibility: hidden; transition-delay: 250ms, 1150ms; }
+/* reduced motion: no fill animation, no slide; it simply goes */
+html:not(.motion).is-loaded .preloader { transform: none; opacity: 0; transition: opacity 200ms linear; }

@@ -81,7 +81,11 @@
   const revealIO = motion ? io((entries) => entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' }) : null;
-  if (revealIO) reveals.forEach((el) => revealIO.observe(el));
+  const startReveals = () => reveals.forEach((el) => revealIO.observe(el));
+  // behind the preloader, reveals wait until it starts to lift (see PRELOAD_JS in tools/build-pages.py)
+  const html = document.documentElement;
+  if (revealIO && html.classList.contains('is-loading') && !html.classList.contains('is-loaded')) document.addEventListener('ax:ready', startReveals, { once: true });
+  else if (revealIO) startReveals();
   else reveals.forEach((el) => el.classList.add('is-in'));
 
   /* ---------- Titles: shrink a title only if one of its lines would overflow ---------- */

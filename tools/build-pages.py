@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261221"
+V = "20261222"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -148,6 +148,17 @@ def og_url(path):
     return f"{SITE}/assets/img/og/{og_key(path)}.jpg"
 
 
+# Preloader: once per browser session, on the first page opened. Shown for at least
+# ~0.9s so it never flashes, lifted as soon as the document is ready, and never kept
+# longer than 3.5s. Without scripts it never appears. 'ax:ready' tells main.js to
+# start the reveals as it lifts. (DESIGN.md §8.7)
+PRELOAD_JS = ("(function(){var h=document.documentElement,s;try{s=sessionStorage;if(s.getItem('ax-pl'))return;s.setItem('ax-pl','1')}catch(e){return}"
+              "h.classList.add('is-loading');var t0=Date.now(),done=function(){if(h.classList.contains('is-loaded'))return;"
+              "h.classList.add('is-loaded');document.dispatchEvent(new Event('ax:ready'));"
+              "setTimeout(function(){h.classList.remove('is-loading','is-loaded')},1300)};"
+              "document.addEventListener('DOMContentLoaded',function(){setTimeout(done,Math.max(0,900-(Date.now()-t0)))});setTimeout(done,3500)})();")
+
+
 def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, follow, max-image-preview:large"):
     url = f"{SITE}/{path}"
     og = OG_PAGES[og_key(path)]
@@ -182,9 +193,11 @@ def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, f
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 {preload}
   <link rel="stylesheet" href="assets/css/styles.css?v={V}">
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>{jsonld}
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script>{PRELOAD_JS}</script>{jsonld}
 </head>
 <body class="{page_cls}">
+  <div class="preloader" aria-hidden="true"><p class="preloader__mark">AX-Channels<sup>®</sup></p><span class="preloader__line"><i></i></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 '''
 
@@ -360,28 +373,6 @@ def img(name, widths, w, h, alt="", sizes="100vw", extra='loading="lazy"', pos=N
 
 
 # ================================================================ HOME
-SERVICES = [
-    ("service-web", [640, 1000], 1000, 667, "50% 30%", "Website design &amp; development", "Portrait in white headphones inside a symmetrical white corridor",
-     "Professional websites that help businesses establish their digital presence, communicate their value and connect with their audiences.",
-     ["Business &amp; corporate websites", "Landing pages", "E-commerce &amp; online stores", "Website redesigns", "CMS-powered websites", "Responsive experiences"],
-     "Start a website project"),
-    ("service-ux", [640, 707], 707, 608, "60% 40%", "UI/UX &amp; product design", "Portrait wearing a mixed-reality headset against a blue background",
-     "User-centred digital products with an emphasis on usability, functionality, consistency and intuitive interactions.",
-     ["UI design", "UX design", "User flows &amp; journey mapping", "Wireframing &amp; prototyping", "Information architecture", "Design systems", "Interface audits"],
-     "Design a product"),
-    ("service-saas", [640, 1000], 1000, 817, "40% 40%", "SaaS &amp; enterprise dashboards", "Portrait in an orange helmet inside a clear glass dome",
-     "Structured digital systems that help businesses manage information, workflows, operations and everyday business activities.",
-     ["SaaS platform interfaces", "Enterprise dashboards", "Business management interfaces", "Admin &amp; operational dashboards", "Workflow &amp; process design", "Data visualisation", "Role-based experiences"],
-     "Plan a dashboard system"),
-    ("service-mobile", [640, 1000, 1600, 2000], 2000, 2814, "50% 35%", "Mobile application design", "Portrait holding a glowing neon heart against a yellow background",
-     "Mobile application experiences that make digital services and products easier to access and use.",
-     ["Mobile app UI/UX", "App architecture &amp; user flows", "Interactive prototypes", "Responsive interface systems", "Design systems &amp; developer handoff"],
-     "Design a mobile app"),
-    ("service-brand", [640, 1000, 1600, 2000], 2000, 1639, "55% 25%", "Branding &amp; graphic design", "Portrait with a sculpted silver costume and white hair",
-     "A consistent visual identity across your digital and communication channels, from the logo to everyday assets.",
-     ["Logo design", "Brand identity systems", "Brand guidelines", "Marketing &amp; promotional graphics", "Digital communication assets", "Stationery &amp; visual materials"],
-     "Build a brand"),
-]
 # Unconfirmed placeholder pages kept on disk only (unlinked, noindex, out of the sitemap).
 LEGACY_CASES = [
     ("Meridian Capital", "2025", ["Corporate website", "Brand identity", "CMS"],
@@ -510,19 +501,16 @@ def enquiry_form():
           </form>'''
 
 
-SVC_IMG = {"website-design-development": "svc-web", "ui-ux-design": "svc-ux", "mobile-app-design": "svc-mobile",
-           "saas-dashboard-design": "svc-saas", "branding-graphic-design": "svc-brand"}
 MARQUEE = ["Websites", "UI/UX design", "Mobile apps", "SaaS &amp; dashboards", "Branding"]
 
 
 def interlude():
-    """Full-width band on black between Services and Client experiences: the two cities' channels
-    merge into one as you scroll (assets/js/illustrations.js)."""
+    """Full-bleed photograph between Services and Client experiences; cinema.js opens it out as you scroll."""
     return f'''
     <!-- ============ INTERLUDE ============ -->
-    <section class="interlude interlude--illo" aria-labelledby="interlude-title">
+    <section class="interlude" aria-labelledby="interlude-title" data-interlude>
       <div class="interlude__frame">
-        {illo("about-two-cities", "Two bundles of lines, one from Johannesburg and one from Ermelo, merging into a single channel", attrs=' data-illo-scroll')}
+        {img("city-aerial", [480, 800, 1200, 1600, 2176], 2176, 2720, "Aerial view of a city grid in black and white", "100vw", 'loading="lazy"')}
       </div>
       <div class="interlude__text">
         <p class="eyebrow">Johannesburg · Ermelo</p>
@@ -540,17 +528,19 @@ def marquee():
 '''
 
 
+def includes_list(sentence):
+    """'Includes a, b and c.' -> ['a', 'b', 'c'] (the tag list on a service card)."""
+    body = sentence.removeprefix("Includes ").rstrip(".")
+    head, _, last = body.rpartition(" and ")
+    items = [t.strip() for t in head.split(",")] + [last.strip()] if head else [body]
+    return [t[0].upper() + t[1:] for t in items if t]
+
+
 def home():
     expect = "".join(f'<li class="why__item reveal" style="--d: {i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(HOME_EXPECT))
-    svc_rows = "".join(f'''
-          <li class="svc-row reveal" style="--d: {n % 3}">
-            <a href="{slug}.html" data-preview="{ILLO_DIR}/{SVC_IMG[slug]}-dark.svg">
-              <span class="svc-row__no">{n:02d}</span>
-              <h3 class="svc-row__t">{name}</h3>
-              <span class="svc-row__body"><span class="svc-row__d">{desc}</span><span class="svc-row__tags">{inc}</span></span>
-              <span class="svc-row__go">{NE}</span>
-            </a>
-          </li>''' for n, (slug, name, desc, inc) in enumerate(HOME_SERVICES, 1))
+    import service_pages
+    svc_cards = "".join(service_pages.service_card(sys.modules[__name__], n, slug, name, desc, includes_list(inc), "h3")
+                        for n, (slug, name, desc, inc) in enumerate(HOME_SERVICES))
     steps = "".join(
         f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>'
         for i, (t, d) in enumerate(HOME_PROCESS))
@@ -636,7 +626,7 @@ def home():
             <a href="services.html" class="btn btn--line">View all services {NE}</a>
           </div>
         </div>
-        <ol class="svc-index" aria-label="Services">{svc_rows}
+        <ol class="svc-cards" aria-label="Services">{svc_cards}
         </ol>
       </div>
     </section>
@@ -649,7 +639,6 @@ def home():
           <p class="eyebrow reveal">Our process</p>
           <h2 class="home-t reveal" id="process-title">A clear process <i>from first conversation to delivery.</i></h2>
         </div>
-        {illo("process-gates", "Five stages, Discover, Define, Design, Build and Deliver, as gates along one channel", "light", "illo-gates", ' data-illo-scroll data-steps="#process-steps"')}
         <ol class="steps steps--4 steps--5 reveal" id="process-steps">{steps}</ol>
         <p class="steps-close reveal">You'll know what we're working towards, where the project stands and what happens next.</p>
       </div>
@@ -691,9 +680,6 @@ def contact_page():
               <a class="btn btn--line" href="mailto:{EMAIL}">Email us {NE}</a>
             </div>
           </div>
-        </div>
-        <div class="illo-band">
-          {illo("contact-message")}
         </div>
       </div>
     </section>
@@ -833,7 +819,13 @@ def about():
 
     <!-- ============ WHO WE WORK WITH ============ -->
     <section class="section" aria-labelledby="clients-title">
-      <div class="container">
+      <div class="container split-media">
+        <div>
+          <figure class="band reveal" data-cine="push">
+            {img("city-aerial", [480, 800, 1200, 1600], 1600, 2000, "Aerial view of a city grid in monochrome", "(max-width: 899px) 92vw, 40vw", 'loading="lazy"', "50% 50%")}
+            <span class="badge badge--glass">Where we work</span>
+          </figure>
+        </div>
         <div>
           <p class="eyebrow reveal">Who we work with</p>
           <h2 class="section-title reveal" id="clients-title" style="margin-top: 24px" data-fit>{esc_lines(["Businesses at", "every stage."], 1)}</h2>
@@ -935,9 +927,6 @@ def work():
           <div class="section-aside reveal">
             <p class="lede">Websites and brands for South African businesses, a fleet logistics app designed for a client, and FINOS, our own product concept. Each project is labelled as client work or a concept.</p>
           </div>
-        </div>
-        <div class="illo-band">
-          {illo("work-gallery")}
         </div>
         <div class="filters reveal" role="group" aria-label="Filter projects">
           {''.join(f'<button type="button" class="chip" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{l}</button>' for k, l in filters)}
