@@ -35,7 +35,6 @@
   if (hero) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     tl.to('.hero__panel', { scale: 0.94, transformOrigin: '50% 0%', ease: 'none' }, 0)
-      .to('.hero-photo img', { yPercent: 9, scale: 1.12, ease: 'none' }, 0)
       .to('.hero__text', { yPercent: -8, opacity: 0.35, ease: 'none' }, 0);
   }
 
@@ -146,15 +145,6 @@
         home.appendChild(stack);
         viewport.remove();
       };
-    });
-  }
-
-  /* ---------- Service pages: the hero photo drifts as you scroll away ---------- */
-  const svcHero = $('.svc-hero');
-  if (svcHero) {
-    gsap.to('.svc-hero__media img', {
-      scale: 1.12, yPercent: 6, ease: 'none',
-      scrollTrigger: { trigger: svcHero, start: 'top top', end: 'bottom top', scrub: true },
     });
   }
 

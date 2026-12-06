@@ -29,6 +29,9 @@
   --paper-ink: #1b1b20;
   --paper-ink2: #55555a;
   --paper-rule: rgba(27, 27, 32, 0.16);
+  /* Signal red: the one accent. It marks where you are and what is live right now (DESIGN.md §2.1) */
+  --signal: #e0301e;
+  --signal-rgb: 224, 48, 30;
 
   /* roles (flipped inside .paper) */
   --fg: var(--text);
@@ -276,7 +279,7 @@ button.tab { cursor: pointer; }
 .stars { display: inline-flex; gap: 2px; color: var(--fg); }
 .stars svg { width: 12px; height: 12px; fill: currentColor; }
 /* Review ratings: the one accent colour in the UI (see DESIGN.md) */
-.stars--rate { color: #dc520a; }
+.stars--rate { color: var(--fg); } /* neutral: red is reserved for the signal */
 .stars--rate svg { width: 16px; height: 16px; }
 
 /* Strip */
@@ -604,7 +607,7 @@ button.tab { cursor: pointer; }
 .chapters a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 5px; font: 500 0.8125rem/1 var(--font); color: var(--mute); white-space: nowrap; transition: color 200ms ease, background-color 200ms ease; }
 .chapters a:hover { color: var(--text); }
 .chapters a.is-active { background: var(--text); color: var(--paper-ink); }
-.chapters__bar { position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2px; background: var(--text); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.chapters__bar { position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2px; background: var(--signal); transform-origin: left; transform: scaleX(var(--p, 0)); }
 @media (max-width: 1279px) {
   .chapters { top: calc(var(--line) + var(--tabs-h) + 8px); left: var(--line); right: auto; }
   html:has(.chapters) { scroll-padding-top: calc(var(--line) + 2 * var(--tabs-h) + 24px); }
@@ -777,8 +780,8 @@ button.tab { cursor: pointer; }
 /* aperture: the image opens from a thin vertical slit (the "channel").
    fill-mode backwards, so once finished the image is free for scroll effects */
 /* framed photos: the frame opens, the photo settles inside it (no scaling of the frame itself) */
-.motion .svc-hero__media, .motion .page-hero .band { animation: aperture-frame 1400ms var(--ease) 250ms backwards; }
-.motion .svc-hero__media img, .motion .page-hero .band img { animation: settle 1700ms var(--ease) 250ms backwards; }
+.motion .page-hero .band { animation: aperture-frame 1400ms var(--ease) 250ms backwards; }
+.motion .page-hero .band img { animation: settle 1700ms var(--ease) 250ms backwards; }
 @keyframes aperture-frame { 0%, 30% { clip-path: inset(0 49.6% 0 49.6%); } 100% { clip-path: inset(0 0 0 0); } }
 @keyframes settle { from { transform: scale(1.18); } to { transform: scale(1); } }
 @keyframes aperture {
@@ -840,12 +843,12 @@ button.tab { cursor: pointer; }
 .steps--out, .steps--focus { position: relative; }
 .work-grid.is-flipping { position: relative; overflow: clip; }
 .work-grid.is-flipping .work-card { transition: none !important; } /* Flip drives the cards while filtering */
-.steps__progress { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--fg); transform-origin: left; transform: scaleX(0); }
+.steps__progress { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--signal); transform-origin: left; transform: scaleX(0); }
 .steps.is-scrubbed > li { transition: none !important; } /* GSAP drives these; CSS transitions would lag the scrub */
 
 /* goal finder: the photo that follows the cursor */
 .goal-preview {
-  position: fixed; z-index: 120; left: 0; top: 0; width: 240px; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; pointer-events: none;
+  position: fixed; z-index: 120; left: 0; top: 0; width: 320px; aspect-ratio: 16 / 10; margin: 0; overflow: hidden; pointer-events: none;
   border-radius: var(--r); background: #0e0e0f; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
   visibility: hidden; will-change: transform;
 }
@@ -1374,7 +1377,7 @@ html.lenis { scroll-behavior: auto; }
 .section + .marquee { margin-top: 0; }
 
 /* Scroll progress: a hairline across the top of the window (cinema only) */
-.scroll-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 2px; background: var(--text); transform-origin: left; transform: scaleX(0); pointer-events: none; mix-blend-mode: difference; }
+.scroll-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 2px; background: var(--signal); transform-origin: left; transform: scaleX(0); pointer-events: none; }
 
 /* Service rows: the photo of the service follows the cursor (cinema.js, fine pointers) */
 .svc-index { position: relative; }
@@ -1409,3 +1412,66 @@ html.lenis { scroll-behavior: auto; }
 .contact-grid .enquiry { grid-template-columns: 1fr 1fr; }
 .contact-grid .enquiry .field:nth-child(4) { grid-column: 1 / -1; }
 @media (max-width: 599px) { .contact-grid .enquiry { grid-template-columns: 1fr; } }
+
+
+/* ================================================================
+   Line illustrations (Dec 2026). DESIGN.md §8.6.
+   assets/js/illustrations.js inlines assets/art/illustrations/svg/<stem>.svg
+   into each [data-illo]; the drawing takes its ink from `color` and its
+   panels from --illo-panel, so the same file sits on black or on paper.
+   ================================================================ */
+.illo-wrap {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  color: #e8e8ec; --illo-panel: #141416; --illo-bg: var(--black);
+}
+.paper .illo-wrap, .illo-wrap.is-light { color: #0e0e10; --illo-panel: #d8d8d9; --illo-bg: var(--paper); }
+.illo-wrap > svg, .illo-wrap img { display: block; width: 100%; height: 100%; }
+.illo-wrap svg text { font-family: var(--font); }
+/* lines run off the drawing's edges; fade them out rather than cut them */
+.illo-band .illo-wrap, .interlude--illo .illo-wrap, .illo-gates {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.illo-band { margin-top: clamp(32px, 4vw, 64px); }
+.illo-band--nf { max-width: 960px; margin: 0 0 clamp(16px, 2vw, 32px); }
+
+/* home hero: the live channels field */
+.hero-art { position: relative; flex: 1; min-height: 540px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); }
+.hero-art canvas { position: absolute; inset: 0; display: block; }
+.hero-art[data-interactive] { cursor: crosshair; }
+
+/* interlude: headline over the two cities, on black, at the drawing's own height */
+.interlude--illo, .cinema .interlude--illo { height: auto; display: grid; background: var(--black); }
+.interlude--illo .interlude__frame { position: relative; inset: auto; order: 2; }
+.interlude--illo .interlude__frame::after { display: none; }
+.interlude--illo .interlude__text { position: relative; order: 1; padding-bottom: 0; }
+
+/* process gates sit above the steps; the matching step lights as the glint passes */
+.illo-gates { margin-bottom: clamp(8px, 2vw, 24px); aspect-ratio: 16 / 5.4; }
+/* the gates occupy a band of the 1600×1000 drawing (y ≈ 410–730): show that band, not the empty paper around it */
+.illo-gates > svg, .illo-gates img { position: absolute; left: 0; top: 50%; height: auto; aspect-ratio: 16 / 10; transform: translateY(-58%); }
+.steps.has-gates > li { position: relative; }
+.steps.has-gates > li::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
+.steps.has-gates > li:not(:first-child)::after { left: 20px; }
+.steps.has-gates > li.is-active::after { transform: scaleX(1); }
+
+
+/* service heroes, service cards, mega menu */
+.svc-hero__media { aspect-ratio: auto; align-self: center; }
+.svc-card__media { position: relative; display: flex; align-items: center; min-height: 0; padding: clamp(16px, 2vw, 32px); }
+.mega__feature img { object-fit: cover; object-position: 50% 50%; }
+.goal-preview img { object-fit: contain; background: var(--black); }
+
+@media (max-width: 899px) {
+  .hero-art { min-height: 0; aspect-ratio: 4 / 3; }
+  .illo-gates { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 599px) {
+  .hero-art { aspect-ratio: 1; }
+}
+
+/* Signal red, "you are here": a dot on the current page tab and the current chapter */
+.tab.is-active::before, .chapters a.is-active::before {
+  content: ""; flex: none; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--signal);
+}

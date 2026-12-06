@@ -1,0 +1,15 @@
+{
+  "home": {"kicker": "Digital design & development studio", "title": "Websites and digital products for South African businesses."},
+  "about": {"kicker": "About", "title": "Digital experiences. Thoughtfully designed."},
+  "services": {"kicker": "Services", "title": "Digital design and development services."},
+  "work": {"kicker": "Work", "title": "Client work and concepts."},
+  "contact": {"kicker": "Contact", "title": "Let's talk about your project."},
+  "website-design-development": {"kicker": "Service", "title": "Website Design & Development"},
+  "ui-ux-design": {"kicker": "Service", "title": "UI/UX & Product Design"},
+  "mobile-app-design": {"kicker": "Service", "title": "Mobile App Design"},
+  "saas-dashboard-design": {"kicker": "Service", "title": "SaaS & Enterprise Systems"},
+  "branding-graphic-design": {"kicker": "Service", "title": "Branding & Digital Identity"},
+  "work-cmaxx": {"kicker": "Case study · Client project", "title": "CMAXX WiFi Solutions: a business website"},
+  "work-lash-ramush": {"kicker": "Case study · Client project", "title": "Lash Ramush Investment: a fleet logistics app"},
+  "work-finos": {"kicker": "Case study · Product concept", "title": "FINOS: a fintech product concept"}
+}

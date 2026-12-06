@@ -255,6 +255,11 @@
     });
   }
 
+  /* ---------- Line illustrations: they are content, so they load straight away (assets/js/illustrations.js decides animate vs still) ---------- */
+  if (document.querySelector('[data-illo]')) {
+    const s = document.createElement('script'); s.src = base + 'assets/js/illustrations.js?v=' + ver; document.head.appendChild(s);
+  }
+
   /* ---------- Generated line artwork: tiny, loaded after the page; it decides animate vs still ---------- */
   if (document.querySelector('[data-channels]')) {
     const art = () => { const s = document.createElement('script'); s.src = base + 'assets/js/channels.js?v=' + ver; document.head.appendChild(s); };
