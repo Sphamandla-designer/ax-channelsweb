@@ -712,6 +712,13 @@ button.tab { cursor: pointer; }
 /* Case study (work/finos.html): 4:3 product shots, alternating image and text */
 .band.shot { aspect-ratio: 4 / 3; }
 .shot--hero { margin-top: clamp(32px, 4vw, 56px); }
+/* FINOS hero: the prototype click-through video, with a caption bar and a Pause button */
+.band.shot--video { aspect-ratio: auto; background: #141416; box-shadow: inset 0 0 0 1px var(--rule2); }
+.shot--video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #f4f4f3; }
+.shot__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 4px 8px 4px 18px; color: var(--mute); font-size: 0.875rem; }
+.shot__bar span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--signal); vertical-align: 0.05em; }
+.shot__toggle { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r); background: transparent; color: var(--text); font: 500 0.875rem/1 var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.shot__toggle:hover { color: var(--signal); }
 .cs-meta { margin-top: clamp(32px, 4vw, 56px); }
 .cs-meta a { text-decoration: underline; text-underline-offset: 3px; }
 .cs-rows { display: grid; gap: clamp(56px, 8vw, 120px); }
@@ -780,7 +787,7 @@ button.tab { cursor: pointer; }
    fill-mode backwards, so once finished the image is free for scroll effects */
 /* framed photos: the frame opens, the photo settles inside it (no scaling of the frame itself) */
 .motion .page-hero .band { animation: aperture-frame 1400ms var(--ease) 250ms backwards; }
-.motion .page-hero .band img { animation: settle 1700ms var(--ease) 250ms backwards; }
+.motion .page-hero .band img, .motion .page-hero .band video { animation: settle 1700ms var(--ease) 250ms backwards; }
 @keyframes aperture-frame { 0%, 30% { clip-path: inset(0 49.6% 0 49.6%); } 100% { clip-path: inset(0 0 0 0); } }
 @keyframes settle { from { transform: scale(1.18); } to { transform: scale(1); } }
 @keyframes aperture {

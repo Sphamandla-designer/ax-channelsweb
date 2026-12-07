@@ -270,6 +270,20 @@
     if (document.readyState === 'complete') art(); else window.addEventListener('load', art, { once: true });
   }
 
+  /* ---------- Case study video: plays while on screen (motion allowed, not on data saver), with a Pause button ---------- */
+  $$('[data-video]').forEach((fig) => {
+    const v = $('video', fig), btn = $('[data-video-toggle]', fig);
+    const net = navigator.connection || {};
+    if (!v || !btn || !motion || net.saveData || !('IntersectionObserver' in window)) return; // keep native controls
+    v.removeAttribute('controls');
+    btn.hidden = false;
+    let held = false;
+    const label = () => { btn.textContent = v.paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent + ' video'); };
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    btn.addEventListener('click', () => { if (v.paused) { held = false; v.play().catch(() => {}); } else { held = true; v.pause(); } });
+    new IntersectionObserver(([en]) => { if (en.isIntersecting && !held) v.play().catch(label); else v.pause(); }, { threshold: 0.35 }).observe(fig);
+  });
+
   /* ---------- Hero dots: animated on a canvas after the page loads; the image stays as the still version ---------- */
   if (motion && document.querySelector('[data-dots]')) {
     const add = (src, cb) => { const s = document.createElement('script'); s.src = base + src + '?v=' + ver; if (cb) s.onload = cb; document.head.appendChild(s); };

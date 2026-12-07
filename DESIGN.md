@@ -342,6 +342,18 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     it is open (`.has-consent`).
   - It opens on the first visit and from "Cookie settings". Escape closes it
     only once a choice exists.
+- **Case study video** (`.shot--video`, `[data-video]`, FINOS hero): a
+  muted, looping 16:10 screen recording.
+  - It sits in a `#141416` band with a caption bar: a red `●`, the
+    "Prototype click-through" label, and an underlined "Pause"/"Play" text
+    button with an accessible name of "Pause video"/"Play video".
+  - It plays only while at least 35% of it is on screen.
+  - With reduced motion, data saver or no JS it doesn't autoplay, and the
+    native controls show instead.
+  - `<source media>` serves 1280×800 to phones and 2560×1600 elsewhere. The
+    WebP poster is preloaded.
+  - Keep recordings under 10 seconds, at 60 fps, with a visible cursor and
+    click ring, one action per screen.
 - **Icons**: "AX" in Archivo Expanded Bold with the signal-red dot, white on
   `#0a0a0a`.
   - `favicon.svg` and `favicon.ico` (16/32/48)
