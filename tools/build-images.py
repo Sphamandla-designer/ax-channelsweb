@@ -48,14 +48,19 @@ IMAGES = {
     "mk-property-app":  ("mockups/property-app.png",  [640, 1000], 82),
     "mk-cmaxx-mobile":  ("mockups/cmaxx-mobile.png",  [640, 1000], 82),
     "mk-studio-web":    ("mockups/studio-web.png",    [640, 1200], 80),
-    # About: the owner's portrait, graded black / signal red / white (DESIGN.md §2.1)
-    "about-portrait":   ("about/portrait.png",        [480, 800, 1024], 82),
+    # About hero: the team cutout (transparent background, kept), on the red stage
+    "about-team":       ("about/team.png",            [560, 900, 1239], 84),
+    # Contact section: the owner's dotted texture, softened so WebP stays small
+    "contact-dots":     ("contact-dots.jpg",          [900, 1600], 70, 0.4),
 }
+
+# Keep the alpha channel (cutouts).
+ALPHA = {"about-team"}
 
 # Crop to 4:3 (centre) before resizing, so every slider card has the same frame.
 CROP_43 = {"mk-coach-app", "mk-fleet-app"}
 # Duotone grade: shadows to near-black, mid-tones to the signal red, highlights to warm white.
-DUOTONE = {"about-portrait": ("#0a0a0a", "#b8200f", "#f4ece9")}
+DUOTONE = {}  # name: (black, mid, white), e.g. ("#0a0a0a", "#b8200f", "#f4ece9")
 
 
 # Images to mirror horizontally (none at present).
@@ -63,7 +68,7 @@ MIRROR = set()
 
 
 def build(name, src, widths, quality, smooth=0):
-    im = ImageOps.exif_transpose(Image.open(RAW / src)).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(RAW / src)).convert("RGBA" if name in ALPHA else "RGB")
     if name in MIRROR:
         im = ImageOps.mirror(im)
     if name in CROP_43 and abs(im.width / im.height - 4 / 3) > 0.01:
