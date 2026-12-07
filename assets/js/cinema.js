@@ -30,12 +30,13 @@
     window.axLenis = lenis;
   }
 
-  /* ---------- Home hero: the camera pulls away as you scroll ---------- */
-  const hero = $('.hero');
+  /* ---------- Home hero: the type lifts away and the field drifts slower behind it ---------- */
+  const hero = $('.hx');
   if (hero) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    tl.to('.hero__panel', { scale: 0.94, transformOrigin: '50% 0%', ease: 'none' }, 0)
-      .to('.hero__text', { yPercent: -8, opacity: 0.35, ease: 'none' }, 0);
+    tl.to('.hx__t', { yPercent: -18, opacity: 0.3, ease: 'none' }, 0)
+      .to('.hx__field', { yPercent: 14, ease: 'none' }, 0)
+      .to('.hx__index', { yPercent: -10, opacity: 0.4, ease: 'none' }, 0);
   }
 
   /* ---------- Scroll progress: a hairline across the top ---------- */

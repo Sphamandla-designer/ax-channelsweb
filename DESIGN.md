@@ -63,30 +63,27 @@ body-size pair above 4.5:1.
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--signal` | `#e0301e` (`--signal-rgb: 224, 48, 30`) | The signal: where you are, and what is live right now |
+| `--signal` | `#e0301e` (`--signal-rgb: 224, 48, 30`) | The signal: what to act on, what proves the work, where you are, what is live |
+| `--signal-deep` | `#b8200f` | Hover and pressed state of a red fill |
 
 The studio's idea is many carriers sharing one channel. Red is the signal
-travelling through it. It is the only colour on the site, and it has one
-meaning: **you are here / this is happening now**. Every use answers "where am
-I?" or "what is moving?":
+travelling through it. It is the only colour on the site, and it is used
+heavily, but only on what a visitor should notice first. Every red element
+answers one of four questions:
 
-| Where | What it marks |
+| Question | Where |
 | --- | --- |
-| Header tabs, service-page chapters | A 6px dot on the current page and the current section |
-| Scroll progress (top of the window), chapter bar | How far through the page you are |
-| Held process (`.steps__progress`), process gates (`.has-gates`) | The step you have reached |
-| Illustration glints (`illustrations.js`), the centre carrier of the Laminar Channels canvases (`channels.js`) | The signal moving through the channel |
-| Preloader line (§8.7) | The page loading |
+| **What do I do next?** | Every primary button (`.btn`): WhatsApp, Start a project, enquiry and package buttons. Outlined buttons (`.btn--line`) and row arrows fill red on hover |
+| **Can I trust them?** | Star ratings, the hero Google score (`.hx__score`), the achievement units and their top rule (`.stat__u`, `.stats::before`), package prices (`.price__amt`) and the Recommended badge |
+| **Where am I?** | The 6px dot on the current tab and chapter, section eyebrow dots, scroll progress, the chapter bar, the held process step and the process gates |
+| **What is happening now?** | The preloader line, illustration glints and the centre carrier of the Laminar Channels canvases; text selection |
 
 Rules:
-- Never on text, never as a fill or background, never as decoration. If it
-  does not mark position or a live state, it is not red.
-- One signal per view where possible: a dot, a line or a glint, not blocks.
-- Not for errors. Form errors stay ink with a "!" and bold weight, so red
-  never means two things.
-- Star ratings are neutral (`--fg`); they used to be orange.
-- Contrast (non-text, 3:1 minimum): `#e0301e` on `#0a0a0a` 4.4:1 · on
-  `#161618` 4.0:1 · on `#e3e3e3` 3.5:1 · on `#fff` 4.6:1.
+- Body text, headings and decoration are never red. Large figures, prices
+  and the rating may be (they pass 3:1 as large text); small text on red is
+  always white (`#fff` on `--signal` is 4.5:1).
+- Hover on a red fill darkens to `--signal-deep`; it never lightens.
+- If an element does not answer one of the four questions, it is not red.
 
 ---
 
@@ -191,10 +188,22 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Chips** (`.chip`): 44px outlined filters; pressed = filled.
 - **Tags** (`.tags li`): 40px, `--raised` fill. **Output tags** (`.out li`): 30px, translucent.
 - **Badge** (`.badge`): 999px inverted pill; `.badge--glass` over imagery.
-- **Hero** (`.hero__panel`): paper panel, two columns. Text column (label,
-  title, lede, buttons, location line) and the live Laminar Channels field
-  (`.hero-art`, §8.5): a 4:3 box, at most 760px wide and `min(520px, 60svh)`
-  tall, centred against the text. Stacked (≤ 899px) it is 16:9 (4:3 on phones).
+- **Hero** (`.hx`, home): black and full bleed, at least one screen tall
+  (`max(680px, 100svh)`), with its content set at the bottom. Two layers:
+  - *Stage*: the display headline (`.hx__t`, up to 8.75rem, line-height 0.92,
+    tracking -0.068em, at most 14ch) over the live Laminar Channels field
+    (`.hx__field`, §8.5). The field is masked so it is faint behind the words
+    and full strength to the right. The second clause of the headline is in
+    `--mute`, so the sentence reads as claim, then audience.
+  - *Index* (`.hx__index`), under a `--rule2` hairline, in three columns
+    (5fr / 4fr / 3fr): the lede; the red WhatsApp button and "Explore our
+    work" with the reply-time note; and the Google rating (`.hx__rate`): the
+    score in red display type, red stars and the review count, linking to the
+    reviews. The figures are `GOOGLE_RATING` and `GOOGLE_COUNT` in
+    `tools/build-pages.py`; update them there when the profile changes.
+  - ≤ 1099px: two columns, with the rating underneath. ≤ 899px: natural
+    height, the field sits as a band under the headline, and the index is one
+    column.
 - **Service cards** (`.svc-cards > .svc-card`, `service_card()` in
   `tools/service_pages.py`): number, starting price, title, description,
   included tags, "Explore service" and the service illustration; alternate
@@ -282,8 +291,9 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 
 - `.reveal` elements fade and rise 22px once, via IntersectionObserver.
 - Titles rise line by line (`.ln > span` from `110%`, second line +110ms).
-- Hero: the text rises in as the preloader lifts (§8.7); the channels field
-  draws live beside it.
+- Hero: the headline words rise in as the preloader lifts (§8.7). The
+  channels field is uncovered from left to right (`hx-draw`, 1800ms), and
+  the index follows it in.
 - Services: slides cross by `clip-path`; story bars fill with reading progress.
 - Work stack: a covered panel scales down up to 5%; mockups tilt toward the pointer.
 - One `requestAnimationFrame` scroll loop drives everything scroll-linked.
@@ -306,7 +316,7 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 | **Aperture** | An image opens from a thin vertical slit (the "channel") to its frame; the photo settles from 118% | Any `.page-hero .band` photo (none at present: heroes now carry illustrations, §8.6) | CSS keyframes with fill `backwards` |
 | **Pull-back** | A photo starts full width and settles into its frame as it scrolls in | `data-cine="pull"` (not used at present) | ScrollTrigger scrub |
 | **Push** | A photo drifts and settles inside its frame while it passes | About "Where we work" city photo (`data-cine="push"`) | ScrollTrigger scrub |
-| **Hero pull-away** | The hero panel scales to 94% while the text recedes | Home hero | ScrollTrigger scrub |
+| **Hero pull-away** | The headline lifts and dims to 30%, the field sinks behind it and the index dims to 40% as the hero leaves | Home hero (`.hx`) | ScrollTrigger scrub |
 | **Film strip** | Selected work pins and slides sideways; each mockup turns to face the camera as it arrives | Home, desktop ≥ 1100px | ScrollTrigger pin + `containerAnimation` (`ease: "none"`) |
 | **Colour arrival** | Service photos arrive in black and white and flood into colour | Home services stage | CSS `filter: grayscale()` (the one filter animation allowed: a single element at a time) |
 | **End credits** | Contact rows draw their lines and rise one after another | Contact on every page | CSS, when the list enters |
@@ -347,7 +357,7 @@ it loads); with reduced motion, the site is complete and static.
 
 `assets/js/channels.js` (about 2.4KB compressed) draws silver carrier lines that pinch and widen as one bundle without ever crossing: many channels sharing one path. The philosophy and parameters are in `assets/art/LAMINAR-CHANNELS.md`.
 
-- **Hosts:** `<div data-channels="dark|light" data-seed data-lines data-spread data-pinch data-swell data-speed data-ink [data-interactive]>`. One sits in the contact section on every page (`.channels-art--contact`, silver on black, seed 11). The home hero's right column is `.hero-art` (ink on paper, seed 7, 30 lines, pinch 0.3, `data-ink="0.95"`), the only live canvas above the fold.
+- **Hosts:** `<div data-channels="dark|light" data-seed data-lines data-spread data-pinch data-swell data-speed data-ink [data-interactive]>`. One sits in the contact section on every page (`.channels-art--contact`, silver on black, seed 11). The home hero's field is `.hx__field` (silver on black, seed 7, 28 lines, spread 0.78, pinch 0.35, `data-ink="1.5"`), the only live canvas above the fold.
 - **Pointer parting** (`data-interactive`, home hero): on a fine pointer, carriers within about 120px of the cursor bend away from it, so the bundle parts and closes again when the pointer leaves. The pointer position and the effect's strength are smoothed (lerp 0.12 per frame). The push is `tanh(dy/22) · exp(−dy²/120²)` scaled by the horizontal falloff; it is monotonic in y, so carriers keep their order and never cross. Touch devices get no pointer-following.
 - **Behaviour:** seeded, so a page always draws the same piece. It animates at about 30fps on screens ≥ 900px only while visible, and sleeps in background tabs. Phones, reduced motion, data saver and 2G get a single still frame.
 - **Share images:** see §8.6.
@@ -464,9 +474,9 @@ tab say so to screen readers. The animated statement keeps its full text in
 
 **Do:** put content on `--black` with paper panels for emphasis; use `.btn`
 with an arrow; start every section on `--line`; gate motion behind
-`.motion`; keep red for the signal alone (§2.1).
+`.motion`; keep red for the four uses in §2.1.
 
-**Don't:** add a second accent colour, or use `--signal` as decoration,
-text colour or a fill; add a gradient or glow; use pill-shaped buttons;
+**Don't:** add a second accent colour, or use `--signal` as decoration
+or for body text and headings (§2.1); add a gradient or glow; use pill-shaped buttons;
 add a third typeface; set a page title in sentence case or an inner section
 title in uppercase; cap content in a centred container; add a light theme.

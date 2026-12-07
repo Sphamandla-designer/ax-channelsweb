@@ -86,9 +86,9 @@ Real client reviews go in `tools/testimonials.py`, copied word for word from Goo
 |---|---|---|
 | WhatsApp and calls | 060 102 0774 | `https://wa.me/27601020774`, `tel:+27601020774` |
 | Email | hello@axchannels.co.za | `mailto:` |
-| Google reviews | (no rating shown) | Google Business Profile "AX-Channels - Web design Ermelo" |
+| Google reviews | 5.0 from 16 reviews (owner, 7 Dec 2026) | Google Business Profile "AX-Channels - Web design Ermelo" |
 
-The number, the WhatsApp link and the locations ("Johannesburg and Ermelo") are set once in `tools/build-pages.py` (`PHONE_TEXT`, `PHONE_CALL`, `WA_BASE`, `LOCATIONS`). The reviews link and the permanent Maps link are `GOOGLE_REVIEWS` and `GOOGLE_MAPS`. No rating or review count is shown until the owner confirms a current figure.
+The number, the WhatsApp link and the locations ("Johannesburg and Ermelo") are set once in `tools/build-pages.py` (`PHONE_TEXT`, `PHONE_CALL`, `WA_BASE`, `LOCATIONS`). The reviews link and the permanent Maps link are `GOOGLE_REVIEWS` and `GOOGLE_MAPS`. The rating and review count shown in the home hero and the reviews section are `GOOGLE_RATING` and `GOOGLE_COUNT`; update them when the profile changes.
 
 Each page ends with the contact section (WhatsApp or call first, then email); the homepage adds an enquiry form that opens WhatsApp with the details filled in. The footer lists the number and email, and a floating "WhatsApp us" button appears after the hero and hides at the contact section.
 
