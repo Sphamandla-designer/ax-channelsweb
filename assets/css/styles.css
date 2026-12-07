@@ -147,7 +147,7 @@ main { display: block; }
 .page-title { font: 500 clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem)/0.92 var(--font); letter-spacing: -0.065em; text-transform: uppercase; }
 .section-title { font: 400 clamp(1.75rem, 1.2rem + 1.9vw, 3rem)/1.06 var(--font); letter-spacing: -0.045em; }
 /* the second clause of a headline is dimmed, never coloured */
-.title i, .page-title i, .section-title i { font-style: normal; color: #77777c; }
+.title i, .page-title i, .section-title i { font-style: normal; color: #7c7c81; }
 .paper .title i, .paper .page-title i, .paper .section-title i { color: var(--paper-ink2); }
 .title sup {
   font: 700 clamp(0.75rem, 0.5rem + 0.6vw, 1.0625rem)/1 var(--wide); font-stretch: 118%; letter-spacing: 0;
@@ -578,9 +578,6 @@ button.tab { cursor: pointer; }
    Service pages
    -------------------------------------------------------------------------- */
 .svc-hero { padding-bottom: clamp(56px, 7vw, 112px); }
-.svc-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
-.svc-hero__text { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.svc-hero__media { aspect-ratio: 4 / 5; }
 
 /* Breadcrumb */
 .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 500 0.8125rem/1.3 var(--font); color: var(--fg2); }
@@ -662,8 +659,7 @@ button.tab { cursor: pointer; }
   .steps--out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
-  .svc-hero__grid, .split-cols, .work-grid--3 { grid-template-columns: 1fr; }
-  .svc-hero__media { aspect-ratio: 4 / 3; }
+  .split-cols, .work-grid--3 { grid-template-columns: 1fr; }
   .acc__row summary { grid-template-columns: 32px minmax(0, 1fr) 44px; gap: 12px; }
   .acc__a { padding: 0 0 24px 44px; }
 }
@@ -824,7 +820,7 @@ button.tab { cursor: pointer; }
 
 /* statement: words light from dim to text as you scroll */
 .motion .say__t[data-light] .w { color: var(--dim); transition: color 300ms ease; }
-.motion .paper .say__t[data-light] .w { color: #a2a2a6; }
+.motion .paper .say__t[data-light] .w { color: #88888c; }
 .motion .say__t[data-light] .w.is-lit { color: var(--fg); }
 
 /* --------------------------------------------------------------------------
@@ -959,7 +955,7 @@ html.lenis { scroll-behavior: auto; }
    composition in the hero, one featured case study, an editorial service index
    ========================================================================== */
 .home-t { font: 500 clamp(2.25rem, 1.2rem + 3.2vw, 4.5rem)/1.02 var(--font); letter-spacing: -0.055em; max-width: 17ch; text-wrap: balance; }
-.home-t i { font-style: normal; color: #77777c; }
+.home-t i { font-style: normal; color: #7c7c81; }
 .paper .home-t i { color: var(--paper-ink2); }
 
 /* Hero: copy left, the three kinds of work we make on the right */
@@ -1448,7 +1444,6 @@ html.lenis { scroll-behavior: auto; }
 
 
 /* service heroes, service cards, mega menu */
-.svc-hero__media { aspect-ratio: auto; align-self: center; }
 .svc-card__media { position: relative; display: flex; align-items: center; min-height: 0; padding: clamp(16px, 2vw, 32px); }
 .mega__feature img { object-fit: cover; object-position: 50% 50%; }
 .goal-preview img { object-fit: contain; background: var(--black); }
@@ -1551,7 +1546,7 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .home-t { font-weight: 600; line-height: 0.94; letter-spacing: -0.05em; text-transform: uppercase; max-width: 20ch; }
 .home-t i, .title i, .page-title i { color: var(--signal); }
 .paper .home-t, .paper .page-title, .paper .title { color: var(--signal-ink); }
-.paper .home-t i, .paper .title i, .paper .page-title i, .paper .section-title i { color: #77777c; }
+.paper .home-t i, .paper .title i, .paper .page-title i, .paper .section-title i { color: #6a6a6f; }
 .section-title i { color: var(--signal); }
 .paper .section-title { color: var(--signal-ink); }
 .paper .svc-card__media { background: #e3e3e3; }
@@ -1601,7 +1596,7 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
   padding-inline: max(calc(var(--line) - var(--edge) + var(--pad)), 16px); margin-bottom: clamp(36px, 4.4vw, 64px);
 }
 .mk__t { font: 600 clamp(2.4rem, 1rem + 4.4vw, 6rem)/0.9 var(--font); letter-spacing: -0.055em; text-transform: uppercase; color: var(--signal-ink); max-width: 16ch; text-wrap: balance; }
-.mk__t i { font-style: normal; color: #77777c; }
+.mk__t i { font-style: normal; color: #6a6a6f; }
 .mk__aside { display: grid; gap: 20px; justify-items: start; }
 .mk__aside p { color: var(--fg2); font-size: 1rem; line-height: 1.5; max-width: 40ch; }
 .mk__viewport { display: flex; width: max-content; }
@@ -1612,7 +1607,7 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .mk__img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #111; }
 .mk__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
 .mk__card:hover .mk__img img { transform: scale(1.04); }
-.mk__card figcaption { margin-top: 14px; color: var(--paper-ink2); font: 600 clamp(0.9375rem, 0.8rem + 0.4vw, 1.25rem)/1 var(--font); letter-spacing: -0.02em; text-transform: uppercase; }
+.mk__card figcaption { margin-top: 14px; color: var(--paper-ink2); background: var(--paper); font: 600 clamp(0.9375rem, 0.8rem + 0.4vw, 1.25rem)/1 var(--font); letter-spacing: -0.02em; text-transform: uppercase; }
 .motion .mk__viewport { animation: mk-slide 55s linear infinite; }
 .motion .mk.is-paused .mk__viewport { animation-play-state: paused; }
 /* a mouse resting on a card holds it still; touch screens never stick on hover */
@@ -1641,7 +1636,7 @@ html:not(.motion) .mk__card { scroll-snap-align: start; }
 .say__t { font: 600 clamp(2rem, 1rem + 2.6vw, 3.75rem)/0.96 var(--font); letter-spacing: -0.05em; text-transform: uppercase; max-width: 22ch; }
 .say__t i { color: var(--signal); }
 .paper .say__t { color: var(--signal-ink); }
-.paper .say__t i { color: #77777c; }
+.paper .say__t i { color: #6a6a6f; }
 
 /* Page heroes: title across the page, then a rule and an index row (intro | actions) */
 .page-hero .section-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -1652,3 +1647,55 @@ html:not(.motion) .mk__card { scroll-snap-align: start; }
 }
 .page-hero .section-aside > .lede { color: var(--text); max-width: 44ch; }
 @media (max-width: 899px) { .page-hero .section-aside { grid-template-columns: minmax(0, 1fr); } }
+
+/* Service page heroes: the home hero's structure (DESIGN.md §7). The service
+   illustration sits to the right of the title, faded towards the words. */
+.svc-hero__stage { position: relative; isolation: isolate; display: grid; gap: 18px; justify-items: start; padding-inline: max(calc(var(--line) - var(--edge)), 16px); padding-bottom: clamp(20px, 2.4vw, 40px); }
+.svc-hero__stage .page-title { max-width: 62%; }
+.svc-hero__art {
+  position: absolute; z-index: -1; right: max(calc(var(--line) - var(--edge)), 16px); top: 0; bottom: clamp(28px, 3vw, 48px); width: min(44%, 680px);
+  display: flex; align-items: center; justify-content: flex-end; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+.svc-hero .hx__index { margin-top: 0; }
+.svc-hero__art > * { max-height: 100%; max-width: 100%; }
+.svc-hero__art svg, .svc-hero__art img { display: block; max-height: 100%; width: auto; max-width: 100%; }
+@media (max-width: 899px) {
+  .svc-hero__stage .page-title { max-width: 100%; }
+  .svc-hero__art { position: relative; right: auto; top: auto; width: 100%; transform: none; order: 9; -webkit-mask-image: none; mask-image: none; }
+}
+.svc-hero__art .illo-wrap { height: 100%; width: auto; aspect-ratio: 16 / 10; }
+@media (max-width: 899px) { .svc-hero__art .illo-wrap { height: auto; width: 100%; } }
+
+/* ================================================================
+   Forms: hints, errors in red, the hidden spam trap (DESIGN.md §7)
+   ================================================================ */
+:root { --err: #ff6a58; } /* error red on black, 6.9:1 */
+.paper { --err: var(--signal-ink); }
+.field__hint { color: var(--fg2); font-size: 0.8125rem; line-height: 1.4; }
+.field__err { color: var(--err); }
+.field__err:empty { display: none; }
+.field [aria-invalid="true"] { border-color: var(--err); box-shadow: inset 0 0 0 1px var(--err); }
+.field--trap { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.enquiry { position: relative; }
+
+/* ================================================================
+   Cookie banner (assets/js/consent.js; only when GA4_ID is set).
+   Bottom-left, non-blocking; Accept and Decline carry equal weight.
+   ================================================================ */
+.consent {
+  position: fixed; z-index: 200; left: var(--line); bottom: var(--line); width: min(440px, calc(100vw - 2 * var(--line)));
+  display: grid; gap: 14px; padding: 22px; border-radius: var(--r); background: #141416; color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--rule2), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  opacity: 0; transform: translateY(12px); transition: opacity 300ms var(--ease), transform 400ms var(--ease);
+}
+.consent.is-open { opacity: 1; transform: none; }
+.consent__t { font: 600 1rem/1.2 var(--font); letter-spacing: -0.01em; text-transform: uppercase; }
+.consent__t::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--signal); vertical-align: 0.1em; }
+.consent__p { color: var(--mute); font-size: 0.875rem; line-height: 1.5; }
+.consent__p a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.consent__act { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.consent__act .btn { justify-content: center; }
+.has-consent .wa-fab { opacity: 0; pointer-events: none; }
+.foot__cookie { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 599px) { .consent { left: 8px; right: 8px; bottom: 8px; width: auto; } }

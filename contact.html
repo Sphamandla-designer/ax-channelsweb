@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — AX-Channels | Web Design &amp; UI/UX Studio, South Africa</title>
+  <script>(function(l){if(/(^|\.)axchannels\.co\.za$/.test(l.hostname)&&(l.protocol==='http:'||l.hostname!=='axchannels.co.za'))l.replace('https://axchannels.co.za'+l.pathname+l.search+l.hash)})(location);</script>
+  <title>Contact AX-Channels | Web Design Studio, South Africa</title>
   <meta name="description" content="Contact AX-Channels about a website, app, dashboard or brand project. WhatsApp or call 060 102 0774, or email hello@axchannels.co.za. Johannesburg and Ermelo.">
   <link rel="canonical" href="https://axchannels.co.za/contact.html">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -11,7 +12,7 @@
   <meta property="og:locale" content="en_ZA">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://axchannels.co.za/contact.html">
-  <meta property="og:title" content="Contact — AX-Channels | Web Design &amp; UI/UX Studio, South Africa">
+  <meta property="og:title" content="Contact AX-Channels | Web Design Studio, South Africa">
   <meta property="og:description" content="Contact AX-Channels about a website, app, dashboard or brand project. WhatsApp or call 060 102 0774, or email hello@axchannels.co.za. Johannesburg and Ermelo.">
   <meta property="og:image" content="https://axchannels.co.za/assets/img/og/contact.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -19,15 +20,18 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AX-Channels: Let's talk about your project.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Contact — AX-Channels | Web Design &amp; UI/UX Studio, South Africa">
+  <meta name="twitter:title" content="Contact AX-Channels | Web Design Studio, South Africa">
   <meta name="twitter:description" content="Contact AX-Channels about a website, app, dashboard or brand project. WhatsApp or call 060 102 0774, or email hello@axchannels.co.za. Johannesburg and Ermelo.">
   <meta name="twitter:image" content="https://axchannels.co.za/assets/img/og/contact.jpg">
   <meta name="twitter:image:alt" content="AX-Channels: Let's talk about your project.">
   <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261226">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261227">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script>(function(){var h=document.documentElement,s;try{s=sessionStorage;if(s.getItem('ax-pl'))return;s.setItem('ax-pl','1')}catch(e){return}h.classList.add('is-loading');var t0=Date.now(),done=function(){if(h.classList.contains('is-loaded'))return;h.classList.add('is-loaded');document.dispatchEvent(new Event('ax:ready'));setTimeout(function(){h.classList.remove('is-loading','is-loaded')},1300)};document.addEventListener('DOMContentLoaded',function(){setTimeout(done,Math.max(0,900-(Date.now()-t0)))});setTimeout(done,3500)})();</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact AX-Channels", "url": "https://axchannels.co.za/contact.html", "about": {"@id": "https://axchannels.co.za/#studio"}}</script>
@@ -84,12 +88,13 @@
             <h3 class="sr-only" id="enquiry-title">Project enquiry</h3>
             <div class="field">
               <label for="f-name">Your name <span class="field__req">(required)</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field__err" id="f-name-err" hidden>Please enter your name.</p>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" data-min="2"
+                     data-msg-empty="Please enter your name." data-msg-short="Please enter your full name (at least 2 characters)." aria-describedby="f-name-err">
+              <p class="field__err" id="f-name-err" hidden></p>
             </div>
             <div class="field">
               <label for="f-biz">Business name <span class="field__opt">(optional)</span></label>
-              <input id="f-biz" name="business" type="text" autocomplete="organization">
+              <input id="f-biz" name="business" type="text" autocomplete="organization" maxlength="120">
             </div>
             <div class="field">
               <label for="f-svc">Service needed</label>
@@ -97,10 +102,18 @@
             </div>
             <div class="field field--wide">
               <label for="f-msg">About your project <span class="field__req">(required)</span></label>
-              <textarea id="f-msg" name="project" rows="5" required aria-describedby="f-msg-err"></textarea>
-              <p class="field__err" id="f-msg-err" hidden>Please tell us a little about your project.</p>
+              <textarea id="f-msg" name="project" rows="5" required minlength="20" maxlength="1500" data-min="20"
+                        data-msg-empty="Please tell us a little about your project." data-msg-short="Please add a little more detail (at least 20 characters), such as what you need and by when."
+                        data-msg-links="Please keep links to two or fewer; you can share more in WhatsApp." aria-describedby="f-msg-err f-msg-hint"></textarea>
+              <p class="field__hint" id="f-msg-hint">What you need, who it's for and any timing. 20 to 1,500 characters.</p>
+              <p class="field__err" id="f-msg-err" hidden></p>
+            </div>
+            <div class="field field--trap" aria-hidden="true">
+              <label for="f-website">Leave this field empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <div class="field field--wide enquiry__foot">
+              <p class="sr-only" role="status" data-form-status></p>
               <button class="btn" type="submit">Continue in WhatsApp <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></button>
               <p class="enquiry__help">This opens WhatsApp with your details filled in. Your message is sent when you press send in WhatsApp. Prefer email? Write to <a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a>.</p>
             </div>
@@ -229,6 +242,6 @@
   </footer>
 
 
-  <script src="assets/js/main.js?v=20261226" defer></script>
+  <script src="assets/js/main.js?v=20261227" defer></script>
 </body>
 </html>

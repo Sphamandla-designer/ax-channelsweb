@@ -23,20 +23,20 @@ OUT = ROOT / "assets" / "img"
 # most of its bytes on; it is invisible at display size.
 IMAGES = {
     # FINOS case study (work/finos.html only): laptop mockups, 4:3
-    "finos-command":      ("finos/Mockup 18.png",        [800, 1400, 2000], 84),
+    "finos-command":      ("finos/Mockup 18.png",        [800, 1400, 2000], 78),
     "finos-cashflow":     ("finos/Mockup 16.png",        [800, 1400], 84),
     "finos-scenario":     ("finos/Mockup 19.png",        [800, 1400], 84),
     "finos-decision":     ("finos/Mockup 28.png",        [800, 1400, 2000], 84),
     "finos-transactions": ("finos/Mockup Ribbon 10.png", [800, 1400], 84),
     "finos-risk":         ("finos/Mockup Ribbon 11.png", [800, 1400], 84),
-    "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400, 2000], 84),
+    "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400, 2000], 78),
     # home page: genuine interface captures (see assets/raw/captures/README.md)
     "home-finos-command":   ("captures/finos-ui-command.png",   [960, 1600, 2400], 86),
     "home-finos-decision":  ("captures/finos-ui-decision.png",  [960, 1600], 76),
     "home-finos-mobile":    ("captures/finos-ui-mobile.png",    [360, 560], 78),
     "home-ax-site":         ("captures/ax-site-web.png",        [800, 1200], 74),
     # home interlude ("Johannesburg · Ermelo") and About "Where we work"
-    "city-aerial":      ("aerial-shot-urban-city-black-white.jpg", [480, 800, 1200, 1600, 2176], 72, 0.5),
+    "city-aerial":      ("aerial-shot-urban-city-black-white.jpg", [480, 800, 1200, 1600, 2176], 62, 0.8),
     # home mockup slider (owner's mockups, 4:3); the FINOS ones reuse finos-* above
     "mk-cmaxx-web":     ("mockups/cmaxx-web.png",     [640, 1200], 80),
     "mk-logistics-web": ("mockups/logistics-web.png", [640, 1200], 80),

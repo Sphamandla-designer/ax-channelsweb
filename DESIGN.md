@@ -107,7 +107,7 @@ Both families are self-hosted variable WOFF2 (latin subset, OFL) in
 | `.service h3`, `.roles h3` | `400`, `-0.05em`, sentence case | Service and audience rows |
 | `.lede` | `400 clamp(1.0625rem, 1rem + .4vw, 1.3125rem)/1.4`, `--fg2` | Ledes |
 | `.eyebrow` | `600 .8125rem/1.3`, UPPERCASE, `0` tracking, `● (LABEL)` | Every section label |
-| Title `<i>` | Upright; signal red on black, grey (`#77777c`) on white | The second clause of a headline |
+| Title `<i>` | Upright; signal red on black, grey on white (`#7c7c81` on black, `#6a6a6f` on paper, both at least 4.5:1) | The second clause of a headline |
 | Title `<sup>` | Archivo 700 at 118% | Counters such as `(05)` |
 
 Rules: page titles and display headings (`.hx__t`, `.home-t`, `.mk__t`) are
@@ -252,7 +252,14 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   shown after the hero and hidden at the contact section.
 - **Service pages** (`body.svc`):
   - Sections, in order: hero, overview, what's included (paper), process, who it's for / what you receive, why AX-Channels, related work (paper), FAQ, other services, contact.
-  - Hero (`.svc-hero`): breadcrumb (`.crumbs`), service label, page title, lede, a WhatsApp primary button with a pre-filled message, and proof points (`.proof`); the service image on the right.
+  - Hero (`.svc-hero`), the same design as the home hero:
+    - `.svc-hero__stage` holds the breadcrumb (`.crumbs`), the `● (SERVICE 0N / 05)` eyebrow and the uppercase title. Its second clause is red.
+    - The service's line illustration (`.svc-hero__art`) sits on the right at 44% width. It is masked into the black and never crosses the rule.
+    - Below the `--rule2` rule is the `.hx__index` row:
+      - the lede
+      - the WhatsApp and "See what's included" buttons, with the reply-time note (`.hx__note`)
+      - the Google rating (`hero_rating()`)
+    - Under 900px everything stacks and the illustration follows the title. The title is capped at 100% so `data-fit` can shrink long names such as "Mobile application".
   - Chapter links (`.chapters`): a dark translucent holder on the tabs' row (below it under 1280px). It is hidden over the hero; the current chapter is a `--text` fill; a 2px bar shows reading progress. It replaces the "Start a project" button there.
   - Process (`.steps--out`): five steps, each with output tags.
   - FAQ (`.acc`): 80px rows with a tabular index, a light question in `--mute` (`--text` and `translateX(8px)` when hovered or open) and a 44px ± disc that fills and rotates when open.
@@ -261,7 +268,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Latest achievements** (`.achieve` / `.stats`): an eyebrow and four figures
   on the same rule grid as the About section's "What you can expect" (`.why`):
   a `--fg` top rule that draws in, `--hair` column dividers, large tabular
-  numbers with the unit in `#77777c`, and a `--fg2` label. Figures count up
+  numbers with the unit in grey, and a `--fg2` label. Figures count up
   once when first in view (`[data-stats]`, motion only). Used on the homepage
   and the About page. Figures are owner-supplied (`ACHIEVEMENTS` in
   `tools/build-pages.py`); publish exactly as given.
@@ -298,12 +305,44 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Enquiry form** (`.enquiry`, `form[data-wa-form]`): the homepage contact
   section and the Contact page. Name and project are required; business is optional; service is
   a select. Fields are 44px minimum, `--card2` fill, `--rule2` border.
-  Errors use `aria-invalid` and a `.field__err` message linked by
-  `aria-describedby`, and focus moves to the first invalid field. On submit
-  it opens WhatsApp with the details filled in; it never sends or stores
-  anything itself. Three columns, two under 900px, one under 600px.
+  The project field has a hint (`.field__hint`).
+  - **Rules** come from `data-min` and the `data-msg-*` messages:
+    - name: 2–80 characters
+    - project: 20–1,500 characters, two links at most
+    - neither may be only symbols
+  - **Errors** use `aria-invalid` and a `.field__err` message linked by
+    `aria-describedby`. The message stays empty until there is an error, so
+    screen readers don't read hidden text. Errors are re-checked on blur, a
+    `role="status"` line announces the result, and focus moves to the first
+    invalid field. Error text is `--err` (`#ff6a58` on black, `--signal-ink`
+    on paper).
+  - **Spam:** a `.field--trap` honeypot (`website`, off-screen, `aria-hidden`,
+    `tabindex="-1"`) and a 2.5-second minimum on the page. A bot that trips
+    either sees "Opening WhatsApp…" and nothing happens.
+  - **Submit** opens WhatsApp with the details filled in and dispatches
+    `ax:lead` for analytics. The form never sends or stores anything itself.
+  - Three columns, two under 900px, one under 600px.
 - **Footer** (`.foot`): uppercase name block, three link columns (44px
-  targets, `--mute` → `--text`), then `.strip--foot`.
+  targets, `--mute` → `--text`), then `.strip--foot`. The legal line links
+  Privacy and Terms, plus a "Cookie settings" text button
+  (`.foot__cookie`, `[data-consent-open]`) when analytics is on.
+- **Cookie banner** (`.consent`, `assets/js/consent.js`): only when `GA4_ID`
+  is set.
+  - Layout: a `#141416` panel fixed bottom-left on the alignment line, 440px wide; full width on
+    phones.
+  - Content: a `●` uppercase title, one sentence linking to
+    `privacy.html#cookies`, and two equal buttons. "Accept analytics" is the
+    red `.btn`; "Decline" is `.btn--line`, so both choices weigh the same.
+  - Motion: it slides up on open. The floating WhatsApp button hides while
+    it is open (`.has-consent`).
+  - It opens on the first visit and from "Cookie settings". Escape closes it
+    only once a choice exists.
+- **Icons**: "AX" in Archivo Expanded Bold with the signal-red dot, white on
+  `#0a0a0a`.
+  - `favicon.svg` and `favicon.ico` (16/32/48)
+  - `apple-touch-icon.png` (180)
+  - `icon-192`, `icon-512` and a maskable 512 for `site.webmanifest`
+  - Generated by `tools/build-icons.py`; don't hand-edit them.
 
 ---
 
@@ -489,7 +528,7 @@ signal line fills while the page loads, then lifts away (translateY −100%,
 
 ## 9. Accessibility
 
-One `<h1>` per page, every element inside a landmark (the floating WhatsApp button lives in the footer), a skip link. axe-core 4.14 reports no violations (WCAG 2.2 AA plus best practices) on all nine pages at desktop and phone sizes. Links whose name needs more context keep their visible words first and add the rest as screen-reader-only text. Focus is a 2px outline at 3px
+Text meets WCAG AA contrast in every state. Scroll effects dim only large decorative numbers (process steps to 50%) and unlit statement words (`#88888c` on paper, 3:1 as large text); headings and body copy stay at full contrast. One `<h1>` per page, every element inside a landmark (the floating WhatsApp button lives in the footer), a skip link. axe-core 4.14 reports no violations (WCAG 2.2 AA plus best practices) on all 18 pages (every page except the bundled prototype) at 1440, 768 and 390px (December 2026). Links whose name needs more context keep their visible words first and add the rest as screen-reader-only text. Focus is a 2px outline at 3px
 offset (`#fff` on black, `#000` on paper and in the tabs). Every control is
 at least 44×44. Decorative glyphs are `aria-hidden`; links that open a new
 tab say so to screen readers. The animated statement keeps its full text in
