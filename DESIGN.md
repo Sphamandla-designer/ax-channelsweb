@@ -194,9 +194,12 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   headline starts a short step below the header). Two layers:
   - *Stage*: the eyebrow ("Digital design & development studio, South
     Africa") and the uppercase display headline (`.hx__t`, 600, up to 7.75rem,
-    line-height 0.9, at most 17ch) over the live Laminar Channels field
-    (`.hx__field`, §8.5). The field is masked so it is faint behind the words
-    and full strength to the right. The second clause of the headline is
+    line-height 0.9, at most 17ch) over the dotted texture
+    (`.hx__field--dots`, the same `contact-dots` image as the contact
+    section). It sits on the right at 56vw and 55% opacity, masked so it is
+    faint behind the words and fades at its edges; under 900px it sits below
+    the headline at 120vw. It wipes in from the left with the words and
+    drifts on scroll (cinema layer). The second clause of the headline is
     signal red, so the sentence reads as claim, then audience.
   - *Index* (`.hx__index`), under a `--rule2` hairline, in three columns
     (5fr / 4fr / 3fr): the lede; the red WhatsApp button and "Explore our
@@ -401,8 +404,8 @@ Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scro
   `.section-title` (without `data-fit`) into words that rise out of a mask,
   38ms apart, when the heading arrives. The heading keeps an `aria-label`
   with the full text; the word spans are `aria-hidden`.
-- *Hero*: the live Laminar Channels field (§8.5), which parts around the
-  pointer on desktop.
+- *Hero*: the dotted texture wipes in from the left (`hx-draw`) and drifts
+  14% on scroll.
 - *Interlude* (`.interlude[data-interlude]`, home, "Johannesburg · Ermelo"):
   the full-bleed city photograph (`city-aerial`). On desktop it is pinned
   while it opens from a framed inset (`clip-path`) to the full screen and the
@@ -423,7 +426,7 @@ it loads); with reduced motion, the site is complete and static.
 
 `assets/js/channels.js` (about 2.4KB compressed) draws silver carrier lines that pinch and widen as one bundle without ever crossing: many channels sharing one path. The philosophy and parameters are in `assets/art/LAMINAR-CHANNELS.md`.
 
-- **Hosts:** `<div data-channels="dark|light" data-seed data-lines data-spread data-pinch data-swell data-speed data-ink [data-interactive]>`. The contact section now carries the dotted texture instead (§7, Contact dots). The home hero's field is `.hx__field` (silver on black, seed 7, 28 lines, spread 0.78, pinch 0.35, `data-ink="1.5"`), the only live canvas above the fold.
+- **Hosts:** `<div data-channels="dark|light" data-seed data-lines data-spread data-pinch data-swell data-speed data-ink [data-interactive]>`. The contact section now carries the dotted texture instead (§7, Contact dots). The home hero now uses the dotted texture too, so no page currently hosts a canvas; `channels.js` loads only where a `[data-channels]` host exists and stays available for future use.
 - **Pointer parting** (`data-interactive`, home hero): on a fine pointer, carriers within about 120px of the cursor bend away from it, so the bundle parts and closes again when the pointer leaves. The pointer position and the effect's strength are smoothed (lerp 0.12 per frame). The push is `tanh(dy/22) · exp(−dy²/120²)` scaled by the horizontal falloff; it is monotonic in y, so carriers keep their order and never cross. Touch devices get no pointer-following.
 - **Behaviour:** seeded, so a page always draws the same piece. It animates at about 30fps on screens ≥ 900px only while visible, and sleeps in background tabs. Phones, reduced motion, data saver and 2G get a single still frame.
 - **Share images:** see §8.6.

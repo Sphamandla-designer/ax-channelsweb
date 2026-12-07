@@ -111,7 +111,7 @@ The script writes `assets/img/<name>-<width>.webp` (WebP, quality 50–62). Text
 
 Other rules:
 
-- The hero has no photograph: it is the Laminar Channels field drawn live by `assets/js/channels.js`.
+- The hero has no photograph: its background is the dotted texture (`contact-dots`, 900/1600px WebP, low fetch priority), shared with the contact section, so it is already cached for the rest of the visit.
 - Fonts are self-hosted latin subsets (86 KB together), so pages make no third-party requests.
 - Everything below the fold uses `loading="lazy"` and `decoding="async"`; images inside hidden elements are never downloaded.
 - The cinematic layer (`assets/js/cinema.js` with GSAP, ScrollTrigger and, on desktop, Lenis) loads only after the page has finished. It is skipped for reduced motion, data saver and 2G. It adds about 50 KB compressed (about 125 KB uncompressed). See `assets/js/vendor/README.md` for versions and licences, and DESIGN.md §8.4 for the effects.
