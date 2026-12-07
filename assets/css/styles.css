@@ -1505,6 +1505,12 @@ html:not(.motion).is-loaded .preloader { transform: none; opacity: 0; transition
   mask-composite: intersect;
 }
 .hx__field canvas { position: absolute; inset: 0; display: block; }
+/* the dotted texture (same image as the contact section): right-aligned, fading out under the words */
+.hx__field--dots { inset: -6% 0 -6% 0; }
+.hx__field--dots img {
+  position: absolute; top: 50%; right: -9%; width: min(1000px, 56vw); height: auto; transform: translateY(-50%); opacity: 0.55;
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+}
 .hx__field[data-interactive] { cursor: crosshair; }
 /* one entrance: the field draws in from the left as the words rise */
 .hx__field::after { content: ""; position: absolute; inset: 0; background: var(--black); transform-origin: 100% 50%; transform: scaleX(0); pointer-events: none; }
@@ -1536,6 +1542,8 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
   .hx__field { inset: auto 0 0; height: clamp(160px, 46vw, 300px);
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); }
   .hx__index { grid-template-columns: 1fr; margin-top: 0; }
+  .hx__field--dots { inset: auto 0 0; height: clamp(220px, 62vw, 420px); }
+  .hx__field--dots img { right: -24%; width: 120vw; opacity: 0.5; }
 }
 
 /* ================================================================

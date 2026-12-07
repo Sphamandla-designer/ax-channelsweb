@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261227"
+V = "20261228"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -646,7 +646,7 @@ def home():
          edge (DESIGN.md §7, Hero). Below the rule: what we do, how to start, where to go. -->
     <section class="hx" id="home" aria-labelledby="hero-title">
       <div class="hx__stage">
-        <div class="hx__field" data-channels="dark" data-seed="7" data-lines="28" data-spread="0.78" data-pinch="0.35" data-ink="1.5" data-interactive aria-hidden="true"></div>
+        <div class="hx__field hx__field--dots" aria-hidden="true">{img("contact-dots", [900, 1600], 1600, 1598, "", "(max-width: 899px) 120vw, 60vw", 'fetchpriority="low"')}</div>
         <p class="eyebrow hx__eyebrow reveal">Digital design &amp; development studio, South Africa</p>
         <h1 class="hero__t hx__t" id="hero-title">Websites and digital products <i>for South African businesses.</i></h1>
       </div>
