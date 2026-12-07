@@ -14,7 +14,7 @@ CASES = {
         "path": "work/cmaxx.html",
         "name": "CMAXX WiFi Solutions",
         "title": "CMAXX WiFi Solutions — Business website | AX-Channels",
-        "desc": "AX-Channels designed and developed a responsive business website for CMAXX WiFi Solutions, presenting their connectivity, infrastructure and technology services.",
+        "desc": "AX-Channels designed and developed a responsive business website for CMAXX WiFi Solutions, presenting its connectivity and technology services.",
         "eyebrow": "Client project · Business website",
         "h1": ["CMAXX WiFi", "Solutions."],
         "lede": "A corporate website presenting connectivity, infrastructure and technology services.",
@@ -41,7 +41,7 @@ CASES = {
     "lash": {
         "path": "work/lash-ramush.html",
         "name": "Lash Ramush Investment",
-        "title": "Lash Ramush Investment — Fleet logistics app design | AX-Channels",
+        "title": "Lash Ramush Investment: Fleet App Design | AX-Channels",
         "desc": "AX-Channels designed a fleet logistics mobile app for Lash Ramush Investment: user flows, interface design and an interactive prototype for development.",
         "eyebrow": "Client project · Mobile app design",
         "h1": ["Lash Ramush", "Investment."],

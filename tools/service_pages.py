@@ -62,7 +62,7 @@ SERVICES = [
     },
     {
         "slug": "ui-ux-design",
-        "title": "UI/UX &amp; Product Design Services in South Africa | AX-Channels",
+        "title": "UI/UX &amp; Product Design in South Africa | AX-Channels",
         "desc": "UI/UX and product design: user flows, wireframes, prototypes, information architecture, design systems and audits. South Africa, nationwide and remote.",
         "service_type": "UI/UX and product design",
         "h1": ["UI/UX &amp;", "product design."],
@@ -112,7 +112,7 @@ SERVICES = [
     },
     {
         "slug": "saas-dashboard-design",
-        "title": "SaaS &amp; Enterprise Dashboard Design in South Africa | AX-Channels",
+        "title": "SaaS &amp; Dashboard Design in South Africa | AX-Channels",
         "desc": "SaaS and enterprise dashboard design: admin dashboards, workflows, data visualisation and role-based interfaces. South Africa, nationwide and remote.",
         "service_type": "SaaS and enterprise dashboard design",
         "h1": ["SaaS &amp; enterprise", "dashboards."],
@@ -162,7 +162,7 @@ SERVICES = [
     },
     {
         "slug": "mobile-app-design",
-        "title": "Mobile App Design (iOS &amp; Android UI/UX) in South Africa | AX-Channels",
+        "title": "Mobile App Design in South Africa | AX-Channels",
         "desc": "Mobile app UI/UX design for iOS and Android: app architecture, user flows, prototypes and developer handoff. South Africa, nationwide and remote.",
         "service_type": "Mobile application design",
         "h1": ["Mobile application", "design."],
@@ -210,7 +210,7 @@ SERVICES = [
     },
     {
         "slug": "branding-graphic-design",
-        "title": "Branding, Logo &amp; Graphic Design in South Africa | AX-Channels",
+        "title": "Branding &amp; Graphic Design in South Africa | AX-Channels",
         "desc": "Logo design, brand identity systems, guidelines, marketing graphics and stationery for South African businesses. Working nationwide and remotely.",
         "service_type": "Branding and graphic design",
         "h1": ["Branding &amp;", "graphic design."],
@@ -342,26 +342,24 @@ def page(b, n, s):
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="svc-hero" aria-labelledby="svc-title">
-      <div class="container svc-hero__grid">
-        <div class="svc-hero__text">
-          <nav class="crumbs reveal" aria-label="Breadcrumb">
-            <ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">{short}</li></ol>
-          </nav>
-          <p class="eyebrow reveal">Service {n + 1:02d} / 05</p>
-          <h1 class="page-title reveal" id="svc-title" data-fit>{b.esc_lines(s["h1"], 1)}</h1>
-          <p class="lede reveal">{s["lede"]}</p>
-          <div class="btn-row reveal">
+      <div class="svc-hero__stage">
+        <div class="svc-hero__art" aria-hidden="true">{b.illo(stem)}</div>
+        <nav class="crumbs reveal" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">{short}</li></ol>
+        </nav>
+        <p class="eyebrow reveal">Service {n + 1:02d} / 05</p>
+        <h1 class="page-title reveal" id="svc-title" data-fit>{b.esc_lines(s["h1"], 1)}</h1>
+      </div>
+      <div class="hx__index reveal" style="--d: 4">
+        <p class="hx__lede">{s["lede"]}</p>
+        <div class="hx__act">
+          <div class="btn-row">
             <a class="btn" href="{wa}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="btn btn--line" href="#included">See what's included {b.svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "i i--down")}</a>
           </div>
-          <ul class="proof reveal" aria-label="About AX-Channels">
-            <li><a {b.REVIEWS_LINK}>Read our Google reviews{b.REVIEWS_SR}</a></li>
-            <li><strong>Johannesburg and Ermelo</strong>&nbsp;· nationwide &amp; remote</li>
-          </ul>
+          <p class="hx__note">{b.HERO_NOTE}</p>
         </div>
-        <div class="svc-hero__media">
-          {b.illo(stem)}
-        </div>
+        {b.hero_rating()}
       </div>
     </section>
 

@@ -2,12 +2,13 @@
 
 DRAFTS: written for AX-Channels to review (ideally with a legal adviser)
 before the site is published. They describe the site as it is built: an
-enquiry form that only opens WhatsApp, no cookies, no analytics, and every asset served from the site
-itself. Update them if that changes (for example, adding analytics or a
-contact form).
+enquiry form that only opens WhatsApp and every asset served from the site
+itself. Without a GA4_ID (tools/build-pages.py) the site has no analytics and
+sets no cookies; with one, the privacy policy switches to the analytics and
+cookie wording below (ANALYTICS), which matches assets/js/consent.js.
 """
 
-UPDATED = "5 December 2026"
+UPDATED = "7 December 2026"
 
 PRIVACY = [
     ("Who we are", [
@@ -103,14 +104,58 @@ TERMS = [
 ]
 
 
-def page(b, slug, title, h1, lede, sections):
+BROWSING_NONE = (
+    "<strong>When you browse the website.</strong> The website has no analytics and no advertising, and it does "
+    "not set cookies. Its enquiry form does not send or store anything itself: it opens WhatsApp with the details "
+    "you typed, and nothing is sent until you press send in WhatsApp. Its fonts, images and scripts are served from the site itself. "
+    "Like any website, our hosting provider may keep standard technical logs (such as IP address, browser type "
+    "and the pages requested) to run and secure the service.")
+BROWSING_GA = (
+    "<strong>When you browse the website.</strong> If you accept analytics cookies, Google Analytics records how "
+    "you use the site (see Cookies and analytics below). If you decline, nothing is recorded and no cookies are set. "
+    "The enquiry form does not send or store anything itself: it opens WhatsApp with the details you typed, and "
+    "nothing is sent until you press send in WhatsApp. Like any website, our hosting provider may keep standard "
+    "technical logs (such as IP address, browser type and the pages requested) to run and secure the service.")
+ANALYTICS = ("Cookies and analytics", [
+    "We use Google Analytics 4, run by Google, to understand how visitors find and use the website: which pages "
+    "they view, roughly where they are (country and city, from the IP address, which Google does not store), the "
+    "device and browser, and whether they contact us through WhatsApp, email, phone or the enquiry form. We use it "
+    "only to improve the website. There are no advertising or marketing cookies, and Google Signals and ad "
+    "personalisation are off.",
+    "Analytics loads only after you choose <strong>Accept analytics</strong> in the cookie banner. It then sets "
+    "two first-party cookies: <code>_ga</code> (tells visits apart, kept for up to 2 years) and "
+    "<code>_ga_&lt;ID&gt;</code> (keeps the current session, kept for up to 2 years). Your choice itself is saved "
+    "in your browser for 12 months, not in a cookie.",
+    "You can change your mind at any time with <button class=\"foot__cookie\" type=\"button\" data-consent-open>"
+    "Cookie settings</button> (also at the bottom of every page). Declining removes the analytics cookies. "
+    "You can also block cookies in your browser or install Google's opt-out add-on.",
+    "Google processes analytics data as our operator, on servers that may be outside South Africa, under its own "
+    "data protection terms. We share this data with no one else. Analytics data is kept for 14 months, then deleted "
+    "automatically.",
+])
+
+
+def privacy_sections(b):
+    """The privacy policy as built: analytics wording only when GA4 is configured."""
+    secs = []
+    for h, ps in PRIVACY:
+        if h == "What we collect":
+            ps = [BROWSING_GA if b.GA4_ID else BROWSING_NONE] + ps[1:]
+        secs.append((h, ps))
+        if h == "What we collect" and b.GA4_ID:
+            secs.append(ANALYTICS)
+    return secs
+
+
+def page(b, slug, title, h1, lede, sections, desc):
+    hid = lambda h, n: "cookies" if h == "Cookies and analytics" else f"{slug}-{n}"
     body = "".join(
         f'''
-          <section class="legal__part" aria-labelledby="{slug}-{n}">
-            <h2 id="{slug}-{n}">{h}</h2>
+          <section class="legal__part" aria-labelledby="{hid(h, n)}">
+            <h2 id="{hid(h, n)}">{h}</h2>
             {"".join(f"<p>{p}</p>" for p in ps)}
           </section>''' for n, (h, ps) in enumerate(sections, 1))
-    return b.head(f"{title} — AX-Channels®", lede, "page", path=f"{slug}.html",
+    return b.head(f"{title} | AX-Channels Design Studio", desc, "page", path=f"{slug}.html",
                   jsonld=b.ld({"@type": "WebPage", "name": title, "url": f"{b.SITE}/{slug}.html"},
                               b.crumbs_ld([("Home", ""), (title, f"{slug}.html")]))) + b.tabs("", False, contact_href="index.html#contact") + f'''
   <main id="main">
@@ -136,6 +181,8 @@ def page(b, slug, title, h1, lede, sections):
 
 def build(b):
     yield "privacy.html", page(b, "privacy", "Privacy Policy", "Privacy <i>Policy</i>",
-                               "How AX-Channels handles personal information when you visit the website or work with us.", PRIVACY)
+                               "How AX-Channels handles personal information when you visit the website or work with us.", privacy_sections(b),
+                               "How AX-Channels collects, uses and protects personal information under POPIA when you visit axchannels.co.za or contact us.")
     yield "terms.html", page(b, "terms", "Terms of Service", "Terms of <i>Service</i>",
-                             "The terms that apply when you use the AX-Channels website.", TERMS)
+                             "The terms that apply when you use the AX-Channels website.", TERMS,
+                             "The terms that apply when you use the AX-Channels website: content, intellectual property, links, liability and South African law.")

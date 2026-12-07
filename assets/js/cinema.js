@@ -181,8 +181,11 @@
         scrollTrigger: { trigger: frame, pin: true, start: 'center center', end: '+=' + items.length * 240, scrub: 0.6 },
       });
       tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: items.length }, 0);
+      // only the big number dims (to 50%, still 3:1+ as large text); headings and copy keep full contrast
+      const num = (li) => li.querySelector('.step-no') || li;
       items.forEach((li, i) => {
-        tl.fromTo(li, { opacity: 0.25, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, i + 0.05);
+        tl.fromTo(li, { y: 16 }, { y: 0, duration: 0.6, ease: 'power2.out' }, i + 0.05);
+        tl.fromTo(num(li), { opacity: 0.5 }, { opacity: 1, duration: 0.6, ease: 'power2.out' }, i + 0.05);
       });
 
       return () => { bar.remove(); steps.classList.remove('is-scrubbed'); };
@@ -240,16 +243,22 @@
       bar.setAttribute('aria-hidden', 'true');
       steps.prepend(bar);
       steps.classList.add('is-scrubbed');
-      gsap.set(items, { opacity: 0.25 });
+      // only the big number dims (to 50%, still 3:1+ as large text); headings and copy keep full contrast
+      const nums = items.map((li) => li.querySelector('.step-no') || li);
+      gsap.set(nums, { opacity: 0.5 });
 
       const tl = gsap.timeline({
         scrollTrigger: { trigger: frame, pin: true, start: 'center center', end: '+=' + items.length * 260, scrub: 0.6 },
       });
       tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: items.length }, 0);
       items.forEach((li, i) => {
-        tl.to(li, { opacity: 1, y: -6, duration: 0.35, ease: 'power2.out' }, i);
+        tl.to(li, { y: -6, duration: 0.35, ease: 'power2.out' }, i);
+        tl.to(nums[i], { opacity: 1, duration: 0.35, ease: 'power2.out' }, i);
         // each point steps back as the next takes focus; the last one stays lit
-        if (i < items.length - 1) tl.to(li, { opacity: 0.4, y: 0, duration: 0.35, ease: 'power2.in' }, i + 0.8);
+        if (i < items.length - 1) {
+          tl.to(li, { y: 0, duration: 0.35, ease: 'power2.in' }, i + 0.8);
+          tl.to(nums[i], { opacity: 0.5, duration: 0.35, ease: 'power2.in' }, i + 0.8);
+        }
       });
 
       return () => { bar.remove(); steps.classList.remove('is-scrubbed'); };

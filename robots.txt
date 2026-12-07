@@ -2,6 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /assets/raw/
 Disallow: /standalone-preview/
-Disallow: /work/finos-prototype.html
 
 Sitemap: https://axchannels.co.za/sitemap.xml

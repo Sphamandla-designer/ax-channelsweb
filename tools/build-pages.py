@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261226"
+V = "20261227"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -149,6 +149,25 @@ def og_url(path):
     return f"{SITE}/assets/img/og/{og_key(path)}.jpg"
 
 
+# Google Analytics 4 Measurement ID ("G-XXXXXXXXXX"). Empty = no analytics, no cookie
+# banner and no cookies at all. When set, assets/js/consent.js shows the cookie banner and
+# loads GA4 only after the visitor accepts (POPIA; Google Consent Mode v2). The privacy
+# policy switches to its analytics wording automatically (tools/legal_pages.py).
+GA4_ID = ""
+
+# Fallback for hosts that do not redirect to HTTPS themselves (.htaccess and _headers do
+# it on the server): send http:// and www. visits to the canonical https:// address.
+HTTPS_JS = ("(function(l){if(/(^|\\.)axchannels\\.co\\.za$/.test(l.hostname)&&(l.protocol==='http:'||l.hostname!=='axchannels.co.za'))"
+            "l.replace('https://axchannels.co.za'+l.pathname+l.search+l.hash)})(location);")
+
+
+def analytics_head():
+    if not GA4_ID:
+        return ""
+    return (f'\n  <script>window.AX_GA4 = "{GA4_ID}";</script>'
+            f'\n  <script src="assets/js/consent.js?v={V}" defer></script>')
+
+
 # Preloader: once per browser session, on the first page opened. Shown for at least
 # ~0.9s so it never flashes, lifted as soon as the document is ready, and never kept
 # longer than 3.5s. Without scripts it never appears. 'ax:ready' tells main.js to
@@ -169,6 +188,7 @@ def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, f
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{HTTPS_JS}</script>
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{url}">
@@ -190,12 +210,15 @@ def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, f
   <meta name="twitter:image" content="{og_url(path)}">
   <meta name="twitter:image:alt" content="{og_alt}">
   <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 {preload}
   <link rel="stylesheet" href="assets/css/styles.css?v={V}">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script>{PRELOAD_JS}</script>{jsonld}
+  <script>{PRELOAD_JS}</script>{analytics_head()}{jsonld}
 </head>
 <body class="{page_cls}">
   <div class="preloader" aria-hidden="true"><p class="preloader__mark">AX-Channels<sup>®</sup></p><span class="preloader__line"><i></i></span></div>
@@ -332,7 +355,7 @@ def foot(home, contact_href="#contact"):
       </div>
       <div class="strip strip--foot">
         <span>© <span data-year>2026</span> AX-Channels. All rights reserved.</span>
-        <span class="foot__legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
+        <span class="foot__legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>{' · <button class="foot__cookie" type="button" data-consent-open>Cookie settings</button>' if GA4_ID else ''}</span>
         <a href="#main">Back to top <span class="glyph">{svg('<path d="M8 13V3M4 7l4-4 4 4"/>', "", 10)}</span></a>
       </div>
     </div>
@@ -473,12 +496,13 @@ def enquiry_form():
             <h3 class="sr-only" id="enquiry-title">Project enquiry</h3>
             <div class="field">
               <label for="f-name">Your name <span class="field__req">(required)</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field__err" id="f-name-err" hidden>Please enter your name.</p>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" data-min="2"
+                     data-msg-empty="Please enter your name." data-msg-short="Please enter your full name (at least 2 characters)." aria-describedby="f-name-err">
+              <p class="field__err" id="f-name-err" hidden></p>
             </div>
             <div class="field">
               <label for="f-biz">Business name <span class="field__opt">(optional)</span></label>
-              <input id="f-biz" name="business" type="text" autocomplete="organization">
+              <input id="f-biz" name="business" type="text" autocomplete="organization" maxlength="120">
             </div>
             <div class="field">
               <label for="f-svc">Service needed</label>
@@ -486,10 +510,18 @@ def enquiry_form():
             </div>
             <div class="field field--wide">
               <label for="f-msg">About your project <span class="field__req">(required)</span></label>
-              <textarea id="f-msg" name="project" rows="5" required aria-describedby="f-msg-err"></textarea>
-              <p class="field__err" id="f-msg-err" hidden>Please tell us a little about your project.</p>
+              <textarea id="f-msg" name="project" rows="5" required minlength="20" maxlength="1500" data-min="20"
+                        data-msg-empty="Please tell us a little about your project." data-msg-short="Please add a little more detail (at least 20 characters), such as what you need and by when."
+                        data-msg-links="Please keep links to two or fewer; you can share more in WhatsApp." aria-describedby="f-msg-err f-msg-hint"></textarea>
+              <p class="field__hint" id="f-msg-hint">What you need, who it's for and any timing. 20 to 1,500 characters.</p>
+              <p class="field__err" id="f-msg-err" hidden></p>
+            </div>
+            <div class="field field--trap" aria-hidden="true">
+              <label for="f-website">Leave this field empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <div class="field field--wide enquiry__foot">
+              <p class="sr-only" role="status" data-form-status></p>
               <button class="btn" type="submit">Continue in WhatsApp {NE}<span class="sr-only"> (opens in a new tab)</span></button>
               <p class="enquiry__help">This opens WhatsApp with your details filled in. Your message is sent when you press send in WhatsApp. Prefer email? Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
             </div>
@@ -535,6 +567,16 @@ MOCKUPS = [
     ("finos-investments", [800, 1400], "Dashboard", "An investments table in a finance dashboard, on a laptop on a table"),
     ("finos-risk", [800, 1400], "Dashboard", "A portfolio risk screen in a finance dashboard, on a laptop"),
 ]
+
+
+def hero_rating():
+    """The Google rating in the hero index row (home and service pages)."""
+    return (f'<a class="hx__rate" {REVIEWS_LINK}><span class="hx__score">{GOOGLE_RATING}</span>'
+            f'<span class="hx__rate-m"><span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span>'
+            f'<span>Rated {GOOGLE_RATING} out of 5 from {GOOGLE_COUNT} Google reviews{REVIEWS_SR}</span></span></a>')
+
+
+HERO_NOTE = "We reply within 24 working hours. Based in Johannesburg and Ermelo, working with businesses across South Africa."
 
 
 def mockups():
@@ -615,12 +657,9 @@ def home():
             <a class="btn" href="{hero_wa}" target="_blank" rel="noopener">Discuss your project {NE}<span class="sr-only"> (opens WhatsApp in a new tab)</span></a>
             <a class="btn btn--line" href="#work">Explore our work {NE}</a>
           </div>
-          <p class="hx__note">We reply within 24 working hours. Based in Johannesburg and Ermelo, working with businesses across South Africa.</p>
+          <p class="hx__note">{HERO_NOTE}</p>
         </div>
-        <a class="hx__rate" {REVIEWS_LINK}>
-          <span class="hx__score">{GOOGLE_RATING}</span>
-          <span class="hx__rate-m"><span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span><span>Rated {GOOGLE_RATING} out of 5 from {GOOGLE_COUNT} Google reviews{REVIEWS_SR}</span></span>
-        </a>
+        {hero_rating()}
       </div>
     </section>
 ''' + mockups() + achievements() + f'''
@@ -713,7 +752,7 @@ def contact_page():
     social = "".join(f'<li><a href="{url}" target="_blank" rel="noopener">{name}<span class="sr-only"> (opens in a new tab)</span></a></li>'
                      for name, url in SOCIAL)
     hello = wa_msg("Hi AX-Channels, I'd like to discuss a project.")
-    return head("Contact — AX-Channels | Web Design &amp; UI/UX Studio, South Africa",
+    return head("Contact AX-Channels | Web Design Studio, South Africa",
                 "Contact AX-Channels about a website, app, dashboard or brand project. WhatsApp or call 060 102 0774, or email hello@axchannels.co.za. Johannesburg and Ermelo.",
                 "page", path="contact.html", jsonld=jsonld) + tabs("contact", False, contact_href="#enquiry") + f'''
   <main id="main">
@@ -776,7 +815,7 @@ def about_reviews():
 
 def about():
     return head("About — AX-Channels® Digital Design Studio, South Africa",
-                "AX-Channels is a South African digital design and development studio in Johannesburg and Ermelo: websites, UI/UX, mobile app design, SaaS interfaces and branding.",
+                "AX-Channels is a South African digital design and development studio in Johannesburg and Ermelo: websites, UI/UX, mobile apps, SaaS interfaces and branding.",
                 "page", path="about.html", jsonld=ld({"@type": "AboutPage", "name": "About AX-Channels", "url": f"{SITE}/about.html", "about": {"@id": f"{SITE}/#studio"}}, crumbs_ld([("Home", ""), ("About", "about.html")]))) + tabs("about", False) + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
@@ -1136,15 +1175,26 @@ def testimonials_section(items, home=False):
 '''
 
 
+def lastmod(path):
+    """Date a page last changed: today if it differs from the last commit, else that commit's date."""
+    import subprocess
+    from datetime import date
+    f = path or "index.html"
+    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    if run("diff", "--quiet", "HEAD", "--", f).returncode != 0 or not run("ls-files", "--error-unmatch", f).stdout:
+        return date.today().isoformat()
+    return run("log", "-1", "--format=%cs", "--", f).stdout.strip() or date.today().isoformat()
+
+
 def sitemap():
     pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("contact.html", "0.8"), ("work/finos.html", "0.8"), ("work/cmaxx.html", "0.8"), ("work/lash-ramush.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
-    urls = "".join(f"  <url><loc>{SITE}/{p}</loc><priority>{pr}</priority></url>\n" for p, pr in pages)
+    urls = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>\n" for p, pr in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 
 def not_found():
     """404 page. Served at any depth, so links are made root-relative (the site lives at the domain root)."""
-    html = head("Page not found — AX-Channels", "This page has moved or doesn't exist.", "page", path="404.html",
+    html = head("Page not found (404) | AX-Channels", "This page has moved or doesn't exist. Find your way back to AX-Channels' websites, services, work and contact details.", "page", path="404.html",
                 robots="noindex") + tabs("", False, contact_href="contact.html") + f'''
   <main id="main">
     <section class="page-hero nf" aria-labelledby="nf-title">
@@ -1175,7 +1225,30 @@ def write(fname, html):
     print("wrote", fname)
 
 
+PROTO_HEAD = ('<meta name="robots" content="noindex, follow">\n'
+              '  <meta name="description" content="The FINOS interactive prototype by AX-Channels: a clickable fintech product concept. Any details will do on the demo sign-in.">\n'
+              '  <link rel="icon" href="../favicon.ico" sizes="48x48">\n  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n'
+              '  <link rel="apple-touch-icon" href="../apple-touch-icon.png">\n  ')
+
+
+def tag_prototype():
+    """The uploaded FINOS prototype is published as given; only its head gets a real title,
+    noindex (it is a demo, not a page to rank) and the site icons. Idempotent."""
+    f = ROOT / "work/finos-prototype.html"
+    if not f.exists():
+        return
+    s = f.read_text(encoding="utf-8")
+    head, sep, rest = s.partition("</head>")
+    if 'name="robots"' not in head:
+        head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + PROTO_HEAD.rstrip(), 1)
+    head = head.replace("<title>Bundled Page</title>", "<title>FINOS interactive prototype | AX-Channels</title>", 1)
+    if not head.lstrip().lower().startswith("<!doctype html>\n<html lang"):
+        head = head.replace("<html>", '<html lang="en">', 1)
+    f.write_text(head + sep + rest, encoding="utf-8")
+
+
 if __name__ == "__main__":
+    tag_prototype()
     for fname, fn in (("index.html", home), ("about.html", about), ("work.html", work), ("contact.html", contact_page),
                       ("404.html", not_found)):
         write(fname, fn())
