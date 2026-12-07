@@ -111,11 +111,12 @@ Both families are self-hosted variable WOFF2 (latin subset, OFL) in
 | Title `<sup>` | Archivo 700 at 118% | Counters such as `(05)` |
 
 Rules: page titles and display headings (`.hx__t`, `.home-t`, `.mk__t`) are
-uppercase, 500-600, tightly tracked. On black the heading is white and its
+uppercase, 600, tightly tracked. On black the heading is white and its
 second clause signal red; on white the heading is deep red (`--signal-ink`)
 and its second clause grey. This is the red, white, grey and black look the
-owner chose (Dec 2026). Inner section titles (`.section-title`) stay light and
-in sentence case, with the same second-clause colours. Page titles are set as
+owner chose (Dec 2026), and it is the same on every page: `.page-title`
+(display size, up to 7rem), `.section-title` and `.home-t` (up to 4.5rem;
+3rem inside cards) and the contact headline `.say__t` (up to 3.75rem). Page titles are set as
 unbroken `.ln` lines, and `main.js` shrinks a title only if a line would
 overflow; the home headlines wrap naturally.
 
@@ -209,15 +210,27 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Mockup slider** (`.mk`, home, after the hero; `MOCKUPS` and `mockups()`
   in `tools/build-pages.py`): a white band with a deep red uppercase heading,
   then the owner's device mockups drifting left in a seamless loop (90s, the
-  track repeated once and hidden from assistive technology). Cards are 4:3,
+  track repeated once and hidden from assistive technology; 55s a loop). Cards are 4:3,
   every other one dropped and every third one smaller, each with a grey
   uppercase label for the kind of work (Website, Mobile app, Dashboard).
-  Hover or keyboard focus pauses it; "Pause the slider" stops it (WCAG 2.2.2).
+  A mouse resting on a card holds it (touch screens never stick); "Pause the
+  slider" stops it (WCAG 2.2.2).
   With reduced motion it is a row you scroll by hand. New mockups go in
   `assets/raw/mockups/` and `IMAGES` in `tools/build-images.py`.
-- **About image** (`.band--about`): the owner's portrait, graded by
-  `build-images.py` to black, signal red and warm white (`DUOTONE`), 3:2
-  (square on phones), in place of the hero illustration.
+- **Page heroes** (`.page-hero`, every inner page): the home hero's
+  structure. Eyebrow, the display title across the page, then a `--rule2`
+  hairline and an index row: the intro (5fr) and the actions (7fr); one
+  column at ≤ 899px.
+- **Team** (`.team`, About hero): a dark text panel ("The people behind
+  AX-Channels.") beside the red stage (`.team__stage`, a radial signal-red to
+  near-black gradient) holding the team cutout (`about-team`, transparent
+  background kept, `ALPHA` in `build-images.py`). The stage takes the image's
+  own ratio (1239:1077) so nothing is cropped on desktop; on phones it sits
+  above the text at 4:5, cropped from the sides with the faces kept.
+- **Contact dots** (`.contact__dots`): the owner's dotted texture
+  (`contact-dots`) behind the contact section on every page and the Contact
+  page hero, at the right edge, faded with a radial mask and kept clear of the
+  form text.
 - **Service cards** (`.svc-cards > .svc-card`, `service_card()` in
   `tools/service_pages.py`): number, starting price, title, description,
   included tags, "Explore service" and the service illustration; alternate
@@ -371,7 +384,7 @@ it loads); with reduced motion, the site is complete and static.
 
 `assets/js/channels.js` (about 2.4KB compressed) draws silver carrier lines that pinch and widen as one bundle without ever crossing: many channels sharing one path. The philosophy and parameters are in `assets/art/LAMINAR-CHANNELS.md`.
 
-- **Hosts:** `<div data-channels="dark|light" data-seed data-lines data-spread data-pinch data-swell data-speed data-ink [data-interactive]>`. One sits in the contact section on every page (`.channels-art--contact`, silver on black, seed 11). The home hero's field is `.hx__field` (silver on black, seed 7, 28 lines, spread 0.78, pinch 0.35, `data-ink="1.5"`), the only live canvas above the fold.
+- **Hosts:** `<div data-channels="dark|light" data-seed data-lines data-spread data-pinch data-swell data-speed data-ink [data-interactive]>`. The contact section now carries the dotted texture instead (§7, Contact dots). The home hero's field is `.hx__field` (silver on black, seed 7, 28 lines, spread 0.78, pinch 0.35, `data-ink="1.5"`), the only live canvas above the fold.
 - **Pointer parting** (`data-interactive`, home hero): on a fine pointer, carriers within about 120px of the cursor bend away from it, so the bundle parts and closes again when the pointer leaves. The pointer position and the effect's strength are smoothed (lerp 0.12 per frame). The push is `tanh(dy/22) · exp(−dy²/120²)` scaled by the horizontal falloff; it is monotonic in y, so carriers keep their order and never cross. Touch devices get no pointer-following.
 - **Behaviour:** seeded, so a page always draws the same piece. It animates at about 30fps on screens ≥ 900px only while visible, and sleeps in background tabs. Phones, reduced motion, data saver and 2G get a single still frame.
 - **Share images:** see §8.6.

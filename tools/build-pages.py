@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261225"
+V = "20261226"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -245,12 +245,12 @@ def tabs(active, home, cta=True, contact_href="#contact"):
 
 def contact(surface="", headline=None, actions="", eyebrow="Start a project", intro="",
             note="We reply within 24 working hours."):
-    headline = headline or "Let's build meaningful work. <i>Tell us what you are making, and we will help you take the next step.</i>"
+    headline = headline or "Have a project in mind? <i>Let's talk.</i>"
     note_html = f'\n          <p class="say__note reveal">{note}</p>' if note else ""
     return f'''
     <!-- ============ CONTACT ============ -->
     <section class="section contact{surface}" id="contact" aria-labelledby="contact-title">
-      <div class="channels-art channels-art--contact" data-channels="dark" data-seed="11" data-lines="36" aria-hidden="true"></div>
+      <div class="contact__dots" aria-hidden="true">{img("contact-dots", [900, 1600], 1600, 1598, "", "(max-width: 899px) 140vw, 70vw")}</div>
       <div class="container">
         <div class="say">
           <p class="eyebrow reveal">{eyebrow}</p>
@@ -718,7 +718,8 @@ def contact_page():
                 "page", path="contact.html", jsonld=jsonld) + tabs("contact", False, contact_href="#enquiry") + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
-    <section class="page-hero" aria-labelledby="contact-page-title">
+    <section class="page-hero page-hero--dots" aria-labelledby="contact-page-title">
+      <div class="contact__dots" aria-hidden="true">{img("contact-dots", [900, 1600], 1600, 1598, "", "(max-width: 899px) 140vw, 70vw", 'fetchpriority="low"')}</div>
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">Contact</p>
@@ -792,9 +793,16 @@ def about():
             </div>
           </div>
         </div>
-        <figure class="band band--about">
-          {img("about-portrait", [480, 800, 1024], 1024, 1028, "Two people looking ahead, graded in black and red, beside the words Bigger dreams, bolder moves", "(max-width: 899px) 100vw, 96vw", 'fetchpriority="high"', "50% 38%")}
-        </figure>
+        <div class="team">
+          <div class="team__text">
+            <p class="eyebrow">The team</p>
+            <p class="team__t">The people behind <i>AX&#8209;Channels.</i></p>
+            <p class="team__p">Working from Johannesburg and Ermelo with businesses across South Africa.</p>
+          </div>
+          <figure class="team__stage">
+            {img("about-team", [560, 900, 1239], 1239, 1077, "The AX-Channels team: two men and a woman looking ahead, smiling", "(max-width: 899px) 100vw, 58vw", 'fetchpriority="high"')}
+          </figure>
+        </div>
       </div>
     </section>
 

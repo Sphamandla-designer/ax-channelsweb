@@ -868,11 +868,6 @@ button.tab { cursor: pointer; }
 .channels-art { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 .channels-art canvas { display: block; }
 .contact { position: relative; isolation: isolate; }
-.channels-art--contact {
-  opacity: 0.6;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 55%, transparent 92%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 55%, transparent 92%);
-}
 .channels-art--hero {
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
@@ -1562,8 +1557,37 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .paper .svc-card__media { background: #e3e3e3; }
 
 /* About: the graded portrait in place of the illustration */
-.band--about { aspect-ratio: 3 / 2; margin-top: clamp(32px, 4vw, 64px); background: #0a0a0a; }
-@media (max-width: 899px) { .band--about { aspect-ratio: 1; } }
+/* About: the team on a red stage (the cutout keeps its transparent background) */
+.team {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: clamp(32px, 4vw, 64px);
+  border-radius: var(--r); overflow: hidden; background: #111113; box-shadow: inset 0 0 0 1px var(--rule);
+}
+.team__text { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: var(--pad); }
+.team__t { font: 600 clamp(2rem, 0.9rem + 2.8vw, 4rem)/0.94 var(--font); letter-spacing: -0.05em; text-transform: uppercase; max-width: 12ch; }
+.team__t i { font-style: normal; color: var(--signal); }
+.team__p { color: var(--mute); font-size: 1rem; line-height: 1.5; max-width: 34ch; }
+.team__stage {
+  position: relative; margin: 0; aspect-ratio: 1239 / 1077; overflow: hidden;
+  background: radial-gradient(120% 90% at 62% 30%, #e0301e 0%, #a3190d 38%, #3a0904 72%, #120302 100%);
+}
+.team__stage img { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+@media (max-width: 899px) {
+  .team { grid-template-columns: 1fr; }
+  .team__stage { order: -1; aspect-ratio: 4 / 5; }
+  .team__stage img { object-fit: cover; object-position: 42% 0%; }
+}
+
+/* Contact: the dotted texture behind the contact section and the contact page hero */
+.contact__dots { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.contact__dots img {
+  position: absolute; right: -16%; top: 6%; width: min(900px, 52vw); height: auto; opacity: 0.45;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+.page-hero--dots { position: relative; isolation: isolate; overflow: clip; }
+.page-hero--dots .contact__dots img { top: -4%; right: -4%; width: min(720px, 46vw); transform: none; opacity: 0.7; }
+@media (max-width: 899px) {
+  .contact__dots img { right: -30%; width: 140vw; opacity: 0.5; }
+}
 
 /* ================================================================
    Mockup slider (home): a white band of device mockups that drifts
@@ -1589,8 +1613,10 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .mk__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
 .mk__card:hover .mk__img img { transform: scale(1.04); }
 .mk__card figcaption { margin-top: 14px; color: var(--paper-ink2); font: 600 clamp(0.9375rem, 0.8rem + 0.4vw, 1.25rem)/1 var(--font); letter-spacing: -0.02em; text-transform: uppercase; }
-.motion .mk__viewport { animation: mk-slide 90s linear infinite; }
-.motion .mk:is(:hover, :focus-within) .mk__viewport, .motion .mk.is-paused .mk__viewport { animation-play-state: paused; }
+.motion .mk__viewport { animation: mk-slide 55s linear infinite; }
+.motion .mk.is-paused .mk__viewport { animation-play-state: paused; }
+/* a mouse resting on a card holds it still; touch screens never stick on hover */
+@media (hover: hover) and (pointer: fine) { .motion .mk__viewport:has(.mk__card:hover) { animation-play-state: paused; } }
 @keyframes mk-slide { to { transform: translateX(-50%); } }
 html:not(.motion) .mk__toggle { display: none; }
 html:not(.motion) .mk__viewport { width: auto; overflow-x: auto; padding-inline: 16px; scroll-snap-type: x mandatory; }
@@ -1601,3 +1627,28 @@ html:not(.motion) .mk__card { scroll-snap-align: start; }
   .mk__card, .mk__card:nth-child(3n) { width: 72vw; }
   .mk__card:nth-child(even) { margin-top: 32px; }
 }
+
+/* ================================================================
+   One design language (Dec 2026): every page uses the home page's
+   type and hero structure (DESIGN.md §3, §7).
+   ================================================================ */
+/* Page titles at display size, like the home headline */
+.page-title { font-weight: 600; font-size: clamp(2.6rem, 0.6rem + 5.4vw, 7rem); line-height: 0.9; letter-spacing: -0.055em; }
+/* Inner section titles match the home section titles */
+.section-title { font: 600 clamp(2.25rem, 1.2rem + 3.2vw, 4.5rem)/0.94 var(--font); letter-spacing: -0.05em; text-transform: uppercase; }
+.card .section-title, .bento .section-title { font-size: clamp(1.75rem, 1rem + 2vw, 3rem); }
+/* Contact headline: uppercase, red second clause */
+.say__t { font: 600 clamp(2rem, 1rem + 2.6vw, 3.75rem)/0.96 var(--font); letter-spacing: -0.05em; text-transform: uppercase; max-width: 22ch; }
+.say__t i { color: var(--signal); }
+.paper .say__t { color: var(--signal-ink); }
+.paper .say__t i { color: #77777c; }
+
+/* Page heroes: title across the page, then a rule and an index row (intro | actions) */
+.page-hero .section-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.page-hero .section-head > .page-title:not([data-fit]) { max-width: 18ch; }
+.page-hero .section-aside {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(24px, 4vw, 72px); align-items: start;
+  padding-top: clamp(24px, 2.4vw, 36px); border-top: 1px solid var(--rule2);
+}
+.page-hero .section-aside > .lede { color: var(--text); max-width: 44ch; }
+@media (max-width: 899px) { .page-hero .section-aside { grid-template-columns: minmax(0, 1fr); } }
