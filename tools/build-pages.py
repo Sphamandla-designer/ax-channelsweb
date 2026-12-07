@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261222"
+V = "20261224"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -26,7 +26,8 @@ EMAIL = "hello@axchannels.co.za"
 GOOGLE_REVIEWS = ("https://www.google.com/maps/place/AX-Channels+-+Web+design+Ermelo/@-26.3910875,28.9882144,15z/"
                   "data=!4m8!3m7!1s0x2bd807df35fbe25:0x9ce1c1142f0bbca2!8m2!3d-26.3910875!4d28.9882144!9m1!1b1!16s%2Fg%2F11w4tw10qs")
 GOOGLE_MAPS = "https://maps.google.com/?cid=11304528832109460642"  # permanent link to the listing
-# No rating or review count is published: neither is confirmed (owner, 5 Dec 2026).
+# Rating and review count on the Google Business Profile, as given by the owner (7 Dec 2026).
+GOOGLE_RATING, GOOGLE_COUNT = "5.0", 16
 REVIEWS_LINK = f'href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener"'
 # appended inside review links: the visible words stay the start of the accessible name
 REVIEWS_SR = '<span class="sr-only"> (opens Google reviews in a new tab)</span>'
@@ -439,12 +440,6 @@ def shot_img(name, widths, ratio, alt, sizes, extra='loading="lazy"'):
     return img(name, widths, w, round(w * ratio), alt, sizes, extra)
 
 
-def hero_art():
-    """Hero artwork: the Laminar Channels field, drawn live by assets/js/channels.js. The bundle
-    parts around the pointer on desktop (data-interactive); phones and reduced motion get a still frame."""
-    return '<div class="hero-art" data-channels="light" data-seed="7" data-lines="30" data-spread="0.7" data-pinch="0.3" data-ink="0.95" data-interactive aria-hidden="true"></div>'
-
-
 # Owner-supplied figures (5 Dec 2026). Publish exactly as given.
 ACHIEVEMENTS = [
     ("25", "%", "Reduction in customer support tickets"),
@@ -553,24 +548,27 @@ def home():
     hero_wa = wa_msg("Hi AX-Channels, I'd like to discuss a project.")
     return head(title, desc, "home", "", "", jsonld=ld(ORG, {"@type": "WebSite", "name": "AX-Channels", "url": f"{SITE}/"})) + tabs("home", True) + f'''
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero__panel panel paper">
-        <div class="hero__text">
-          <p class="eyebrow reveal">Digital design &amp; development studio, South Africa</p>
-          <h1 class="hero__t reveal" id="hero-title">Websites and digital products <i>for South African businesses.</i></h1>
-          <p class="lede reveal">We design and develop business websites, and design mobile apps, dashboards and software interfaces for teams that need them. Every project starts with understanding what your business needs, and the scope and cost are agreed before work begins.</p>
-          <div class="btn-row reveal">
+    <!-- ============ HERO ============
+         The headline is the visual; the live channels field runs through it and on to the
+         edge (DESIGN.md §7, Hero). Below the rule: what we do, how to start, where to go. -->
+    <section class="hx" id="home" aria-labelledby="hero-title">
+      <div class="hx__stage">
+        <div class="hx__field" data-channels="dark" data-seed="7" data-lines="28" data-spread="0.78" data-pinch="0.35" data-ink="1.5" data-interactive aria-hidden="true"></div>
+        <h1 class="hero__t hx__t" id="hero-title">Websites and digital products <i>for South African businesses.</i></h1>
+      </div>
+      <div class="hx__index reveal" style="--d: 5">
+        <p class="hx__lede">We design and develop business websites, and design mobile apps, dashboards and software interfaces. Every project starts with understanding your business, and the scope and cost are agreed before work begins.</p>
+        <div class="hx__act">
+          <div class="btn-row">
             <a class="btn" href="{hero_wa}" target="_blank" rel="noopener">Discuss your project {NE}<span class="sr-only"> (opens WhatsApp in a new tab)</span></a>
             <a class="btn btn--line" href="#work">Explore our work {NE}</a>
           </div>
-          <div class="hero__meta reveal">
-            <p>Based in Johannesburg and Ermelo. Working with businesses across South Africa.</p>
-          </div>
+          <p class="hx__note">We reply within 24 working hours. Based in Johannesburg and Ermelo, working with businesses across South Africa.</p>
         </div>
-        <div class="hero__visual reveal">
-          {hero_art()}
-        </div>
+        <a class="hx__rate" {REVIEWS_LINK}>
+          <span class="hx__score">{GOOGLE_RATING}</span>
+          <span class="hx__rate-m"><span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span><span>Rated {GOOGLE_RATING} out of 5 from {GOOGLE_COUNT} Google reviews{REVIEWS_SR}</span></span>
+        </a>
       </div>
     </section>
 ''' + achievements() + f'''
@@ -1069,7 +1067,7 @@ def testimonials_section(items, home=False):
           <p class="eyebrow reveal">Client experiences</p>
           {title}
           <div class="section-aside reveal">
-            <p class="lede">Feedback from businesses we have designed websites and brands for, as posted on our Google Business Profile.</p>
+            <p class="lede">Feedback from businesses we have designed websites and brands for, as posted on our Google Business Profile, where we are rated {GOOGLE_RATING} out of 5 from {GOOGLE_COUNT} reviews.</p>
             <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>{reviews_block(items)}
