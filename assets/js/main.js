@@ -447,6 +447,16 @@
     requestAnimationFrame(tick);
   });
 
+  /* ---------- Mockup slider: the pause button (hover and focus pause it in CSS) ---------- */
+  $$('[data-mk]').forEach((mk) => {
+    const btn = $('[data-mk-toggle]', mk); if (!btn) return;
+    btn.addEventListener('click', () => {
+      const paused = mk.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Play the slider' : 'Pause the slider';
+    });
+  });
+
   /* ---------- Footer year ---------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
 

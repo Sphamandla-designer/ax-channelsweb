@@ -37,7 +37,25 @@ IMAGES = {
     "home-ax-site":         ("captures/ax-site-web.png",        [800, 1200], 74),
     # home interlude ("Johannesburg · Ermelo") and About "Where we work"
     "city-aerial":      ("aerial-shot-urban-city-black-white.jpg", [480, 800, 1200, 1600, 2176], 72, 0.5),
+    # home mockup slider (owner's mockups, 4:3); the FINOS ones reuse finos-* above
+    "mk-cmaxx-web":     ("mockups/cmaxx-web.png",     [640, 1200], 80),
+    "mk-logistics-web": ("mockups/logistics-web.png", [640, 1200], 80),
+    "mk-fleet-app":     ("mockups/fleet-app.png",     [640, 1200], 80),
+    "mk-fashion-web":   ("mockups/fashion-web.png",   [640, 1200], 80),
+    "mk-phone-web":     ("mockups/phone-web.png",     [640, 1200], 80),
+    "mk-bank-app":      ("mockups/bank-app.png",      [640, 1200], 80),
+    "mk-coach-app":     ("mockups/coach-app.png",     [640, 1200], 80),
+    "mk-property-app":  ("mockups/property-app.png",  [640, 1000], 82),
+    "mk-cmaxx-mobile":  ("mockups/cmaxx-mobile.png",  [640, 1000], 82),
+    "mk-studio-web":    ("mockups/studio-web.png",    [640, 1200], 80),
+    # About: the owner's portrait, graded black / signal red / white (DESIGN.md §2.1)
+    "about-portrait":   ("about/portrait.png",        [480, 800, 1024], 82),
 }
+
+# Crop to 4:3 (centre) before resizing, so every slider card has the same frame.
+CROP_43 = {"mk-coach-app", "mk-fleet-app"}
+# Duotone grade: shadows to near-black, mid-tones to the signal red, highlights to warm white.
+DUOTONE = {"about-portrait": ("#0a0a0a", "#b8200f", "#f4ece9")}
 
 
 # Images to mirror horizontally (none at present).
@@ -48,6 +66,16 @@ def build(name, src, widths, quality, smooth=0):
     im = ImageOps.exif_transpose(Image.open(RAW / src)).convert("RGB")
     if name in MIRROR:
         im = ImageOps.mirror(im)
+    if name in CROP_43 and abs(im.width / im.height - 4 / 3) > 0.01:
+        if im.width / im.height > 4 / 3:
+            w = round(im.height * 4 / 3); x = (im.width - w) // 2
+            im = im.crop((x, 0, x + w, im.height))
+        else:
+            h = round(im.width * 3 / 4); y = (im.height - h) // 2
+            im = im.crop((0, y, im.width, y + h))
+    if name in DUOTONE:
+        black, mid, white = DUOTONE[name]
+        im = ImageOps.colorize(ImageOps.autocontrast(im.convert("L"), cutoff=1), black=black, mid=mid, white=white, midpoint=110)
     made = []
     for w in widths:
         w = min(w, im.width)

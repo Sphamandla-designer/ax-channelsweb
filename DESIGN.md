@@ -45,8 +45,9 @@ Update this file when you change the code.
 | `--text` | `#f2f2f2` | Text on black; primary button fill on black |
 | `--mute` | `#9a9a9e` | Secondary text on black |
 | `--dim` | `#7b7b7f` | Unlit words in the statement |
-| `--paper` | `#e3e3e3` | Paper panels |
-| `--paper2` | `#d2d2d2` | Tags on paper |
+| `--paper` | `#f4f4f3` | White panels ("paper") |
+| `--paper2` | `#e4e4e4` | Tags on paper; the grey panel behind light illustrations |
+| `--signal-ink` | `#a3190d` | Deep red for display headings on white (7:1) |
 | `--paper-ink` | `#1b1b20` | Text and fills on paper |
 | `--paper-ink2` | `#55555a` | Secondary text on paper |
 | `--paper-rule` | `rgba(27,27,32,.16)` | Hairlines on paper |
@@ -56,7 +57,7 @@ Components read role tokens (`--fg`, `--fg2`, `--hair`, `--hair2`,
 so the same button, tag or rule works on black and on paper.
 
 Contrast: `#f2f2f2` on `#0a0a0a` 17.7:1 · `#9a9a9e` on `#0a0a0a` 7.1:1 ·
-`#1b1b20` on `#e3e3e3` 13.4:1 · `#55555a` on `#e3e3e3` 5.8:1. Keep every
+`#1b1b20` on `#f4f4f3` 15.6:1 · `#55555a` on `#f4f4f3` 6.8:1. Keep every
 body-size pair above 4.5:1.
 
 ### 2.1 Signal red
@@ -106,17 +107,17 @@ Both families are self-hosted variable WOFF2 (latin subset, OFL) in
 | `.service h3`, `.roles h3` | `400`, `-0.05em`, sentence case | Service and audience rows |
 | `.lede` | `400 clamp(1.0625rem, 1rem + .4vw, 1.3125rem)/1.4`, `--fg2` | Ledes |
 | `.eyebrow` | `600 .8125rem/1.3`, UPPERCASE, `0` tracking, `● (LABEL)` | Every section label |
-| Title `<i>` | Upright, dimmed (`#77777c` on black, `--paper-ink2` on paper) | The second clause of a headline |
+| Title `<i>` | Upright; signal red on black, grey (`#77777c`) on white | The second clause of a headline |
 | Title `<sup>` | Archivo 700 at 118% | Counters such as `(05)` |
 
-Rules: page titles are uppercase 500; inner section titles are light and in
-sentence case. Every title is set as unbroken `.ln` lines, and `main.js`
-shrinks a title only if a line would overflow. Dim the second clause rather
-than adding a subtitle.
-
-The home page uses full-sentence headlines (`.hero__t`, `.home-t`), so they are
-set in sentence case and wrap naturally instead of being forced onto `.ln`
-lines; uppercase stays for page titles, project names and labels.
+Rules: page titles and display headings (`.hx__t`, `.home-t`, `.mk__t`) are
+uppercase, 500-600, tightly tracked. On black the heading is white and its
+second clause signal red; on white the heading is deep red (`--signal-ink`)
+and its second clause grey. This is the red, white, grey and black look the
+owner chose (Dec 2026). Inner section titles (`.section-title`) stay light and
+in sentence case, with the same second-clause colours. Page titles are set as
+unbroken `.ln` lines, and `main.js` shrinks a title only if a line would
+overflow; the home headlines wrap naturally.
 
 ---
 
@@ -188,13 +189,14 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
 - **Chips** (`.chip`): 44px outlined filters; pressed = filled.
 - **Tags** (`.tags li`): 40px, `--raised` fill. **Output tags** (`.out li`): 30px, translucent.
 - **Badge** (`.badge`): 999px inverted pill; `.badge--glass` over imagery.
-- **Hero** (`.hx`, home): black and full bleed, at least one screen tall
-  (`max(680px, 100svh)`), with its content set at the bottom. Two layers:
-  - *Stage*: the display headline (`.hx__t`, up to 8.75rem, line-height 0.92,
-    tracking -0.068em, at most 14ch) over the live Laminar Channels field
+- **Hero** (`.hx`, home): black and full bleed, sized by its content (the
+  headline starts a short step below the header). Two layers:
+  - *Stage*: the eyebrow ("Digital design & development studio, South
+    Africa") and the uppercase display headline (`.hx__t`, 600, up to 7.75rem,
+    line-height 0.9, at most 17ch) over the live Laminar Channels field
     (`.hx__field`, §8.5). The field is masked so it is faint behind the words
-    and full strength to the right. The second clause of the headline is in
-    `--mute`, so the sentence reads as claim, then audience.
+    and full strength to the right. The second clause of the headline is
+    signal red, so the sentence reads as claim, then audience.
   - *Index* (`.hx__index`), under a `--rule2` hairline, in three columns
     (5fr / 4fr / 3fr): the lede; the red WhatsApp button and "Explore our
     work" with the reply-time note; and the Google rating (`.hx__rate`): the
@@ -204,6 +206,18 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - ≤ 1099px: two columns, with the rating underneath. ≤ 899px: natural
     height, the field sits as a band under the headline, and the index is one
     column.
+- **Mockup slider** (`.mk`, home, after the hero; `MOCKUPS` and `mockups()`
+  in `tools/build-pages.py`): a white band with a deep red uppercase heading,
+  then the owner's device mockups drifting left in a seamless loop (90s, the
+  track repeated once and hidden from assistive technology). Cards are 4:3,
+  every other one dropped and every third one smaller, each with a grey
+  uppercase label for the kind of work (Website, Mobile app, Dashboard).
+  Hover or keyboard focus pauses it; "Pause the slider" stops it (WCAG 2.2.2).
+  With reduced motion it is a row you scroll by hand. New mockups go in
+  `assets/raw/mockups/` and `IMAGES` in `tools/build-images.py`.
+- **About image** (`.band--about`): the owner's portrait, graded by
+  `build-images.py` to black, signal red and warm white (`DUOTONE`), 3:2
+  (square on phones), in place of the hero illustration.
 - **Service cards** (`.svc-cards > .svc-card`, `service_card()` in
   `tools/service_pages.py`): number, starting price, title, description,
   included tags, "Explore service" and the service illustration; alternate
@@ -478,5 +492,4 @@ with an arrow; start every section on `--line`; gate motion behind
 
 **Don't:** add a second accent colour, or use `--signal` as decoration
 or for body text and headings (§2.1); add a gradient or glow; use pill-shaped buttons;
-add a third typeface; set a page title in sentence case or an inner section
-title in uppercase; cap content in a centred container; add a light theme.
+add a third typeface; set a page title or display heading in sentence case; cap content in a centred container; add a light theme.
