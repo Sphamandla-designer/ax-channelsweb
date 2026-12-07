@@ -48,6 +48,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/png "access plus 6 months"
   ExpiresByType image/svg+xml "access plus 6 months"
   ExpiresByType image/x-icon "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 6 months"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType application/manifest+json "access plus 1 week"
 </IfModule>

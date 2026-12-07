@@ -31,8 +31,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="preload" as="image" href="../assets/img/finos-investments-1400.webp" imagesrcset="../assets/img/finos-investments-800.webp 800w, ../assets/img/finos-investments-1400.webp 1400w, ../assets/img/finos-investments-2000.webp 2000w" imagesizes="calc(100vw - 32px)" fetchpriority="high">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261229">
+  <link rel="preload" as="image" href="../assets/video/finos-click-through-poster-1600.webp" imagesrcset="../assets/video/finos-click-through-poster-800.webp 800w, ../assets/video/finos-click-through-poster-1600.webp 1600w" imagesizes="calc(100vw - 32px)" fetchpriority="high">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261230">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script>(function(){var h=document.documentElement,s;try{s=sessionStorage;if(s.getItem('ax-pl'))return;s.setItem('ax-pl','1')}catch(e){return}h.classList.add('is-loading');var t0=Date.now(),done=function(){if(h.classList.contains('is-loaded'))return;h.classList.add('is-loaded');document.dispatchEvent(new Event('ax:ready'));setTimeout(function(){h.classList.remove('is-loading','is-loaded')},1300)};document.addEventListener('DOMContentLoaded',function(){setTimeout(done,Math.max(0,900-(Date.now()-t0)))});setTimeout(done,3500)})();</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "FINOS — product design case study", "url": "https://axchannels.co.za/work/finos.html", "image": "https://axchannels.co.za/assets/img/og/work-finos.jpg", "creator": {"@id": "https://axchannels.co.za/#studio"}, "about": "Product design for FINOS, a personal finance and wealth web application", "dateCreated": "2025", "copyrightHolder": {"@id": "https://axchannels.co.za/#studio"}}</script>
@@ -85,7 +85,17 @@
           <div><dt>Services</dt><dd><a href="../saas-dashboard-design.html">SaaS &amp; dashboards</a>, <a href="../ui-ux-design.html">UI/UX &amp; product design</a></dd></div>
           <div><dt>Status</dt><dd>Interactive prototype with fictional demo data</dd></div>
         </dl>
-        <figure class="band shot shot--hero reveal"><img src="../assets/img/finos-investments-2000.webp" srcset="../assets/img/finos-investments-800.webp 800w, ../assets/img/finos-investments-1400.webp 1400w, ../assets/img/finos-investments-2000.webp 2000w" sizes="calc(100vw - 32px)" width="2000" height="1500" alt="FINOS Investments screen on a laptop: 24 holdings with sector, value and return" fetchpriority="high" decoding="async"></figure>
+        <figure class="band shot shot--hero shot--video reveal" data-video>
+          <video muted loop playsinline preload="metadata" controls width="2560" height="1600"
+                 poster="../assets/video/finos-click-through-poster-1600.webp" aria-label="A 10-second click-through of the FINOS prototype: the Command Center, Cash Flow, Investments and Portfolio Risk; Ask FINOS answering whether a R1.5m property is affordable; the Scenario Builder recalculating as the property value changes; the Decision Room; and approving an agent's action.">
+            <source src="../assets/video/finos-click-through-1280.mp4" type="video/mp4" media="(max-width: 899px)">
+            <source src="../assets/video/finos-click-through-2560.mp4" type="video/mp4">
+          </video>
+          <figcaption class="shot__bar">
+            <span>Prototype click-through</span>
+            <button class="shot__toggle" type="button" data-video-toggle aria-label="Pause video" hidden>Pause</button>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -325,6 +335,6 @@
   </footer>
 
 
-  <script src="../assets/js/main.js?v=20261229" defer></script>
+  <script src="../assets/js/main.js?v=20261230" defer></script>
 </body>
 </html>

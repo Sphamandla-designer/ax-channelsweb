@@ -15,8 +15,28 @@ SHOTS = {
     "finos-cashflow": ([800, 1400], "FINOS Cash Flow screen on a laptop: monthly income and expenses as paired bars with projected months shaded, and a FINOS insight panel"),
     "finos-risk": ([800, 1400], "FINOS Portfolio Risk screen on a laptop: concentration, liquidity and diversification cards, equity exposure by sector and a FINOS analysis"),
     "finos-transactions": ([800, 1400], "FINOS Transactions screen on a laptop: a filterable table of transactions with account, category, confidence and review status"),
-    "finos-investments": ([800, 1400, 2000], "FINOS Investments screen on a laptop: 24 holdings with sector, value and return"),
 }
+
+
+VIDEO_DESC = ("A 10-second click-through of the FINOS prototype: the Command Center, Cash Flow, Investments and Portfolio Risk; "
+              "Ask FINOS answering whether a R1.5m property is affordable; the Scenario Builder recalculating as the property value changes; "
+              "the Decision Room; and approving an agent's action.")
+
+
+def hero_video():
+    """The hero: a muted click-through of the prototype (assets/video/, recorded from work/finos-prototype.html).
+    main.js plays it while it is on screen when motion is allowed, with a Pause button; otherwise it keeps native controls."""
+    return f'''<figure class="band shot shot--hero shot--video reveal" data-video>
+          <video muted loop playsinline preload="metadata" controls width="2560" height="1600"
+                 poster="assets/video/finos-click-through-poster-1600.webp" aria-label="{VIDEO_DESC}">
+            <source src="assets/video/finos-click-through-1280.mp4" type="video/mp4" media="(max-width: 899px)">
+            <source src="assets/video/finos-click-through-2560.mp4" type="video/mp4">
+          </video>
+          <figcaption class="shot__bar">
+            <span>Prototype click-through</span>
+            <button class="shot__toggle" type="button" data-video-toggle aria-label="Pause video" hidden>Pause</button>
+          </figcaption>
+        </figure>'''
 
 
 def shot(b, name, sizes, eager=False):
@@ -86,8 +106,8 @@ def page(b):
         ("Honest about its limits", "Screens state what FINOS cannot model, flag stale data feeds, and the prototype labels itself as a demo with fictional data."),
     ]
     trust_html = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in trust)
-    preload = ('\n  <link rel="preload" as="image" href="assets/img/finos-investments-1400.webp" '
-               'imagesrcset="assets/img/finos-investments-800.webp 800w, assets/img/finos-investments-1400.webp 1400w, assets/img/finos-investments-2000.webp 2000w" '
+    preload = ('\n  <link rel="preload" as="image" href="assets/video/finos-click-through-poster-1600.webp" '
+               'imagesrcset="assets/video/finos-click-through-poster-800.webp 800w, assets/video/finos-click-through-poster-1600.webp 1600w" '
                'imagesizes="calc(100vw - 32px)" fetchpriority="high">')
     html = b.head(title, desc, "page", preload, path=path, jsonld=jsonld) + b.tabs("work", False) + f'''
   <main id="main">
@@ -115,7 +135,7 @@ def page(b):
           <div><dt>Services</dt><dd><a href="saas-dashboard-design.html">SaaS &amp; dashboards</a>, <a href="ui-ux-design.html">UI/UX &amp; product design</a></dd></div>
           <div><dt>Status</dt><dd>Interactive prototype with fictional demo data</dd></div>
         </dl>
-        {shot(b, "finos-investments", "calc(100vw - 32px)", eager=True).replace("band shot reveal", "band shot shot--hero reveal")}
+        {hero_video()}
       </div>
     </section>
 

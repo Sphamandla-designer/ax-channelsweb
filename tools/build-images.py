@@ -29,7 +29,7 @@ IMAGES = {
     "finos-decision":     ("finos/Mockup 28.png",        [800, 1400, 2000], 84),
     "finos-transactions": ("finos/Mockup Ribbon 10.png", [800, 1400], 84),
     "finos-risk":         ("finos/Mockup Ribbon 11.png", [800, 1400], 84),
-    "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400, 2000], 78),
+    "finos-investments":  ("finos/Mockup Scene 4.png",   [800, 1400], 78),
     # home page: genuine interface captures (see assets/raw/captures/README.md)
     "home-finos-command":   ("captures/finos-ui-command.png",   [960, 1600, 2400], 86),
     "home-finos-decision":  ("captures/finos-ui-decision.png",  [960, 1600], 76),
