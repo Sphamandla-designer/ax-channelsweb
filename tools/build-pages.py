@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261224"
+V = "20261225"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -515,6 +515,57 @@ def interlude():
 '''
 
 
+# Home mockup slider: the owner's device mockups, labelled by the kind of work.
+# (image name, widths, label, alt text)
+MOCKUPS = [
+    ("mk-cmaxx-web", [640, 1200], "Website", "A business website for a WiFi and network company, open on a laptop"),
+    ("finos-cashflow", [800, 1400], "Dashboard", "A cash-flow dashboard with a bar chart, open on a laptop"),
+    ("mk-fleet-app", [640, 1200], "Mobile app", "A fleet tracking app on a phone, showing a truck and a Get started button"),
+    ("mk-studio-web", [640, 1200], "Website", "A studio website about next-generation digital experiences, on a laptop"),
+    ("mk-bank-app", [640, 1200], "Mobile app", "A bank selection screen in a dark mobile app"),
+    ("finos-decision", [800, 1400], "Dashboard", "A property purchase decision screen in a finance dashboard, on a laptop"),
+    ("mk-logistics-web", [640, 1200], "Website", "A website for a coal and bulk mineral logistics company, open on a laptop"),
+    ("mk-coach-app", [640, 1200], "Mobile app", "A coaching chat app on a phone resting on a concrete block"),
+    ("mk-fashion-web", [640, 1200], "Website", "A fashion store website open on a laptop on a chair"),
+    ("finos-scenario", [800, 1400], "Dashboard", "A scenario builder screen in a finance dashboard, on a laptop"),
+    ("mk-property-app", [640, 1000], "Mobile app", "A rent and utilities app on a phone standing on a concrete plinth"),
+    ("mk-phone-web", [640, 1200], "Website", "A business website on a phone, shown at mobile size"),
+    ("finos-transactions", [800, 1400], "Dashboard", "A transactions table in a finance dashboard, on a laptop"),
+    ("mk-cmaxx-mobile", [640, 1000], "Website", "A website welcome screen on a phone, shown at mobile size"),
+    ("finos-investments", [800, 1400], "Dashboard", "An investments table in a finance dashboard, on a laptop on a table"),
+    ("finos-risk", [800, 1400], "Dashboard", "A portfolio risk screen in a finance dashboard, on a laptop"),
+]
+
+
+def mockups():
+    """Auto-sliding band of device mockups (DESIGN.md §7, Mockup slider). The track is
+    repeated once for a seamless loop; the copy is hidden from assistive technology."""
+    def cards(copy):
+        return "".join(
+            f'\n            <li class="mk__card"><figure><div class="mk__img">'
+            f'{img(n, w, 1200, 900, "" if copy else alt, "(max-width: 599px) 78vw, (max-width: 1099px) 46vw, 30vw")}'
+            f'</div><figcaption>{label}</figcaption></figure></li>'
+            for n, w, label, alt in MOCKUPS)
+    return f'''
+    <!-- ============ MOCKUP SLIDER ============ -->
+    <section class="mk panel paper" aria-labelledby="mk-title" data-mk>
+      <div class="mk__head">
+        <h2 class="mk__t reveal" id="mk-title">Designed for screens <i>your customers use.</i></h2>
+        <div class="mk__aside reveal">
+          <p>Websites, mobile apps and dashboards we have designed for South African businesses and for FINOS, our own product concept.</p>
+          <button class="btn btn--line mk__toggle" type="button" aria-pressed="false" data-mk-toggle>Pause the slider</button>
+        </div>
+      </div>
+      <div class="mk__viewport">
+        <ul class="mk__track" aria-label="Device mockups">{cards(False)}
+        </ul>
+        <ul class="mk__track" aria-hidden="true">{cards(True)}
+        </ul>
+      </div>
+    </section>
+'''
+
+
 def marquee():
     """Decorative moving band of the service lines (aria-hidden: the services are listed above)."""
     run = "".join(f'<span>{m}</span><i></i>' for m in MARQUEE)
@@ -554,6 +605,7 @@ def home():
     <section class="hx" id="home" aria-labelledby="hero-title">
       <div class="hx__stage">
         <div class="hx__field" data-channels="dark" data-seed="7" data-lines="28" data-spread="0.78" data-pinch="0.35" data-ink="1.5" data-interactive aria-hidden="true"></div>
+        <p class="eyebrow hx__eyebrow reveal">Digital design &amp; development studio, South Africa</p>
         <h1 class="hero__t hx__t" id="hero-title">Websites and digital products <i>for South African businesses.</i></h1>
       </div>
       <div class="hx__index reveal" style="--d: 5">
@@ -571,7 +623,7 @@ def home():
         </a>
       </div>
     </section>
-''' + achievements() + f'''
+''' + mockups() + achievements() + f'''
     <!-- ============ APPROACH ============ -->
     <section class="section intro" id="about" aria-labelledby="about-title">
       <div class="container">
@@ -740,9 +792,9 @@ def about():
             </div>
           </div>
         </div>
-        <div class="illo-band">
-          {illo("about-two-cities", "Two bundles of lines, one from Johannesburg and one from Ermelo, merging into a single channel", attrs=' data-illo-scroll')}
-        </div>
+        <figure class="band band--about">
+          {img("about-portrait", [480, 800, 1024], 1024, 1028, "Two people looking ahead, graded in black and red, beside the words Bigger dreams, bolder moves", "(max-width: 899px) 100vw, 96vw", 'fetchpriority="high"', "50% 38%")}
+        </figure>
       </div>
     </section>
 
@@ -958,7 +1010,7 @@ def work():
           </ul>
         </div>
     </section>
-''' + contact() + foot(False)
+''' + about_reviews() + contact() + foot(False)
 
 
 # ================================================================ CASE STUDIES (placeholders)

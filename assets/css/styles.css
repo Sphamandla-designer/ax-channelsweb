@@ -24,8 +24,8 @@
   --text: #f2f2f2;
   --mute: #9a9a9e;
   --dim: #7b7b7f;
-  --paper: #e3e3e3;
-  --paper2: #d2d2d2;
+  --paper: #f4f4f3;
+  --paper2: #e4e4e4;
   --paper-ink: #1b1b20;
   --paper-ink2: #55555a;
   --paper-rule: rgba(27, 27, 32, 0.16);
@@ -34,6 +34,7 @@
   --signal: #e0301e;
   --signal-rgb: 224, 48, 30;
   --signal-deep: #b8200f; /* pressed / hover state of a red fill */
+  --signal-ink: #a3190d;  /* red for display type on white (7:1) */
 
   /* roles (flipped inside .paper) */
   --fg: var(--text);
@@ -1250,7 +1251,7 @@ html.lenis { scroll-behavior: auto; }
   border-radius: var(--r-xl); background: var(--card); box-shadow: inset 0 0 0 1px var(--hair);
   transition: transform 600ms var(--ease), box-shadow 600ms var(--ease);
 }
-.paper .work-card { background: #f2f2f2; box-shadow: inset 0 0 0 1px var(--paper-rule); }
+.paper .work-card { background: #fff; box-shadow: inset 0 0 0 1px var(--paper-rule); }
 .work-card__media { display: block; position: relative; margin: 8px 8px 0; overflow: hidden; border-radius: var(--r); }
 .work-card .case-visual { aspect-ratio: 4 / 3; min-height: 0; width: 100%; transition: transform 900ms var(--ease); }
 .work-card__body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 20px 22px 22px; }
@@ -1496,15 +1497,16 @@ html:not(.motion).is-loaded .preloader { transform: none; opacity: 0; transition
    ================================================================ */
 .hx {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: clip;
-  min-height: max(680px, 100svh); padding: calc(var(--tabs-h) + var(--line) + clamp(40px, 6vw, 96px)) 0 clamp(24px, 3vw, 40px);
+  padding: calc(var(--tabs-h) + var(--line) + clamp(24px, 3.2vw, 56px)) 0 clamp(24px, 3vw, 40px);
 }
 .hx__stage, .hx__index { width: 100%; padding-inline: max(calc(var(--line) - var(--edge)), 16px); }
 .hx__stage { position: relative; isolation: isolate; padding-block: clamp(24px, 4vw, 64px); }
 .hx__t {
-  position: relative; max-width: 14ch; font: 500 clamp(3rem, 0.6rem + 6.6vw, 8.75rem)/0.92 var(--font);
-  letter-spacing: -0.068em; text-wrap: balance; color: var(--text);
+  position: relative; max-width: 17ch; font: 600 clamp(2.6rem, 0.5rem + 5.9vw, 7.75rem)/0.9 var(--font);
+  letter-spacing: -0.055em; text-transform: uppercase; text-wrap: balance; color: var(--text);
 }
-.hx__t i { font-style: normal; color: var(--mute); }
+.hx__t i { font-style: normal; color: var(--signal); }
+.hx__eyebrow { position: relative; margin-bottom: clamp(20px, 2.4vw, 36px); }
 /* the field: full bleed, quiet under the words, at full strength where the type ends */
 .hx__field {
   position: absolute; z-index: -1; inset: -12% 0; pointer-events: auto;
@@ -1544,4 +1546,58 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
   .hx__field { inset: auto 0 0; height: clamp(160px, 46vw, 300px);
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); }
   .hx__index { grid-template-columns: 1fr; margin-top: 0; }
+}
+
+/* ================================================================
+   Red, white, grey and black (Dec 2026, DESIGN.md §2.1 and §3)
+   Display headings are uppercase. On black: white, with the second
+   clause in signal red. On white: deep red, with the second clause grey.
+   ================================================================ */
+.home-t { font-weight: 600; line-height: 0.94; letter-spacing: -0.05em; text-transform: uppercase; max-width: 20ch; }
+.home-t i, .title i, .page-title i { color: var(--signal); }
+.paper .home-t, .paper .page-title, .paper .title { color: var(--signal-ink); }
+.paper .home-t i, .paper .title i, .paper .page-title i, .paper .section-title i { color: #77777c; }
+.section-title i { color: var(--signal); }
+.paper .section-title { color: var(--signal-ink); }
+.paper .svc-card__media { background: #e3e3e3; }
+
+/* About: the graded portrait in place of the illustration */
+.band--about { aspect-ratio: 3 / 2; margin-top: clamp(32px, 4vw, 64px); background: #0a0a0a; }
+@media (max-width: 899px) { .band--about { aspect-ratio: 1; } }
+
+/* ================================================================
+   Mockup slider (home): a white band of device mockups that drifts
+   left on its own, with a label under each (DESIGN.md §7).
+   Hover or focus pauses it; the button stops it; reduced motion
+   turns it into a row you can scroll.
+   ================================================================ */
+.mk { padding-block: clamp(64px, 8vw, 128px); overflow: clip; }
+.mk__head {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px clamp(24px, 4vw, 72px); align-items: end;
+  padding-inline: max(calc(var(--line) - var(--edge) + var(--pad)), 16px); margin-bottom: clamp(36px, 4.4vw, 64px);
+}
+.mk__t { font: 600 clamp(2.4rem, 1rem + 4.4vw, 6rem)/0.9 var(--font); letter-spacing: -0.055em; text-transform: uppercase; color: var(--signal-ink); max-width: 16ch; text-wrap: balance; }
+.mk__t i { font-style: normal; color: #77777c; }
+.mk__aside { display: grid; gap: 20px; justify-items: start; }
+.mk__aside p { color: var(--fg2); font-size: 1rem; line-height: 1.5; max-width: 40ch; }
+.mk__viewport { display: flex; width: max-content; }
+.mk__track { display: flex; align-items: flex-start; gap: clamp(14px, 1.6vw, 24px); padding-right: clamp(14px, 1.6vw, 24px); flex-shrink: 0; }
+.mk__card { width: clamp(260px, 30vw, 460px); }
+.mk__card:nth-child(even) { margin-top: clamp(40px, 6vw, 96px); }
+.mk__card:nth-child(3n) { width: clamp(220px, 22vw, 340px); }
+.mk__img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #111; }
+.mk__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+.mk__card:hover .mk__img img { transform: scale(1.04); }
+.mk__card figcaption { margin-top: 14px; color: var(--paper-ink2); font: 600 clamp(0.9375rem, 0.8rem + 0.4vw, 1.25rem)/1 var(--font); letter-spacing: -0.02em; text-transform: uppercase; }
+.motion .mk__viewport { animation: mk-slide 90s linear infinite; }
+.motion .mk:is(:hover, :focus-within) .mk__viewport, .motion .mk.is-paused .mk__viewport { animation-play-state: paused; }
+@keyframes mk-slide { to { transform: translateX(-50%); } }
+html:not(.motion) .mk__toggle { display: none; }
+html:not(.motion) .mk__viewport { width: auto; overflow-x: auto; padding-inline: 16px; scroll-snap-type: x mandatory; }
+html:not(.motion) .mk__track[aria-hidden] { display: none; }
+html:not(.motion) .mk__card { scroll-snap-align: start; }
+@media (max-width: 899px) {
+  .mk__head { grid-template-columns: 1fr; }
+  .mk__card, .mk__card:nth-child(3n) { width: 72vw; }
+  .mk__card:nth-child(even) { margin-top: 32px; }
 }
