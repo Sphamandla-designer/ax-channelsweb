@@ -199,7 +199,9 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     section). It sits on the right at 56vw and 55% opacity, masked so it is
     faint behind the words and fades at its edges; under 900px it sits below
     the headline at 120vw. It wipes in from the left with the words and
-    drifts on scroll (cinema layer). The second clause of the headline is
+    drifts on scroll (cinema layer). With motion allowed, `assets/js/dots.js`
+    redraws the same dots on a canvas after the page loads and animates
+    them (§8). The second clause of the headline is
     signal red, so the sentence reads as claim, then audience.
   - *Index* (`.hx__index`), under a `--rule2` hairline, in three columns
     (5fr / 4fr / 3fr): the lede; the red WhatsApp button and "Explore our
@@ -405,7 +407,15 @@ Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scro
   38ms apart, when the heading arrives. The heading keeps an `aria-label`
   with the full text; the word spans are `aria-hidden`.
 - *Hero*: the dotted texture wipes in from the left (`hx-draw`) and drifts
-  14% on scroll.
+  14% on scroll. After the page loads, `dots.js` swaps the image for a canvas
+  copy of the same dots (`[data-dots]`, data from `tools/build-dots.py`):
+  - A slow wave travels up and to the right (about 7 seconds per cycle).
+    Each dot breathes between 70% and 100% of its original size and
+    brightness, so it never grows past the picture.
+  - On fine pointers, the dots within about two cells of the cursor swell
+    and brighten, easing in and out.
+  - It pauses off screen and in hidden tabs, and caps DPR at 2.
+  - Reduced motion and no-JS keep the still image.
 - *Interlude* (`.interlude[data-interlude]`, home, "Johannesburg · Ermelo"):
   the full-bleed city photograph (`city-aerial`). On desktop it is pinned
   while it opens from a framed inset (`clip-path`) to the full screen and the

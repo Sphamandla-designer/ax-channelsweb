@@ -270,6 +270,13 @@
     if (document.readyState === 'complete') art(); else window.addEventListener('load', art, { once: true });
   }
 
+  /* ---------- Hero dots: animated on a canvas after the page loads; the image stays as the still version ---------- */
+  if (motion && document.querySelector('[data-dots]')) {
+    const add = (src, cb) => { const s = document.createElement('script'); s.src = base + src + '?v=' + ver; if (cb) s.onload = cb; document.head.appendChild(s); };
+    const dots = () => add('assets/js/dots-data.js', () => add('assets/js/dots.js'));
+    if (document.readyState === 'complete') dots(); else window.addEventListener('load', dots, { once: true });
+  }
+
   /* ---------- Cinematic layer: loaded after the page, only where it can run well ---------- */
   const conn = navigator.connection || {};
   const lowData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
