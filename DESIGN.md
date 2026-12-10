@@ -327,8 +327,10 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - **Submit** opens WhatsApp with the details filled in and dispatches
     `ax:lead` for analytics. The form never sends or stores anything itself.
   - Three columns, two under 900px, one under 600px.
-- **Footer** (`.foot`): uppercase name block, three link columns (44px
-  targets, `--mute` → `--text`), then `.strip--foot`. The legal line links
+- **Footer** (`.foot`): uppercase name block, link columns for Explore,
+  Services, Contact, Documents and Social (44px targets, `--mute` → `--text`;
+  the company profile link `.foot__doc` carries its format and size in
+  `.foot__meta` beneath it), then `.strip--foot`. The legal line links
   Privacy and Terms, plus a "Cookie settings" text button
   (`.foot__cookie`, `[data-consent-open]`) when analytics is on.
 - **Cookie banner** (`.consent`, `assets/js/consent.js`): only when `GA4_ID`

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261230"
+V = "20261231"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -351,7 +351,13 @@ def foot(home, contact_href="#contact"):
             <li><a href="{WA}" target="_blank" rel="noopener">{PHONE_TEXT}<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a></li>
             <li class="foot__fact">Johannesburg and Ermelo, South Africa</li>
           </ul>
-        </div>{social}
+        </div>
+        <nav aria-label="Documents">
+          <p class="eyebrow">Documents</p>
+          <ul>
+            <li><a class="foot__doc" href="assets/docs/ax-channels-company-profile.pdf" target="_blank" rel="noopener">Company profile<span class="foot__meta">PDF, 380 KB</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </nav>{social}
       </div>
       <div class="strip strip--foot">
         <span>© <span data-year>2026</span> AX-Channels. All rights reserved.</span>
