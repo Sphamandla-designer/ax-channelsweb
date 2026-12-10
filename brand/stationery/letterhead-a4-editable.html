@@ -1,0 +1,36 @@
+<!doctype html><html><head><title>AX-Channels letterhead</title><meta charset="utf-8"><style>
+@font-face { font-family: Inter; src: url(../../assets/fonts/inter-latin.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Archivo; src: url(../../assets/fonts/archivo-latin.woff2) format('woff2'); font-weight: 700; font-stretch: 62% 125%; }
+:root { --black:#0a0a0a; --ink2:#141416; --paper:#f4f4f3; --paper2:#e4e4e4; --white:#fff; --red:#e0301e; --red-ink:#a3190d;
+  --grey:#7c7c81; --grey-p:#55555a; --rule:#2a2a2e; --hair:#d6d6d4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: Inter, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+.wide { font-family: Archivo; font-weight: 700; font-stretch: 122%; text-transform: uppercase; }
+.disp { font-weight: 600; text-transform: uppercase; letter-spacing: -0.055em; line-height: .9; }
+.disp i, .red { font-style: normal; color: var(--red); }
+.eye { font: 600 1em/1.3 Inter; text-transform: uppercase; display: flex; align-items: center; gap: .7em; }
+.eye::before { content: ""; width: .62em; height: .62em; border-radius: 50%; background: var(--red); flex: none; }
+.dots { position: absolute; background: url(../../assets/img/contact-dots-1600.webp) center / contain no-repeat; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 100%); mask-image: radial-gradient(closest-side, #000 52%, transparent 100%); }
+.on-paper .dots { filter: invert(1); }
+img.logo { display: block; }
+@page { size: 210mm 297mm; margin: 0; }
+html, body { width: 210mm; height: 297mm; overflow: hidden; }
+body { position: relative; }
+body{background:#fff}</style></head><body class="">
+<header style="position:absolute;left:20mm;right:20mm;top:18mm;display:flex;justify-content:space-between;align-items:flex-start">
+  <img class="logo" src="../logo/svg/ax-channels-wordmark-black.svg" style="width:62mm">
+  <div style="text-align:right;font:400 7.6pt/1.5 Inter;color:var(--grey-p)">060 102 0774<br>hello@axchannels.co.za<br>axchannels.co.za</div>
+</header>
+<i style="position:absolute;left:20mm;top:33mm;width:12mm;height:1mm;background:var(--red)"></i>
+<main contenteditable="true" style="position:absolute;left:20mm;right:20mm;top:52mm;bottom:40mm;font:400 10pt/1.6 Inter;color:var(--black);outline:none">
+  <p style="color:var(--grey-p);margin-bottom:8mm">7 December 2026</p>
+  <p style="margin-bottom:6mm">Dear [Name],</p>
+  <p style="margin-bottom:4mm">[Your letter starts here. Click to edit, then print to PDF on A4 with margins set to none.]</p>
+  <p style="margin-bottom:4mm">Thank you for considering AX-Channels. We design and develop websites, and design mobile apps, dashboards and software interfaces for South African businesses. Every project starts with understanding your business, and the scope and cost are agreed before work begins.</p>
+  <p style="margin:10mm 0 1mm">Kind regards,</p>
+  <p style="font-weight:600;margin-top:12mm">Sphamandla Xaba</p><p style="color:var(--grey-p)">Founder &amp; Lead Designer</p>
+</main>
+<footer style="position:absolute;left:20mm;right:20mm;bottom:14mm;border-top:.3mm solid var(--black);padding-top:3mm;display:flex;justify-content:space-between;font:400 7pt/1.4 Inter;color:var(--grey-p)">
+  <span><b style="color:var(--black);font-weight:600">AX-Channels®</b> &nbsp;Digital design &amp; development studio</span><span>Johannesburg, Gauteng &amp; Ermelo, Mpumalanga</span>
+</footer></body></html>

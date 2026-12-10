@@ -51,6 +51,7 @@ The Services tab opens a mega menu on hover or keyboard focus (desktop), listing
 - `tools/client_cases.py` — the CMAXX and Lash Ramush project pages
 - `tools/legal_pages.py` — the Privacy Policy and Terms of Service pages (drafts: review before publishing)
 - Footer social links: add `(name, url)` pairs to `SOCIAL` in `tools/build-pages.py`; the Social column appears once the list has entries
+- Footer documents: the company profile is `assets/docs/ax-channels-company-profile.pdf` (A4, 12 pages), linked from the Documents column in `tools/build-pages.py`. To replace it, keep the file name, or update the link and its size label
 
 ## Editing pages
 
