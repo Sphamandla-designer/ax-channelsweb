@@ -499,13 +499,10 @@ OVERVIEW_FAQ = [
     ("What makes AX-Channels different?", "A UX-first mindset, business-focused thinking and practical execution: every design decision is tied to a goal, and every deliverable can actually be implemented."),
 ]
 
-GENERAL_PROCESS = [
-    ("Discovery", "We learn your business, your users and your goals, and agree what success looks like.", ["Goals", "Brief"]),
-    ("Strategy", "Structure, journeys and priorities, decided before anything is designed.", ["Structure", "Journeys"]),
-    ("Design", "Wireframes, then the visual design, reviewed with you as it develops.", ["Wireframes", "UI design"]),
-    ("Build or prototype", "A working build or a clickable prototype, depending on the service.", ["Build", "Prototype"]),
-    ("Refine", "Testing, refinement and a handoff your team can use.", ["Testing", "Handoff"]),
-]
+# The five steps (moved here from the home page, which now shows a three-step summary).
+# Step names and wording match the company profile; outputs are what each step produces.
+PROCESS_OUTPUTS = [["Goals", "Brief"], ["Scope", "Quote", "Timeline"], ["Structure", "Wireframes", "UI design"],
+                   ["Build", "Prototype", "Handoff"], ["Handover", "Support"]]
 
 
 def faq_html(items):
@@ -547,7 +544,7 @@ def overview(b):
     process = "".join(
         f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
         f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
-        for i, (t, d, outs) in enumerate(GENERAL_PROCESS))
+        for i, ((t, d), outs) in enumerate(zip(b.HOME_PROCESS, PROCESS_OUTPUTS)))
 
     jsonld = b.ld(
         {"@type": "CollectionPage", "name": "Digital design services — AX-Channels", "url": url,
@@ -608,12 +605,12 @@ def overview(b):
     </section>
 
     <!-- ============ PROCESS ============ -->
-    <section class="section" aria-labelledby="process-title">
+    <section class="section" id="process" aria-labelledby="process-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal">How we work</p>
-          <h2 class="section-title reveal" id="process-title" data-fit>{b.esc_lines(["One process", "for every service."], 1)}</h2>
-          <div class="section-aside reveal"><p class="lede">The same structured steps behind every engagement, with clear outputs and regular reviews.</p></div>
+          <h2 class="section-title reveal" id="process-title" data-fit>{b.esc_lines(["Five steps,", "from first conversation to delivery."], 1)}</h2>
+          <div class="section-aside reveal"><p class="lede">The same structured steps behind every engagement, with clear outputs and regular reviews. You'll know what we're working towards, where the project stands and what happens next.</p></div>
         </div>
         <ol class="steps steps--out">{process}</ol>
       </div>

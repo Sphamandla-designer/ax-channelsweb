@@ -7,20 +7,43 @@
   const motion = document.documentElement.classList.contains('motion');
   const io = (cb, opts) => ('IntersectionObserver' in window ? new IntersectionObserver(cb, opts) : null);
 
-  /* ---------- Tabs: on the home page, highlight Home or Services for the section in view ---------- */
+  /* ---------- Tabs: on the home page, highlight the tab for the section in view ---------- */
   const keyTabs = $$('.tabs .tab[data-key]');
   if (document.body.classList.contains('home') && keyTabs.length) {
+    const keys = keyTabs.map((a) => a.dataset.key);
     const spy = io((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      const key = en.target.id === 'services' ? 'services' : 'home';
+      const key = keys.includes(en.target.id) ? en.target.id : '';
       keyTabs.forEach((a) => {
         const on = a.dataset.key === key;
         a.classList.toggle('is-active', on);
-        if (on) a.setAttribute('aria-current', key === 'home' ? 'page' : 'location'); else a.removeAttribute('aria-current');
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
     }), { rootMargin: '-45% 0px -50% 0px' });
     if (spy) $$('main > section').forEach((s) => spy.observe(s));
   }
+
+  /* ---------- Home header: a Menu disclosure below 900px (links stay inline without JS) ---------- */
+  $$('[data-menu]').forEach((btn) => {
+    const nav = btn.closest('.tabs');
+    const list = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!nav || !list) return;
+    btn.hidden = false;
+    nav.classList.add('has-menu');
+    const set = (open) => { nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+    list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
+  });
+
+  /* ---------- Calls to action: every [data-cta] click goes to the analytics data layer, if there is one ---------- */
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-cta]');
+    if (el && Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'cta_click', cta: el.dataset.cta });
+  });
 
   // Site root, from this script's own URL (assets/js/main.js), so dynamic loads
   // work from any folder depth (e.g. work/meridian-capital.html)
@@ -223,11 +246,15 @@
   /* ---------- Floating WhatsApp control: after the hero, hidden at the contact section ---------- */
   const fab = $('.wa-fab');
   if (fab) {
-    const contact = $('#contact');
-    let atContact = false;
-    const update = () => fab.classList.toggle('is-visible', scrollY > innerHeight * 0.6 && !atContact);
-    const cio = contact && io(([en]) => { atContact = en.isIntersecting; update(); }, { threshold: 0.1 });
-    if (cio) cio.observe(contact);
+    // hidden over the contact form and the footer, so it never covers the form button or footer links
+    const zones = [$('#contact'), $('footer')].filter(Boolean);
+    const inView = new Set();
+    const update = () => fab.classList.toggle('is-visible', scrollY > innerHeight * 0.6 && !inView.size);
+    const cio = zones.length && io((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) inView.add(en.target); else inView.delete(en.target); });
+      update();
+    }, { threshold: 0 });
+    if (cio) zones.forEach((z) => cio.observe(z));
     onScroll.push(update);
   }
 
@@ -362,30 +389,6 @@
     });
   });
 
-  /* ---------- Latest achievements: figures count up once, when first in view ---------- */
-  $$('[data-stats]').forEach((list) => {
-    const nums = $$('[data-count]', list);
-    const fmt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    const run = () => {
-      list.classList.add('is-counted');
-      if (!motion) return;
-      nums.forEach((el, i) => {
-        const end = Number(el.dataset.count);
-        const t0 = performance.now() + i * 140;
-        const step = (t) => {
-          const p = Math.min(1, Math.max(0, (t - t0) / 1600));
-          el.textContent = fmt(end * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    };
-    const watch = motion ? io((entries, obs) => entries.forEach((en) => {
-      if (en.isIntersecting) { obs.disconnect(); run(); }
-    }), { threshold: 0.35 }) : null;
-    if (watch) { nums.forEach((el) => { el.textContent = '0'; }); watch.observe(list); } else run();
-  });
-
   /* ---------- Client reviews: spotlight with a reviewer list (tabs); auto-advances, pausable ---------- */
   $$('[data-reviews]').forEach((rv) => {
     const items = $$('[data-rv-item]', rv);
@@ -443,7 +446,7 @@
 
   /* ---------- Headlines: split into words that rise out of a mask (CSS animates on .is-in) ---------- */
   if (motion) {
-    $$('.hero__t, .home-t, .interlude__t, .section-title:not([data-fit])').forEach((el) => {
+    $$('.hero__t, .home-t, .section-title:not([data-fit])').forEach((el) => {
       if (el.classList.contains('is-split')) return;
       const label = el.textContent.replace(/\s+/g, ' ').trim();
       let i = 0;
@@ -476,33 +479,6 @@
       }
     });
   }
-
-  /* ---------- Marquee: drift speeds up with scroll velocity, eases back ---------- */
-  $$('[data-marquee]').forEach((m) => {
-    const track = $('.marquee__track', m);
-    if (!motion || !track || !track.getAnimations) return;
-    const anim = track.getAnimations()[0];
-    if (!anim) return;
-    let lastY = scrollY, rate = 1;
-    const tick = () => {
-      const v = Math.abs(scrollY - lastY);
-      lastY = scrollY;
-      rate += ((1 + Math.min(v / 6, 5)) - rate) * 0.08;
-      anim.playbackRate = rate;
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-
-  /* ---------- Mockup slider: the pause button (hover and focus pause it in CSS) ---------- */
-  $$('[data-mk]').forEach((mk) => {
-    const btn = $('[data-mk-toggle]', mk); if (!btn) return;
-    btn.addEventListener('click', () => {
-      const paused = mk.classList.toggle('is-paused');
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.textContent = paused ? 'Play the slider' : 'Pause the slider';
-    });
-  });
 
   /* ---------- Footer year ---------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();

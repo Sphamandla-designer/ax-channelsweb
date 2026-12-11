@@ -75,7 +75,7 @@ answers one of four questions:
 | Question | Where |
 | --- | --- |
 | **What do I do next?** | Every primary button (`.btn`): WhatsApp, Start a project, enquiry and package buttons. Outlined buttons (`.btn--line`) and row arrows fill red on hover |
-| **Can I trust them?** | Star ratings, the hero Google score (`.hx__score`), the achievement units and their top rule (`.stat__u`, `.stats::before`), package prices (`.price__amt`) and the Recommended badge |
+| **Can I trust them?** | Star ratings, the hero Google score (`.hx__score`), package prices (`.price__amt`) and the Recommended badge |
 | **Where am I?** | The 6px dot on the current tab and chapter, section eyebrow dots, scroll progress, the chapter bar, the held process step and the process gates |
 | **What is happening now?** | The preloader line, illustration glints and the centre carrier of the Laminar Channels canvases; text selection |
 
@@ -110,7 +110,7 @@ Both families are self-hosted variable WOFF2 (latin subset, OFL) in
 | Title `<i>` | Upright; signal red on black, grey on white (`#7c7c81` on black, `#6a6a6f` on paper, both at least 4.5:1) | The second clause of a headline |
 | Title `<sup>` | Archivo 700 at 118% | Counters such as `(05)` |
 
-Rules: page titles and display headings (`.hx__t`, `.home-t`, `.mk__t`) are
+Rules: page titles and display headings (`.hx__t`, `.home-t`, `.hp-hero__t`) are
 uppercase, 600, tightly tracked. On black the heading is white and its
 second clause signal red; on white the heading is deep red (`--signal-ink`)
 and its second clause grey. This is the red, white, grey and black look the
@@ -212,16 +212,44 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - ≤ 1099px: two columns, with the rating underneath. ≤ 899px: natural
     height, the field sits as a band under the headline, and the index is one
     column.
-- **Mockup slider** (`.mk`, home, after the hero; `MOCKUPS` and `mockups()`
-  in `tools/build-pages.py`): a white band with a deep red uppercase heading,
-  then the owner's device mockups drifting left in a seamless loop (90s, the
-  track repeated once and hidden from assistive technology; 55s a loop). Cards are 4:3,
-  every other one dropped and every third one smaller, each with a grey
-  uppercase label for the kind of work (Website, Mobile app, Dashboard).
-  A mouse resting on a card holds it (touch screens never stick); "Pause the
-  slider" stops it (WCAG 2.2.2).
-  With reduced motion it is a row you scroll by hand. New mockups go in
-  `assets/raw/mockups/` and `IMAGES` in `tools/build-images.py`.
+- **Home page** (`index.html`, `home()` in `tools/build-pages.py`, styles
+  under "Home (Dec 2026, simplified)" in `styles.css`). Seven sections, in
+  this order: hero, selected work, services and starting prices, how it
+  works, reviews, FAQ, contact. Rules for this page:
+  - Content sits in `.hp-wrap` (max 1200px, 24px gutters, 16px under 600px);
+    sections are `.hp-sec` (64–120px vertical rhythm, all spacing on 8px).
+  - Signal red is only on primary buttons (`.btn`) and the eyebrow dot.
+    Text links (`.hp-link`) are underlined in `--fg`; the score, stars and
+    step numbers are `--fg`.
+  - Two weights per section: 600 for headings, labels, links and buttons;
+    400 for text.
+  - One call-to-action label everywhere: "Start a project" (WhatsApp with a
+    prefilled message, or `#contact` inside the page). Every call to action
+    and the form submit carry `data-cta`; `main.js` pushes
+    `{event: "cta_click", cta}` to `window.dataLayer` when it exists.
+  - Header (`.tabs--home`): brand, Work, Services, About, Contact (no
+    dropdown) and the CTA. Under 900px the links fold into a Menu disclosure
+    (`[data-menu]`, Escape and link clicks close it). The `js` class on
+    `<html>` folds them before first paint, so nothing shifts.
+  - Hero (`.hx.hp-hero`): eyebrow, H1 (at most about 10 words), one sentence,
+    the CTA plus "See our work", and a trust line (rating, reply time,
+    locations). The dotted field stays; no slider, no figures.
+  - Work (`.hp-case`): exactly three cards with abstract line art
+    (`CASE_ART`; no screenshots, device mockups or client logos), a type
+    tag, one line from the case study and "Read case study".
+  - Services (`.hp-svc`): five cards, three then two on wide screens, with a
+    line drawing, one line, "From R…" (`starting_price()` in
+    `tools/pricing.py`) and "View service". No bullet lists here.
+  - How it works: three steps on the channel lines (`channels_svg()`); one
+    dot travels a carrier (CSS `offset-path`, still under reduced motion).
+    The full five steps live on `services.html#process`.
+  - Reviews: the three Google reviews, static, with the 5.0 score.
+  - FAQ (`.hp-faq__row`): native `<details>`, plus FAQPage JSON-LD.
+    Unknown answers show `mark.confirm` "[CONFIRM: …]" until the owner
+    supplies them.
+  - Contact: name, "What do you need?", project (20–1,500 characters), then
+    the optional business name; the button is "Continue in WhatsApp". The
+    floating WhatsApp button hides over the contact section and the footer.
 - **Page heroes** (`.page-hero`, every inner page): the home hero's
   structure. Eyebrow, the display title across the page, then a `--rule2`
   hairline and an index row: the intro (5fr) and the actions (7fr); one
@@ -270,13 +298,6 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - FAQ (`.acc`): 80px rows with a tabular index, a light question in `--mute` (`--text` and `translateX(8px)` when hovered or open) and a 44px ± disc that fills and rotates when open.
   - Other services (`.link-list`): 76px rows with a north-east arrow.
 - **Services overview** (`services.html`): service cards (`.svc-card`) alternating dark and paper, each with tags, "Explore service" and "Ask on WhatsApp"; a goal finder (`.goal-list`) mapping what a visitor wants to achieve to a service.
-- **Latest achievements** (`.achieve` / `.stats`): an eyebrow and four figures
-  on the same rule grid as the About section's "What you can expect" (`.why`):
-  a `--fg` top rule that draws in, `--hair` column dividers, large tabular
-  numbers with the unit in grey, and a `--fg2` label. Figures count up
-  once when first in view (`[data-stats]`, motion only). Used on the homepage
-  and the About page. Figures are owner-supplied (`ACHIEVEMENTS` in
-  `tools/build-pages.py`); publish exactly as given.
 - **Project card** (`.work-card`, `project_card()` in `tools/build-pages.py`):
   an `article` tile (`--card`, or `#f2f2f2` on paper) with an inset media
   frame, then a badge ("Client project" / "Independent concept") and a
@@ -416,7 +437,7 @@ When it runs it adds `html.cinema`. Without it the site is complete.
 Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scroll, so the `position: sticky` sections keep working. On phones there is no pinning, no film strip and no smooth scrolling.
 
 **Additions (Dec 2026).**
-- *Masked headlines*: `main.js` splits `.hero__t`, `.home-t`, `.interlude__t` and
+- *Masked headlines*: `main.js` splits `.hero__t`, `.home-t` and
   `.section-title` (without `data-fit`) into words that rise out of a mask,
   38ms apart, when the heading arrives. The heading keeps an `aria-label`
   with the full text; the word spans are `aria-hidden`.
@@ -430,13 +451,6 @@ Smooth scrolling (Lenis) runs only on desktop with a mouse. It keeps native scro
     and brighten, easing in and out.
   - It pauses off screen and in hidden tabs, and caps DPR at 2.
   - Reduced motion and no-JS keep the still image.
-- *Interlude* (`.interlude[data-interlude]`, home, "Johannesburg · Ermelo"):
-  the full-bleed city photograph (`city-aerial`). On desktop it is pinned
-  while it opens from a framed inset (`clip-path`) to the full screen and the
-  line rises in; on smaller screens it drifts (parallax). The same photograph
-  is the About page's "Where we work" band (`data-cine="push"`).
-- *Marquee* (`.marquee`, decorative and `aria-hidden`): available but not
-  currently used on any page.
 - *Project cards*: the picture drifts inside its frame as the card passes.
 - *Goal finder* (services overview): the service's illustration follows the
   cursor (fine pointers only).
