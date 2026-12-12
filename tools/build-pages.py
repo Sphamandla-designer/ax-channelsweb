@@ -541,58 +541,34 @@ def channels_svg(cls, n=9, gap=7, w=600, h=120, y0=24, rise=48, dot=True, track=
             f'<g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">{"".join(paths)}</g>{mover}</svg>')
 
 
-# Abstract case art (the company profile's drawings): brand line work that hints at each project.
-# No screenshots, no device mockups, no client logos, no figures.
-CASE_ART = {
-    "cmaxx": ('<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round">'
-              + "".join(f'<path d="M160 136 m-{18 + i * 18} 0 a {18 + i * 18} {18 + i * 18} 0 0 1 {2 * (18 + i * 18)} 0" stroke-opacity="{1 - i * .14:.2f}"/>' for i in range(6))
-              + '</g><circle cx="160" cy="136" r="4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-opacity=".35"><rect x="20" y="20" width="92" height="56" rx="3"/><path d="M20 30h92M28 42h40M28 50h56M28 58h30"/></g></svg>'),
-    "lash": ('<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
-             '<path d="M-10 140 C 60 140, 80 70, 150 70 S 240 120, 330 50" fill="none" stroke="currentColor" stroke-opacity=".9" stroke-width="1.2" stroke-dasharray="2 5"/>'
-             '<g fill="currentColor"><circle cx="22" cy="138" r="4"/><circle cx="300" cy="62" r="4"/></g>'
-             '<circle class="hp-mover" r="5" fill="currentColor" style="offset-path: path(\'M-10 140 C 60 140, 80 70, 150 70 S 240 120, 330 50\')"/>'
-             '<g fill="none" stroke="currentColor" stroke-opacity=".45"><rect x="212" y="84" width="62" height="80" rx="9"/><path d="M222 100h30M222 108h42M222 120h42M222 128h28"/></g></svg>'),
-    "finos": ('<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-opacity=".35">'
-              '<rect x="18" y="22" width="284" height="136" rx="5"/><path d="M78 22v136M28 38h36M28 50h28M28 62h32M28 74h24"/>'
-              '<rect x="90" y="34" width="62" height="30" rx="2"/><rect x="162" y="34" width="62" height="30" rx="2"/><rect x="234" y="34" width="56" height="30" rx="2"/></g>'
-              '<path d="M92 140 L120 124 L146 130 L176 104 L204 110 L232 86 L262 94 L290 72" fill="none" stroke="currentColor" stroke-width="1.4"/>'
-              '<circle cx="232" cy="86" r="3" fill="currentColor"/></svg>'),
-}
-
-# (key, name, type tag, one-line summary from the case study, link). No metrics: none of the case
-# studies has a published outcome figure yet.
-HOME_WORK = [
-    ("cmaxx", "CMAXX WiFi Solutions", "Client project · Corporate website",
-     "A corporate website presenting connectivity, infrastructure and technology services.", "work/cmaxx.html"),
-    ("lash", "Lash Ramush Investment", "Client project · Mobile app UX/UI",
-     "A mobile app designed for fleet logistics, delivered as an interactive prototype for development.", "work/lash-ramush.html"),
-    ("finos", "FINOS", "Studio concept · SaaS product",
-     "Our own fintech product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.", "work/finos.html"),
-]
-
-# Service visuals: small line drawings that hint at each service (the company profile's set).
-_S = 'fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"'
-SERVICE_VIZ = {
-    "website-design-development": f'<svg viewBox="0 0 200 130" aria-hidden="true" focusable="false"><g {_S}><rect x="22" y="16" width="156" height="100" rx="5"/><path d="M22 28h156"/><circle cx="30" cy="22" r="1.6"/><circle cx="36" cy="22" r="1.6"/><circle cx="42" cy="22" r="1.6"/><path d="M34 38h18M120 38h10M136 38h10M152 38h14"/><path d="M34 56h74M34 64h58" stroke-width="3.2"/><path d="M34 74h64"/><rect x="34" y="82" width="26" height="8" rx="4" fill="currentColor"/><rect x="118" y="50" width="48" height="40" rx="3"/><path d="M118 80l14-12 10 8 10-10 14 12"/></g></svg>',
-    "ui-ux-design": f'<svg viewBox="0 0 200 130" aria-hidden="true" focusable="false"><g {_S}><rect x="18" y="26" width="44" height="78" rx="4"/><rect x="78" y="26" width="44" height="78" rx="4"/><rect x="138" y="26" width="44" height="78" rx="4"/><path d="M62 65h16M74 61l4 4-4 4M122 65h16M134 61l4 4-4 4"/><path d="M26 38h20M26 46h28M26 56h28v14H26zM26 80h28M26 88h16"/><path d="M86 38h22M86 48h28v28H86z" opacity=".55"/><path d="M86 84h28M86 92h18"/><circle cx="160" cy="50" r="9"/><path d="M155 50l4 4 6-7M146 70h28M150 78h20"/><rect x="146" y="88" width="28" height="8" rx="4" fill="currentColor"/></g></svg>',
-    "mobile-app-design": f'<svg viewBox="0 0 200 130" aria-hidden="true" focusable="false"><g {_S}><rect x="74" y="8" width="52" height="114" rx="9"/><path d="M93 14h14M82 26h22M82 32h14"/><rect x="82" y="40" width="36" height="22" rx="3"/><path d="M82 72h36M82 82h36M82 92h36" opacity=".55"/><path d="M78 108h44"/></g><g {_S} opacity=".45"><rect x="24" y="34" width="38" height="70" rx="7"/><rect x="138" y="34" width="38" height="70" rx="7"/><path d="M30 46h20M30 56h26M144 46h20M144 56h26"/></g></svg>',
-    "saas-dashboard-design": f'<svg viewBox="0 0 200 130" aria-hidden="true" focusable="false"><g {_S}><rect x="14" y="14" width="172" height="102" rx="5"/><path d="M50 14v102"/><path d="M22 26h20M22 38h16M22 48h20M22 58h14" opacity=".6"/><rect x="58" y="22" width="36" height="20" rx="2"/><rect x="100" y="22" width="36" height="20" rx="2"/><rect x="142" y="22" width="36" height="20" rx="2"/><rect x="58" y="50" width="78" height="58" rx="2"/><path d="M66 96l14-14 12 8 14-20 14 10 10-12"/><rect x="142" y="50" width="36" height="58" rx="2"/></g><g fill="currentColor"><rect x="148" y="90" width="5" height="12"/><rect x="156" y="80" width="5" height="22"/><rect x="164" y="72" width="5" height="30"/></g></svg>',
-    "branding-graphic-design": f'<svg viewBox="0 0 200 130" aria-hidden="true" focusable="false"><g {_S}><rect x="18" y="18" width="80" height="94" rx="3"/><circle cx="58" cy="54" r="18"/><path d="M36 86h44M42 94h32"/><rect x="110" y="18" width="72" height="44" rx="3"/><path d="M118 30h30M118 38h44M118 46h24" opacity=".6"/></g><rect x="110" y="70" width="20" height="20" rx="2" fill="currentColor"/><rect x="136" y="70" width="20" height="20" rx="2" fill="currentColor" opacity=".55"/><rect x="162" y="70" width="20" height="20" rx="2" fill="currentColor" opacity=".2"/></svg>',
-}
-
-# (slug, name, one line: who it's for and the result). Lines from the company profile.
+# Services as presented on the home page (names follow the studio's positioning;
+# each links to its existing service page). Only what the service pages offer.
 HOME_SERVICES = [
     ("website-design-development", "Website Design &amp; Development",
-     "Business websites that explain what you do and turn visitors into enquiries, designed, built and tested by us."),
+     "Professional websites that present your services clearly and make it easy for customers to get in touch.",
+     "Includes corporate and business websites, landing pages, e-commerce websites, redesigns and improvements."),
     ("ui-ux-design", "UI/UX &amp; Product Design",
-     "Clear, usable interfaces for products and internal tools, from research through to a developer-ready handoff."),
+     "Digital products shaped around user needs, business requirements and implementation.",
+     "Includes discovery, user flows, wireframes, UI design, interactive prototypes, design systems and developer handoff."),
     ("mobile-app-design", "Mobile App Design",
-     "App structure, journeys and interface design for iOS and Android, delivered as an interactive prototype."),
+     "Mobile experiences planned and designed before development.",
+     "Includes app UX/UI, app structure and journeys, interactive prototypes, iOS and Android interface design, and developer handoff."),
     ("saas-dashboard-design", "SaaS &amp; Enterprise Systems",
-     "Interfaces for software products and the systems businesses run on, built to make complex work faster and clearer."),
+     "Interfaces that make complex software and operational systems easier to use.",
+     "Includes SaaS interfaces, ERP and business dashboards, operational systems, data visualisation and design systems."),
     ("branding-graphic-design", "Branding &amp; Digital Identity",
-     "A consistent identity across every place your business shows up, online and in print."),
+     "Consistent identities across digital platforms and business communications.",
+     "Includes brand identity, logos, brand guidelines, business stationery and digital brand assets."),
 ]
+
+
+def includes_list(sentence):
+    """'Includes a, b and c.' -> ['a', 'b', 'c'] (the tag list on a service card)."""
+    body = sentence.removeprefix("Includes ").rstrip(".")
+    head, _, last = body.rpartition(" and ")
+    items = [t.strip() for t in head.split(",")] + [last.strip()] if head else [body]
+    return [t[0].upper() + t[1:] for t in items if t]
+
 
 HOME_STEPS = [
     ("Tell us about your project", "Send a WhatsApp or use the form. We reply within 24 working hours."),
@@ -607,21 +583,29 @@ def confirm(text):
 
 
 HOME_FAQ = [
-    ("How much does a website cost?",
-     "Website packages start at R2,999 for a Starter Website, R5,999 for a Business Website and from R8,999 for an Advanced Website. "
-     "We confirm a final quote after a short chat about what you need."),
-    ("How long does a project take?",
-     "We agree the timeline with you before any work starts. " + confirm("typical timelines per service, for example a Starter Website, a Business Website and a mobile app design")),
+    ("How much does a website cost in South Africa?",
+     "Our website design packages start at R2,999 for a Starter Website, R5,999 for a Business Website and from R8,999 "
+     "for an Advanced Website. UI/UX design starts at R3,500, mobile app design at R5,999, SaaS and dashboard design at "
+     "R4,999 and branding at R1,999. You get a written quote before any work starts."),
+    ("How long does it take to design a website?",
+     "It depends on the size of the website and how quickly content and feedback come through. We agree the timeline "
+     "with you in your written proposal before work starts, and keep you updated at every stage."),
     ("What do I need to get started?",
-     "A short description of your business and what you need, sent on WhatsApp or through the form below. "
-     + confirm("what clients should have ready, such as a logo, text, photos or a domain name")),
+     "A short description of your business, what you need and any deadline, sent on WhatsApp or through the form below. "
+     "If you already have a logo, text, photos or a domain name, share them. If not, we'll talk through what's needed, "
+     "including branding if you need a logo."),
     ("How does payment work?",
-     confirm("deposit and milestone payment terms")),
+     "Payment terms are set out in your written quote and project agreement before any work starts, so you know what "
+     "you'll pay and when. Fixed packages are priced for the scope listed; larger projects are quoted once the scope is agreed."),
     ("Do you handle domain, hosting and updates?",
-     confirm("whether domain registration, hosting and ongoing updates are included or arranged separately")
-     + " Support after launch can be arranged."),
+     "Tell us whether you already have a domain name and hosting. Your quote states exactly what is included for your "
+     "website, so there are no surprises. Ongoing support and updates after launch can be arranged."),
     ("Do I own the final website and design files?",
-     "Ownership of the work is set out in your project agreement. " + confirm("whether clients own the final website and design files once the project is paid in full")),
+     "Ownership of the final website and design files is set out in your project agreement, which you review and agree "
+     "to before any work starts."),
+    ("Do you only work with businesses in Johannesburg and Ermelo?",
+     "We're a web design studio based in Johannesburg, Gauteng and Ermelo, Mpumalanga, and we work with businesses "
+     "across South Africa. Reach us on WhatsApp, by phone or by email wherever you are."),
 ]
 
 
@@ -655,24 +639,10 @@ def home():
     rating = (f'<a class="hp-trust__rate" {REVIEWS_LINK} data-cta="hero-google-reviews"><span class="hp-star" aria-hidden="true">★</span> '
               f'{GOOGLE_RATING} from {GOOGLE_COUNT} Google reviews{REVIEWS_SR}</a>')
 
-    work = "".join(f'''
-          <article class="hp-case">
-            <a class="hp-case__art" href="{href}" tabindex="-1" aria-hidden="true">{CASE_ART[k]}</a>
-            <p class="hp-tag">{tag}</p>
-            <h3 class="hp-case__t"><a href="{href}">{name}</a></h3>
-            <p class="hp-case__p">{line}</p>
-            <a class="hp-link" href="{href}" data-cta="work-{k}">Read case study {NE}<span class="sr-only">: {plain_text(name)}</span></a>
-          </article>''' for k, name, tag, line, href in HOME_WORK)
-
     import service_pages
-    services = "".join(f'''
-          <li class="hp-svc">
-            <div class="hp-svc__viz">{SERVICE_VIZ[slug]}</div>
-            <h3 class="hp-svc__t">{name}</h3>
-            <p class="hp-svc__p">{line}</p>
-            <p class="hp-svc__price">{service_pages.starting_price(slug)}</p>
-            <a class="hp-link" href="{slug}.html" data-cta="service-{slug}">View service {NE}<span class="sr-only">: {plain_text(name)}</span></a>
-          </li>''' for slug, name, line in HOME_SERVICES)
+    svc_cards = "".join(service_pages.service_card(sys.modules[__name__], n, slug, name, desc, includes_list(inc), "h3")
+                        for n, (slug, name, desc, inc) in enumerate(HOME_SERVICES))
+    work_cards = "".join(project_card(k) for k in ("cmaxx", "lash", "finos"))
 
     steps = "".join(f'''
           <li class="hp-step"><span class="hp-step__no">{i + 1}</span><h3 class="hp-step__t">{t}</h3><p>{d}</p></li>'''
@@ -714,29 +684,38 @@ def home():
       </div>
     </section>
 
-    <!-- ============ 2 SELECTED WORK: proof ============ -->
-    <section class="hp-sec hp-sec--paper paper" id="work" aria-labelledby="work-title">
-      <div class="hp-wrap">
-        <div class="hp-head">
-          <p class="eyebrow">Selected work</p>
-          <h2 class="hp-h2" id="work-title">Work for real businesses.</h2>
+    <!-- ============ 2 SELECTED WORK ============ -->
+    <section class="section panel paper" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Selected work</p>
+          <h2 class="home-t reveal" id="work-title">Client projects and <i>an independent product concept.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">Websites for South African businesses, a fleet logistics app designed for a client, and FINOS, our own fintech product concept.</p>
+          </div>
         </div>
-        <div class="hp-cases">{work}
+        <div class="work-grid work-grid--3">{work_cards}
         </div>
-        <p class="hp-more"><a class="hp-link" href="work.html" data-cta="work-see-all">See all work {NE}</a></p>
+        <div class="work-next reveal">
+          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
+        </div>
       </div>
     </section>
 
-    <!-- ============ 3 SERVICES & STARTING PRICES: what it costs ============ -->
-    <section class="hp-sec" id="services" aria-labelledby="services-title">
-      <div class="hp-wrap">
-        <div class="hp-head">
-          <p class="eyebrow">Services and starting prices</p>
-          <h2 class="hp-h2" id="services-title">Five services, one studio.</h2>
+    <!-- ============ 3 SERVICES ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">What we do</p>
+          <h2 class="home-t reveal" id="services-title">Digital design <i>and development services.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">From establishing your online presence to designing the systems behind your business, we bring together the skills needed to plan and deliver considered digital solutions.</p>
+            <p class="svc-note">Packages and prices are listed on each service page.</p>
+            <a href="services.html" class="btn btn--line" data-cta="services-view-all">View all services {NE}</a>
+          </div>
         </div>
-        <ul class="hp-svcs">{services}
-        </ul>
-        <p class="hp-note">Not sure what you need? Tell us about your business and we'll recommend a starting point. <a class="hp-link" href="#contact" data-cta="services-start-project">{START} {NE}</a></p>
+        <ol class="svc-cards" aria-label="Services">{svc_cards}
+        </ol>
       </div>
     </section>
 
@@ -1070,7 +1049,7 @@ def project_card(key, sizes="(max-width: 899px) 92vw, 30vw"):
     if href:
         media = f'<a class="work-card__media" href="{href}" tabindex="-1" aria-hidden="true">{media}</a>'
         title = f'<a href="{href}">{name}</a>'
-        cta = f'<a class="btn btn--line work-card__cta" href="{href}">Read case study {NE}<span class="sr-only">: {plain(name)}</span></a>'
+        cta = f'<a class="btn btn--line work-card__cta" href="{href}" data-cta="work-{key}">Read case study {NE}<span class="sr-only">: {plain(name)}</span></a>'
     else:
         media = f'<div class="work-card__media">{media}</div>'
         title, cta = name, ""

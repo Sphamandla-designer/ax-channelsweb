@@ -526,7 +526,7 @@ def service_card(b, n, slug, title, desc, tags, hx="h2"):
               <p class="case-desc">{desc}</p>
               <ul class="out" aria-label="Included">{tag_html}</ul>
               <div class="btn-row">
-                <a class="btn" href="{slug}.html">Explore service {b.NE}</a>
+                <a class="btn" href="{slug}.html" data-cta="service-{slug}">Explore service {b.NE}</a>
               </div>
             </div>
             <div class="svc-card__media">{b.illo(b.SERVICE_BLURBS[slug][1], "", "light" if surface else "dark")}</div>

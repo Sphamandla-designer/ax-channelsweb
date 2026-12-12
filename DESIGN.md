@@ -216,8 +216,10 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   under "Home (Dec 2026, simplified)" in `styles.css`). Seven sections, in
   this order: hero, selected work, services and starting prices, how it
   works, reviews, FAQ, contact. Rules for this page:
-  - Content sits in `.hp-wrap` (max 1200px, 24px gutters, 16px under 600px);
-    sections are `.hp-sec` (64–120px vertical rhythm, all spacing on 8px).
+  - Content runs full width on the site's alignment line, like every other
+    page: `.hp-wrap` pads by `--line` on black, and by `--line` minus the
+    frame inside paper panels and the hero. Sections are `.hp-sec`
+    (64–120px vertical rhythm, all spacing on 8px).
   - Signal red is only on primary buttons (`.btn`) and the eyebrow dot.
     Text links (`.hp-link`) are underlined in `--fg`; the score, stars and
     step numbers are `--fg`.
@@ -234,19 +236,20 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - Hero (`.hx.hp-hero`): eyebrow, H1 (at most about 10 words), one sentence,
     the CTA plus "See our work", and a trust line (rating, reply time,
     locations). The dotted field stays; no slider, no figures.
-  - Work (`.hp-case`): exactly three cards with abstract line art
-    (`CASE_ART`; no screenshots, device mockups or client logos), a type
-    tag, one line from the case study and "Read case study".
-  - Services (`.hp-svc`): five cards, three then two on wide screens, with a
-    line drawing, one line, "From R…" (`starting_price()` in
-    `tools/pricing.py`) and "View service". No bullet lists here.
+  - Selected work: the shared project cards (`project_card()`) for CMAXX,
+    Lash Ramush and FINOS, in the paper panel with "See all work".
+  - What we do: the stacked service cards (`service_card()`), with the
+    starting price badge, included tags and the service illustration
+    (`HOME_SERVICES`).
   - How it works: three steps on the channel lines (`channels_svg()`); one
     dot travels a carrier (CSS `offset-path`, still under reduced motion).
     The full five steps live on `services.html#process`.
   - Reviews: the three Google reviews, static, with the 5.0 score.
   - FAQ (`.hp-faq__row`): native `<details>`, plus FAQPage JSON-LD.
-    Unknown answers show `mark.confirm` "[CONFIRM: …]" until the owner
-    supplies them.
+    Answers use only confirmed facts (prices from `tools/pricing.py`, terms
+    from `terms.html`) and name the service areas for local search. For a
+    fact that is not confirmed yet, `confirm()` shows a visible
+    "[CONFIRM: …]" mark.
   - Contact: name, "What do you need?", project (20–1,500 characters), then
     the optional business name; the button is "Continue in WhatsApp". The
     floating WhatsApp button hides over the contact section and the footer.
