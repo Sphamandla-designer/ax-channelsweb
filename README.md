@@ -15,7 +15,7 @@ Then open http://localhost:8080.
 
 ## Structure
 
-- `index.html` — homepage (hero, latest achievements, about, selected work, services, client experiences, process, contact with enquiry form)
+- `index.html` — homepage (hero, three selected projects, services with starting prices, how it works in three steps, Google reviews, FAQ, contact with enquiry form). The approach copy lives on `about.html#approach` and the five-step process on `services.html#process`
 - `about.html` — about page (who we are, what we do, mission & vision, what sets us apart, how we work, who we work with)
 - `work.html` — work page (filterable grid of client projects and the FINOS concept, what every project includes)
 - `contact.html` — contact page (enquiry form that opens WhatsApp, WhatsApp/call, email, locations, reviews, social links, what happens next)
@@ -67,7 +67,7 @@ Commit the regenerated HTML along with the script.
 
 - Every page has a unique title (under 70 characters) and meta description (under 160), a canonical URL, Open Graph and Twitter tags, and one `<h1>`.
 - Structured data (JSON-LD):
-  - Home: `ProfessionalService` and `WebSite`
+  - Home: `LocalBusiness`/`ProfessionalService` (both locations and the phone), `WebSite` and `FAQPage`
   - About and Work: page type and `BreadcrumbList`
   - Each service page: `Service` (with an offer catalogue of what's included), `FAQPage` and `BreadcrumbList`
 - Service pages target "<service> in South Africa" searches. Each has a visible breadcrumb, internal links to related work and the other four services, and a five-question FAQ.
@@ -79,7 +79,7 @@ Commit the regenerated HTML along with the script.
 
 Real client reviews go in `tools/testimonials.py`, copied word for word from Google with the reviewer's name, and tagged with the services they relate to. Then rebuild:
 
-- The home page shows up to six reviews.
+- The home page shows the three Google reviews in `tools/testimonials.py`, in a static grid.
 - Each service page shows up to three: those tagged for it, or general reviews if none are.
 - While the list is empty, no testimonial section appears.
 

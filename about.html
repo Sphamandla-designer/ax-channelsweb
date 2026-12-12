@@ -31,8 +31,8 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261231">
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211">
+  <script>document.documentElement.classList.add('js');if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script>(function(){var h=document.documentElement,s;try{s=sessionStorage;if(s.getItem('ax-pl'))return;s.setItem('ax-pl','1')}catch(e){return}h.classList.add('is-loading');var t0=Date.now(),done=function(){if(h.classList.contains('is-loaded'))return;h.classList.add('is-loaded');document.dispatchEvent(new Event('ax:ready'));setTimeout(function(){h.classList.remove('is-loading','is-loaded')},1300)};document.addEventListener('DOMContentLoaded',function(){setTimeout(done,Math.max(0,900-(Date.now()-t0)))});setTimeout(done,3500)})();</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About AX-Channels", "url": "https://axchannels.co.za/about.html", "about": {"@id": "https://axchannels.co.za/#studio"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://axchannels.co.za/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://axchannels.co.za/about.html"}]}</script>
@@ -101,12 +101,20 @@
       </div>
     </section>
 
-
-    <!-- ============ LATEST ACHIEVEMENTS ============ -->
-    <section class="section achieve" id="achievements" aria-labelledby="achieve-title">
+    <!-- ============ APPROACH (moved from the home page) ============ -->
+    <section class="section panel paper" id="approach" aria-labelledby="approach-title">
       <div class="container">
-        <h2 class="eyebrow reveal" id="achieve-title">Latest achievements</h2>
-        <ul class="stats" data-stats><li class="stat reveal" style="--d: 0"><p class="stat__n"><span data-count="25">25</span><span class="stat__u">%</span></p><p class="stat__l">Reduction in customer support tickets</p></li><li class="stat reveal" style="--d: 1"><p class="stat__n"><span data-count="50">50</span><span class="stat__u">%</span></p><p class="stat__l">Increase in task success</p></li><li class="stat reveal" style="--d: 2"><p class="stat__n"><span data-count="60">60</span><span class="stat__u">%</span></p><p class="stat__l">Less design-to-development friction</p></li><li class="stat reveal" style="--d: 3"><p class="stat__n"><span data-count="1500">1,500</span><span class="stat__u">+</span></p><p class="stat__l">Household surveys and interviews across 22+ Johannesburg communities</p></li></ul>
+        <div class="section-head">
+          <p class="eyebrow reveal">Our approach</p>
+          <h2 class="section-title reveal" id="approach-title" data-fit><span class="ln"><span>Good digital work</span></span> <span class="ln"><span><i>starts with understanding.</i></span></span></h2>
+          <div class="section-aside reveal">
+            <p class="lede">Your business has its own goals, customers and ways of working. The right digital solution should take all of that into account.</p>
+            <p>Before recommending a direction, we take time to understand what you're trying to achieve, where the challenges are and what your customers need.</p>
+            <p>That understanding shapes how we approach the work, from the structure of a business website to the experience of a mobile app or the interface of a complex business system.</p>
+          </div>
+        </div>
+        <p class="eyebrow reveal" id="expect-title">What you can expect</p>
+        <ul class="why why--3" aria-labelledby="expect-title"><li class="why__item reveal" style="--d: 0"><h3>Business understanding</h3><p>We consider your objectives and requirements before deciding what to create.</p></li><li class="why__item reveal" style="--d: 1"><h3>A collaborative process</h3><p>You're involved in important decisions, with opportunities to review the work and provide feedback.</p></li><li class="why__item reveal" style="--d: 2"><h3>Clear communication</h3><p>We keep you informed about progress, decisions and what happens next.</p></li></ul>
       </div>
     </section>
 
@@ -288,7 +296,7 @@
             <li><a href="about.html">About</a></li>
             <li><a href="work.html">Our Work</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html" data-cta="footer-contact">Contact</a></li>
           </ul>
         </nav>
         <nav aria-label="Services">
@@ -298,15 +306,15 @@
         <div>
           <p class="eyebrow">Contact</p>
           <ul>
-            <li><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></li>
-            <li><a href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">060 102 0774<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a></li>
+            <li><a href="mailto:hello@axchannels.co.za" data-cta="footer-email">hello@axchannels.co.za</a></li>
+            <li><a href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-cta="footer-whatsapp">060 102 0774<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a></li>
             <li class="foot__fact">Johannesburg and Ermelo, South Africa</li>
           </ul>
         </div>
         <nav aria-label="Documents">
           <p class="eyebrow">Documents</p>
           <ul>
-            <li><a class="foot__doc" href="assets/docs/ax-channels-company-profile.pdf" target="_blank" rel="noopener">Company profile<span class="foot__meta">PDF, 380 KB</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="foot__doc" href="assets/docs/ax-channels-company-profile.pdf" target="_blank" rel="noopener" data-cta="footer-company-profile">Company profile<span class="foot__meta">PDF, 380 KB</span><span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </nav>
         <nav aria-label="Social">
@@ -321,10 +329,10 @@
       </div>
     </div>
 
-    <a class="btn wa-fab" href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp us: chat with AX-Channels on 060 102 0774 (opens in a new tab)"><svg class="i i--wa" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 0 0-5.4 9.3L1.8 14.2l3.2-.8A6.2 6.2 0 1 0 8 1.8z"/><path d="M6 5.6c.3 2.1 1.8 3.8 4 4.4l.9-1.1-1.4-.8-.6.6c-.8-.4-1.4-1-1.8-1.8l.6-.6-.8-1.4z" stroke-width="1.2"/></svg><span class="txt">WhatsApp us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+    <a class="btn wa-fab" href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-cta="fab-whatsapp" aria-label="WhatsApp us: chat with AX-Channels on 060 102 0774 (opens in a new tab)"><svg class="i i--wa" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 0 0-5.4 9.3L1.8 14.2l3.2-.8A6.2 6.2 0 1 0 8 1.8z"/><path d="M6 5.6c.3 2.1 1.8 3.8 4 4.4l.9-1.1-1.4-.8-.6.6c-.8-.4-1.4-1-1.8-1.8l.6-.6-.8-1.4z" stroke-width="1.2"/></svg><span class="txt">WhatsApp us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
   </footer>
 
 
-  <script src="assets/js/main.js?v=20261231" defer></script>
+  <script src="assets/js/main.js?v=20261211" defer></script>
 </body>
 </html>
