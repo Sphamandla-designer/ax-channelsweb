@@ -480,6 +480,24 @@
     });
   }
 
+  /* ---------- Mockup gallery: the pause button; it also rests while off screen ---------- */
+  $$('[data-gal]').forEach((gal) => {
+    const btn = $('[data-gal-toggle]', gal);
+    let userPaused = false, offscreen = false;
+    const sync = () => gal.classList.toggle('is-paused', userPaused || offscreen);
+    if (btn) btn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      btn.setAttribute('aria-pressed', String(userPaused));
+      btn.textContent = userPaused ? 'Play' : 'Pause';
+      sync();
+    });
+    const vis = io((entries) => entries.forEach((en) => { offscreen = !en.isIntersecting; sync(); }));
+    if (vis) vis.observe(gal);
+    // the cards move sideways, so lazy images further along the strip would load late; fetch them as the gallery nears
+    const near = io((entries, obs) => { if (entries.some((en) => en.isIntersecting)) { obs.disconnect(); $$('img[loading="lazy"]', gal).forEach((im) => { im.loading = 'eager'; }); } }, { rootMargin: '800px 0px' });
+    if (near) near.observe(gal);
+  });
+
   /* ---------- Footer year ---------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
 

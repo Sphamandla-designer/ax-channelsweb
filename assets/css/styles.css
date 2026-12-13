@@ -1610,7 +1610,7 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 /* ================================================================
    Forms: hints, errors in red, the hidden spam trap (DESIGN.md §7)
    ================================================================ */
-:root { --err: #ff6a58; } /* error red on black, 6.9:1 */
+:root { --err: #ff6a58; --star: #f59e0b; } /* review stars: orange, decorative (the rating is also given in text) */ /* error red on black, 6.9:1 */
 .paper { --err: var(--signal-ink); }
 .field__hint { color: var(--fg2); font-size: 0.8125rem; line-height: 1.4; }
 .field__err { color: var(--err); }
@@ -1676,7 +1676,7 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 /* 1 Hero */
 .hp-hero { padding: calc(var(--line) + var(--tabs-h) + clamp(48px, 7vw, 112px)) 0 clamp(64px, 8vw, 120px); justify-content: center; }
 .hp-hero .hp-wrap { position: relative; z-index: 1; display: grid; justify-items: start; gap: 24px; }
-.hp-hero__t { max-width: 16ch; font: 600 clamp(2.5rem, 0.9rem + 4.6vw, 5.5rem)/0.92 var(--font); letter-spacing: -0.055em; text-transform: uppercase; text-wrap: balance; color: var(--text); }
+.hp-hero__t { max-width: none; font: 600 clamp(2.5rem, 0.9rem + 4.6vw, 5.5rem)/0.92 var(--font); letter-spacing: -0.055em; text-transform: uppercase; text-wrap: balance; color: var(--text); }
 .hp-hero__p { max-width: 46ch; color: var(--text); font: 400 clamp(1.0625rem, 0.97rem + 0.35vw, 1.25rem)/1.5 var(--font); letter-spacing: -0.015em; }
 .hp-hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 8px; }
 .hp-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-top: 24px; margin-top: 8px; border-top: 1px solid var(--rule2); color: var(--mute); font: 400 0.875rem/1.5 var(--font); }
@@ -1705,14 +1705,16 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .hp-score__n { grid-row: span 2; font: 600 clamp(3rem, 2.2rem + 2.4vw, 4.5rem)/0.9 var(--font); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
 .hp-score__m { display: grid; gap: 4px; color: var(--fg2); font-size: 0.875rem; line-height: 1.4; }
 .hp-score .hp-link { grid-column: 2; min-height: 44px; font-size: 0.875rem; }
-.hp-review__stars { letter-spacing: 2px; color: var(--fg); font-size: 0.9375rem; }
-.hp-reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hp-review__stars { letter-spacing: 2px; color: var(--star); font-size: 1rem; }
+/* masonry: reviews differ in length, so they flow down three columns */
+.hp-reviews { columns: 3 300px; column-gap: 24px; }
+.hp-reviews > .hp-review { break-inside: avoid; margin-bottom: 24px; }
 .hp-review { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 24px; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px var(--paper-rule); }
 .hp-review blockquote { margin: 0; font: 400 1rem/1.55 var(--font); letter-spacing: -0.01em; }
 .hp-review figcaption { display: grid; gap: 2px; padding-top: 16px; border-top: 1px solid var(--paper-rule); font-size: 0.875rem; line-height: 1.4; }
 .hp-review figcaption strong { font-weight: 600; }
 .hp-review figcaption span { color: var(--fg2); }
-@media (max-width: 899px) { .hp-reviews { grid-template-columns: minmax(0, 1fr); } .hp-head--split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { .hp-head--split { grid-template-columns: minmax(0, 1fr); } }
 
 /* 6 FAQ: native details, one open at a time is not enforced */
 .hp-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
@@ -1769,3 +1771,32 @@ mark.confirm { padding: 1px 4px; border-radius: 2px; background: #fff3b0; color:
   .hp-hero__p { font-size: 1rem; }
 }
 @media (max-width: 899px) { .hp-hero { padding-bottom: clamp(120px, 34vw, 220px); } .hp-hero .hx__field--dots img, .hp-hero .hx__field--dots canvas { opacity: 0.4; } }
+
+/* Hero title: three lines. The size follows the width so the ten words always
+   break 3 ways from tablet up; phones keep a legible size and take a fourth line. */
+.hp-hero__t { font-size: min(5.75rem, calc((100vw - 40px) / 16)); line-height: 0.94; }
+@media (max-width: 599px) { .hp-hero__t { font-size: calc((100vw - 32px) / 11); } }
+
+/* ================================================================
+   Mockup gallery (home, under Selected work): tall rounded cards that
+   drift left in a seamless loop. Pause button (WCAG 2.2.2); a resting
+   mouse or keyboard focus holds it; reduced motion: scroll by hand.
+   ================================================================ */
+.gal { margin-top: clamp(48px, 6vw, 96px); overflow: clip; }
+.gal__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding-inline: max(calc(var(--line) - var(--edge)), 16px); }
+.gal__label { font: 600 0.875rem/1.3 var(--font); color: var(--fg2); }
+.gal__toggle { min-height: 44px; padding: 0 16px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--hair2); font: 600 0.875rem/1 var(--font); color: var(--fg); }
+.gal__toggle:hover { box-shadow: inset 0 0 0 1px var(--fg); }
+.gal__viewport { display: flex; width: max-content; }
+.gal__track { display: flex; gap: 12px; padding-right: 12px; flex-shrink: 0; }
+.gal__card { flex: 0 0 auto; width: clamp(220px, 30vw, 410px); aspect-ratio: 5 / 7; overflow: hidden; border-radius: 18px; background: #161618; }
+.gal__card img { width: 100%; height: 100%; object-fit: cover; }
+.motion .gal__viewport { animation: gal-slide 90s linear infinite; }
+.motion .gal.is-paused .gal__viewport, .motion .gal:focus-within .gal__viewport { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .motion .gal__viewport:hover { animation-play-state: paused; } }
+@keyframes gal-slide { to { transform: translateX(-50%); } }
+html:not(.motion) .gal__toggle { display: none; }
+html:not(.motion) .gal__viewport { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 16px; }
+html:not(.motion) .gal__track[aria-hidden] { display: none; }
+html:not(.motion) .gal__card { scroll-snap-align: start; }
+@media (max-width: 599px) { .gal__card { width: 68vw; } }

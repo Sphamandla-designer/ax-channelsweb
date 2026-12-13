@@ -44,4 +44,30 @@ TESTIMONIALS = [
         "name": "Sinethemba",
         "services": [],
     },
+    # Supplied by AX-Channels (13 Dec 2026), quoted word for word.
+    {
+        "quote": "I had the best website design experience. Sphamandla updated me in every step when creating our brand kit and website. If you are a business owner, try axchannels their services are the best.",
+        "name": "Tosmic",
+        "services": [],
+    },
+    {
+        "quote": "I was nice working with Sphamandla, he was respectful and easy to work with. My website and company profile looks great 😊. I really recommend axchannels",
+        "name": "Queen Mbali",
+        "services": [],
+    },
+    {
+        "quote": "I had a great experience working with axchannels (Sphamandla). He respected my feedback and designed the website in a way that I like. Thank you",
+        "name": "Amahle",
+        "services": [],
+    },
+    {
+        "quote": "Great service. I was always updated on the website and my feedback was taken into consideration all the time. I enjoyed working with Sphamandla. I love the website. Ngyabonga",
+        "name": "Sbongile Mayisa",
+        "services": [],
+    },
+    {
+        "quote": "Great services, they helped me with my website and company profile. Sphamandla informed me from the start of the project to the end. I really recommend them🥰🥰",
+        "name": "Bubu Vilakazi",
+        "services": [],
+    },
 ]

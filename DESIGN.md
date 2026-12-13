@@ -238,13 +238,24 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     locations). The dotted field stays; no slider, no figures.
   - Selected work: the shared project cards (`project_card()`) for CMAXX,
     Lash Ramush and FINOS, in the paper panel with "See all work".
+  - Mockup gallery (`.gal`, `GALLERY` and `gallery()`), inside the Selected
+    work panel under "See all work": tall rounded cards (5:7, 18px radius,
+    12px apart) of the owner's device mockups drifting left in a seamless
+    90s loop (the track is repeated once and hidden from assistive tech).
+    "Pause" stops it (WCAG 2.2.2); a resting mouse or keyboard focus holds
+    it; it rests off screen. With reduced motion it is a row you scroll.
+    Its images switch from lazy to eager as it nears the viewport, so
+    cards never slide in blank.
   - What we do: the stacked service cards (`service_card()`), with the
     starting price badge, included tags and the service illustration
     (`HOME_SERVICES`).
   - How it works: three steps on the channel lines (`channels_svg()`); one
     dot travels a carrier (CSS `offset-path`, still under reduced motion).
     The full five steps live on `services.html#process`.
-  - Reviews: the three Google reviews, static, with the 5.0 score.
+  - Reviews: every entry in `tools/testimonials.py`, static, in a three-column
+    masonry (`columns`), with the 5.0 score. Stars are orange (`--star`).
+  - Hero title: three lines from 600px up (its size follows the viewport
+    width); four on phones, to stay legible.
   - FAQ (`.hp-faq__row`): native `<details>`, plus FAQPage JSON-LD.
     Answers use only confirmed facts (prices from `tools/pricing.py`, terms
     from `terms.html`) and name the service areas for local search. For a
