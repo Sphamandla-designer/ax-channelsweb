@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261211"
+V = "20261213"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -34,11 +34,11 @@ REVIEWS_SR = '<span class="sr-only"> (opens Google reviews in a new tab)</span>'
 
 # slug, short name (the five service pages, in the order used everywhere)
 SERVICE_LINKS = [
-    ("website-design-development", "Website design &amp; development"),
-    ("ui-ux-design", "UI/UX &amp; product design"),
-    ("saas-dashboard-design", "SaaS &amp; enterprise dashboards"),
-    ("mobile-app-design", "Mobile application design"),
-    ("branding-graphic-design", "Branding &amp; graphic design"),
+    ("website-design-development", "Website Design &amp; Development"),
+    ("ui-ux-design", "UI/UX &amp; Product Design"),
+    ("saas-dashboard-design", "SaaS &amp; Enterprise Systems"),
+    ("mobile-app-design", "Mobile App Design"),
+    ("branding-graphic-design", "Branding &amp; Digital Identity"),
 ]
 
 # one-line summaries (mega menu and the services overview) and the image for each service
@@ -226,9 +226,30 @@ def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, f
 '''
 
 
+# Case studies in the Work menu (published, indexed pages only), with the line shown under each name
+WORK_LINKS = [
+    ("work/cmaxx.html", "CMAXX WiFi Solutions", "Client project · Corporate website"),
+    ("work/lash-ramush.html", "Lash Ramush Investment", "Client project · Mobile app UX/UI"),
+    ("work/finos.html", "FINOS", "Independent concept · Fintech SaaS product"),
+]
+
+
 def tabs(active, home, cta=True, contact_href="#contact"):
-    h = "" if home else "index.html"
-    items = [("Home", f"{h}#home" if home else "index.html", "home"),
+    """Primary navigation, the same on every page. Services and Work open a menu of their
+    subpages (main.js: click, tap, hover on desktop, Escape and arrow keys)."""
+    chevron = svg('<path d="M4 6l4 4 4-4"/>', "i i--chev", 10)
+
+    def menu(key, label, cur, title, all_href, all_label, items_html, feature):
+        return f'''<div class="tab-mega" data-mega>
+        <button type="button" class="tab{cur.replace('" aria-current="page', '')}" data-key="{key}" aria-expanded="false" aria-controls="mega-{key}">{label} {chevron}</button>
+        <div class="mega" id="mega-{key}">
+          <div class="mega__head"><p class="eyebrow">{title}</p><a class="btn btn--line" href="{all_href}" data-cta="nav-{key}-all">{all_label} {NE}</a></div>
+          <ul class="mega__list">{items_html}</ul>
+          {feature}
+        </div>
+      </div>'''
+
+    items = [("Home", "#home" if home else "index.html", "home"),
              ("About", "about.html", "about"),
              ("Services", "services.html", "services"),
              ("Work", "work.html", "work"),
@@ -236,32 +257,35 @@ def tabs(active, home, cta=True, contact_href="#contact"):
     links = []
     for label, href, key in items:
         cur = ' is-active" aria-current="page' if key == active else ""
-        if key != "services":
-            links.append(f'<a class="tab{cur}" href="{href}" data-key="{key}">{label}</a>')
-            continue
-        chevron = svg('<path d="M4 6l4 4 4-4"/>', "i i--chev", 10)
-        items_html = "".join(
-            f'<li><a class="mega__item" href="{slug}.html"><span class="mega__no">{n:02d}</span>'
-            f'<span class="mega__txt"><strong>{name}</strong><small>{SERVICE_BLURBS[slug][0]}</small></span>{NE}</a></li>'
-            for n, (slug, name) in enumerate(SERVICE_LINKS, 1))
-        links.append(f'''<div class="tab-mega" data-mega>
-        <button type="button" class="tab{cur.replace('" aria-current="page', '')}" data-key="{key}" aria-expanded="false" aria-controls="mega-services">{label} {chevron}</button>
-        <div class="mega" id="mega-services">
-          <div class="mega__head"><p class="eyebrow">Services</p><a class="btn btn--line" href="services.html">All services {NE}</a></div>
-          <ul class="mega__list">{items_html}</ul>
-          <a class="mega__feature" href="services.html#choose">
+        if key == "services":
+            items_html = "".join(
+                f'<li><a class="mega__item" href="{slug}.html" data-cta="nav-service-{slug}"><span class="mega__no">{n:02d}</span>'
+                f'<span class="mega__txt"><strong>{name}</strong><small>{SERVICE_BLURBS[slug][0]}</small></span>{NE}</a></li>'
+                for n, (slug, name) in enumerate(SERVICE_LINKS, 1))
+            feature = f'''<a class="mega__feature" href="services.html#choose">
             <img src="{ILLO_DIR}/svc-saas-dark.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
-          </a>
-        </div>
-      </div>''')
+          </a>'''
+            links.append(menu(key, label, cur, "Services", "services.html", "All services", items_html, feature))
+        elif key == "work":
+            items_html = "".join(
+                f'<li><a class="mega__item" href="{href_}" data-cta="nav-work-{href_.split("/")[1][:-5]}"><span class="mega__no">{n:02d}</span>'
+                f'<span class="mega__txt"><strong>{name}</strong><small>{kind}</small></span>{NE}</a></li>'
+                for n, (href_, name, kind) in enumerate(WORK_LINKS, 1))
+            feature = '''<a class="mega__feature" href="work.html">
+            <img src="assets/img/mk-cmaxx-web-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async">
+            <span class="mega__plate"><strong>All projects</strong><small>Client work and our own product concept.</small></span>
+          </a>'''
+            links.append(menu(key, label, cur, "Selected work", "work.html", "All work", items_html, feature))
+        else:
+            links.append(f'<a class="tab{cur}" href="{href}" data-key="{key}" data-cta="nav-{key}">{label}</a>')
     return f'''
   <header class="site-header">
     <nav class="tabs" aria-label="Primary">
       <a class="tab tab--brand" href="{'#home' if home else 'index.html'}" aria-label="AX-Channels home">AX-Channels<sup>®</sup></a>
       {''.join(links)}
     </nav>
-    {f'<a class="btn tabs-cta" href="{contact_href}">Start a project {NE}</a>' if cta else ''}
+    {f'<a class="btn tabs-cta" href="{contact_href}" data-cta="header-start-project">Start a project {NE}</a>' if cta else ''}
   </header>
 '''
 
@@ -302,13 +326,7 @@ SOCIAL = [
     # Facebook: add ("Facebook", "<full page URL with ?id=...>") once the complete link is known
     ("Instagram", "https://www.instagram.com/axchannels_webdesign/"),
 ]
-FOOT_SERVICES = [
-    ("website-design-development", "Website Design &amp; Development"),
-    ("ui-ux-design", "UI/UX &amp; Product Design"),
-    ("mobile-app-design", "Mobile App Design"),
-    ("saas-dashboard-design", "SaaS &amp; Enterprise Systems"),
-    ("branding-graphic-design", "Branding &amp; Digital Identity"),
-]
+FOOT_SERVICES = SERVICE_LINKS
 
 
 def foot(home, contact_href="#contact"):
@@ -434,8 +452,7 @@ HOME_PROCESS = [
     ("Build or hand off", "Websites are developed and tested. App and product designs are handed to your developers with prototypes and documentation."),
     ("Deliver and support", "We hand over the agreed deliverables and explain what you have. Ongoing support can be arranged."),
 ]
-FORM_SERVICES = ["Website Design &amp; Development", "UI/UX &amp; Product Design", "Mobile App Design",
-                 "SaaS &amp; Enterprise Systems", "Branding &amp; Digital Identity", "Not sure yet"]
+FORM_SERVICES = [name for _, name in SERVICE_LINKS] + ["Not sure yet"]
 
 # Owner-supplied figures (5 Dec 2026) that used to sit in a "Latest achievements" band on the home
 # and About pages. Not published: each belongs only inside the case study it comes from, with its
@@ -550,12 +567,12 @@ HOME_SERVICES = [
     ("ui-ux-design", "UI/UX &amp; Product Design",
      "Digital products shaped around user needs, business requirements and implementation.",
      "Includes discovery, user flows, wireframes, UI design, interactive prototypes, design systems and developer handoff."),
-    ("mobile-app-design", "Mobile App Design",
-     "Mobile experiences planned and designed before development.",
-     "Includes app UX/UI, app structure and journeys, interactive prototypes, iOS and Android interface design, and developer handoff."),
     ("saas-dashboard-design", "SaaS &amp; Enterprise Systems",
      "Interfaces that make complex software and operational systems easier to use.",
      "Includes SaaS interfaces, ERP and business dashboards, operational systems, data visualisation and design systems."),
+    ("mobile-app-design", "Mobile App Design",
+     "Mobile experiences planned and designed before development.",
+     "Includes app UX/UI, app structure and journeys, interactive prototypes, iOS and Android interface design, and developer handoff."),
     ("branding-graphic-design", "Branding &amp; Digital Identity",
      "Consistent identities across digital platforms and business communications.",
      "Includes brand identity, logos, brand guidelines, business stationery and digital brand assets."),
@@ -658,23 +675,6 @@ def gallery():
         </div>'''
 
 
-def home_header():
-    """Home page header: logo, four plain links (no dropdown) and the one primary button.
-    Under 900px the links fold behind a Menu button (main.js); without JS they stay visible."""
-    links = [("Work", "#work", "work"), ("Services", "#services", "services"), ("About", "about.html", "about"), ("Contact", "#contact", "contact")]
-    items = "".join(f'<li><a class="tab" href="{h}" data-key="{k}" data-cta="nav-{k}">{l}</a></li>' for l, h, k in links)
-    return f'''
-  <header class="site-header site-header--home">
-    <nav class="tabs tabs--home" aria-label="Primary">
-      <a class="tab tab--brand" href="#home" aria-label="AX-Channels home">AX-Channels<sup>®</sup></a>
-      <button class="tab tabs__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu hidden>Menu</button>
-      <ul class="tabs__links" id="nav-links">{items}</ul>
-    </nav>
-    {start_btn("header", "btn tabs-cta")}
-  </header>
-'''
-
-
 def home():
     from testimonials import TESTIMONIALS
     title = "Web Design Johannesburg &amp; Ermelo | AX-Channels Studio"
@@ -730,7 +730,7 @@ def home():
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain_text(q), "acceptedAnswer": {"@type": "Answer", "text": plain_text(a)}} for q, a in HOME_FAQ]},
     )
-    return head(title, desc, "home home--simple", "", "", jsonld=jsonld) + home_header() + f'''
+    return head(title, desc, "home home--simple", "", "", jsonld=jsonld) + tabs("home", True) + f'''
   <main id="main">
     <!-- ============ 1 HERO: what we do, for whom, why trust us ============ -->
     <section class="hx hp-hero" id="home" aria-labelledby="hero-title">
@@ -1137,7 +1137,7 @@ def project_card(key, sizes="(max-width: 899px) 92vw, 30vw"):
 
 def work():
     cards = "".join(project_card(k) for k in PROJECTS)
-    filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; dashboards"), ("mobile", "Mobile"), ("brand", "Branding")]
+    filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; enterprise"), ("mobile", "Mobile"), ("brand", "Branding")]
     return head("Work — Client projects and concepts | AX-Channels",
                 "Websites and brands for South African businesses, a fleet logistics app designed for a client, and FINOS, AX-Channels' own product concept.",
                 "page", path="work.html", jsonld=ld({"@type": "CollectionPage", "name": "Work — AX-Channels", "url": f"{SITE}/work.html"}, crumbs_ld([("Home", ""), ("Work", "work.html")]))) + tabs("work", False) + f'''

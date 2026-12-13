@@ -132,7 +132,7 @@ def page(b):
           <div><dt>Platform</dt><dd>Web application, desktop</dd></div>
           <div><dt>Our role</dt><dd>UX, UI and interaction design</dd></div>
           <div><dt>Deliverables</dt><dd>Interactive prototype (27 screens) and product mockups</dd></div>
-          <div><dt>Services</dt><dd><a href="saas-dashboard-design.html">SaaS &amp; dashboards</a>, <a href="ui-ux-design.html">UI/UX &amp; product design</a></dd></div>
+          <div><dt>Services</dt><dd><a href="saas-dashboard-design.html">SaaS &amp; Enterprise Systems</a>, <a href="ui-ux-design.html">UI/UX &amp; Product Design</a></dd></div>
           <div><dt>Status</dt><dd>Interactive prototype with fictional demo data</dd></div>
         </dl>
         {hero_video()}
@@ -246,7 +246,7 @@ def page(b):
         <div class="btn-row" style="margin-top: 40px">
           <a class="btn" href="work/finos-prototype.html" target="_blank" rel="noopener">Open the prototype {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn btn--line" href="work.html">Back to work {b.NE}</a>
-          <a class="btn btn--line" href="saas-dashboard-design.html">SaaS &amp; dashboard design {b.NE}</a>
+          <a class="btn btn--line" href="saas-dashboard-design.html">SaaS &amp; Enterprise Systems {b.NE}</a>
         </div>
       </div>
     </section>

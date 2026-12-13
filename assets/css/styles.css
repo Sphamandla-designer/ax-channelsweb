@@ -32,6 +32,7 @@
   /* Signal red: the one accent. It marks what to act on, what proves the work,
      where you are and what is live right now (DESIGN.md §2.1) */
   --signal: #e0301e;
+  --signal-text: #e4402d; /* the signal as text on the dark ground: 4.78:1 on #0a0a0a, so heading accents pass at any size */
   --signal-rgb: 224, 48, 30;
   --signal-deep: #b8200f; /* pressed / hover state of a red fill */
   --signal-ink: #a3190d;  /* red for display type on white (7:1) */
@@ -905,7 +906,7 @@ html.lenis { scroll-behavior: auto; }
   .case-visual { order: -1; aspect-ratio: 4 / 3; min-height: 0; min-width: 0; }
   .case { position: relative; top: auto; }
   .motion .case-card { transform: none; }
-  .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
   .card { min-height: 0; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps > li, .steps > li:first-child, .steps > li:last-child { padding: 24px 20px 32px 0; border-right: 0; border-bottom: 1px solid var(--hair); }
@@ -936,7 +937,9 @@ html.lenis { scroll-behavior: auto; }
   .trust { position: relative; left: auto; bottom: auto; margin-top: 8px; }
 }
 @media (max-width: 599px) {
-  .tab { padding: 0 11px; font-size: 13px; }
+  .tab { padding: 0 8px; font-size: 13px; }
+  .tab .i--chev { margin-left: 4px; }
+  .tabs { gap: 0; }
   .tab--brand, .tabs-cta { display: none; }
   .title { font-size: clamp(2.75rem, 16vw, 4.25rem); }
   .title--md, .title--hero { font-size: clamp(2.25rem, 12vw, 3.25rem); }
@@ -1188,7 +1191,7 @@ html.lenis { scroll-behavior: auto; }
 .price__list { display: grid; gap: 8px; flex: 1; padding-top: 16px; border-top: 1px solid var(--hair); }
 .price__list li { position: relative; padding-left: 18px; color: var(--fg2); font-size: 0.9375rem; line-height: 1.45; }
 .price__list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 8px; height: 1px; background: currentColor; }
-.price .btn { align-self: flex-start; }
+.price .btn { align-self: flex-start; max-width: 100%; white-space: normal; line-height: 1.25; padding-block: 10px; text-align: left; }
 .price__note { margin-top: 24px; color: var(--fg2); font-size: 0.9375rem; max-width: 70ch; }
 
 /* Enquiry form (homepage closing section): opens WhatsApp, never "sends" */
@@ -1523,10 +1526,10 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
    clause in signal red. On white: deep red, with the second clause grey.
    ================================================================ */
 .home-t { font-weight: 600; line-height: 0.94; letter-spacing: -0.05em; text-transform: uppercase; max-width: 20ch; }
-.home-t i, .title i, .page-title i { color: var(--signal); }
+.home-t i, .title i, .page-title i { color: var(--signal-text); }
 .paper .home-t, .paper .page-title, .paper .title { color: var(--signal-ink); }
 .paper .home-t i, .paper .title i, .paper .page-title i, .paper .section-title i { color: #6a6a6f; }
-.section-title i { color: var(--signal); }
+.section-title i { color: var(--signal-text); }
 .paper .section-title { color: var(--signal-ink); }
 .paper .svc-card__media { background: #e3e3e3; }
 
@@ -1736,31 +1739,10 @@ mark.confirm { padding: 1px 4px; border-radius: 2px; background: #fff3b0; color:
 @media (max-width: 899px) { .hp-contact { grid-template-columns: minmax(0, 1fr); } .hp-chan--contact { display: none; } }
 @media (max-width: 599px) { .hp-contact .enquiry { grid-template-columns: minmax(0, 1fr); } .hp-contact .enquiry__foot .btn { width: 100%; } }
 
-/* Header (home): four links, one call to action; a Menu button below 900px */
-.tabs__links { display: flex; align-items: center; gap: 2px; }
-@media (max-width: 899px) {
-  .js .tabs--home .tabs__menu { display: inline-flex; }
-  .js .tabs--home .tabs__links {
-    position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px; flex-direction: column; align-items: stretch;
-    padding: 6px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 28px 56px -18px rgba(0, 0, 0, 0.5);
-  }
-  .js .tabs--home:not(.is-open) .tabs__links { display: none; }
-  .tabs--home .tabs__links .tab { width: 100%; }
-}
-@media (max-width: 599px) {
-  .home--simple .site-header { left: 16px; right: 16px; top: 16px; gap: 8px; }
-  .home--simple .tab--brand { display: inline-flex; padding: 0 10px; }
-  .home--simple .tabs-cta { display: inline-flex; gap: 0; padding: 0 14px; }
-  .home--simple .tabs-cta .i { display: none; }
-  .home--simple .tabs__menu { padding: 0 12px; }
-}
-@media (max-width: 359px) { .home--simple .tab--brand { display: none; } }
-.tabs__menu { display: none; }
-@media (max-width: 599px) {
-  .home--simple .tab--brand { white-space: nowrap; padding: 0 8px; }
-  .home--simple .tabs-cta { padding: 0 12px; }
-  .hp-hero__p { font-size: 1rem; }
-}
+@media (max-width: 599px) { .hp-hero__p { font-size: 1rem; } }
+@media (max-width: 399px) { .btn { max-width: 100%; white-space: normal; line-height: 1.25; padding-block: 10px; text-align: left; } .btn .i { flex-shrink: 0; } }
+@media (max-width: 374px) { .tab { padding: 0 6px; font-size: 12px; } .tab .i--chev { margin-left: 2px; } }
+@media (max-width: 339px) { .tab { padding: 0 4px; font-size: 11.5px; } .tabs { padding: 4px; } }
 @media (max-width: 899px) { .hp-hero { padding-bottom: clamp(120px, 34vw, 220px); } .hp-hero .hx__field--dots img, .hp-hero .hx__field--dots canvas { opacity: 0.4; } }
 
 /* Hero title: three lines. The size follows the width so the ten words always

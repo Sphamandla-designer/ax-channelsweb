@@ -115,7 +115,7 @@ SERVICES = [
         "title": "SaaS &amp; Dashboard Design in South Africa | AX-Channels",
         "desc": "SaaS and enterprise dashboard design: admin dashboards, workflows, data visualisation and role-based interfaces. South Africa, nationwide and remote.",
         "service_type": "SaaS and enterprise dashboard design",
-        "h1": ["SaaS &amp; enterprise", "dashboards."],
+        "h1": ["SaaS &amp; enterprise", "systems."],
         "lede": "Structured digital systems that help South African businesses manage information, workflows, operations and everyday business activities.",
         "overview_title": ["Complex systems,", "made workable."],
         "overview": [
@@ -164,8 +164,8 @@ SERVICES = [
         "slug": "mobile-app-design",
         "title": "Mobile App Design in South Africa | AX-Channels",
         "desc": "Mobile app UI/UX design for iOS and Android: app architecture, user flows, prototypes and developer handoff. South Africa, nationwide and remote.",
-        "service_type": "Mobile application design",
-        "h1": ["Mobile application", "design."],
+        "service_type": "Mobile app design",
+        "h1": ["Mobile app", "design."],
         "lede": "Mobile app experiences that make digital services and products easier for South Africans to access and use.",
         "overview_title": ["Designed for the", "phone in your hand."],
         "overview": [
@@ -213,7 +213,7 @@ SERVICES = [
         "title": "Branding &amp; Graphic Design in South Africa | AX-Channels",
         "desc": "Logo design, brand identity systems, guidelines, marketing graphics and stationery for South African businesses. Working nationwide and remotely.",
         "service_type": "Branding and graphic design",
-        "h1": ["Branding &amp;", "graphic design."],
+        "h1": ["Branding &amp;", "digital identity."],
         "lede": "A consistent visual identity for South African businesses across every digital and communication channel, from the logo to everyday assets.",
         "overview_title": ["Recognisable", "wherever you show up."],
         "overview": [

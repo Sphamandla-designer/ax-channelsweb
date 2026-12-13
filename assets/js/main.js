@@ -23,22 +23,6 @@
     if (spy) $$('main > section').forEach((s) => spy.observe(s));
   }
 
-  /* ---------- Home header: a Menu disclosure below 900px (links stay inline without JS) ---------- */
-  $$('[data-menu]').forEach((btn) => {
-    const nav = btn.closest('.tabs');
-    const list = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!nav || !list) return;
-    btn.hidden = false;
-    nav.classList.add('has-menu');
-    const set = (open) => { nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
-    list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
-    });
-    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
-  });
-
   /* ---------- Calls to action: every [data-cta] click goes to the analytics data layer, if there is one ---------- */
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-cta]');
