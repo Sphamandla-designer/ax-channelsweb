@@ -614,6 +614,50 @@ def plain_text(html):
     return re.sub(r"<[^>]+>", "", html).replace("&amp;", "&").replace("&nbsp;", " ")
 
 
+# Mockup gallery under Selected work (home): the owner's device mockups, in this order.
+# (image stem, srcset widths, intrinsic width, intrinsic height, alt text)
+GALLERY = [
+    ("mk-cmaxx-web", [640, 1200], 1200, 900, "CMAXX WiFi Solutions website open on a laptop"),
+    ("mk-fleet-app", [640, 1200], 1200, 900, "Fleet tracking app on a phone, showing a truck and a Get started button"),
+    ("finos-cashflow", [800, 1400], 1400, 1050, "FINOS cash-flow dashboard with a bar chart, on a laptop"),
+    ("mk-studio-web", [640, 1200], 1200, 900, "Studio website about next-generation digital experiences, on a laptop"),
+    ("mk-bank-app", [640, 1200], 1200, 900, "Bank selection screen in a dark mobile app"),
+    ("finos-decision", [800, 1400], 1400, 1050, "FINOS property purchase decision screen, on a laptop"),
+    ("mk-logistics-web", [640, 1200], 1200, 900, "Website for a coal and bulk mineral logistics company, on a laptop"),
+    ("mk-coach-app", [640, 1200], 1200, 900, "Coaching chat app on a phone resting on a concrete block"),
+    ("mk-fashion-web", [640, 1200], 1200, 900, "Fashion store website open on a laptop on a chair"),
+    ("finos-scenario", [800, 1400], 1400, 1050, "FINOS scenario builder screen, on a laptop"),
+    ("mk-property-app", [640, 1000], 1000, 750, "Rent and utilities app on a phone standing on a concrete plinth"),
+    ("mk-phone-web", [640, 1200], 1200, 900, "Business website on a phone, shown at mobile size"),
+    ("finos-transactions", [800, 1400], 1400, 1050, "FINOS transactions table, on a laptop"),
+    ("mk-cmaxx-mobile", [640, 1000], 1000, 750, "CMAXX WiFi Solutions website welcome screen on a phone"),
+    ("finos-investments", [800, 1400], 1400, 1050, "FINOS investments table, on a laptop on a table"),
+    ("finos-risk", [800, 1400], 1400, 1050, "FINOS portfolio risk screen, on a laptop"),
+]
+
+
+def gallery():
+    """Auto-sliding gallery of tall, rounded mockup cards (DESIGN.md §7, Mockup gallery).
+    The track is repeated once for a seamless loop; the copy is hidden from assistive tech.
+    A button pauses it (WCAG 2.2.2); hover and keyboard focus hold it; reduced motion
+    turns it into a row you scroll by hand."""
+    def cards(copy):
+        return "".join(
+            f'<li class="gal__card">{img(n, w, iw, ih, "" if copy else alt, "(max-width: 599px) 100vw, 56vw")}</li>'
+            for n, w, iw, ih, alt in GALLERY)
+    return f'''
+        <div class="gal" data-gal>
+          <div class="gal__bar">
+            <p class="gal__label" id="gal-title">Project mockups</p>
+            <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
+          </div>
+          <div class="gal__viewport" tabindex="0" role="region" aria-labelledby="gal-title">
+            <ul class="gal__track" aria-labelledby="gal-title">{cards(False)}</ul>
+            <ul class="gal__track" aria-hidden="true">{cards(True)}</ul>
+          </div>
+        </div>'''
+
+
 def home_header():
     """Home page header: logo, four plain links (no dropdown) and the one primary button.
     Under 900px the links fold behind a Menu button (main.js); without JS they stay visible."""
@@ -652,8 +696,8 @@ def home():
           <figure class="hp-review">
             <span class="hp-review__stars" aria-hidden="true">★★★★★</span><span class="sr-only">Rated 5 out of 5.</span>
             <blockquote><p>{t["quote"]}</p></blockquote>
-            <figcaption><strong>{t["name"]}</strong>{f'<span>{t["detail"]}</span>' if t.get("detail") else '<span>Google review</span>'}</figcaption>
-          </figure>''' for t in TESTIMONIALS[:3])
+            <figcaption><strong>{t["name"]}</strong>{f'<span>{t["detail"]}</span>' if t.get("detail") else '<span>Client review</span>'}</figcaption>
+          </figure>''' for t in TESTIMONIALS)
 
     faq = "".join(f'''
           <details class="hp-faq__row">
@@ -699,7 +743,7 @@ def home():
         <div class="work-next reveal">
           <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
         </div>
-      </div>
+      </div>{gallery()}
     </section>
 
     <!-- ============ 3 SERVICES ============ -->
