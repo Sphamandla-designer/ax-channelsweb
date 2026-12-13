@@ -253,7 +253,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     dot travels a carrier (CSS `offset-path`, still under reduced motion).
     The full five steps live on `services.html#process`.
   - Reviews: every entry in `tools/testimonials.py`, static, in a three-column
-    masonry (`columns`), with the 5.0 score. Stars are orange (`--star`).
+    masonry (`columns`), with the 5.0 score. Stars are orange (`--star`); every review is a 5-star Google review, labelled "Google review" when the reviewer gave no company.
   - Hero title: three lines from 600px up (its size follows the viewport
     width); four on phones, to stay legible.
   - FAQ (`.hp-faq__row`): native `<details>`, plus FAQPage JSON-LD.

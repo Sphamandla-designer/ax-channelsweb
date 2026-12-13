@@ -44,7 +44,7 @@ TESTIMONIALS = [
         "name": "Sinethemba",
         "services": [],
     },
-    # Supplied by AX-Channels (13 Dec 2026), quoted word for word.
+    # Supplied by AX-Channels (13 Dec 2026): 5-star Google reviews, quoted word for word.
     {
         "quote": "I had the best website design experience. Sphamandla updated me in every step when creating our brand kit and website. If you are a business owner, try axchannels their services are the best.",
         "name": "Tosmic",
