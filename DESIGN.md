@@ -334,13 +334,10 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   screenshots the site does not have yet and never imitates a screen.
   `.case-visual--wide` is the 21:9 (4:3 under 900px) version on case pages.
   Replace a plate with `.case-visual--shot` once real, approved screens exist.
-- **Client reviews** (`.rv`, `reviews_block()`): the "Client experiences"
-  section on the homepage, About page and service pages. A spotlight quote
-  (orange stars, light 300-weight quote, reviewer) beside a list of
-  reviewers built as tabs with a 2px progress bar. With motion it advances
-  every 8 seconds, pauses on hover or focus and off-screen, and has a
-  Pause/Play button; stars pop in and the quote rises from a blur. Arrow,
-  Home and End keys move between reviewers. Without JS every review is shown.
+- **Client reviews** (`.rvm`, `reviews_section()` in `tools/build-pages.py`): one section, identical on the
+  homepage, About, Work, Contact and every service page (described under the homepage above). Every page shows
+  all the reviews; a service page leads with the ones tagged for it in `tools/testimonials.py`. Where it follows
+  another paper panel, the two are separated by `--edge`.
 - **Pricing cards** (`.prices` / `.card.price`): on service pages only, in a
   `#pricing` section after "What's included". Three cards: name, amount
   (`.price__amt`, tabular, inherits the card's ink), a dashed list
