@@ -696,7 +696,7 @@ def home():
           <figure class="hp-review">
             <span class="hp-review__stars" aria-hidden="true">★★★★★</span><span class="sr-only">Rated 5 out of 5.</span>
             <blockquote><p>{t["quote"]}</p></blockquote>
-            <figcaption><strong>{t["name"]}</strong>{f'<span>{t["detail"]}</span>' if t.get("detail") else '<span>Client review</span>'}</figcaption>
+            <figcaption><strong>{t["name"]}</strong>{f'<span>{t["detail"]}</span>' if t.get("detail") else '<span>Google review</span>'}</figcaption>
           </figure>''' for t in TESTIMONIALS)
 
     faq = "".join(f'''
