@@ -252,8 +252,13 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - How it works: three steps on the channel lines (`channels_svg()`); one
     dot travels a carrier (CSS `offset-path`, still under reduced motion).
     The full five steps live on `services.html#process`.
-  - Reviews: every entry in `tools/testimonials.py`, static, in a three-column
-    masonry (`columns`), with the 5.0 score. Stars are orange (`--star`); every review is a 5-star Google review, labelled "Google review" when the reviewer gave no company.
+  - Reviews (`.rvm`): every entry in `tools/testimonials.py` in two rows of
+    cards drifting in opposite directions (70s and 80s loops), fading at the
+    edges. Cards have 20px corners, orange stars, a large quote mark and an
+    initials badge; every third card is inverted (ink with an orange badge).
+    "Pause" stops both rows (WCAG 2.2.2); hover or keyboard focus holds a
+    row. Each review is read out once (copies are `aria-hidden`). With reduced
+    motion the cards form a static grid. All are 5-star Google reviews.
   - Hero title: three lines from 600px up (its size follows the viewport
     width); four on phones, to stay legible.
   - FAQ (`.hp-faq__row`): native `<details>`, plus FAQPage JSON-LD.
