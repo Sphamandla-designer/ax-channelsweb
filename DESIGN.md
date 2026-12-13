@@ -66,6 +66,7 @@ body-size pair above 4.5:1.
 | --- | --- | --- |
 | `--signal` | `#e0301e` (`--signal-rgb: 224, 48, 30`) | The signal: what to act on, what proves the work, where you are, what is live |
 | `--signal-deep` | `#b8200f` | Hover and pressed state of a red fill |
+| `--signal-text` | `#e4402d` | The signal as heading-accent text on the dark ground (4.78:1 on `#0a0a0a`, so it passes even when `data-fit` shrinks a heading) |
 
 The studio's idea is many carriers sharing one channel. Red is the signal
 travelling through it. It is the only colour on the site, and it is used
@@ -178,11 +179,18 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   44px tabs in `#6a6a6e`; the current tab is a `--paper-ink` fill with white
   text. A brand tab in Archivo leads. "Start a project" is a primary button
   on the right.
-- **Mega menu** (`.tab-mega` / `.mega`): a white panel matching the tabs, opened from the Services tab.
-  - It opens on mouse hover, closes 180ms after the pointer leaves, and a hover bridge spans the 8px gap.
-  - It also opens on keyboard focus. Arrow keys move through the services, and Escape closes it and returns focus to the tab.
-  - Contents: five rows (tabular index, name, one-line summary, north-east arrow), an "All services" button, and an image card leading to the goal finder.
-  - It is hidden below 900px and on touch devices, where the tab simply opens `services.html`.
+- **Navigation**: one header on every page, home included (`tabs()` in `tools/build-pages.py`):
+  Home, About, Services, Work, Contact, then "Start a project" (hidden on service pages, which carry their own).
+  Below 600px the brand and the CTA drop out and the five tabs tighten (8px, then 6px at 374px and 4px at 339px) so they fit down to 320px.
+- **Mega menus** (`.tab-mega` / `.mega`): white panels matching the tabs, opened from Services and from Work.
+  - Click or tap toggles them; mouse hover also opens them on desktop, closing 220ms after the pointer leaves (a hover bridge spans the 8px gap).
+  - Arrow Down from the tab moves into the list, arrows move through it, and Escape closes it and returns focus to the tab.
+  - Services: the five service pages (index, name, one-line summary, arrow), "All services", and an image card leading to the goal finder.
+  - Work: the three case studies (CMAXX WiFi Solutions, Lash Ramush Investment, FINOS) with their project type, "All work", and a CMAXX mockup card leading to work.html. The legacy Meridian and Umoya pages stay out (noindex).
+  - Below 900px a panel drops under the tabs as one scrollable column without the image card.
+- **Service names**: one list, `SERVICE_LINKS`, in one order (Website Design & Development, UI/UX & Product Design,
+  SaaS & Enterprise Systems, Mobile App Design, Branding & Digital Identity). The nav, footer, enquiry form, home cards
+  and service-page headings all use it; only the `<title>` tags keep search phrasing ("SaaS & Dashboard Design", "Branding & Graphic Design").
 - **Buttons** (`.btn`): `inline-flex`, `space-between`, `gap 22px`, 44px,
   `0 16px`, `500 .875rem`. Primary is a `--fill` block; `.btn--line` is an
   inset outline that fills on hover. The arrow moves `translate(2px,-2px)`
@@ -229,10 +237,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     prefilled message, or `#contact` inside the page). Every call to action
     and the form submit carry `data-cta`; `main.js` pushes
     `{event: "cta_click", cta}` to `window.dataLayer` when it exists.
-  - Header (`.tabs--home`): brand, Work, Services, About, Contact (no
-    dropdown) and the CTA. Under 900px the links fold into a Menu disclosure
-    (`[data-menu]`, Escape and link clicks close it). The `js` class on
-    `<html>` folds them before first paint, so nothing shifts.
+  - Header: the shared navigation above, with Home as the current tab and the CTA pointing at `#contact`.
   - Hero (`.hx.hp-hero`): eyebrow, H1 (at most about 10 words), one sentence,
     the CTA plus "See our work", and a trust line (rating, reply time,
     locations). The dotted field stays; no slider, no figures.
