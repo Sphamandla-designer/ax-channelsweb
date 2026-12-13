@@ -51,7 +51,7 @@ Every page shares one header. The Services tab opens a menu of the five service 
 - `tools/client_cases.py` — the CMAXX and Lash Ramush project pages
 - `tools/legal_pages.py` — the Privacy Policy and Terms of Service pages (drafts: review before publishing)
 - Footer social links: add `(name, url)` pairs to `SOCIAL` in `tools/build-pages.py`; the Social column appears once the list has entries
-- Footer documents: the company profile is `assets/docs/ax-channels-company-profile.pdf` (A4, 12 pages), linked from the Documents column in `tools/build-pages.py`. To replace it, keep the file name, or update the link and its size label
+- Footer documents: the company profile is `assets/docs/ax-channels-company-profile.pdf` (A4, 12 pages), linked from the Documents column in `tools/build-pages.py`. Its source is `tools/company-profile/index.html` (an HTML page-turning book that prints one A4 page per sheet); regenerate the PDF with `NODE_PATH=$(npm root -g) node tools/company-profile/make-pdf.js $PWD/tools/company-profile/index.html $PWD/assets/docs/ax-channels-company-profile.pdf`. Prices and reviews in it are copied from `tools/pricing.py` and `tools/testimonials.py`, so update it when those change. To replace it, keep the file name, or update the link and its size label
 
 ## Editing pages
 

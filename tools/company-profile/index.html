@@ -1,0 +1,594 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AX-Channels Company Profile</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="AX-Channels company profile 2026: a web design and UI/UX studio in Johannesburg and Ermelo. Services, process, selected work, website packages, client reviews and contact details, as a page-turning book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --black:#0A0A0A; --char:#161616; --graph:#2A2A2A; --mid:#6B6B6B; --soft:#9A9A9A;
+  --line:#D6D3CC; --paper:#F3F1EC; --paper2:#E9E6DF; --white:#FFFFFF;
+  --desk:#0E0E0E; --desk2:#1A1A1A;
+  --sans:'Inter Tight','Inter',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --serif:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --turn:.85s;
+}
+@media (prefers-reduced-motion:reduce){:root{--turn:0s}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 90% at 50% 40%,var(--desk2),var(--desk) 70%);color:#EDEDED;font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- chrome ---------- */
+.top{position:fixed;inset:0 0 auto 0;display:flex;align-items:center;gap:12px;padding:14px 22px;z-index:50}
+.brand{font-weight:600;letter-spacing:-.01em;font-size:15px}
+.brand sup{font-size:.6em;font-weight:500;margin-left:1px}
+.brand small{color:var(--soft);font-weight:400;margin-left:10px;font-size:13px}
+.grow{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #3A3A3A;background:#141414;cursor:pointer;font-size:13px;font-weight:500;transition:background .15s,border-color .15s}
+.btn:hover{background:#1F1F1F;border-color:#555}
+.btn:focus-visible,.toc button:focus-visible,.dots button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.icon{width:40px;height:40px;padding:0;justify-content:center}
+.btn svg{width:16px;height:16px}
+
+.stage{position:fixed;inset:64px 0 72px 0;display:flex;align-items:center;justify-content:center;perspective:2600px}
+.controls{position:fixed;inset:auto 0 0 0;height:72px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:50}
+.where{min-width:150px;text-align:center;font-size:13px;color:#BDBDBD;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#3C3C3C;cursor:pointer}
+.dots button[aria-current="true"]{background:#fff}
+
+/* ---------- book ---------- */
+.book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transition:transform var(--turn) cubic-bezier(.6,.05,.25,1)}
+.book.closed-front{transform:translateX(calc(var(--pw) * -.5))}
+.book.closed-back{transform:translateX(calc(var(--pw) * .5))}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform var(--turn) cubic-bezier(.6,.05,.25,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.book::before,.book::after{content:"";position:absolute;top:0;bottom:0;width:50%;box-shadow:0 34px 70px -24px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.4);transition:opacity .3s;transform:translateZ(-1px)}
+.book::before{left:0}.book::after{right:0}
+.book.closed-front::before,.book.closed-back::after{opacity:0}
+.face.back{transform:rotateY(180deg)}
+.face.front::after,.face.back::after{content:"";position:absolute;top:0;bottom:0;width:7%;pointer-events:none;z-index:5}
+.face.front::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0))}
+.face.back::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,0))}
+.face.solo::after{display:none}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 60%);opacity:0;transition:opacity var(--turn);z-index:6}
+.leaf.turning .shade{opacity:1}
+
+/* strip (phones) */
+.strip{display:none}
+@media (max-width:899px),(max-height:520px){
+  body{overflow:auto}
+  .stage,.controls .dots{display:none}
+  .strip{display:flex;flex-direction:column;align-items:center;gap:18px;padding:72px 12px 96px}
+  .strip .page{width:min(100%,560px);box-shadow:0 20px 40px -18px rgba(0,0,0,.8)}
+  .controls{background:linear-gradient(0deg,var(--desk) 55%,rgba(14,14,14,0))}
+  .controls #prev,.controls #next{display:none}
+  .top{background:linear-gradient(180deg,var(--desk) 60%,rgba(14,14,14,0))}
+  .brand small{display:none}
+}
+
+/* ---------- page ---------- */
+.page{position:relative;container-type:inline-size;aspect-ratio:210/297;width:100%;background:var(--paper);color:var(--black);overflow:hidden;font-family:var(--sans)}
+.face .page{height:100%}
+.page.dark{background:var(--black);color:#F2F2F2}
+.page.grey{background:var(--paper2)}
+.in{position:absolute;inset:0;padding:8.5cqi 8.5cqi 9.5cqi;display:flex;flex-direction:column}
+.folio{position:absolute;left:8.5cqi;right:8.5cqi;bottom:4.6cqi;display:flex;justify-content:space-between;font-size:1.85cqi;letter-spacing:.06em;text-transform:uppercase;color:var(--mid)}
+.dark .folio{color:#8A8A8A}
+.eyebrow{font-size:1.95cqi;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mid);margin:0 0 3cqi;display:flex;align-items:center;gap:2cqi}
+.eyebrow::before{content:"";width:5cqi;height:1px;background:currentColor}
+.dark .eyebrow{color:#9B9B9B}
+h1,h2,h3,p{margin:0}
+.h1{font-size:9.6cqi;line-height:.98;letter-spacing:-.035em;font-weight:600}
+.h2{font-size:7cqi;line-height:1.02;letter-spacing:-.03em;font-weight:600}
+.h3{font-size:3.3cqi;line-height:1.2;letter-spacing:-.01em;font-weight:600}
+em,.em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lede{font-size:3.15cqi;line-height:1.42;letter-spacing:-.005em;margin-top:4cqi;color:#2B2B2B}
+.dark .lede{color:#CFCFCF}
+.body{font-size:2.6cqi;line-height:1.55;color:#333}
+.dark .body{color:#BDBDBD}
+.body p+p{margin-top:1.6cqi}
+.rule{height:1px;background:var(--line);margin:4.5cqi 0}
+.dark .rule{background:#2C2C2C}
+.small{font-size:2.1cqi;line-height:1.45;color:var(--mid)}
+.dark .small{color:#8F8F8F}
+.chan{position:absolute;pointer-events:none}
+.chan path{fill:none;vector-effect:non-scaling-stroke}
+
+/* cover */
+.cover .in{padding-top:7cqi}
+.cv-top{display:flex;justify-content:space-between;font-size:2cqi;letter-spacing:.14em;text-transform:uppercase;color:#A3A3A3}
+.wordmark{font-size:3.4cqi;font-weight:600;letter-spacing:-.02em;color:#fff;text-transform:none}
+.wordmark sup{font-size:.5em;margin-left:.2em}
+.cover .chan{left:0;right:0;top:15%;width:100%;height:40%}
+.cover .cv-bottom{margin-top:auto}
+.cover .h1{font-size:10.2cqi;color:#fff}
+.cover .cv-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6cqi;padding-top:3.4cqi;border-top:1px solid #2E2E2E;font-size:2.2cqi;color:#A8A8A8;line-height:1.5}
+.cover .cv-meta b{display:block;color:#fff;font-weight:500;font-size:2.5cqi}
+.tag{display:inline-block;font-size:1.9cqi;letter-spacing:.14em;text-transform:uppercase;border:1px solid #3A3A3A;border-radius:99px;padding:.9cqi 2.4cqi;color:#D8D8D8}
+
+/* contents */
+.toc{list-style:none;padding:0;margin:3.6cqi 0 0}
+.toc li{border-top:1px solid var(--line)}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc button{all:unset;cursor:pointer;display:grid;grid-template-columns:9cqi 1fr auto;align-items:baseline;width:100%;padding:1.45cqi 0;font-size:2.8cqi;letter-spacing:-.01em}
+.toc button:hover .t{text-decoration:underline;text-underline-offset:.5cqi;text-decoration-thickness:1px}
+.toc .n{font-size:2cqi;color:var(--mid);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.toc .d{font-size:2cqi;color:var(--mid)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqi 5cqi;margin-top:auto;padding-top:3cqi}
+.facts>div{border-top:1px solid var(--black);padding-top:1.6cqi}
+.facts dt{font-size:1.85cqi;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.facts dd{margin:.8cqi 0 0;font-size:2.65cqi;font-weight:500;line-height:1.3}
+
+/* principles */
+.princ{display:grid;gap:0;margin-top:auto}
+.princ>div{display:grid;grid-template-columns:9cqi 1fr;padding:3cqi 0;border-top:1px solid var(--line)}
+.princ>div:last-child{border-bottom:1px solid var(--line)}
+.princ .n{font-family:var(--serif);font-style:italic;font-size:4.4cqi;line-height:1}
+.princ p{font-size:2.5cqi;line-height:1.5;color:#3A3A3A;margin-top:1cqi}
+
+/* services */
+.svc{display:grid;grid-template-columns:28cqi 1fr;gap:4cqi;padding:3cqi 0;border-top:1px solid var(--line);align-items:start}
+.svc:last-of-type{border-bottom:1px solid var(--line)}
+.svc .viz{aspect-ratio:200/130;background:var(--white);border:1px solid var(--line);border-radius:1.6cqi;display:flex;align-items:center;justify-content:center;color:var(--black);overflow:hidden}
+.svc .viz svg{width:100%;height:100%}
+.svc .head{display:flex;justify-content:space-between;align-items:baseline;gap:2cqi}
+.svc .price{font-size:2cqi;white-space:nowrap;color:var(--mid)}
+.svc .price b{color:var(--black);font-size:2.6cqi;font-weight:600}
+.svc p{font-size:2.3cqi;line-height:1.45;color:#3A3A3A;margin-top:1.2cqi}
+.chips{display:flex;flex-wrap:wrap;gap:1cqi;margin-top:1.8cqi}
+.chips span{font-size:1.8cqi;border:1px solid #CFCBC3;border-radius:99px;padding:.55cqi 1.7cqi;color:#3A3A3A;white-space:nowrap}
+.dark .chips span{border-color:#3A3A3A;color:#CFCFCF}
+.fit{margin-top:auto;background:var(--black);color:#EDEDED;border-radius:2cqi;padding:3.4cqi 4cqi}
+.fit h3{color:#fff}
+.fit ul{list-style:none;padding:0;margin:2.4cqi 0 0}
+.fit li{display:grid;grid-template-columns:1fr auto;gap:3cqi;padding:1.15cqi 0;border-top:1px solid #2C2C2C;font-size:2.3cqi;line-height:1.35}
+.fit li span:first-child{color:#BDBDBD}
+.fit li span:last-child{font-weight:500;color:#fff;text-align:right}
+.note{font-size:1.95cqi;line-height:1.45;color:var(--mid);margin-top:2.4cqi}
+
+/* process */
+.steps{list-style:none;padding:0;margin:auto 0 0;position:relative}
+.steps li{display:grid;grid-template-columns:12cqi 1fr;padding:2.7cqi 0;border-top:1px solid #2A2A2A;position:relative}
+.steps .k{font-size:1.9cqi;letter-spacing:.14em;color:#8A8A8A;padding-top:.8cqi}
+.steps h3{color:#fff}
+.steps p{font-size:2.4cqi;line-height:1.5;color:#B5B5B5;margin-top:.8cqi}
+.process .chan{left:auto;right:0;top:5cqi;width:46cqi;height:28cqi}
+.agree{display:flex;flex-wrap:wrap;gap:1.2cqi;margin-top:3cqi}
+
+/* work */
+.case{border-top:1px solid var(--black);padding-top:3cqi}
+.case + .case{margin-top:3.4cqi}
+.case .meta{display:flex;gap:1.4cqi;flex-wrap:wrap;margin-bottom:1.8cqi}
+.case .meta span{font-size:1.75cqi;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.case .meta span+span::before{content:"·";margin-right:1.4cqi}
+.case .art{margin-top:2.6cqi;aspect-ratio:16/8.2;background:var(--black);border-radius:1.8cqi;overflow:hidden;color:#fff;position:relative}
+.case .art svg{position:absolute;inset:0;width:100%;height:100%}
+.case .art.short{aspect-ratio:16/5.2;margin-top:2cqi}
+.case p{font-size:2.45cqi;line-height:1.5;color:#3A3A3A;margin-top:1.3cqi}
+.also{margin-top:auto}
+.also ul{list-style:none;padding:0;margin:2cqi 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:4cqi}
+.also li{font-size:2.35cqi;padding:1.35cqi 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:2cqi}
+.also li small{color:var(--mid);font-size:1.85cqi;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+
+/* website packages */
+.pks{margin-top:auto;border-top:1px solid #2C2C2C}
+.pk{padding:3cqi 0;border-bottom:1px solid #2C2C2C}
+.pk__head{display:flex;align-items:baseline;gap:2cqi}
+.pk__head .h3{color:#fff}
+.pk__price{margin-left:auto;font-size:4.4cqi;font-weight:500;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.pk__badge{font-size:1.7cqi;letter-spacing:.12em;text-transform:uppercase;color:#0A0A0A;background:#fff;border-radius:99px;padding:.5cqi 1.6cqi;align-self:center}
+.pk .chips{margin-top:1.6cqi}
+/* numbers */
+.nums{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;border-top:1px solid #2C2C2C}
+.nums>div{padding:3.6cqi 0 3.6cqi;border-bottom:1px solid #2C2C2C}
+.nums>div:nth-child(odd){padding-right:4cqi;border-right:1px solid #2C2C2C}
+.nums>div:nth-child(even){padding-left:4cqi}
+.nums b{display:block;font-size:11cqi;font-weight:500;letter-spacing:-.045em;line-height:1;color:#fff}
+.nums span{display:block;font-size:2.3cqi;line-height:1.4;color:#B8B8B8;margin-top:1.6cqi}
+.numbers .chan{left:0;top:0;width:100%;height:42%}
+
+/* reviews */
+.rating{display:flex;align-items:center;gap:3.2cqi;margin-top:4cqi}
+.rating .big{font-size:12cqi;font-weight:500;letter-spacing:-.05em;line-height:.9}
+.stars{display:flex;gap:.6cqi}
+.stars svg{width:3cqi;height:3cqi}
+.quotes{margin-top:auto;display:grid;gap:2.6cqi}
+.quotes figure{margin:0;padding-top:2.2cqi;border-top:1px solid var(--line)}
+.quotes blockquote{margin:0;font-family:var(--serif);font-size:3.3cqi;line-height:1.2;letter-spacing:-.01em}
+.quotes figcaption{margin-top:1.4cqi;font-size:2cqi;color:var(--mid)}
+.quotes figcaption b{color:var(--black);font-weight:600}
+.clients{display:flex;flex-wrap:wrap;gap:1cqi 1cqi;margin-top:2.2cqi}
+
+/* working with us */
+.expect{display:grid;grid-template-columns:1fr 1fr;gap:0 4cqi;margin-top:4.4cqi}
+.expect>div{padding:2.6cqi 0;border-top:1px solid var(--line)}
+.expect p{font-size:2.3cqi;line-height:1.48;color:#3A3A3A;margin-top:.8cqi}
+.start{margin-top:auto;background:var(--white);border:1px solid var(--line);border-radius:2cqi;padding:4cqi 4.4cqi}
+.start ol{list-style:none;counter-reset:s;padding:0;margin:2.4cqi 0 0}
+.start li{counter-increment:s;display:grid;grid-template-columns:6cqi 1fr;padding:1.4cqi 0;font-size:2.4cqi;line-height:1.42;border-top:1px solid #ECE9E2}
+.start li::before{content:counter(s,decimal-leading-zero);font-size:1.9cqi;color:var(--mid);letter-spacing:.08em;padding-top:.3cqi}
+
+/* back cover */
+.backc .chan{left:0;top:36%;width:100%;height:16%}
+.contact{margin-top:auto;display:grid;gap:0}
+.contact>div{display:grid;grid-template-columns:22cqi 1fr;padding:2.3cqi 0;border-top:1px solid #2A2A2A;font-size:2.8cqi;align-items:baseline}
+.contact>div:last-child{border-bottom:1px solid #2A2A2A}
+.contact dt{font-size:1.85cqi;letter-spacing:.14em;text-transform:uppercase;color:#8A8A8A}
+.contact dd{margin:0;color:#fff}
+.contact a{color:inherit;text-decoration:none}
+.contact a:hover{text-decoration:underline;text-underline-offset:.5cqi}
+
+/* motion object */
+.mover{offset-rotate:0deg;animation:run 9s linear infinite}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.mover{animation:none;offset-distance:62%}}
+
+/* ---------- print: one A4 page per sheet ---------- */
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  .top,.controls,.stage{display:none!important}
+  .strip{display:block!important;padding:0!important}
+  .strip .page{width:210mm!important;height:297mm;box-shadow:none!important;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .strip .page:last-child{break-after:auto;page-break-after:auto}
+  .mover{animation:none;offset-distance:62%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">AX-Channels<sup>®</sup><small>Company Profile 2026</small></div>
+  <div class="grow"></div>
+  <button class="btn" id="print" type="button" title="Save as PDF or print">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
+    <span>Save as PDF</span>
+  </button>
+</header>
+
+<main class="stage" id="stage" aria-label="Company profile, two-page spread">
+  <div class="book closed-front" id="book"></div>
+</main>
+<div class="strip" id="strip" aria-label="Company profile, one page at a time"></div>
+
+<nav class="controls" aria-label="Page navigation">
+  <button class="btn icon" id="prev" type="button" aria-label="Previous pages"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+  <span class="where" id="where" aria-live="polite">Cover</span>
+  <ol class="dots" id="dots"></ol>
+  <button class="btn icon" id="next" type="button" aria-label="Next pages"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+
+/* ---------- "channel" line pattern: parallel lines that run, then turn ---------- */
+function channels(o){
+  const n=o.n||14,g=o.gap||5,w=o.w||400,h=o.h||200,y0=o.y0||40,rise=o.rise||-90,col=o.color||"#fff",sw=o.sw||1;
+  let d="";
+  for(let i=0;i<n;i++){
+    const y=y0+i*g, op=(o.fade? (0.18+0.82*(1-i/n)) : 1)*(o.op||1);
+    const p=`M${-10} ${y} C ${w*.38} ${y}, ${w*.5} ${y+rise}, ${w*.78} ${y+rise} S ${w+20} ${y+rise}, ${w+40} ${y+rise}`;
+    d+=`<path d="${p}" stroke="${col}" stroke-opacity="${op.toFixed(2)}" stroke-width="${sw}"${i===o.track?` id="${o.id}"`:""}/>`;
+  }
+  let mover="";
+  if(o.dot){const y=y0+o.track*g;const p=`M${-10} ${y} C ${w*.38} ${y}, ${w*.5} ${y+rise}, ${w*.78} ${y+rise} S ${w+20} ${y+rise}, ${w+40} ${y+rise}`;
+    mover=`<circle class="mover" r="${o.dotR||3}" fill="${o.dot}" style="offset-path:path('${p}')"/>`;}
+  return `<svg class="chan" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g>${d}</g>${mover}</svg>`;
+}
+
+/* ---------- service visuals: line mockups of each service ---------- */
+const S='fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"';
+const VIZ={
+web:`<svg viewBox="0 0 200 130" aria-hidden="true"><g ${S}><rect x="22" y="16" width="156" height="100" rx="5"/><path d="M22 28h156"/><circle cx="30" cy="22" r="1.6"/><circle cx="36" cy="22" r="1.6"/><circle cx="42" cy="22" r="1.6"/><path d="M34 38h18M120 38h10M136 38h10M152 38h14"/><path d="M34 56h74M34 64h58" stroke-width="3.2"/><path d="M34 74h64"/><rect x="34" y="82" width="26" height="8" rx="4" fill="currentColor"/><rect x="118" y="50" width="48" height="40" rx="3"/><path d="M118 80l14-12 10 8 10-10 14 12"/></g><g ${S} opacity=".45"><rect x="34" y="98" width="38" height="12" rx="2"/><rect x="81" y="98" width="38" height="12" rx="2"/><rect x="128" y="98" width="38" height="12" rx="2"/></g></svg>`,
+ux:`<svg viewBox="0 0 200 130" aria-hidden="true"><g ${S}><rect x="18" y="26" width="44" height="78" rx="4"/><rect x="78" y="26" width="44" height="78" rx="4"/><rect x="138" y="26" width="44" height="78" rx="4"/><path d="M62 65h16M74 61l4 4-4 4M122 65h16M134 61l4 4-4 4"/><path d="M26 38h20M26 46h28M26 56h28v14H26zM26 80h28M26 88h16"/><path d="M86 38h22M86 48h28v28H86z" opacity=".55"/><path d="M86 84h28M86 92h18"/><circle cx="160" cy="50" r="9"/><path d="M155 50l4 4 6-7M146 70h28M150 78h20"/><rect x="146" y="88" width="28" height="8" rx="4" fill="currentColor"/></g><path d="M40 116c30 8 90 8 120 0" ${S} stroke-dasharray="3 4" opacity=".5"/></svg>`,
+mobile:`<svg viewBox="0 0 200 130" aria-hidden="true"><g ${S}><rect x="74" y="8" width="52" height="114" rx="9"/><path d="M93 14h14"/><path d="M82 26h22M82 32h14" /><rect x="82" y="40" width="36" height="22" rx="3"/><path d="M82 72h36M82 82h36M82 92h36" opacity=".55"/><circle cx="86" cy="72" r="0" /><path d="M78 108h44"/><circle cx="88" cy="114" r="1.6"/><circle cx="100" cy="114" r="1.6"/><circle cx="112" cy="114" r="1.6"/></g><g ${S} opacity=".45"><rect x="24" y="34" width="38" height="70" rx="7"/><rect x="138" y="34" width="38" height="70" rx="7"/><path d="M30 46h20M30 56h26M144 46h20M144 56h26"/></g></svg>`,
+saas:`<svg viewBox="0 0 200 130" aria-hidden="true"><g ${S}><rect x="14" y="14" width="172" height="102" rx="5"/><path d="M50 14v102"/><path d="M22 26h20M22 38h16M22 48h20M22 58h14" opacity=".6"/><rect x="58" y="22" width="36" height="20" rx="2"/><rect x="100" y="22" width="36" height="20" rx="2"/><rect x="142" y="22" width="36" height="20" rx="2"/><path d="M63 34h14M105 34h18M147 34h10" stroke-width="2.6"/><rect x="58" y="50" width="78" height="58" rx="2"/><path d="M66 96l14-14 12 8 14-20 14 10 10-12"/><rect x="142" y="50" width="36" height="58" rx="2"/></g><g fill="currentColor"><rect x="148" y="90" width="5" height="12"/><rect x="156" y="80" width="5" height="22"/><rect x="164" y="72" width="5" height="30"/></g></svg>`,
+brand:`<svg viewBox="0 0 200 130" aria-hidden="true"><g ${S}><rect x="18" y="18" width="80" height="94" rx="3"/><circle cx="58" cy="54" r="18"/><path d="M47 60c6-12 16-12 22 0M44 50h28" /><path d="M36 86h44M42 94h32" /><rect x="110" y="18" width="72" height="44" rx="3"/><path d="M118 30h30M118 38h44M118 46h24" opacity=".6"/></g><rect x="110" y="70" width="20" height="20" rx="2" fill="currentColor"/><rect x="136" y="70" width="20" height="20" rx="2" fill="currentColor" opacity=".55"/><rect x="162" y="70" width="20" height="20" rx="2" fill="currentColor" opacity=".2"/><text x="110" y="108" font-family="Georgia,serif" font-style="italic" font-size="15" fill="currentColor">Aa</text><text x="134" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="currentColor">Aa</text></svg>`
+};
+
+/* ---------- case-study art (abstract, no client screens) ---------- */
+const ART={
+cmaxx:`<svg viewBox="0 0 320 164" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round">${[0,1,2,3,4,5].map(i=>`<path d="M160 120 m-${18+i*18} 0 a ${18+i*18} ${18+i*18} 0 0 1 ${2*(18+i*18)} 0" stroke-opacity="${(1-i*.14).toFixed(2)}" stroke-width="1"/>`).join("")}</g><circle cx="160" cy="120" r="4" fill="#fff"/><g fill="none" stroke="#fff" stroke-opacity=".35"><rect x="18" y="18" width="92" height="56" rx="3"/><path d="M18 28h92M26 40h40M26 48h56M26 56h30"/></g><text x="300" y="150" text-anchor="end" font-family="Inter Tight,Inter,Arial" font-size="9" letter-spacing="1.5" fill="#fff" fill-opacity=".6">CORPORATE WEBSITE</text></svg>`,
+lri:`<svg viewBox="0 0 320 164" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 130 C 60 130, 80 60, 150 60 S 240 110, 330 40" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.2" stroke-dasharray="2 5"/><g fill="#fff"><circle cx="22" cy="128" r="4"/><circle cx="300" cy="52" r="4"/></g><circle r="5" fill="#fff" class="mover" style="offset-path:path('M-10 130 C 60 130, 80 60, 150 60 S 240 110, 330 40')"/><g fill="none" stroke="#fff" stroke-opacity=".45"><rect x="210" y="74" width="62" height="78" rx="9"/><path d="M220 90h30M220 98h42M220 110h42M220 118h28"/><rect x="220" y="128" width="42" height="10" rx="5" fill="#fff" fill-opacity=".9" stroke="none"/></g><text x="18" y="24" font-family="Inter Tight,Inter,Arial" font-size="9" letter-spacing="1.5" fill="#fff" fill-opacity=".6">FLEET LOGISTICS APP</text></svg>`,
+finos:`<svg viewBox="0 0 320 164" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".35"><rect x="18" y="18" width="284" height="128" rx="5"/><path d="M78 18v128"/><path d="M28 34h36M28 46h28M28 58h32M28 70h24"/><rect x="90" y="30" width="62" height="30" rx="2"/><rect x="162" y="30" width="62" height="30" rx="2"/><rect x="234" y="30" width="56" height="30" rx="2"/></g><path d="M92 128 L120 112 L146 118 L176 92 L204 98 L232 74 L262 82 L290 60" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M92 128 L120 112 L146 118 L176 92 L204 98 L232 74 L262 82 L290 60 L290 136 L92 136Z" fill="#fff" fill-opacity=".07"/><g fill="#fff"><circle cx="232" cy="74" r="3"/></g><g fill="#fff" fill-opacity=".9" font-family="Inter Tight,Inter,Arial"><text x="98" y="49" font-size="5.5" letter-spacing=".8">NET WORTH</text><text x="170" y="49" font-size="5.5" letter-spacing=".8">CASH FLOW</text><text x="242" y="49" font-size="5.5" letter-spacing=".8">SCENARIOS</text></g></svg>`
+};
+
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2 6.6 20.1l1-6.1L3.2 9.7l6.1-.9z" fill="currentColor"/></svg>';
+const folio=(n,dark)=>`<div class="folio"><span>AX-Channels · Company Profile</span><span>${String(n).padStart(2,"0")}</span></div>`;
+
+/* ---------- the twelve pages ---------- */
+const PAGES=[
+/* 1 cover */
+{cls:"dark cover",label:"Cover",html:()=>`
+<div class="in">
+  <div class="cv-top"><span class="wordmark">AX-Channels<sup>®</sup></span><span>Company Profile 2026</span></div>
+  ${channels({n:16,gap:5.5,w:400,h:220,y0:70,rise:-58,color:"#fff",fade:true,sw:1,track:5,id:"cv",dot:"#fff",dotR:3.2})}
+  <div class="cv-bottom">
+    <span class="tag">Web Design &amp; UI/UX Studio</span>
+    <h1 class="h1" style="margin-top:4cqi">Websites and digital products for <em>South African</em> businesses.</h1>
+    <div class="cv-meta"><div><b>Johannesburg &amp; Ermelo</b>Serving businesses across South Africa</div><div style="text-align:right"><b>axchannels.co.za</b>hello@axchannels.co.za</div></div>
+  </div>
+</div>`},
+/* 2 contents */
+{cls:"",label:"Contents",html:n=>`
+<div class="in">
+  <p class="eyebrow">Inside this profile</p>
+  <h2 class="h2">A studio built around <em>your</em> business.</h2>
+  <p class="lede" style="font-size:2.85cqi;margin-top:3.4cqi">AX-Channels is a digital design and development studio. We build business websites and design mobile apps, dashboards and software interfaces for businesses across South Africa.</p>
+  <ol class="toc">
+    ${[[3,"Who we are","Our approach"],[4,"What we do","Five services"],[6,"How we work","Five steps"],[7,"Selected work","Client projects"],[9,"Website packages","Fixed prices"],[10,"What clients say","Google reviews"],[11,"Working with us","What to expect"],[12,"Contact","Start a project"]].map(e=>`<li><button type="button" data-goto="${e[0]}"><span class="n">${String(e[0]).padStart(2,"0")}</span><span class="t">${e[1]}</span><span class="d">${e[2]}</span></button></li>`).join("")}
+  </ol>
+  <dl class="facts" style="margin-top:auto">
+    <div><dt>Based in</dt><dd>Johannesburg &amp; Ermelo</dd></div>
+    <div><dt>Response time</dt><dd>Within 24 working hours</dd></div>
+    <div><dt>Pricing</dt><dd>Scope and cost agreed upfront</dd></div>
+    <div><dt>Google rating</dt><dd>5.0 from 16 reviews</dd></div>
+  </dl>
+</div>${folio(n)}`},
+/* 3 who we are */
+{cls:"",label:"Who we are",html:n=>`
+<div class="in">
+  <p class="eyebrow">01 &nbsp;Who we are</p>
+  <h2 class="h2">Good digital work starts with <em>understanding.</em></h2>
+  <div class="body" style="margin-top:4.4cqi">
+    <p>Every business has its own goals, customers and ways of working. The right digital solution should take all of that into account.</p>
+    <p>So before we recommend a direction, we take time to understand what you are trying to achieve, the challenges in the way and what your customers need. That understanding shapes the work, whether it is a business website, a mobile app or a complex business system.</p>
+    <p>We are a small studio, which means you work directly with the people designing and building your product, from the first conversation to handover.</p>
+  </div>
+  <div class="princ">
+    <div><span class="n">i.</span><div><h3 class="h3">Business understanding</h3><p>We consider your objectives and requirements before deciding what to create.</p></div></div>
+    <div><span class="n">ii.</span><div><h3 class="h3">A collaborative process</h3><p>You are involved in the important decisions, with set points to review the work and give feedback.</p></div></div>
+    <div><span class="n">iii.</span><div><h3 class="h3">Clear communication</h3><p>We keep you informed about progress, decisions and what happens next, without you having to chase us.</p></div></div>
+  </div>
+</div>${folio(n)}`},
+/* 4 services 1-3 */
+{cls:"",label:"What we do",html:n=>`
+<div class="in">
+  <p class="eyebrow">02 &nbsp;What we do</p>
+  <h2 class="h2">Five services, <em>one studio.</em></h2>
+  <div style="margin-top:4.4cqi">
+  ${svc("web","Website Design &amp; Development","2,999","Business websites that explain what you do and turn visitors into enquiries, designed, built and tested by us.",["Corporate sites","Landing pages","E-commerce","Redesigns"])}
+  ${svc("ux","UI/UX &amp; Product Design","3,500","Clear, usable interfaces for products and internal tools, from research through to a developer-ready handoff.",["Discovery","User flows","Wireframes","Prototypes","Design systems"])}
+  ${svc("mobile","Mobile App Design","5,999","App structure, journeys and interface design for iOS and Android, delivered as an interactive prototype.",["App UX/UI","Journeys","Prototypes","iOS &amp; Android","Handoff"])}
+  </div>
+</div>${folio(n)}`},
+/* 5 services 4-5 + fit */
+{cls:"",label:"What we do (continued)",html:n=>`
+<div class="in">
+  ${svc("saas","SaaS &amp; Enterprise Systems","4,999","Interfaces for software products and the systems businesses run on, built to make complex work faster and clearer.",["SaaS interfaces","ERP &amp; dashboards","Operational systems","Data visualisation"])}
+  ${svc("brand","Branding &amp; Digital Identity","1,999","A consistent identity across every place your business shows up, online and in print.",["Brand identity","Logos","Guidelines","Stationery","Digital assets"])}
+  <div class="fit" style="margin-top:auto">
+    <h3 class="h3">Not sure which you need?</h3>
+    <p class="small" style="color:#9A9A9A;margin-top:.8cqi">Start from what you want to achieve.</p>
+    <ul>
+      <li><span>Customers can't find or trust us online</span><span>Website</span></li>
+      <li><span>Our product or system is hard to use</span><span>UI/UX &amp; Product</span></li>
+      <li><span>We're planning an app</span><span>Mobile App</span></li>
+      <li><span>Our team runs on spreadsheets</span><span>SaaS &amp; Enterprise</span></li>
+      <li><span>We're new, or our look is inconsistent</span><span>Branding</span></li>
+    </ul>
+    <p class="note" style="color:#8F8F8F;margin-top:1.8cqi">Prices in rand are starting points. Final scope and cost are agreed with you before any work begins.</p>
+  </div>
+</div>${folio(n)}`},
+/* 6 process */
+{cls:"dark process",label:"How we work",html:n=>`
+${channels({n:12,gap:5,w:300,h:200,y0:150,rise:-110,color:"#fff",fade:true,op:.55})}
+<div class="in">
+  <p class="eyebrow">03 &nbsp;How we work</p>
+  <h2 class="h2" style="color:#fff;max-width:48cqi">Five steps, <em>no surprises.</em></h2>
+  <p class="lede" style="max-width:50cqi">Every project follows the same path, so you always know where it stands and what comes next.</p>
+  <ol class="steps">
+    <li><span class="k">01</span><div><h3 class="h3">Discover</h3><p>We learn about your business, goals, customers and requirements.</p></div></li>
+    <li><span class="k">02</span><div><h3 class="h3">Define</h3><p>Together we agree on scope, approach, deliverables, timeline and cost.</p></div></li>
+    <li><span class="k">03</span><div><h3 class="h3">Design</h3><p>We develop the structure, user experience and visual direction, with review points along the way.</p></div></li>
+    <li><span class="k">04</span><div><h3 class="h3">Build or hand off</h3><p>Websites are built and tested. App and product designs go to your developers with prototypes and documentation.</p></div></li>
+    <li><span class="k">05</span><div><h3 class="h3">Deliver and support</h3><p>We hand over everything, walk you through it and arrange ongoing support if you need it.</p></div></li>
+  </ol>
+</div>${folio(n)}`},
+/* 7 work 1 */
+{cls:"",label:"Selected work",html:n=>`
+<div class="in">
+  <p class="eyebrow">04 &nbsp;Selected work</p>
+  <h2 class="h2">Work for <em>real</em> businesses.</h2>
+  <div style="margin-top:4.4cqi">
+    <article class="case">
+      <div class="meta"><span>Client project</span><span>Website</span></div>
+      <h3 class="h3">CMAXX WiFi Solutions</h3>
+      <p>Business website design and development for a connectivity, infrastructure and technology company, presenting its services clearly to corporate clients.</p>
+      <div class="art short">${ART.cmaxx}</div>
+    </article>
+    <article class="case">
+      <div class="meta"><span>Client project</span><span>Mobile app</span></div>
+      <h3 class="h3">Lash Ramush Investment</h3>
+      <p>UX/UI design for a fleet logistics mobile app, delivered as an interactive prototype ready for development.</p>
+      <div class="art short">${ART.lri}</div>
+    </article>
+  </div>
+</div>${folio(n)}`},
+/* 8 work 2 */
+{cls:"",label:"Selected work (continued)",html:n=>`
+<div class="in">
+  <article class="case">
+    <div class="meta"><span>Independent concept</span><span>SaaS product</span></div>
+    <h3 class="h3">FINOS</h3>
+    <p>Our own fintech product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype. It shows how we approach complex, data-heavy products from the ground up.</p>
+    <div class="chips"><span>Dashboards</span><span>Decision modelling</span><span>27-screen prototype</span></div>
+    <div class="art" style="aspect-ratio:16/10">${ART.finos}</div>
+  </article>
+  <div class="also">
+    <p class="eyebrow" style="margin-bottom:0">Also in the portfolio</p>
+    <ul>
+      <li>Coal &amp; bulk mineral logistics<small>Website</small></li>
+      <li>Fashion store<small>Website</small></li>
+      <li>Bank selection<small>App</small></li>
+      <li>Coaching chat<small>App</small></li>
+      <li>Rent &amp; utilities<small>App</small></li>
+      <li>Studio website<small>Website</small></li>
+    </ul>
+    <p class="note">Case studies for CMAXX, Lash Ramush and FINOS: axchannels.co.za/work</p>
+  </div>
+</div>${folio(n)}`},
+/* 9 website packages (tools/pricing.py, published exactly) */
+{cls:"dark numbers",label:"Website packages",html:n=>`
+${channels({n:10,gap:6,w:300,h:160,y0:40,rise:40,color:"#fff",fade:true,op:.4})}
+<div class="in">
+  <p class="eyebrow">05 &nbsp;Website packages</p>
+  <h2 class="h2" style="color:#fff">Three packages, <em>fixed prices.</em></h2>
+  <p class="lede" style="max-width:68cqi">Fixed packages. Prices are fixed for the scope listed.</p>
+  <div class="pks">
+    <div class="pk"><div class="pk__head"><h3 class="h3">Starter Website</h3><span class="pk__price">R2,999</span></div><div class="chips"><span>Single-page website</span><span>Up to 5 content sections</span><span>Responsive design</span><span>Contact and WhatsApp integration</span><span>Basic on-page SEO</span><span>One revision round</span></div></div>
+    <div class="pk pk--rec"><div class="pk__head"><h3 class="h3">Business Website</h3><span class="pk__badge">Recommended</span><span class="pk__price">R5,999</span></div><div class="chips"><span>Up to 5 pages</span><span>Customised visual design</span><span>Responsive development</span><span>Contact and enquiry forms</span><span>WhatsApp integration</span><span>Basic on-page SEO</span><span>Two revision rounds</span></div></div>
+    <div class="pk"><div class="pk__head"><h3 class="h3">Advanced Website</h3><span class="pk__price">From R8,999</span></div><div class="chips"><span>Up to 10 pages, subject to scope</span><span>More tailored layouts and functionality</span><span>CMS or blog where required</span><span>Advanced forms or integrations</span><span>Enhanced on-page SEO</span><span>Two revision rounds</span></div></div>
+  </div>
+  <p class="note" style="color:#8F8F8F">Complex e-commerce, booking systems and custom integrations are quoted separately.</p>
+</div>${folio(n)}`},
+/* 10 reviews */
+{cls:"grey",label:"What clients say",html:n=>`
+<div class="in">
+  <p class="eyebrow">06 &nbsp;What clients say</p>
+  <h2 class="h2">Rated by the people <em>we work for.</em></h2>
+  <div class="rating"><span class="big">5.0</span><div><div class="stars">${STAR.repeat(5)}</div><p class="small" style="margin-top:1cqi">Average Google rating<br>from 16 reviews</p></div></div>
+  <div class="quotes">
+    <figure><blockquote>“The website, our business cards, and our company portfolio were designed and executed as per our vision.”</blockquote><figcaption><b>Paballo</b>, Director, SkyPro Connect</figcaption></figure>
+    <figure><blockquote>“Overall, the service was 10/10.”</blockquote><figcaption><b>Mbali</b>, Director, MP Sikhosana Inc · Law firm website</figcaption></figure>
+    <figure><blockquote>“Great service. I was always updated on the website and my feedback was taken into consideration all the time.”</blockquote><figcaption><b>Sbongile Mayisa</b>, Google review</figcaption></figure>
+    <figure><blockquote>“Sphamandla updated me in every step when creating our brand kit and website.”</blockquote><figcaption><b>Tosmic</b>, Google review</figcaption></figure>
+  </div>
+  <div style="margin-top:3.6cqi">
+    <p class="eyebrow" style="margin-bottom:0">Clients we've worked with</p>
+    <div class="chips clients"><span>CMAXX WiFi Solutions</span><span>Lash Ramush Investment</span><span>SkyPro Connect</span><span>MP Sikhosana Inc</span><span>Famous Kitchen</span><span>Nonkosi Architecture</span></div>
+  </div>
+</div>${folio(n)}`},
+/* 11 working with us */
+{cls:"",label:"Working with us",html:n=>`
+<div class="in">
+  <p class="eyebrow">07 &nbsp;Working with us</p>
+  <h2 class="h2">What you can <em>expect.</em></h2>
+  <div class="expect">
+    <div><h3 class="h3">Agreed upfront</h3><p>Scope, cost and payment terms are set out in your written quote and project agreement before work starts.</p></div>
+    <div><h3 class="h3">Quick replies</h3><p>We respond to every message within 24 working hours.</p></div>
+    <div><h3 class="h3">Review points</h3><p>You see the work at set stages and your feedback shapes the next one.</p></div>
+    <div><h3 class="h3">Proper handover</h3><p>We explain every deliverable. Ownership of the final files is set out in your project agreement.</p></div>
+    <div><h3 class="h3">Ongoing support</h3><p>Your quote states exactly what is included. Support and updates after launch can be arranged.</p></div>
+    <div><h3 class="h3">Local team</h3><p>Based in Johannesburg and Ermelo, working with businesses nationwide.</p></div>
+  </div>
+  <div class="start">
+    <h3 class="h3">How to start a project</h3>
+    <ol>
+      <li>Send us a WhatsApp or email with a short description of your business and what you need.</li>
+      <li>We set up a conversation to understand your goals and requirements.</li>
+      <li>You receive a proposal with scope, deliverables, timeline and cost.</li>
+      <li>Work begins once you have approved it.</li>
+    </ol>
+  </div>
+</div>${folio(n)}`},
+/* 12 back cover */
+{cls:"dark backc",label:"Contact",html:n=>`
+${channels({n:12,gap:4,w:400,h:110,y0:74,rise:-58,color:"#fff",fade:true,op:.8,track:5,dot:"#fff",dotR:2.6})}
+<div class="in">
+  <div class="cv-top"><span class="wordmark">AX-Channels<sup>®</sup></span><span>Contact</span></div>
+  <h2 class="h1" style="margin-top:9cqi;color:#fff;font-size:9cqi">Let's talk about <em>your project.</em></h2>
+  <p class="lede" style="max-width:66cqi">Tell us what you're working on. We'll reply within 24 working hours.</p>
+  <dl class="contact">
+    <div><dt>WhatsApp / Call</dt><dd><a href="https://wa.me/27601020774" target="_blank" rel="noopener">060 102 0774</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:hello@axchannels.co.za">hello@axchannels.co.za</a></dd></div>
+    <div><dt>Website</dt><dd>axchannels.co.za</dd></div>
+    <div><dt>LinkedIn</dt><dd>AX-Channels Design Studio</dd></div>
+    <div><dt>Instagram</dt><dd>@axchannels_webdesign</dd></div>
+    <div><dt>Locations</dt><dd>Johannesburg &amp; Ermelo, South Africa</dd></div>
+  </dl>
+  <p class="small" style="margin-top:3.4cqi">AX-Channels® · © 2026. All rights reserved.</p>
+</div>`}
+];
+function svc(k,name,price,desc,chips){
+  return `<div class="svc"><div class="viz">${VIZ[k]}</div><div><div class="head"><h3 class="h3">${name}</h3><span class="price">from <b>R${price}</b></span></div><p>${desc}</p><div class="chips">${chips.map(c=>`<span>${c}</span>`).join("")}</div></div></div>`;
+}
+const NP=PAGES.length, NL=Math.ceil(NP/2);
+const pageHTML=(i)=>{const p=PAGES[i];return `<article class="page ${p.cls}" aria-label="Page ${i+1}: ${p.label}">${p.html(i+1)}</article>`};
+
+/* ---------- build ---------- */
+const book=$("#book"),strip=$("#strip");
+const leaves=[];
+for(let l=0;l<NL;l++){
+  const leaf=document.createElement("div");leaf.className="leaf";leaf.dataset.l=l;
+  const fi=2*l, bi=2*l+1;
+  leaf.innerHTML=`<div class="face front${fi===0?" solo":""}">${pageHTML(fi)}</div><div class="face back${bi===NP-1?" solo":""}">${bi<NP?pageHTML(bi):""}</div><span class="shade"></span>`;
+  book.appendChild(leaf);leaves.push(leaf);
+}
+strip.innerHTML=PAGES.map((_,i)=>pageHTML(i)).join("");
+
+/* ---------- state: k = leaves turned (0..NL) ---------- */
+let k=0;
+const dots=$("#dots");
+dots.innerHTML=Array.from({length:NL+1},(_,i)=>`<li><button type="button" data-k="${i}" aria-label="${i===0?"Cover":i===NL?"Back cover":"Pages "+(2*i)+" and "+(2*i+1)}"></button></li>`).join("");
+function z(){leaves.forEach((lf,i)=>{lf.style.zIndex=lf.classList.contains("flipped")?i+1:NL-i;if(!lf.classList.contains("turning"))lf.style.visibility=(i===k||i===k-1)?"visible":"hidden"})}
+function render(from){
+  leaves.forEach((lf,i)=>{
+    const want=i<k, was=lf.classList.contains("flipped");
+    if(want!==was){lf.style.visibility="visible";const nb=leaves[i+(want?1:-1)];if(nb)nb.style.visibility="visible";lf.classList.add("turning");lf.style.zIndex=NL+2;lf.classList.toggle("flipped",want);
+      setTimeout(()=>{lf.classList.remove("turning");z()},parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--turn"))*1000||0)}
+  });
+  if(from===undefined)z();
+  book.classList.toggle("closed-front",k===0);
+  book.classList.toggle("closed-back",k===NL);
+  const L=2*k, R=2*k+1;
+  $("#where").textContent=k===0?"Cover":k===NL?"Back cover":`Pages ${L} – ${Math.min(R,NP)} of ${NP}`;
+  $("#prev").disabled=k===0;$("#next").disabled=k===NL;
+  dots.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",+b.dataset.k===k?"true":"false"));
+  // hide pages not on view from assistive tech
+  leaves.forEach((lf,i)=>{lf.querySelector(".front").setAttribute("aria-hidden",i===k?"false":"true");lf.querySelector(".back").setAttribute("aria-hidden",i===k-1?"false":"true")});
+}
+function go(nk){nk=Math.max(0,Math.min(NL,nk));if(nk===k)return;const f=k;
+  // turn several leaves with a small stagger
+  const dir=nk>k?1:-1;let cur=k;
+  const stepIt=()=>{cur+=dir;k=cur;render(f);if(cur!==nk)setTimeout(stepIt,110)};stepIt();
+}
+const goPage=n=>{ // n: 1-based page
+  if(isStrip()){const el=strip.children[n-1];if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+  go(Math.floor(n/2));
+};
+const isStrip=()=>getComputedStyle(strip).display!=="none";
+$("#prev").onclick=()=>go(k-1);$("#next").onclick=()=>go(k+1);
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.k)});
+$("#print").onclick=()=>window.print();
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){go(k+1);e.preventDefault()}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(k-1);e.preventDefault()}
+  else if(e.key==="Home"){go(0)}else if(e.key==="End"){go(NL)}
+});
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-goto]");if(g){e.stopPropagation();goPage(+g.dataset.goto);return}
+  if(e.target.closest("a,button"))return;
+  const lf=e.target.closest(".leaf");if(!lf)return;
+  go(lf.classList.contains("flipped")?k-1:k+1);
+});
+/* swipe on book */
+let sx=null;book.addEventListener("pointerdown",e=>{sx=e.clientX});book.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){go(dx<0?k+1:k-1)}});
+
+/* ---------- size the book to the stage ---------- */
+function size(){
+  const st=$("#stage");const W=st.clientWidth-48,H=st.clientHeight-8;
+  const ratio=210/297;let ph=H,pw=ph*ratio;if(pw*2>W){pw=W/2;ph=pw/ratio}
+  document.documentElement.style.setProperty("--pw",pw+"px");document.documentElement.style.setProperty("--ph",ph+"px");
+}
+addEventListener("resize",size);size();render();
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(!isStrip())return;es.forEach(e=>{if(e.isIntersecting){const i=[...strip.children].indexOf(e.target);$("#where").textContent=i===0?"Cover":i===NP-1?"Back cover":`Page ${i+1} of ${NP}`}})},{rootMargin:"-45% 0px -45% 0px"});[...strip.children].forEach(p=>io.observe(p))}
+})();
+</script>
+</body>
+</html>
+
+</body></html>
