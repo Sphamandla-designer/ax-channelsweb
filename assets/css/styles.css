@@ -1705,15 +1705,6 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .hp-score__n { grid-row: span 2; font: 600 clamp(3rem, 2.2rem + 2.4vw, 4.5rem)/0.9 var(--font); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
 .hp-score__m { display: grid; gap: 4px; color: var(--fg2); font-size: 0.875rem; line-height: 1.4; }
 .hp-score .hp-link { grid-column: 2; min-height: 44px; font-size: 0.875rem; }
-.hp-review__stars { letter-spacing: 2px; color: var(--star); font-size: 1rem; }
-/* masonry: reviews differ in length, so they flow down three columns */
-.hp-reviews { columns: 3 300px; column-gap: 24px; }
-.hp-reviews > .hp-review { break-inside: avoid; margin-bottom: 24px; }
-.hp-review { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 24px; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px var(--paper-rule); }
-.hp-review blockquote { margin: 0; font: 400 1rem/1.55 var(--font); letter-spacing: -0.01em; }
-.hp-review figcaption { display: grid; gap: 2px; padding-top: 16px; border-top: 1px solid var(--paper-rule); font-size: 0.875rem; line-height: 1.4; }
-.hp-review figcaption strong { font-weight: 600; }
-.hp-review figcaption span { color: var(--fg2); }
 @media (max-width: 899px) { .hp-head--split { grid-template-columns: minmax(0, 1fr); } }
 
 /* 6 FAQ: native details, one open at a time is not enforced */
@@ -1800,3 +1791,47 @@ html:not(.motion) .gal__viewport { width: auto; overflow-x: auto; scroll-snap-ty
 html:not(.motion) .gal__track[aria-hidden] { display: none; }
 html:not(.motion) .gal__card { scroll-snap-align: start; }
 @media (max-width: 599px) { .gal__card { width: 68vw; } }
+
+/* ================================================================
+   Client reviews (home): two rows of review cards drifting in
+   opposite directions, fading at the edges. Every third card is
+   inverted for rhythm. Pause button (WCAG 2.2.2); a resting mouse
+   or keyboard focus holds a row; reduced motion: a static grid.
+   ================================================================ */
+.rvm { overflow: clip; }
+.rvm__rows { display: grid; gap: 16px; }
+.rvm__row { display: flex;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.rvm__track { display: flex; align-items: stretch; gap: 16px; padding-right: 16px; flex-shrink: 0; }
+.rvm__card { flex: 0 0 auto; width: clamp(280px, 30vw, 420px); }
+.rvm__card figure { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; height: 100%; padding: 24px 24px 20px; border-radius: 20px;
+  background: #fff; color: var(--paper-ink); box-shadow: inset 0 0 0 1px var(--paper-rule), 0 24px 48px -32px rgba(27, 27, 32, 0.35); }
+.rvm__card--dark figure { background: var(--paper-ink); color: #f2f2f2; box-shadow: 0 24px 48px -28px rgba(27, 27, 32, 0.6); }
+.rvm__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.rvm__stars { color: var(--star); font-size: 1rem; letter-spacing: 2px; }
+.rvm__mark { font: 600 4rem/0.6 var(--font); color: rgba(27, 27, 32, 0.12); height: 0.5em; }
+.rvm__card--dark .rvm__mark { color: rgba(255, 255, 255, 0.18); }
+.rvm__card blockquote { margin: 0; font: 400 1.0625rem/1.55 var(--font); letter-spacing: -0.012em; }
+.rvm__card figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--paper-rule); }
+.rvm__card--dark figcaption { border-top-color: rgba(255, 255, 255, 0.16); }
+.rvm__avatar { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--paper-ink); color: #fff; font: 600 0.8125rem/1 var(--font); letter-spacing: 0.02em; }
+.rvm__card--dark .rvm__avatar { background: var(--star); color: var(--paper-ink); }
+.rvm__who { display: grid; gap: 2px; font-size: 0.875rem; line-height: 1.35; }
+.rvm__who strong { font-weight: 600; }
+.rvm__who span { color: var(--paper-ink2); }
+.rvm__card--dark .rvm__who span { color: #b4b4b8; }
+.rvm__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding-inline: max(calc(var(--line) - var(--edge)), 16px); }
+.rvm__note { color: var(--fg2); font-size: 0.875rem; line-height: 1.4; }
+.motion .rvm__row--l > .rvm__track { animation: rvm-fwd 70s linear infinite; }
+.motion .rvm__row--r > .rvm__track { animation: rvm-back 80s linear infinite; }
+@keyframes rvm-fwd { to { transform: translateX(-100%); } }
+@keyframes rvm-back { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.motion .rvm.is-paused .rvm__track, .motion .rvm__row:focus-within > .rvm__track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .motion .rvm__row:hover > .rvm__track { animation-play-state: paused; } }
+html:not(.motion) .gal__toggle { display: none; }
+html:not(.motion) .rvm__rows { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); padding-inline: max(calc(var(--line) - var(--edge)), 16px); }
+html:not(.motion) .rvm__row, html:not(.motion) .rvm__track:not([aria-hidden]) { display: contents; }
+html:not(.motion) .rvm__track[aria-hidden], html:not(.motion) .rvm__card[aria-hidden] { display: none; }
+html:not(.motion) .rvm__card { width: auto; }
+@media (max-width: 599px) { .rvm__card { width: 82vw; } .rvm__bar { flex-wrap: wrap; } }

@@ -692,12 +692,31 @@ def home():
           <li class="hp-step"><span class="hp-step__no">{i + 1}</span><h3 class="hp-step__t">{t}</h3><p>{d}</p></li>'''
                     for i, (t, d) in enumerate(HOME_STEPS))
 
-    reviews = "".join(f'''
-          <figure class="hp-review">
-            <span class="hp-review__stars" aria-hidden="true">★★★★★</span><span class="sr-only">Rated 5 out of 5.</span>
-            <blockquote><p>{t["quote"]}</p></blockquote>
-            <figcaption><strong>{t["name"]}</strong>{f'<span>{t["detail"]}</span>' if t.get("detail") else '<span>Google review</span>'}</figcaption>
-          </figure>''' for t in TESTIMONIALS)
+    def initials(name):
+        return "".join(w[0] for w in name.split()[:2]).upper()
+
+    def review_card(r, n, hidden=False):
+        dark = " rvm__card--dark" if n % 3 == 1 else ""
+        who = r["detail"] if r.get("detail") else "Google review"
+        return f'''
+            <li class="rvm__card{dark}"{' aria-hidden="true"' if hidden else ''}><figure>
+              <div class="rvm__top"><span class="rvm__stars" aria-hidden="true">★★★★★</span><span class="sr-only">Rated 5 out of 5.</span><span class="rvm__mark" aria-hidden="true">“</span></div>
+              <blockquote><p>{r["quote"]}</p></blockquote>
+              <figcaption><span class="rvm__avatar" aria-hidden="true">{initials(r["name"])}</span><span class="rvm__who"><strong>{r["name"]}</strong><span>{who}</span></span></figcaption>
+            </figure></li>'''
+
+    def review_row(items, offset, cls):
+        cards = "".join(review_card(r, offset + 2 * i) for i, r in enumerate(items))
+        copy = "".join(review_card(r, offset + 2 * i, True) for i, r in enumerate(items))
+        return (f'''
+          <div class="rvm__row {cls}">
+            <ul class="rvm__track">{cards}{copy}
+            </ul>
+            <ul class="rvm__track" aria-hidden="true">{copy}{copy}
+            </ul>
+          </div>''')
+
+    reviews = review_row(TESTIMONIALS[0::2], 0, "rvm__row--l") + review_row(TESTIMONIALS[1::2], 1, "rvm__row--r")
 
     faq = "".join(f'''
           <details class="hp-faq__row">
@@ -715,7 +734,7 @@ def home():
   <main id="main">
     <!-- ============ 1 HERO: what we do, for whom, why trust us ============ -->
     <section class="hx hp-hero" id="home" aria-labelledby="hero-title">
-      <div class="hx__field hx__field--dots" data-dots aria-hidden="true">{img("contact-dots", [900, 1600], 1600, 1598, "", "(max-width: 899px) 120vw, 60vw", 'fetchpriority="low"')}</div>
+      <div class="hx__field hx__field--dots" data-dots aria-hidden="true">{img("contact-dots", [900, 1600], 1600, 1598, "", "(max-width: 899px) 120vw, 60vw", 'fetchpriority="high"')}</div>
       <div class="hp-wrap">
         <p class="eyebrow hp-hero__eyebrow">Digital design studio · Johannesburg &amp; Ermelo</p>
         <h1 class="hp-hero__t" id="hero-title">We build websites and digital products for South African businesses.</h1>
@@ -789,11 +808,17 @@ def home():
           </div>
           <div class="hp-score">
             <p class="hp-score__n">{GOOGLE_RATING}</p>
-            <p class="hp-score__m"><span class="hp-review__stars" aria-hidden="true">★★★★★</span><span>{GOOGLE_COUNT} Google reviews</span></p>
+            <p class="hp-score__m"><span class="rvm__stars" aria-hidden="true">★★★★★</span><span>{GOOGLE_COUNT} Google reviews</span></p>
             <a class="hp-link" {REVIEWS_LINK} data-cta="reviews-google">Read all Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
-        <div class="hp-reviews">{reviews}
+      </div>
+      <div class="rvm" data-gal aria-label="Client reviews, moving slowly">
+        <div class="rvm__rows">{reviews}
+        </div>
+        <div class="rvm__bar">
+          <p class="rvm__note">{len(TESTIMONIALS)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
+          <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
         </div>
       </div>
     </section>
