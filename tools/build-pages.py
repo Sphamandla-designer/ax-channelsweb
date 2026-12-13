@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-V = "20261213"
+V = "20261214"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -692,32 +692,6 @@ def home():
           <li class="hp-step"><span class="hp-step__no">{i + 1}</span><h3 class="hp-step__t">{t}</h3><p>{d}</p></li>'''
                     for i, (t, d) in enumerate(HOME_STEPS))
 
-    def initials(name):
-        return "".join(w[0] for w in name.split()[:2]).upper()
-
-    def review_card(r, n, hidden=False):
-        dark = " rvm__card--dark" if n % 3 == 1 else ""
-        who = r["detail"] if r.get("detail") else "Google review"
-        return f'''
-            <li class="rvm__card{dark}"{' aria-hidden="true"' if hidden else ''}><figure>
-              <div class="rvm__top"><span class="rvm__stars" aria-hidden="true">★★★★★</span><span class="sr-only">Rated 5 out of 5.</span><span class="rvm__mark" aria-hidden="true">“</span></div>
-              <blockquote><p>{r["quote"]}</p></blockquote>
-              <figcaption><span class="rvm__avatar" aria-hidden="true">{initials(r["name"])}</span><span class="rvm__who"><strong>{r["name"]}</strong><span>{who}</span></span></figcaption>
-            </figure></li>'''
-
-    def review_row(items, offset, cls):
-        cards = "".join(review_card(r, offset + 2 * i) for i, r in enumerate(items))
-        copy = "".join(review_card(r, offset + 2 * i, True) for i, r in enumerate(items))
-        return (f'''
-          <div class="rvm__row {cls}">
-            <ul class="rvm__track">{cards}{copy}
-            </ul>
-            <ul class="rvm__track" aria-hidden="true">{copy}{copy}
-            </ul>
-          </div>''')
-
-    reviews = review_row(TESTIMONIALS[0::2], 0, "rvm__row--l") + review_row(TESTIMONIALS[1::2], 1, "rvm__row--r")
-
     faq = "".join(f'''
           <details class="hp-faq__row">
             <summary><span class="hp-faq__q">{q}</span><span class="hp-faq__pm" aria-hidden="true"></span></summary>
@@ -798,31 +772,7 @@ def home():
       </div>
     </section>
 
-    <!-- ============ 5 REVIEWS: trust ============ -->
-    <section class="hp-sec hp-sec--paper paper" id="reviews" aria-labelledby="reviews-title">
-      <div class="hp-wrap">
-        <div class="hp-head hp-head--split">
-          <div>
-            <p class="eyebrow">Client reviews</p>
-            <h2 class="hp-h2" id="reviews-title">Rated by the people we work for.</h2>
-          </div>
-          <div class="hp-score">
-            <p class="hp-score__n">{GOOGLE_RATING}</p>
-            <p class="hp-score__m"><span class="rvm__stars" aria-hidden="true">★★★★★</span><span>{GOOGLE_COUNT} Google reviews</span></p>
-            <a class="hp-link" {REVIEWS_LINK} data-cta="reviews-google">Read all Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="rvm" data-gal aria-label="Client reviews, moving slowly">
-        <div class="rvm__rows">{reviews}
-        </div>
-        <div class="rvm__bar">
-          <p class="rvm__note">{len(TESTIMONIALS)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
-          <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
-        </div>
-      </div>
-    </section>
-
+    <!-- ============ 5 REVIEWS: trust ============ -->{reviews_section(TESTIMONIALS)}
     <!-- ============ 6 FAQ: objections, answered ============ -->
     <section class="hp-sec" id="faq" aria-labelledby="faq-title">
       <div class="hp-wrap hp-faq">
@@ -921,7 +871,7 @@ def contact_page():
 # ================================================================ ABOUT
 def about_reviews():
     from testimonials import TESTIMONIALS
-    return testimonials_section(TESTIMONIALS[:6], False) if TESTIMONIALS else ""
+    return reviews_section(TESTIMONIALS) if TESTIMONIALS else ""
 
 
 def about():
@@ -1235,70 +1185,72 @@ def case_page(name, year, summary):
     return path, relocate(html)
 
 
-def testimonials(service=None, limit=6):
-    """Testimonial section, or nothing while tools/testimonials.py has no real reviews."""
+def testimonials(service=None, limit=None):
+    """Client reviews section, or nothing while tools/testimonials.py has no reviews.
+    Every page shows all of them; a service page leads with the reviews tagged for it."""
     from testimonials import TESTIMONIALS
-    items = TESTIMONIALS
+    items = list(TESTIMONIALS)
     if service:
-        tagged = [t for t in items if service in t.get("services", [])]
-        general = [t for t in items if not t.get("services")]
-        items = tagged or general or items
-    items = items[:limit]
-    if not items:
-        return ""
-    return testimonials_section(items, service is None)
+        items.sort(key=lambda t: service not in t.get("services", []))
+    return reviews_section(items) if items else ""
 
 
-def detail(t):
-    return f"<span>{t['detail']}</span>" if t.get("detail") else ""
+def _initials(name):
+    return "".join(w[0] for w in name.split()[:2]).upper()
 
 
-def reviews_block(items):
-    """Client reviews: a spotlight quote with a reviewer list. With JS and motion it auto-advances
-    (pausable); without JS every review is shown in full."""
-    stars = f'<span class="stars stars--rate" aria-hidden="true">{STAR * 5}</span>'
-    panels = "".join(f'''
-            <div class="rv__item" id="rv-{n}" role="tabpanel" aria-labelledby="rv-tab-{n}" data-rv-item><figure>
-              <span class="rv__meta">{stars}<span class="label">Google review<span class="sr-only">, rated 5 out of 5</span></span></span>
-              <blockquote class="rv__q"><p>{t["quote"]}</p></blockquote>
-              <figcaption class="rv__by"><strong>{t["name"]}</strong>{detail(t)}</figcaption>
-            </figure></div>''' for n, t in enumerate(items))
-    tabs_ = "".join(f'''
-            <button class="rv__tab" type="button" role="tab" id="rv-tab-{n}" aria-controls="rv-{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}" data-rv-tab>
-              <span class="rv__no">{n + 1:02d}</span>
-              <span class="rv__who"><strong>{t.get("company", t["name"])}</strong><span>{t["name"]}</span></span>
-              <span class="rv__bar" aria-hidden="true"><i></i></span>
-            </button>''' for n, t in enumerate(items))
-    nav = (f'''
-          <div class="rv__side">
-            <div class="rv__tabs" role="tablist" aria-label="Client reviews">{tabs_}
-            </div>
-            <button class="rv__pause" type="button" data-rv-pause hidden>Pause</button>
-          </div>''' if len(items) > 1 else "")
+def _review_card(r, n, hidden=False):
+    dark = " rvm__card--dark" if n % 3 == 1 else ""
+    who = r["detail"] if r.get("detail") else "Google review"
     return f'''
-        <div class="rv reveal{' rv--solo' if len(items) == 1 else ''}" data-reviews>
-          <div class="rv__stage">{panels}
-          </div>{nav}
-        </div>'''
+            <li class="rvm__card{dark}"{' aria-hidden="true"' if hidden else ''}><figure>
+              <div class="rvm__top"><span class="rvm__stars" aria-hidden="true">★★★★★</span><span class="sr-only">Rated 5 out of 5.</span><span class="rvm__mark" aria-hidden="true">“</span></div>
+              <blockquote><p>{r["quote"]}</p></blockquote>
+              <figcaption><span class="rvm__avatar" aria-hidden="true">{_initials(r["name"])}</span><span class="rvm__who"><strong>{r["name"]}</strong><span>{who}</span></span></figcaption>
+            </figure></li>'''
 
 
-def testimonials_section(items, home=False):
-    """Client experiences section: the same heading and reviews spotlight on every page."""
-    title = '<h2 class="home-t reveal" id="reviews-title">What clients say <i>about working with us.</i></h2>'
+def _review_row(items, offset, cls):
+    cards = "".join(_review_card(r, offset + 2 * i) for i, r in enumerate(items))
+    copy = "".join(_review_card(r, offset + 2 * i, True) for i, r in enumerate(items))
+    return (f'''
+          <div class="rvm__row {cls}">
+            <ul class="rvm__track">{cards}{copy}
+            </ul>
+            <ul class="rvm__track" aria-hidden="true">{copy}{copy}
+            </ul>
+          </div>''')
+
+
+def reviews_section(items):
+    """Client reviews, the same on every page: rating, then two rows of review cards sliding in
+    opposite directions (pausable; a static grid without motion)."""
+    rows = _review_row(items[0::2], 0, "rvm__row--l") + _review_row(items[1::2], 1, "rvm__row--r")
     return f'''
-    <!-- ============ CLIENT EXPERIENCES ============ -->
-    <section class="section" id="reviews" aria-labelledby="reviews-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Client experiences</p>
-          {title}
-          <div class="section-aside reveal">
-            <p class="lede">Feedback from businesses we have designed websites and brands for, as posted on our Google Business Profile, where we are rated {GOOGLE_RATING} out of 5 from {GOOGLE_COUNT} reviews.</p>
-            <a class="btn btn--line" {REVIEWS_LINK}>Read our Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+    <section class="hp-sec hp-sec--paper paper" id="reviews" aria-labelledby="reviews-title">
+      <div class="hp-wrap">
+        <div class="hp-head hp-head--split">
+          <div>
+            <p class="eyebrow">Client reviews</p>
+            <h2 class="hp-h2" id="reviews-title">Rated by the people we work for.</h2>
           </div>
-        </div>{reviews_block(items)}
+          <div class="hp-score">
+            <p class="hp-score__n">{GOOGLE_RATING}</p>
+            <p class="hp-score__m"><span class="rvm__stars" aria-hidden="true">★★★★★</span><span>{GOOGLE_COUNT} Google reviews</span></p>
+            <a class="hp-link" {REVIEWS_LINK} data-cta="reviews-google">Read all Google reviews {NE}<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="rvm" data-gal aria-label="Client reviews, moving slowly">
+        <div class="rvm__rows">{rows}
+        </div>
+        <div class="rvm__bar">
+          <p class="rvm__note">{len(items)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
+          <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
+        </div>
       </div>
     </section>
+
 '''
 
 

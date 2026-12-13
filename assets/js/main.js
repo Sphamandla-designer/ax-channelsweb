@@ -373,61 +373,6 @@
     });
   });
 
-  /* ---------- Client reviews: spotlight with a reviewer list (tabs); auto-advances, pausable ---------- */
-  $$('[data-reviews]').forEach((rv) => {
-    const items = $$('[data-rv-item]', rv);
-    const tabs = $$('[data-rv-tab]', rv);
-    const pause = $('[data-rv-pause]', rv);
-    if (tabs.length < 2) return;
-    rv.classList.add('is-live');
-    let cur = 0;
-    let userPaused = false, hold = false, offscreen = true;
-    const show = (i, focus) => {
-      cur = (i + items.length) % items.length;
-      items.forEach((it, n) => {
-        const on = n === cur;
-        it.classList.toggle('is-active', on);
-        it.toggleAttribute('inert', !on);
-      });
-      tabs.forEach((t, n) => {
-        const on = n === cur;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        const bar = $('.rv__bar i', t);
-        if (on && bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-      });
-      if (focus) tabs[cur].focus();
-    };
-    tabs.forEach((t, n) => {
-      t.addEventListener('click', () => show(n));
-      t.addEventListener('keydown', (e) => {
-        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (k) { e.preventDefault(); show(cur + k, true); }
-        else if (e.key === 'Home') { e.preventDefault(); show(0, true); }
-        else if (e.key === 'End') { e.preventDefault(); show(items.length - 1, true); }
-      });
-      const bar = $('.rv__bar i', t);
-      if (bar) bar.addEventListener('animationend', () => { if (n === cur && rv.classList.contains('is-auto')) show(cur + 1); });
-    });
-    show(0);
-    if (!motion || !pause) return;
-    rv.classList.add('is-auto');
-    pause.hidden = false;
-    const sync = () => rv.classList.toggle('is-paused', userPaused || hold || offscreen);
-    pause.addEventListener('click', () => {
-      userPaused = !userPaused;
-      pause.textContent = userPaused ? 'Play' : 'Pause';
-      sync();
-    });
-    rv.addEventListener('pointerenter', () => { hold = true; sync(); });
-    rv.addEventListener('pointerleave', () => { hold = false; sync(); });
-    rv.addEventListener('focusin', () => { hold = true; sync(); });
-    rv.addEventListener('focusout', (e) => { if (!rv.contains(e.relatedTarget)) { hold = false; sync(); } });
-    const vis = io((entries) => entries.forEach((en) => { offscreen = !en.isIntersecting; sync(); }), { threshold: 0.3 });
-    if (vis) vis.observe(rv); else { offscreen = false; }
-    sync();
-  });
-
   /* ---------- Headlines: split into words that rise out of a mask (CSS animates on .is-in) ---------- */
   if (motion) {
     $$('.hero__t, .home-t, .section-title:not([data-fit])').forEach((el) => {
