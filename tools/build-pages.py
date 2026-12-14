@@ -12,7 +12,9 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+CHECK = "--check" in sys.argv  # pre-merge: fail if generated pages still hold TODO/OWNER placeholders
+ROOT = Path(ARGS[0]) if ARGS else Path(__file__).resolve().parent.parent
 V = "20261214"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
@@ -1313,9 +1315,35 @@ def not_found():
     return relocate(html, "/")
 
 
+WRITTEN = []
+
+
 def write(fname, html):
     (ROOT / fname).write_text(html)
+    WRITTEN.append(fname)
     print("wrote", fname)
+
+
+def placeholder_report():
+    """List every TODO/OWNER comment left in the generated pages. With --check, exit 1 if any remain,
+    so a branch is not merged with placeholders: run `python3 tools/build-pages.py --check` before merging."""
+    import re
+    found = []
+    for fname in WRITTEN:
+        if not fname.endswith(".html"):
+            continue
+        for n, line in enumerate((ROOT / fname).read_text().splitlines(), 1):
+            for m in re.finditer(r"<!--\s*((?:TODO|OWNER)\b.*?)\s*-->", line):
+                found.append(f"  {fname}:{n}: {m.group(1)[:140]}")
+    if not found:
+        print("\nPlaceholders: none left in the generated pages.")
+        return 0
+    print(f"\nPlaceholders: {len(found)} TODO/OWNER comment(s) left in the generated pages:")
+    print("\n".join(found))
+    if CHECK:
+        print("\n--check: resolve these before merging.")
+        return 1
+    return 0
 
 
 PROTO_HEAD = ('<meta name="robots" content="noindex, follow">\n'
@@ -1363,3 +1391,4 @@ if __name__ == "__main__":
     for path, html in legal_pages.build(sys.modules[__name__]):
         write(path, html)
     write("sitemap.xml", sitemap())
+    sys.exit(placeholder_report())

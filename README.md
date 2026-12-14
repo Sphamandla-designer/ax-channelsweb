@@ -63,6 +63,14 @@ python3 tools/build-pages.py
 
 Commit the regenerated HTML along with the script.
 
+Every build ends by listing the `TODO` and `OWNER` comments left in the generated pages. Before merging into `main`, run the check, which exits with an error while any remain:
+
+```bash
+python3 tools/build-pages.py --check
+```
+
+Project screenshots: a project in `SHOTS` (`tools/build-pages.py`) shows its screenshot once every width exists in `assets/img/` (`<stem>-800.webp` and `<stem>-1600.webp`). On the Website page, MP Sikhosana Inc and SkyPro Connect are left out until then (`needs_shot` in `tools/service_pages.py`), so an empty plate never ships there.
+
 ## SEO
 
 - Every page has a unique title (under 70 characters) and meta description (under 160), a canonical URL, Open Graph and Twitter tags, and one `<h1>`.
