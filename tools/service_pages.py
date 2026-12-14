@@ -271,11 +271,26 @@ SERVICES = [
     },
     {
         "slug": "mobile-app-design",
-        "title": "Mobile App Design in South Africa | AX-Channels",
-        "desc": "Mobile app UI/UX design for iOS and Android: app architecture, user flows, prototypes and developer handoff. South Africa, nationwide and remote.",
+        "choose": True,
+        "work_why": {
+            "lash": "A driver app: user flows, mobile interface design and an interactive prototype, handed over for development.",
+        },
+        "connects": (
+            "Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
+            "Pairs with <a href=\"saas-dashboard-design.html\">SaaS &amp; Enterprise Systems</a> for the admin side and with your <a href=\"website-design-development.html\">website</a> for downloads and sign-ups.",
+        ),
+        "why": [
+            "Designed for South African conditions: patchy signal, data costs and older Android phones",
+            "Prototypes you can tap through and test before any code is written.",
+            "Clean handoff for iOS and Android developers.",
+        ],
+        "sub_note": "Need it built? We'll refer you to developers we trust.",
+        "eyebrow": "Mobile app design",
+        "title": "Mobile App Design in Johannesburg | AX-Channels",
+        "desc": "Booking, paying, tracking: apps designed around the one task your customers open them for. Design and prototype from R5,999, handed off to your developers.",
         "service_type": "Mobile app design",
-        "h1": ["Mobile app", "design."],
-        "lede": "Mobile app experiences that make digital services and products easier for South Africans to access and use.",
+        "h1": ["An app that gets the job", "done in a few taps."],
+        "lede": "Booking, paying, tracking: designed around the one task your customers open the app for. Design and prototype from R5,999, handed off to your developers.",
         "overview_title": ["Designed for the", "phone in your hand."],
         "overview": [
             "For many people, a phone is the main way to reach a service. An app has a few seconds to prove it is worth keeping, on a small screen, often on a patchy connection and used with one hand.",
@@ -295,11 +310,11 @@ SERVICES = [
             ("Teams with an existing app", "Improving usability, ratings and retention.", "Improve"),
         ],
         "process": [
-            ("Discovery", "Your users, the core task and how the app fits your business and existing systems.", ["Core tasks", "Platform goals"]),
-            ("Structure", "The app architecture, navigation model and flows for every key journey.", ["App map", "User flows"]),
-            ("Design", "Screens for iOS and Android conventions, with every state designed.", ["UI design", "States &amp; edge cases"]),
-            ("Prototype", "Clickable prototypes of the main journeys to test before the build.", ["Prototype", "Feedback"]),
-            ("Handoff", "A design system, assets and specifications for your developers.", ["Design system", "Developer handoff"]),
+            ("Discovery", "Your users, the core task and how the app fits your business and existing systems.", ["Core tasks", "Platform goals"], "The core tasks and platform goals, with a written scope and quote."),
+            ("Structure", "The app architecture, navigation model and flows for every key journey.", ["App map", "User flows"], "An app map and user flows for every key journey."),
+            ("Design", "Screens for iOS and Android conventions, with every state designed.", ["UI design", "States &amp; edge cases"], "iOS and Android screens with every state designed."),
+            ("Prototype", "Clickable prototypes of the main journeys to test before the build.", ["Prototype", "Feedback"], "A tap-through prototype of the main journeys."),
+            ("Handoff", "A design system, assets and specifications for your developers.", ["Design system", "Developer handoff"], "A design system, assets and specifications for your developers."),
         ],
         "deliverables": [
             ("App architecture and flows", "Every journey mapped, including onboarding and errors."),
@@ -310,7 +325,7 @@ SERVICES = [
         "work": ["03", "07", "06"],
         "faq": [
             ("Do you design for both iOS and Android?", "Yes. We design one coherent product and adapt navigation, controls and patterns to each platform's conventions where it matters."),
-            ("Do you also build the app?", "Our service is the design of the app: architecture, UI/UX, prototypes and handoff. We work alongside your developers, or the development team you appoint, through the build."),
+            ("Do you also build the app?", "Our service is the design of the app: architecture, UI/UX, prototypes and handoff. We work alongside your developers, or the development team you appoint, through the build. Need it built? We'll refer you to developers we trust."),
             ("Can you improve an app we already have?", "Yes. We review the current app, what users say about it and where they drop off, then redesign the journeys that matter most."),
             ("What is an interactive prototype for?", "It lets you tap through the app before it is built, so you can test ideas with users, align your team and brief developers with fewer surprises."),
             ("Will the design work on different phone sizes?", "Yes. We design a responsive interface system so layouts hold up from small Android phones to larger screens."),
@@ -491,8 +506,8 @@ def page(b, n, s):
         <h1 class="page-title reveal" id="svc-title" data-fit>{b.esc_lines(s["h1"], 1)}</h1>
       </div>
       <div class="hx__index reveal" style="--d: 4">
-        <p class="hx__lede">{s["lede"]}</p>{f'''
-        <p class="hx__note hx__note--lead">{s["sub_note"]}</p>''' if s.get("sub_note") else ""}
+        <div class="hx__lead"><p class="hx__lede">{s["lede"]}</p>{f'''
+          <p class="hx__note">{s["sub_note"]}</p>''' if s.get("sub_note") else ""}</div>
         <div class="hx__act">
           <div class="btn-row">
             <a class="btn" href="{wa}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>

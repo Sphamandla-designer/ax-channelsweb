@@ -1442,6 +1442,7 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .hx__lede { max-width: 44ch; color: var(--text); font: 400 clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem)/1.45 var(--font); letter-spacing: -0.015em; }
 .hx__act { display: grid; align-content: start; gap: 16px; }
 .hx__note { max-width: 40ch; color: var(--mute); font-size: 0.875rem; line-height: 1.5; }
+.hx__lead .hx__note { margin-top: 12px; color: var(--text); font-size: 0.9375rem; }
 .hx__rate { display: flex; align-items: center; gap: 16px; align-self: start; justify-self: end; color: var(--text); text-decoration: none; }
 .hx__score { font: 500 clamp(3.25rem, 2.2rem + 2.6vw, 5.25rem)/0.85 var(--font); letter-spacing: -0.07em; font-variant-numeric: tabular-nums; color: var(--signal); }
 .hx__rate-m { display: grid; gap: 8px; max-width: 18ch; color: var(--mute); font-size: 0.875rem; line-height: 1.4; transition: color 200ms ease; }
