@@ -409,7 +409,7 @@
     });
   }
 
-  /* ---------- Mockup gallery: the pause button; it also rests while off screen ---------- */
+  /* ---------- Moving review rows ([data-gal]): the pause button; they also rest while off screen ---------- */
   $$('[data-gal]').forEach((gal) => {
     const btn = $('[data-gal-toggle]', gal);
     let userPaused = false, offscreen = false;

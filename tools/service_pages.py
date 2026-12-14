@@ -586,18 +586,21 @@ def faq_html(items):
           </details>''' for i, (q, a) in enumerate(items))
 
 
-def service_card(b, n, slug, title, desc, tags, hx="h2"):
-    """One service card (services overview, and "What we do" on the home page): number, starting
-    price, title, description, included tags and the service illustration. Alternate cards are paper."""
+def service_card(b, n, slug, title, tags=(), hx="h2"):
+    """One service card (services overview, and the services section on the home page): number,
+    starting price, title, the problem it solves, how it connects to the other services, optional
+    included tags and the service illustration. Alternate cards are paper."""
     surface = " paper" if n % 2 else ""
-    tag_html = "".join(f"<li>{t}</li>" for t in tags)
+    problem, connects = b.SERVICE_PITCH[slug]
+    tag_html = f'''
+              <ul class="out" aria-label="Included">{"".join(f"<li>{t}</li>" for t in tags)}</ul>''' if tags else ""
     return f'''
           <li class="case-card svc-card{surface} reveal" style="--i: {n}">
             <div class="case-body">
               <div class="case-top"><span class="case-no">({n + 1:02d}) / 05</span><span class="badge">{starting_price(slug)}</span></div>
               <{hx} class="case-title"><a class="svc-link" href="{slug}.html">{title}</a></{hx}>
-              <p class="case-desc">{desc}</p>
-              <ul class="out" aria-label="Included">{tag_html}</ul>
+              <p class="case-desc">{problem}</p>
+              <p class="svc-note"><strong>How it connects:</strong> {connects}</p>{tag_html}
               <div class="btn-row">
                 <a class="btn" href="{slug}.html" data-cta="service-{slug}">Explore service {b.NE}</a>
               </div>
@@ -610,7 +613,7 @@ def overview(b):
     url = f"{b.SITE}/services.html"
     cards = []
     for n, (s, (slug, short)) in enumerate(zip(SERVICES, b.SERVICE_LINKS)):
-        cards.append(service_card(b, n, slug, short, s["lede"], [t for t, _ in s["included"]], "h2"))
+        cards.append(service_card(b, n, slug, short, [t for t, _ in s["included"]], "h2"))
     names = dict(b.SERVICE_LINKS)
     goals = "".join(
         f'<li><a href="{sl}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[sl][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{names[sl]}</span>{b.NE}</a></li>'

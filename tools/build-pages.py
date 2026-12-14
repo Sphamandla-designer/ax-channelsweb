@@ -560,33 +560,27 @@ def channels_svg(cls, n=9, gap=7, w=600, h=120, y0=24, rise=48, dot=True, track=
             f'<g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">{"".join(paths)}</g>{mover}</svg>')
 
 
-# Services as presented on the home page (names follow the studio's positioning;
-# each links to its existing service page). Only what the service pages offer.
-HOME_SERVICES = [
-    ("website-design-development", "Website Design &amp; Development",
-     "Professional websites that present your services clearly and make it easy for customers to get in touch.",
-     "Includes corporate and business websites, landing pages, e-commerce websites, redesigns and improvements."),
-    ("ui-ux-design", "UI/UX &amp; Product Design",
-     "Digital products shaped around user needs, business requirements and implementation.",
-     "Includes discovery, user flows, wireframes, UI design, interactive prototypes, design systems and developer handoff."),
-    ("saas-dashboard-design", "SaaS &amp; Enterprise Systems",
-     "Interfaces that make complex software and operational systems easier to use.",
-     "Includes SaaS interfaces, ERP and business dashboards, operational systems, data visualisation and design systems."),
-    ("mobile-app-design", "Mobile App Design",
-     "Mobile experiences planned and designed before development.",
-     "Includes app UX/UI, app structure and journeys, interactive prototypes, iOS and Android interface design, and developer handoff."),
-    ("branding-graphic-design", "Branding &amp; Digital Identity",
-     "Consistent identities across digital platforms and business communications.",
-     "Includes brand identity, logos, brand guidelines, business stationery and digital brand assets."),
+# Each service's card line (the problem it solves) and how it connects to the others, as shown on
+# the home page and the services overview (copy doc, 14 Dec 2026). Prices come from tools/pricing.py.
+SERVICE_PITCH = {
+    "branding-graphic-design": ("Your logo doesn't hold up beyond the business card.",
+                                "Sets the system every other service uses."),
+    "website-design-development": ("Visitors leave before they enquire.",
+                                   "Uses your brand; grows into a portal or app."),
+    "ui-ux-design": ("Users get stuck in your product.",
+                     "The method behind every app and system we design."),
+    "saas-dashboard-design": ("Your team still works around the system in spreadsheets.",
+                              "Pairs with a mobile app for staff in the field."),
+    "mobile-app-design": ("Your app has seconds to prove itself.",
+                          "Connects to your admin dashboard and website."),
+}
+
+# "Why one studio": the strip under the home hero
+WHY_ONE_STUDIO = [
+    ("One design language.", "Your logo, website, app and dashboards share the same colours, type and components, because they come from one system."),
+    ("One brief, one contact.", "You explain your business once. We carry it from brand to build."),
+    ("One upfront quote.", "Scope and cost are agreed per phase before work starts, whether you need one service or five."),
 ]
-
-
-def includes_list(sentence):
-    """'Includes a, b and c.' -> ['a', 'b', 'c'] (the tag list on a service card)."""
-    body = sentence.removeprefix("Includes ").rstrip(".")
-    head, _, last = body.rpartition(" and ")
-    items = [t.strip() for t in head.split(",")] + [last.strip()] if head else [body]
-    return [t[0].upper() + t[1:] for t in items if t]
 
 
 HOME_STEPS = [
@@ -604,8 +598,12 @@ def confirm(text):
 HOME_FAQ = [
     ("How much does a website cost in South Africa?",
      "Our website design packages start at R2,999 for a Starter Website, R5,999 for a Business Website and from R8,999 "
-     "for an Advanced Website. UI/UX design starts at R3,500, mobile app design at R5,999, SaaS and dashboard design at "
-     "R4,999 and branding at R1,999. You get a written quote before any work starts."),
+     "for an Advanced Website. Branding starts at R1,999, UI/UX and SaaS work at R3,999 with a UX Review, and mobile "
+     "app design at R5,999. Brand + website bundles start at R4,499. You get a written quote before any work starts."),
+    ("How does quoting work for apps, systems and branding?",
+     "Every project starts with a short scoping chat, then a written quote with fixed scope before any work begins. "
+     "Branding and website packages have fixed prices; prices for apps, systems and UX work are starting points until "
+     "the scope is agreed."),
     ("How long does it take to design a website?",
      "It depends on the size of the website and how quickly content and feedback come through. We agree the timeline "
      "with you in your written proposal before work starts, and keep you updated at every stage."),
@@ -620,8 +618,7 @@ HOME_FAQ = [
      "Tell us whether you already have a domain name and hosting. Your quote states exactly what is included for your "
      "website, so there are no surprises. Ongoing support and updates after launch can be arranged."),
     ("Do I own the final website and design files?",
-     "Ownership of the final website and design files is set out in your project agreement, which you review and agree "
-     "to before any work starts."),
+     "Yes. You own every file and the source code at handover."),
     ("Do you only work with businesses in Johannesburg and Ermelo?",
      "We're a web design studio based in Johannesburg, Gauteng and Ermelo, Mpumalanga, and we work with businesses "
      "across South Africa. Reach us on WhatsApp, by phone or by email wherever you are."),
@@ -633,62 +630,22 @@ def plain_text(html):
     return re.sub(r"<[^>]+>", "", html).replace("&amp;", "&").replace("&nbsp;", " ")
 
 
-# Mockup gallery under Selected work (home): the owner's device mockups, in this order.
-# (image stem, srcset widths, intrinsic width, intrinsic height, alt text)
-GALLERY = [
-    ("mk-cmaxx-web", [640, 1200], 1200, 900, "CMAXX WiFi Solutions website open on a laptop"),
-    ("mk-fleet-app", [640, 1200], 1200, 900, "Fleet tracking app on a phone, showing a truck and a Get started button"),
-    ("finos-cashflow", [800, 1400], 1400, 1050, "FINOS cash-flow dashboard with a bar chart, on a laptop"),
-    ("mk-studio-web", [640, 1200], 1200, 900, "Studio website about next-generation digital experiences, on a laptop"),
-    ("mk-bank-app", [640, 1200], 1200, 900, "Bank selection screen in a dark mobile app"),
-    ("finos-decision", [800, 1400], 1400, 1050, "FINOS property purchase decision screen, on a laptop"),
-    ("mk-logistics-web", [640, 1200], 1200, 900, "Website for a coal and bulk mineral logistics company, on a laptop"),
-    ("mk-coach-app", [640, 1200], 1200, 900, "Coaching chat app on a phone resting on a concrete block"),
-    ("mk-fashion-web", [640, 1200], 1200, 900, "Fashion store website open on a laptop on a chair"),
-    ("finos-scenario", [800, 1400], 1400, 1050, "FINOS scenario builder screen, on a laptop"),
-    ("mk-property-app", [640, 1000], 1000, 750, "Rent and utilities app on a phone standing on a concrete plinth"),
-    ("mk-phone-web", [640, 1200], 1200, 900, "Business website on a phone, shown at mobile size"),
-    ("finos-transactions", [800, 1400], 1400, 1050, "FINOS transactions table, on a laptop"),
-    ("mk-cmaxx-mobile", [640, 1000], 1000, 750, "CMAXX WiFi Solutions website welcome screen on a phone"),
-    ("finos-investments", [800, 1400], 1400, 1050, "FINOS investments table, on a laptop on a table"),
-    ("finos-risk", [800, 1400], 1400, 1050, "FINOS portfolio risk screen, on a laptop"),
-]
-
-
-def gallery():
-    """Auto-sliding gallery of tall, rounded mockup cards (DESIGN.md §7, Mockup gallery).
-    The track is repeated once for a seamless loop; the copy is hidden from assistive tech.
-    A button pauses it (WCAG 2.2.2); hover and keyboard focus hold it; reduced motion
-    turns it into a row you scroll by hand."""
-    def cards(copy):
-        return "".join(
-            f'<li class="gal__card">{img(n, w, iw, ih, "" if copy else alt, "(max-width: 599px) 100vw, 56vw")}</li>'
-            for n, w, iw, ih, alt in GALLERY)
-    return f'''
-        <div class="gal" data-gal>
-          <div class="gal__bar">
-            <p class="gal__label" id="gal-title">Project mockups</p>
-            <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
-          </div>
-          <div class="gal__viewport" tabindex="0" role="region" aria-labelledby="gal-title">
-            <ul class="gal__track" aria-labelledby="gal-title">{cards(False)}</ul>
-            <ul class="gal__track" aria-hidden="true">{cards(True)}</ul>
-          </div>
-        </div>'''
-
-
 def home():
     from testimonials import TESTIMONIALS
-    title = "Web Design Johannesburg &amp; Ermelo | AX-Channels Studio"
-    desc = ("Web design in Johannesburg and Ermelo. AX-Channels builds websites from R2,999 and designs apps, "
-            "dashboards and brands, with scope and cost agreed upfront.")
+    title = "Web, App &amp; Brand Design in Johannesburg | AX-Channels"
+    desc = ("One studio for your brand, website, apps and systems, in Johannesburg and Ermelo. Branding from R1,999, "
+            "websites from R2,999, with scope and cost agreed before we start.")
     rating = (f'<a class="hp-trust__rate" {REVIEWS_LINK} data-cta="hero-google-reviews"><span class="hp-star" aria-hidden="true">★</span> '
               f'{GOOGLE_RATING} from {GOOGLE_COUNT} Google reviews{REVIEWS_SR}</a>')
 
     import service_pages
-    svc_cards = "".join(service_pages.service_card(sys.modules[__name__], n, slug, name, desc, includes_list(inc), "h3")
-                        for n, (slug, name, desc, inc) in enumerate(HOME_SERVICES))
-    work_cards = "".join(project_card(k) for k in ("cmaxx", "lash", "finos"))
+    svc_cards = "".join(service_pages.service_card(sys.modules[__name__], n, slug, name, hx="h3")
+                        for n, (slug, name) in enumerate(SERVICE_LINKS))
+    # SkyPro Connect leads as the multi-service example, then one project per service where there is one
+    work_cards = (project_card("skypro", why="One identity applied across the website, business cards and company portfolio.")
+                  + "".join(project_card(k) for k in ("cmaxx", "lash", "finos")))
+    why = "".join(f'''
+          <li class="hp-step"><h3 class="hp-step__t">{t}</h3><p>{d}</p></li>''' for t, d in WHY_ONE_STUDIO)
 
     steps = "".join(f'''
           <li class="hp-step"><span class="hp-step__no">{i + 1}</span><h3 class="hp-step__t">{t}</h3><p>{d}</p></li>'''
@@ -713,42 +670,35 @@ def home():
       <div class="hx__field hx__field--dots" data-dots aria-hidden="true">{img("contact-dots", [900, 1600], 1600, 1598, "", "(max-width: 899px) 120vw, 60vw", 'fetchpriority="high"')}</div>
       <div class="hp-wrap">
         <p class="eyebrow hp-hero__eyebrow">Digital design studio · Johannesburg &amp; Ermelo</p>
-        <h1 class="hp-hero__t" id="hero-title">We build websites and digital products for South African businesses.</h1>
-        <p class="hp-hero__p">Business websites, app and product design, and branding, with the scope and cost agreed with you before any work starts.</p>
+        <h1 class="hp-hero__t" id="hero-title">One studio for your brand, website, apps and systems.</h1>
+        <p class="hp-hero__p">Stop briefing five different freelancers. We design every part of your digital presence to look and work like one business, with scope and cost agreed before we start.</p>
         <div class="hp-hero__act">
           {start_btn("hero")}
-          <a class="hp-link hp-link--lg" href="#work" data-cta="hero-see-work">See our work {DOWN}</a>
+          <a class="hp-link hp-link--lg" href="#services" data-cta="hero-see-how-it-connects">See how it connects {DOWN}</a>
         </div>
-        <p class="hp-trust">{rating}<span class="hp-trust__sep" aria-hidden="true">·</span><span>Reply within 24 working hours</span><span class="hp-trust__sep" aria-hidden="true">·</span><span>Johannesburg &amp; Ermelo</span></p>
+        <p class="hp-trust">{rating}<span class="hp-trust__sep" aria-hidden="true">·</span><span>Replies within 24 working hours</span><span class="hp-trust__sep" aria-hidden="true">·</span><span>You own every file and the source code</span></p>
       </div>
     </section>
 
-    <!-- ============ 2 SELECTED WORK ============ -->
-    <section class="section panel paper" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Selected work</p>
-          <h2 class="home-t reveal" id="work-title">Client projects and <i>an independent product concept.</i></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Websites for South African businesses, a driver app designed for a fleet logistics client, and FINOS, our own fintech product concept.</p>
-          </div>
+    <!-- ============ 2 WHY ONE STUDIO ============ -->
+    <section class="hp-sec hp-sec--rule" id="why" aria-labelledby="why-title">
+      <div class="hp-wrap">
+        <div class="hp-head">
+          <h2 class="hp-h2" id="why-title">Why one studio.</h2>
         </div>
-        <div class="work-grid work-grid--3">{work_cards}
-        </div>
-        <div class="work-next reveal">
-          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
-        </div>
-      </div>{gallery()}
+        <ul class="hp-steps" role="list">{why}
+        </ul>
+      </div>
     </section>
 
-    <!-- ============ 3 SERVICES ============ -->
+    <!-- ============ 3 SERVICES: five, one system ============ -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">What we do</p>
-          <h2 class="home-t reveal" id="services-title">Digital design <i>and development services.</i></h2>
+          <p class="eyebrow reveal">Services</p>
+          <h2 class="home-t reveal" id="services-title">Five services, <i>one system.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">From establishing your online presence to designing the systems behind your business, we bring together the skills needed to plan and deliver considered digital solutions.</p>
+            <p class="lede">Start with what you need now. Everything we make is designed to connect to what comes next.</p>
             <p class="svc-note">Packages and prices are listed on each service page.</p>
             <a href="services.html" class="btn btn--line" data-cta="services-view-all">View all services {NE}</a>
           </div>
@@ -758,7 +708,25 @@ def home():
       </div>
     </section>
 
-    <!-- ============ 4 HOW IT WORKS: what happens after I contact you ============ -->
+    <!-- ============ 4 SELECTED WORK ============ -->
+    <section class="section panel paper" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Selected work</p>
+          <h2 class="home-t reveal" id="work-title">Client projects and <i>an independent product concept.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">SkyPro Connect got its website, business cards and company portfolio from us. Then one project per service: a business website, a driver app designed for a fleet logistics client, and FINOS, our own product concept.</p>
+          </div>
+        </div>
+        <div class="work-grid">{work_cards}
+        </div>
+        <div class="work-next reveal">
+          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5 HOW IT WORKS: what happens after I contact you ============ -->
     <section class="hp-sec hp-sec--rule" id="how" aria-labelledby="how-title">
       <div class="hp-wrap">
         <div class="hp-head">
@@ -774,8 +742,8 @@ def home():
       </div>
     </section>
 
-    <!-- ============ 5 REVIEWS: trust ============ -->{reviews_section(TESTIMONIALS)}
-    <!-- ============ 6 FAQ: objections, answered ============ -->
+    <!-- ============ 6 REVIEWS: trust ============ -->{reviews_section(TESTIMONIALS)}
+    <!-- ============ 7 FAQ: objections, answered ============ -->
     <section class="hp-sec" id="faq" aria-labelledby="faq-title">
       <div class="hp-wrap hp-faq">
         <div class="hp-head">
@@ -787,7 +755,7 @@ def home():
       </div>
     </section>
 
-    <!-- ============ 7 CONTACT: convert ============ -->
+    <!-- ============ 8 CONTACT: convert ============ -->
     <section class="hp-sec hp-sec--contact" id="contact" aria-labelledby="contact-title">
       <div class="hp-wrap hp-contact">
         <div class="hp-contact__intro">
