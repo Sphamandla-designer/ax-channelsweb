@@ -142,11 +142,26 @@ SERVICES = [
     },
     {
         "slug": "ui-ux-design",
-        "title": "UI/UX &amp; Product Design in South Africa | AX-Channels",
-        "desc": "UI/UX and product design: user flows, wireframes, prototypes, information architecture, design systems and audits. South Africa, nationwide and remote.",
+        "choose": True,
+        "work_why": {
+            "lash": "<!-- TODO: owner to supply one line on the UX decisions made on the Lash Ramush driver app. -->User flows were mapped before any screen was designed, then delivered as an interactive prototype.",
+            "finos": "Independent concept, not client work: our own product, taken from UX and UI design to a 27-screen interactive prototype.",
+        },
+        "connects": (
+            "The method behind our app and system design. Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
+            "Leads into <a href=\"mobile-app-design.html\">Mobile App Design</a> or <a href=\"saas-dashboard-design.html\">SaaS &amp; Enterprise Systems</a> once the direction is clear.",
+        ),
+        "why": [
+            "Tested before code: prototypes are checked with real users before your developers spend time building",
+            "Built for handoff: specs and components your developers can use as-is",
+            "Works with what you have: we audit and improve existing products, not only new ones",
+        ],
+        "eyebrow": "UI/UX &amp; product design",
+        "title": "UI/UX &amp; Product Design in Johannesburg | AX-Channels",
+        "desc": "We find where users get stuck and fix it, before your developers build it or after it's live. UX reviews from R3,999.",
         "service_type": "UI/UX and product design",
-        "h1": ["UI/UX &amp;", "product design."],
-        "lede": "User-centred digital products for South African businesses, with an emphasis on usability, functionality, consistency and intuitive interactions.",
+        "h1": ["Products people can use", "without asking for help."],
+        "lede": "We find where users get stuck and fix it, before your developers build it or after it's live. UX reviews from R3,999.",
         "overview_title": ["Clear for users,", "useful for business."],
         "overview": [
             "Good interface design is mostly invisible. People find what they need, understand what will happen next and finish the task without thinking about the screen. Getting there takes research, structure and many small decisions made on purpose.",
@@ -168,11 +183,11 @@ SERVICES = [
             ("Agencies &amp; developers", "Partnering on the design side of a build.", "Partner"),
         ],
         "process": [
-            ("Discovery", "Conversations with stakeholders, user goals and a review of what exists today.", ["Problem statement", "User goals"]),
-            ("Structure", "Flows and information architecture that define how the product works.", ["User flows", "Sitemap"]),
-            ("Design", "Wireframes, then high-fidelity UI with real content and edge cases.", ["Wireframes", "UI design"]),
-            ("Prototype", "Clickable prototypes to walk through with stakeholders and users before code is written.", ["Prototype", "Feedback"]),
-            ("Handoff", "Specifications, components and support while your developers build.", ["Design system", "Developer handoff"]),
+            ("Discovery", "Conversations with stakeholders, user goals and a review of what exists today.", ["Problem statement", "User goals"], "A problem statement and user goals, with a written scope and quote."),
+            ("Structure", "Flows and information architecture that define how the product works.", ["User flows", "Sitemap"], "User flows and a sitemap."),
+            ("Design", "Wireframes, then high-fidelity UI with real content and edge cases.", ["Wireframes", "UI design"], "Wireframes, then UI screens with every state designed."),
+            ("Prototype", "Clickable prototypes to walk through with stakeholders and users before code is written.", ["Prototype", "Feedback"], "A clickable prototype, walked through with your stakeholders and users."),
+            ("Handoff", "Specifications, components and support while your developers build.", ["Design system", "Developer handoff"], "A design system and specifications your developers build from."),
         ],
         "deliverables": [
             ("Mapped user flows", "Every key journey, including errors and empty states."),
