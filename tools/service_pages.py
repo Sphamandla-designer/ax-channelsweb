@@ -207,11 +207,25 @@ SERVICES = [
     },
     {
         "slug": "saas-dashboard-design",
-        "title": "SaaS &amp; Dashboard Design in South Africa | AX-Channels",
-        "desc": "SaaS and enterprise dashboard design: admin dashboards, workflows, data visualisation and role-based interfaces. South Africa, nationwide and remote.",
+        "choose": True,
+        "work_why": {
+            "finos": "Independent concept, not client work: role-based access, dashboard structure and data visualisation, shown in a 27-screen prototype.",
+        },
+        "connects": (
+            "Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
+            "Pairs with <a href=\"mobile-app-design.html\">Mobile App Design</a> when field staff need an app and the office needs the dashboard behind it.",
+        ),
+        "why": [
+            "Designed by role: each person sees what they need to act on, not every number in the system",
+            "Rolled out without breaking habits: changes are phased so teams aren't retrained overnight",
+            "Works with your existing developers and tech, including older systems.",
+        ],
+        "eyebrow": "SaaS &amp; enterprise systems",
+        "title": "SaaS &amp; Enterprise Systems in Johannesburg | AX-Channels",
+        "desc": "Dashboards, admin tools and workflows designed around the decisions your people make every day. UX reviews from R3,999.",
         "service_type": "SaaS and enterprise dashboard design",
-        "h1": ["SaaS &amp; enterprise", "systems."],
-        "lede": "Structured digital systems that help South African businesses manage information, workflows, operations and everyday business activities.",
+        "h1": ["Systems your team uses", "instead of the spreadsheet."],
+        "lede": "Dashboards, admin tools and workflows designed around the decisions your people make every day. UX reviews from R3,999.",
         "overview_title": ["Complex systems,", "made workable."],
         "overview": [
             "Dashboards and internal systems are where work actually happens. When they are cluttered or inconsistent, teams lose time, make mistakes and fall back on spreadsheets. The goal is a system people can rely on every day.",
@@ -233,11 +247,11 @@ SERVICES = [
             ("Growing businesses", "Adding reporting and management on top of daily work.", "Scale"),
         ],
         "process": [
-            ("Discovery", "Conversations with the people who use the system, and a review of the data, roles and current tools.", ["Roles &amp; permissions", "Data inventory"]),
-            ("Structure", "Workflows, navigation and the information each role needs, mapped end to end.", ["Workflow maps", "Information architecture"]),
-            ("Design", "Dashboards, tables, forms and states designed on a shared component library.", ["UI design", "Component library"]),
-            ("Prototype", "Key workflows prototyped and reviewed with real users before the build.", ["Prototype", "Review sessions"]),
-            ("Handoff", "Documented components, states and rules for your development team.", ["Design system", "Developer handoff"]),
+            ("Discovery", "Conversations with the people who use the system, and a review of the data, roles and current tools.", ["Roles &amp; permissions", "Data inventory"], "A map of roles, permissions and data, with a written scope and quote."),
+            ("Structure", "Workflows, navigation and the information each role needs, mapped end to end.", ["Workflow maps", "Information architecture"], "Workflow maps and the information architecture."),
+            ("Design", "Dashboards, tables, forms and states designed on a shared component library.", ["UI design", "Component library"], "Dashboard, table and form designs on a shared component library."),
+            ("Prototype", "Key workflows prototyped and reviewed with real users before the build.", ["Prototype", "Review sessions"], "Key workflows prototyped and reviewed with real users."),
+            ("Handoff", "Documented components, states and rules for your development team.", ["Design system", "Developer handoff"], "A documented component library and specifications for your developers."),
         ],
         "deliverables": [
             ("Workflow and role maps", "How work moves through the system, for each role."),
