@@ -8,16 +8,30 @@ piece of work is done. Pages are built by tools/build-pages.py.
 """
 from urllib.parse import quote
 
-from pricing import PRICING, RELATED, show_price, starting_price
+from pricing import BUNDLES, PRICING, RELATED, show_price, starting_price
 
 SERVICES = [
     {
         "slug": "branding-graphic-design",
-        "title": "Branding &amp; Graphic Design in South Africa | AX-Channels",
-        "desc": "Logo design, brand identity systems, guidelines, marketing graphics and stationery for South African businesses. Working nationwide and remotely.",
-        "service_type": "Branding and graphic design",
-        "h1": ["Branding &amp;", "digital identity."],
-        "lede": "A consistent visual identity for South African businesses across every digital and communication channel, from the logo to everyday assets.",
+        "bundles": True,
+        "work_why": {
+            "skypro": "The identity was applied across the website, business cards and company portfolio.",
+        },
+        "connects": (
+            "Every other service uses your brand system.",
+            "Starting here means your <a href=\"website-design-development.html\">website</a>, <a href=\"mobile-app-design.html\">app</a> and <a href=\"saas-dashboard-design.html\">dashboards</a> match from day one.",
+        ),
+        "why": [
+            "Designed for screens first: the identity has to work as an app icon, a dashboard header and a WhatsApp profile picture, not only on paper",
+            "Guidelines your team can actually follow, with templates instead of a 40-page PDF.",
+            "The same system carries into your website and product if you build them with us.",
+        ],
+        "eyebrow": "Branding &amp; digital identity",
+        "title": "Branding &amp; Digital Identity in Johannesburg | AX-Channels",
+        "desc": "More than a logo: an identity system that works on your website, app, socials and invoices. Branding packages from R1,999.",
+        "service_type": "Branding and digital identity",
+        "h1": ["A brand people recognise", "everywhere you show up."],
+        "lede": "More than a logo: an identity system that works on your website, app, socials and invoices. Packages from R1,999.",
         "overview_title": ["Recognisable", "wherever you show up."],
         "overview": [
             "A brand is what people remember about you after they have scrolled past. A logo on its own will not do that: recognition comes from using the same voice, colours, type and imagery every time, on every channel.",
@@ -38,11 +52,11 @@ SERVICES = [
             ("Teams launching a product", "A distinct identity for a new offer.", "New offer"),
         ],
         "process": [
-            ("Discovery", "Your business, audience, competitors and how you want people to feel.", ["Brand brief", "Competitor review"]),
-            ("Strategy", "Positioning, personality and the direction the identity should take.", ["Brand direction", "Moodboards"]),
-            ("Design", "Logo concepts, then the colour, typography and graphic system around the chosen route.", ["Logo concepts", "Identity system"]),
-            ("Apply", "The identity applied to real materials, so you can see it working.", ["Applications", "Templates"]),
-            ("Handoff", "Guidelines and every file format you need for print and digital.", ["Brand guidelines", "Asset library"]),
+            ("Discovery", "Your business, audience, competitors and how you want people to feel.", ["Brand brief", "Competitor review"], "A brand brief, and a written scope and quote."),
+            ("Strategy", "Positioning, personality and the direction the identity should take.", ["Brand direction", "Moodboards"], "A brand direction and moodboards to approve."),
+            ("Design", "Logo concepts, then the colour, typography and graphic system around the chosen route.", ["Logo concepts", "Identity system"], "Logo concepts, then the identity system around the route you choose."),
+            ("Apply", "The identity applied to real materials, so you can see it working.", ["Applications", "Templates"], "The identity shown on real materials and templates."),
+            ("Handoff", "Guidelines and every file format you need for print and digital.", ["Brand guidelines", "Asset library"], "Brand guidelines and your logo in every format, in one asset library."),
         ],
         "deliverables": [
             ("Your logo in every format", "Colour, one-colour and reversed, for print and screen."),
@@ -265,8 +279,9 @@ CHAPTERS = [("overview", "Overview"), ("included", "Included"), ("pricing", "Pri
 
 
 def plain(html):
-    """Text for structured data: unescape the entities used in the copy."""
-    return html.replace("&amp;", "&").replace("<i>", "").replace("</i>", "")
+    """Text for structured data: drop comments and tags, unescape the entities used in the copy."""
+    import re
+    return re.sub(r"<!--.*?-->|<[^>]+>", "", html).replace("&amp;", "&")
 
 
 # The old shared reasons, used only until a page has its own three.
@@ -278,11 +293,15 @@ GENERIC_WHY = [
 
 
 def why_item(text):
-    """'Title: explanation' -> h3 and paragraph; a single sentence becomes the h3 alone."""
+    """'Title: explanation' (or 'Title, explanation') -> h3 and paragraph, same words;
+    a sentence with neither becomes the h3 alone."""
     head, sep, rest = text.partition(": ")
     if not sep:
+        head, sep, rest = text.partition(", ")
+    if not sep:
         return f"<h3>{text}</h3>"
-    return f"<h3>{head}.</h3><p>{rest[0].upper() + rest[1:]}</p>"
+    rest = rest[0].upper() + rest[1:]
+    return f"<h3>{head}.</h3><p>{rest if rest.endswith('.') else rest + '.'}</p>"
 
 
 def bundle_card(b, i, bundle):
@@ -360,7 +379,7 @@ def page(b, n, s):
             },
         },
         {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]},
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in s["faq"]]},
         b.crumbs_ld([("Home", ""), ("Services", "services.html"), (plain(short), f"{slug}.html")]),
     )
 
