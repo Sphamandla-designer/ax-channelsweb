@@ -567,9 +567,19 @@ GOALS = [
 OVERVIEW_FAQ = [
     ("Can you combine services in one project?", "Yes. Many projects span more than one channel, such as a brand identity and the website that launches it, or a dashboard and its mobile app. We scope them together so the result is consistent."),
     ("How do we get started?", "Send a short message on WhatsApp, call or email us with what you are making and what you need. We will set up a conversation to understand the project, then come back with a proposal."),
-    ("How much do your services cost?", "Each service page lists its packages and prices. Website and branding packages are fixed for the scope listed; UI/UX, mobile app and SaaS prices are starting points, and we confirm a quotation once the scope is agreed."),
+    ("How much do your services cost?", "Branding from R1,999, websites from R2,999, UI/UX and SaaS work from R3,999 with a UX Review, and mobile app design from R5,999. Website and branding packages are fixed for the scope listed, and two Brand + Website bundles start at R4,499. UI/UX, mobile app and SaaS prices are starting points, and we confirm a quotation once the scope is agreed."),
     ("Do you work with clients across South Africa?", "Yes. We are remote-first and work nationwide through calls, video meetings, WhatsApp and shared design files."),
-    ("What makes AX-Channels different?", "A UX-first mindset, business-focused thinking and practical execution: every design decision is tied to a goal, and every deliverable can actually be implemented."),
+    ("What makes AX-Channels different?", "One studio for your brand, website, product, systems and apps. You get one brief, one design system and one point of contact, with scope and cost agreed before work starts and replies within 24 working hours."),
+]
+
+# Tells the three overlapping product services apart (#choose)
+PRODUCT_SERVICES = [
+    ("ui-ux-design", "The method and the entry point for any product, new or existing.",
+     "Start here if users get stuck, or if you're not sure yet. A UX Review from R3,999 finds where and what to fix first."),
+    ("saas-dashboard-design", "Systems your team uses inside the business.",
+     "Dashboards, admin tools and workflows for staff, so the team stops working around the system in spreadsheets."),
+    ("mobile-app-design", "Apps your customers use on their phones.",
+     "Booking, paying or tracking, designed around the one task people open the app for. Design and prototype, handed to your developers."),
 ]
 
 # The five steps (moved here from the home page, which now shows a three-step summary).
@@ -615,6 +625,7 @@ def overview(b):
     for n, (s, (slug, short)) in enumerate(zip(SERVICES, b.SERVICE_LINKS)):
         cards.append(service_card(b, n, slug, short, [t for t, _ in s["included"]], "h2"))
     names = dict(b.SERVICE_LINKS)
+    product = "".join(f'<li><h3><a href="{sl}.html">{names[sl]}</a>: {what}</h3><p>{more}</p></li>' for sl, what, more in PRODUCT_SERVICES)
     goals = "".join(
         f'<li><a href="{sl}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[sl][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{names[sl]}</span>{b.NE}</a></li>'
         for g, sl in GOALS)
@@ -645,9 +656,9 @@ def overview(b):
         </nav>
         <div class="section-head" style="margin-bottom: 0">
           <p class="eyebrow reveal">Services</p>
-          <h1 class="page-title reveal" id="services-title" data-fit>{b.esc_lines(["Five services,", "one standard."], 1)}</h1>
+          <h1 class="page-title reveal" id="services-title" data-fit>{b.esc_lines(["Five services,", "one system."], 1)}</h1>
           <div class="section-aside reveal">
-            <p class="lede">Strategic design, practical technology and user-centred execution for South African businesses, from a first website to an enterprise platform.</p>
+            <p class="lede">One studio for your brand, website, apps and systems. Start with what you need now. Everything we make is designed to connect to what comes next.</p>
             <div class="btn-row">
               <a class="btn" href="{b.wa_link()}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
               <a class="btn btn--line" href="#choose">Help me choose {b.svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "i i--down")}</a>
@@ -677,6 +688,7 @@ def overview(b):
           <h2 class="section-title reveal" id="choose-title" data-fit>{b.esc_lines(["Start from what", "you want to achieve."], 1)}</h2>
           <div class="section-aside reveal"><p class="lede">Pick the goal closest to yours. If it spans more than one, we will combine services in one plan.</p></div>
         </div>
+        <ul class="includes includes--1 reveal" aria-label="UI/UX, SaaS or mobile" style="margin: 0 0 40px">{product}</ul>
         <ul class="goal-list reveal">{goals}</ul>
       </div>
     </section>
