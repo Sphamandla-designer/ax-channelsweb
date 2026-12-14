@@ -41,11 +41,11 @@ CASES = {
     "lash": {
         "path": "work/lash-ramush.html",
         "name": "Lash Ramush Investment",
-        "title": "Lash Ramush Investment: Fleet App Design | AX-Channels",
-        "desc": "AX-Channels designed a fleet logistics mobile app for Lash Ramush Investment: user flows, interface design and an interactive prototype for development.",
-        "eyebrow": "Client project · Mobile app design",
+        "title": "Lash Ramush Investment: Driver App Design | AX-Channels",
+        "desc": "AX-Channels designed a driver app for Lash Ramush Investment, a fleet logistics business: user flows, interface design and an interactive prototype for development.",
+        "eyebrow": "Client project · Driver app design",
         "h1": ["Lash Ramush", "Investment."],
-        "lede": "A mobile app designed for fleet logistics, delivered as an interactive prototype for development.",
+        "lede": "A driver app for a fleet logistics business, delivered as an interactive prototype for development.",
         "meta": [
             ("Client", "Lash Ramush Investment"),
             ("Industry", "Fleet logistics"),
@@ -54,11 +54,11 @@ CASES = {
             ("Services", '<a href="mobile-app-design.html">Mobile App Design</a>, <a href="ui-ux-design.html">UI/UX &amp; Product Design</a>'),
             ("Status", "Design and prototype delivered; app development is outside our scope"),
         ],
-        "plate": "Fleet logistics app",
-        "plate_note": "OWNER: replace this plate with Lash Ramush app screens. Remove the client logo and replace all real data "
+        "plate": "Driver app",
+        "plate_note": "OWNER: replace this plate with Lash Ramush driver app screens. Remove the client logo and replace all real data "
                       "(names, registrations, routes, figures) with sample data. Do not link to or embed the prototype.",
         "delivered": [
-            ("User flows", "The journeys through the fleet logistics app, mapped before interface design."),
+            ("User flows", "The journeys through the driver app, mapped before interface design."),
             ("Interface design", "Mobile UX/UI design for the app's screens."),
             ("Interactive prototype", "A clickable prototype prepared as the design deliverable for development."),
         ],

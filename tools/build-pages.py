@@ -32,13 +32,15 @@ REVIEWS_LINK = f'href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener"'
 # appended inside review links: the visible words stay the start of the accessible name
 REVIEWS_SR = '<span class="sr-only"> (opens Google reviews in a new tab)</span>'
 
-# slug, short name (the five service pages, in the order used everywhere)
+# slug, short name (the five service pages, in the order used everywhere). Ordered by how the
+# work connects: brand first, because everything else builds on it. The branding file name is
+# kept as branding-graphic-design.html so existing links keep working.
 SERVICE_LINKS = [
+    ("branding-graphic-design", "Branding &amp; Digital Identity"),
     ("website-design-development", "Website Design &amp; Development"),
     ("ui-ux-design", "UI/UX &amp; Product Design"),
     ("saas-dashboard-design", "SaaS &amp; Enterprise Systems"),
     ("mobile-app-design", "Mobile App Design"),
-    ("branding-graphic-design", "Branding &amp; Digital Identity"),
 ]
 
 # one-line summaries (mega menu and the services overview) and the image for each service
@@ -229,7 +231,7 @@ def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, f
 # Case studies in the Work menu (published, indexed pages only), with the line shown under each name
 WORK_LINKS = [
     ("work/cmaxx.html", "CMAXX WiFi Solutions", "Client project · Corporate website"),
-    ("work/lash-ramush.html", "Lash Ramush Investment", "Client project · Mobile app UX/UI"),
+    ("work/lash-ramush.html", "Lash Ramush Investment", "Client project · Driver app UX/UI"),
     ("work/finos.html", "FINOS", "Independent concept · Fintech SaaS product"),
 ]
 
@@ -728,7 +730,7 @@ def home():
           <p class="eyebrow reveal">Selected work</p>
           <h2 class="home-t reveal" id="work-title">Client projects and <i>an independent product concept.</i></h2>
           <div class="section-aside reveal">
-            <p class="lede">Websites for South African businesses, a fleet logistics app designed for a client, and FINOS, our own fintech product concept.</p>
+            <p class="lede">Websites for South African businesses, a driver app designed for a fleet logistics client, and FINOS, our own fintech product concept.</p>
           </div>
         </div>
         <div class="work-grid work-grid--3">{work_cards}
@@ -1033,30 +1035,34 @@ PROJECTS = {
     "cmaxx": ("CMAXX WiFi Solutions", "Client project", "Business website design and development.",
               "A corporate website presenting connectivity, infrastructure and technology services.",
               "work/cmaxx.html", "web", ("plate", "Business website")),
-    "lash": ("Lash Ramush Investment", "Client project", "Fleet logistics mobile app UX/UI design and interactive prototype.",
-             "A mobile app designed for fleet logistics, delivered as an interactive prototype for development.",
-             "work/lash-ramush.html", "mobile product", ("plate", "Fleet logistics app")),
+    "lash": ("Lash Ramush Investment", "Client project", "Driver app UX/UI design and interactive prototype.",
+             "A driver app for a fleet logistics business, delivered as an interactive prototype for development.",
+             "work/lash-ramush.html", "mobile product", ("plate", "Driver app")),
     "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
               "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
               "work/finos.html", "saas product",
               ("img", "home-finos-command", [960, 1600, 2400], 0.625, "FINOS Command Center: net worth, accounts, investments and items that need attention")),
-    "mpsik": ("MP Sikhosana Inc", "Client project", "Law firm website.", "", None, "web", ("plate", "Law firm website")),
-    "skypro": ("SkyPro Connect", "Client project", "Website, business cards and company portfolio.", "", None, "web brand", ("plate", "Website and brand")),
+    "mpsik": ("MP Sikhosana Inc", "Client project", "Law firm website.", "", None, "web", ("plate", "Law firm website")),  # site offline: never link it
+    "skypro": ("SkyPro Connect", "Client project", "Website, business cards and company portfolio.", "", None, "web brand", ("plate", "Website and brand")),  # site offline: never link it
     "famous": ("Famous Kitchen", "Client project", "Business website.", "", None, "web", ("plate", "Business website")),
     "nonkosi": ("Nonkosi Architecture", "Client project", "Architecture practice website.", "", None, "web", ("plate", "Architecture website")),
 }
 PLATE_NOTE = {
+    "mpsik": "OWNER: replace this plate with a screenshot of the MP Sikhosana Inc website. The site is offline: do not link to it.",
+    "skypro": "OWNER: replace this plate with screenshots of the SkyPro Connect website, business cards and portfolio. The site is offline: do not link to it.",
     "cmaxx": "OWNER: replace this plate with CMAXX desktop and mobile screenshots (no staging-domain URL visible).",
-    "lash": "OWNER: replace this plate with Lash Ramush screens, client logo removed and real data replaced with sample data.",
+    "lash": "OWNER: replace this plate with Lash Ramush driver app screens, client logo removed and real data replaced with sample data.",
 }
 
 
 KIND = {"web": "Website", "mobile": "Mobile app", "saas": "SaaS product", "brand": "Branding"}
 
 
-def project_card(key, sizes="(max-width: 899px) 92vw, 30vw"):
+def project_card(key, sizes="(max-width: 899px) 92vw, 30vw", why=None):
     """Project card (homepage, Work page, service pages): media, label, name, scope and,
-    when a case page exists, a "Read case study" button. Cards share one height per row."""
+    when a case page exists, a "Read case study" button. Cards share one height per row.
+    why: on a service page, one line on what this project proves for that service (replaces
+    the general description)."""
     name, label, scope, desc, href, cat, visual = PROJECTS[key]
     if visual[0] == "img":
         _k, iname, widths, ratio, alt = visual
@@ -1072,7 +1078,8 @@ def project_card(key, sizes="(max-width: 899px) 92vw, 30vw"):
     else:
         media = f'<div class="work-card__media">{media}</div>'
         title, cta = name, ""
-    more = f'<p class="work-card__desc">{desc}</p>' if desc else ""
+    more = (f'<p class="work-card__desc"><strong>Why it\'s here:</strong> {why}</p>' if why
+            else f'<p class="work-card__desc">{desc}</p>' if desc else "")
     return f'''
           <article class="work-card reveal" data-cat="{cat}">
             {media}
@@ -1089,7 +1096,7 @@ def work():
     cards = "".join(project_card(k) for k in PROJECTS)
     filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; enterprise"), ("mobile", "Mobile"), ("brand", "Branding")]
     return head("Work — Client projects and concepts | AX-Channels",
-                "Websites and brands for South African businesses, a fleet logistics app designed for a client, and FINOS, AX-Channels' own product concept.",
+                "Websites and brands for South African businesses, a driver app designed for a fleet logistics client, and FINOS, AX-Channels' own product concept.",
                 "page", path="work.html", jsonld=ld({"@type": "CollectionPage", "name": "Work — AX-Channels", "url": f"{SITE}/work.html"}, crumbs_ld([("Home", ""), ("Work", "work.html")]))) + tabs("work", False) + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
@@ -1099,7 +1106,7 @@ def work():
           <p class="eyebrow reveal">Our work</p>
           <h1 class="page-title reveal" id="work-title" data-fit>{esc_lines(["Client work", "and concepts."], 1)}</h1>
           <div class="section-aside reveal">
-            <p class="lede">Websites and brands for South African businesses, a fleet logistics app designed for a client, and FINOS, our own product concept. Each project is labelled as client work or a concept.</p>
+            <p class="lede">Websites and brands for South African businesses, a driver app designed for a fleet logistics client, and FINOS, our own product concept. Each project is labelled as client work or a concept.</p>
           </div>
         </div>
         <div class="filters reveal" role="group" aria-label="Filter projects">
@@ -1185,14 +1192,31 @@ def case_page(name, year, summary):
     return path, relocate(html)
 
 
-def testimonials(service=None, limit=None):
+# Three reviews per service page, by reviewer name (tools/testimonials.py; text never edited).
+# Branding and Website get the reviews that mention that work. No review mentions an app, UX or a
+# system, so UI/UX, SaaS and Mobile show three about how the work was run, under a heading that
+# doesn't present them as reviews of that service.
+PROCESS_REVIEWS = ["Mbali", "Tosmic", "Sbongile Mayisa"]
+REVIEW_PICKS = {
+    "branding-graphic-design": ["Paballo", "Tosmic", "Queen Mbali"],
+    "website-design-development": ["Mbali", "Sinethemba", "Amahle"],
+    "ui-ux-design": PROCESS_REVIEWS,
+    "saas-dashboard-design": PROCESS_REVIEWS,
+    "mobile-app-design": PROCESS_REVIEWS,
+}
+PROCESS_TITLE = "How clients describe working with us."
+
+
+def testimonials(service=None):
     """Client reviews section, or nothing while tools/testimonials.py has no reviews.
-    Every page shows all of them; a service page leads with the reviews tagged for it."""
+    The home page shows all of them; a service page shows its three picks in one row."""
     from testimonials import TESTIMONIALS
-    items = list(TESTIMONIALS)
-    if service:
-        items.sort(key=lambda t: service not in t.get("services", []))
-    return reviews_section(items) if items else ""
+    if not service:
+        return reviews_section(list(TESTIMONIALS)) if TESTIMONIALS else ""
+    by_name = {t["name"]: t for t in TESTIMONIALS}
+    items = [by_name[n] for n in REVIEW_PICKS[service]]
+    title = PROCESS_TITLE if REVIEW_PICKS[service] is PROCESS_REVIEWS else None
+    return reviews_section(items, title)
 
 
 def _initials(name):
@@ -1222,17 +1246,20 @@ def _review_row(items, offset, cls):
           </div>''')
 
 
-def reviews_section(items):
-    """Client reviews, the same on every page: rating, then two rows of review cards sliding in
-    opposite directions (pausable; a static grid without motion)."""
-    rows = _review_row(items[0::2], 0, "rvm__row--l") + _review_row(items[1::2], 1, "rvm__row--r")
+def reviews_section(items, title=None):
+    """Client reviews: rating, then rows of review cards sliding in opposite directions
+    (pausable; a static grid without motion). Up to three reviews make one row."""
+    if len(items) <= 3:
+        rows = _review_row(items, 0, "rvm__row--l")
+    else:
+        rows = _review_row(items[0::2], 0, "rvm__row--l") + _review_row(items[1::2], 1, "rvm__row--r")
     return f'''
     <section class="hp-sec hp-sec--paper paper" id="reviews" aria-labelledby="reviews-title">
       <div class="hp-wrap">
         <div class="hp-head hp-head--split">
           <div>
             <p class="eyebrow">Client reviews</p>
-            <h2 class="hp-h2" id="reviews-title">Rated by the people we work for.</h2>
+            <h2 class="hp-h2" id="reviews-title">{title or "Rated by the people we work for."}</h2>
           </div>
           <div class="hp-score">
             <p class="hp-score__n">{GOOGLE_RATING}</p>

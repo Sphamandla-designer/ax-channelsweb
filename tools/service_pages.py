@@ -12,6 +12,55 @@ from pricing import PRICING, RELATED, show_price, starting_price
 
 SERVICES = [
     {
+        "slug": "branding-graphic-design",
+        "title": "Branding &amp; Graphic Design in South Africa | AX-Channels",
+        "desc": "Logo design, brand identity systems, guidelines, marketing graphics and stationery for South African businesses. Working nationwide and remotely.",
+        "service_type": "Branding and graphic design",
+        "h1": ["Branding &amp;", "digital identity."],
+        "lede": "A consistent visual identity for South African businesses across every digital and communication channel, from the logo to everyday assets.",
+        "overview_title": ["Recognisable", "wherever you show up."],
+        "overview": [
+            "A brand is what people remember about you after they have scrolled past. A logo on its own will not do that: recognition comes from using the same voice, colours, type and imagery every time, on every channel.",
+            "We design identities as systems. We start with what your business stands for and who it serves, then create the logo, the supporting elements and the guidelines that keep everything consistent, from your website and social media to invoices and signage.",
+        ],
+        "included": [
+            ("Logo design", "A distinctive mark that works small and large, in colour and in one colour."),
+            ("Brand identity systems", "Colour, typography, imagery and graphic elements that work together."),
+            ("Brand guidelines", "Clear rules your team and suppliers can follow."),
+            ("Marketing &amp; promotional graphics", "Campaign artwork, adverts, brochures and presentations."),
+            ("Digital communication assets", "Social media templates, email headers and digital banners."),
+            ("Stationery &amp; visual materials", "Business cards, letterheads, invoices and branded documents."),
+        ],
+        "for": [
+            ("New businesses", "Starting with an identity that looks established.", "Launch"),
+            ("Growing businesses", "Outgrowing a logo that was made in a hurry.", "Refresh"),
+            ("Established brands", "Bringing scattered materials back into one system.", "Unify"),
+            ("Teams launching a product", "A distinct identity for a new offer.", "New offer"),
+        ],
+        "process": [
+            ("Discovery", "Your business, audience, competitors and how you want people to feel.", ["Brand brief", "Competitor review"]),
+            ("Strategy", "Positioning, personality and the direction the identity should take.", ["Brand direction", "Moodboards"]),
+            ("Design", "Logo concepts, then the colour, typography and graphic system around the chosen route.", ["Logo concepts", "Identity system"]),
+            ("Apply", "The identity applied to real materials, so you can see it working.", ["Applications", "Templates"]),
+            ("Handoff", "Guidelines and every file format you need for print and digital.", ["Brand guidelines", "Asset library"]),
+        ],
+        "deliverables": [
+            ("Your logo in every format", "Colour, one-colour and reversed, for print and screen."),
+            ("Brand guidelines", "Colour, type, logo use and examples."),
+            ("Templates", "For social media, documents and presentations."),
+            ("An organised asset library", "So anyone producing material uses the right files."),
+        ],
+        "work": ["05", "01", "07"],
+        "faq": [
+            ("Is a logo enough, or do I need a full identity?", "A logo is the starting point. If you produce marketing material, a website or social content, a simple identity system and guidelines keep everything consistent and save time later."),
+            ("Can you refresh our existing brand instead of starting over?", "Yes. If your brand has recognition worth keeping, we can refine the logo and build a clearer system around it rather than replacing it."),
+            ("Which file formats will I receive?", "Vector and image formats for print and digital use, including versions for light and dark backgrounds, organised in one asset library."),
+            ("Do you design marketing material once the brand is done?", "Yes. We design campaign graphics, social media assets, presentations and stationery using the new identity."),
+            ("Will the brand work on our website and app?", "Yes. Because we also design websites and apps, the identity is created with digital use in mind from the start."),
+        ],
+        "contact": "Ready to look as good as your work? <i>Tell us about your business and where your brand needs to show up.</i>",
+    },
+    {
         "slug": "website-design-development",
         "title": "Website Design &amp; Development in South Africa | AX-Channels",
         "desc": "Website design and development for South African businesses: corporate sites, landing pages, e-commerce and CMS websites. Nationwide and remote.",
@@ -208,55 +257,6 @@ SERVICES = [
         ],
         "contact": "Planning an app? <i>Tell us what your users need to do on their phones.</i>",
     },
-    {
-        "slug": "branding-graphic-design",
-        "title": "Branding &amp; Graphic Design in South Africa | AX-Channels",
-        "desc": "Logo design, brand identity systems, guidelines, marketing graphics and stationery for South African businesses. Working nationwide and remotely.",
-        "service_type": "Branding and graphic design",
-        "h1": ["Branding &amp;", "digital identity."],
-        "lede": "A consistent visual identity for South African businesses across every digital and communication channel, from the logo to everyday assets.",
-        "overview_title": ["Recognisable", "wherever you show up."],
-        "overview": [
-            "A brand is what people remember about you after they have scrolled past. A logo on its own will not do that: recognition comes from using the same voice, colours, type and imagery every time, on every channel.",
-            "We design identities as systems. We start with what your business stands for and who it serves, then create the logo, the supporting elements and the guidelines that keep everything consistent, from your website and social media to invoices and signage.",
-        ],
-        "included": [
-            ("Logo design", "A distinctive mark that works small and large, in colour and in one colour."),
-            ("Brand identity systems", "Colour, typography, imagery and graphic elements that work together."),
-            ("Brand guidelines", "Clear rules your team and suppliers can follow."),
-            ("Marketing &amp; promotional graphics", "Campaign artwork, adverts, brochures and presentations."),
-            ("Digital communication assets", "Social media templates, email headers and digital banners."),
-            ("Stationery &amp; visual materials", "Business cards, letterheads, invoices and branded documents."),
-        ],
-        "for": [
-            ("New businesses", "Starting with an identity that looks established.", "Launch"),
-            ("Growing businesses", "Outgrowing a logo that was made in a hurry.", "Refresh"),
-            ("Established brands", "Bringing scattered materials back into one system.", "Unify"),
-            ("Teams launching a product", "A distinct identity for a new offer.", "New offer"),
-        ],
-        "process": [
-            ("Discovery", "Your business, audience, competitors and how you want people to feel.", ["Brand brief", "Competitor review"]),
-            ("Strategy", "Positioning, personality and the direction the identity should take.", ["Brand direction", "Moodboards"]),
-            ("Design", "Logo concepts, then the colour, typography and graphic system around the chosen route.", ["Logo concepts", "Identity system"]),
-            ("Apply", "The identity applied to real materials, so you can see it working.", ["Applications", "Templates"]),
-            ("Handoff", "Guidelines and every file format you need for print and digital.", ["Brand guidelines", "Asset library"]),
-        ],
-        "deliverables": [
-            ("Your logo in every format", "Colour, one-colour and reversed, for print and screen."),
-            ("Brand guidelines", "Colour, type, logo use and examples."),
-            ("Templates", "For social media, documents and presentations."),
-            ("An organised asset library", "So anyone producing material uses the right files."),
-        ],
-        "work": ["05", "01", "07"],
-        "faq": [
-            ("Is a logo enough, or do I need a full identity?", "A logo is the starting point. If you produce marketing material, a website or social content, a simple identity system and guidelines keep everything consistent and save time later."),
-            ("Can you refresh our existing brand instead of starting over?", "Yes. If your brand has recognition worth keeping, we can refine the logo and build a clearer system around it rather than replacing it."),
-            ("Which file formats will I receive?", "Vector and image formats for print and digital use, including versions for light and dark backgrounds, organised in one asset library."),
-            ("Do you design marketing material once the brand is done?", "Yes. We design campaign graphics, social media assets, presentations and stationery using the new identity."),
-            ("Will the brand work on our website and app?", "Yes. Because we also design websites and apps, the identity is created with digital use in mind from the start."),
-        ],
-        "contact": "Ready to look as good as your work? <i>Tell us about your business and where your brand needs to show up.</i>",
-    },
 ]
 
 CHAPTERS = [("overview", "Overview"), ("included", "Included"), ("pricing", "Pricing"), ("process", "Process"), ("for", "Who it's for"),
@@ -267,6 +267,76 @@ CHAPTERS = [("overview", "Overview"), ("included", "Included"), ("pricing", "Pri
 def plain(html):
     """Text for structured data: unescape the entities used in the copy."""
     return html.replace("&amp;", "&").replace("<i>", "").replace("</i>", "")
+
+
+# The old shared reasons, used only until a page has its own three.
+GENERIC_WHY = [
+    "UX-first mindset: usability, clarity and function come before decoration, so the result works for the people who use it",
+    "Business-focused thinking: every design decision is tied to a commercial or operational goal you can point to",
+    "Practical execution: clear communication, realistic scopes and deliverables your team can actually implement",
+]
+
+
+def why_item(text):
+    """'Title: explanation' -> h3 and paragraph; a single sentence becomes the h3 alone."""
+    head, sep, rest = text.partition(": ")
+    if not sep:
+        return f"<h3>{text}</h3>"
+    return f"<h3>{head}.</h3><p>{rest[0].upper() + rest[1:]}</p>"
+
+
+def bundle_card(b, i, bundle):
+    name, rec, pkgs, was, price, save = bundle
+    msg = b.wa_msg(f"Hi AX-Channels, I'm interested in the {name} bundle ({' + '.join(pkgs)}).")
+    items = "".join(f"<li>{x}</li>" for x in pkgs) + f"<li>Bought separately: {was}</li><li><strong>You save {save}</strong></li>"
+    return f'''
+          <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
+            <div class="price__top"><h3>{name} bundle</h3>{'<span class="badge">Recommended</span>' if rec else ''}</div>
+            <p class="price__amt">{price}</p>
+            <ul class="price__list" aria-label="{name} bundle includes">{items}</ul>
+            <a class="btn{'' if rec else ' btn--line'}" href="{msg}" target="_blank" rel="noopener">Ask about the {name} bundle {b.NE}<span class="sr-only"> (opens WhatsApp in a new tab)</span></a>
+          </li>'''
+
+
+def bundles_section(b):
+    """Brand + Website bundles (Branding and Website pages), on the pricing card component."""
+    cards = "".join(bundle_card(b, i, x) for i, x in enumerate(BUNDLES))
+    return f'''
+    <!-- ============ BUNDLES ============ -->
+    <section class="section" id="bundles" aria-labelledby="bundles-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Brand + website bundles</p>
+          <h2 class="section-title reveal" id="bundles-title" data-fit>{b.esc_lines(["Your brand and website,", "designed together."], 1)}</h2>
+          <div class="section-aside reveal"><p class="lede">The brand system feeds straight into the website design, so you don't pay for the same decisions twice. Complete Brand System and Advanced Website are quoted together instead.</p></div>
+        </div>
+        <ol class="cards prices" aria-label="Brand and website bundles">{cards}
+        </ol>
+      </div>
+    </section>
+'''
+
+
+def connects_section(b, s):
+    """How this service uses the others and what it leads into (after "What you receive")."""
+    if not s.get("connects"):
+        return ""
+    uses, leads = s["connects"]
+    return f'''
+    <!-- ============ HOW THIS CONNECTS ============ -->
+    <section class="section" id="connects" aria-labelledby="connects-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">How this connects</p>
+          <h2 class="section-title reveal" id="connects-title" data-fit>{b.esc_lines(["One studio,", "one system."], 1)}</h2>
+        </div>
+        <div class="story-cols">
+          <p class="reveal">{uses}</p>
+          <p class="reveal" style="--d: 1">{leads}</p>
+        </div>
+      </div>
+    </section>
+'''
 
 
 def page(b, n, s):
@@ -295,13 +365,17 @@ def page(b, n, s):
     )
 
     included = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in s["included"])
-    process = "".join(
-        f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
-        f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
-        for i, (t, d, outs) in enumerate(s["process"]))
+    def step(i, t, d, outs, get=""):
+        got = f'<p class="step-get"><strong>You get:</strong> {get}</p>' if get else ""
+        return (f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>{got}'
+                f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>')
+    process = "".join(step(i, *st) for i, st in enumerate(s["process"]))
+    why = "".join(f'''
+          <li class="card{' paper' if i == 1 else ''} reveal" style="--d: {i}"><span class="card__no">{i + 1:02d}</span>{why_item(t)}</li>'''
+                  for i, t in enumerate(s.get("why", GENERIC_WHY)))
     audience = "".join(f'<li><h3>{t}</h3><p>{d}</p><span class="badge">{tag}</span></li>' for t, d, tag in s["for"])
     deliver = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in s["deliverables"])
-    cards = "".join(b.project_card(k) for k in RELATED[slug])
+    cards = "".join(b.project_card(k, why=s.get("work_why", {}).get(k)) for k in RELATED[slug])
     pr = PRICING[slug]
     price_cards = "".join(f'''
           <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
@@ -321,10 +395,11 @@ def page(b, n, s):
         </div>
         <ol class="cards prices" aria-label="{b.esc(pr["service"])} packages">{price_cards}
         </ol>{f'''
-        <p class="price__note reveal">{pr["note"]}</p>''' if pr["note"] else ""}
+        <p class="price__note reveal">{pr["note"]}</p>''' if pr["note"] else ""}{f'''
+        <p class="price__note reveal"><a class="hp-link" href="services.html#choose" data-cta="pricing-choose">Not sure which you need? Compare UI/UX, SaaS and mobile {b.NE}</a></p>''' if s.get("choose") else ""}
       </div>
     </section>
-'''
+''' + (bundles_section(b) if s.get("bundles") else "")
     faq = "".join(f'''
           <details class="acc__row">
             <summary><span class="acc__no">{i + 1:02d}</span><span class="acc__q">{q}</span><span class="acc__pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10"/><path class="v" d="M8 3v10"/></svg></span></summary>
@@ -347,11 +422,12 @@ def page(b, n, s):
         <nav class="crumbs reveal" aria-label="Breadcrumb">
           <ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">{short}</li></ol>
         </nav>
-        <p class="eyebrow reveal">Service {n + 1:02d} / 05</p>
+        <p class="eyebrow reveal">{s.get("eyebrow") or f"Service {n + 1:02d} / 05"}</p>
         <h1 class="page-title reveal" id="svc-title" data-fit>{b.esc_lines(s["h1"], 1)}</h1>
       </div>
       <div class="hx__index reveal" style="--d: 4">
-        <p class="hx__lede">{s["lede"]}</p>
+        <p class="hx__lede">{s["lede"]}</p>{f'''
+        <p class="hx__note hx__note--lead">{s["sub_note"]}</p>''' if s.get("sub_note") else ""}
         <div class="hx__act">
           <div class="btn-row">
             <a class="btn" href="{wa}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
@@ -416,17 +492,14 @@ def page(b, n, s):
         </div>
       </div>
     </section>
-
+''' + connects_section(b, s) + f'''
     <!-- ============ WHY US ============ -->
     <section class="section" aria-labelledby="why-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal" id="why-title">Why AX-Channels</p>
         </div>
-        <ol class="cards" style="margin-top: 0" aria-label="How we think">
-          <li class="card reveal" style="--d: 0"><span class="card__no">01</span><h3>UX-first mindset</h3><p>Usability, clarity and function come before decoration, so the result works for the people who use it.</p></li>
-          <li class="card paper reveal" style="--d: 1"><span class="card__no">02</span><h3>Business-focused thinking</h3><p>Every design decision is tied to a commercial or operational goal you can point to.</p></li>
-          <li class="card reveal" style="--d: 2"><span class="card__no">03</span><h3>Practical execution</h3><p>Clear communication, realistic scopes and deliverables your team can actually implement.</p></li>
+        <ol class="cards" style="margin-top: 0" aria-label="Why AX-Channels">{why}
         </ol>
       </div>
     </section>
@@ -447,7 +520,7 @@ def page(b, n, s):
       </div>
     </section>
 
-''' + b.testimonials(slug, 3) + f'''
+''' + b.testimonials(slug) + f'''
     <!-- ============ FAQ ============ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container">
@@ -481,14 +554,14 @@ def build(b):
 
 # ================================================================ SERVICES OVERVIEW
 GOALS = [
-    ("Be found online and turn visitors into enquiries", 0),
-    ("Sell products online", 0),
-    ("Make our product easier to use", 1),
-    ("Plan a new product before it is built", 1),
-    ("Replace spreadsheets with one system", 2),
-    ("Give each team its own view of the work", 2),
-    ("Reach customers on their phones", 3),
-    ("Look consistent and recognisable everywhere", 4),
+    ("Be found online and turn visitors into enquiries", "website-design-development"),
+    ("Sell products online", "website-design-development"),
+    ("Make our product easier to use", "ui-ux-design"),
+    ("Plan a new product before it is built", "ui-ux-design"),
+    ("Replace spreadsheets with one system", "saas-dashboard-design"),
+    ("Give each team its own view of the work", "saas-dashboard-design"),
+    ("Reach customers on their phones", "mobile-app-design"),
+    ("Look consistent and recognisable everywhere", "branding-graphic-design"),
 ]
 
 OVERVIEW_FAQ = [
@@ -538,9 +611,10 @@ def overview(b):
     cards = []
     for n, (s, (slug, short)) in enumerate(zip(SERVICES, b.SERVICE_LINKS)):
         cards.append(service_card(b, n, slug, short, s["lede"], [t for t, _ in s["included"]], "h2"))
+    names = dict(b.SERVICE_LINKS)
     goals = "".join(
-        f'<li><a href="{b.SERVICE_LINKS[i][0]}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[b.SERVICE_LINKS[i][0]][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
-        for g, i in GOALS)
+        f'<li><a href="{sl}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[sl][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{names[sl]}</span>{b.NE}</a></li>'
+        for g, sl in GOALS)
     process = "".join(
         f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
         f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
