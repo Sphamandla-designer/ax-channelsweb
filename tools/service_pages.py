@@ -8,16 +8,97 @@ piece of work is done. Pages are built by tools/build-pages.py.
 """
 from urllib.parse import quote
 
-from pricing import PRICING, RELATED, show_price, starting_price
+from pricing import BUNDLES, PRICING, RELATED, show_price, starting_price
 
 SERVICES = [
     {
+        "slug": "branding-graphic-design",
+        "bundles": True,
+        "work_why": {
+            "skypro": "The identity was applied across the website, business cards and company portfolio.",
+        },
+        "connects": (
+            "Every other service uses your brand system.",
+            "Starting here means your <a href=\"website-design-development.html\">website</a>, <a href=\"mobile-app-design.html\">app</a> and <a href=\"saas-dashboard-design.html\">dashboards</a> match from day one.",
+        ),
+        "why": [
+            "Designed for screens first: the identity has to work as an app icon, a dashboard header and a WhatsApp profile picture, not only on paper",
+            "Guidelines your team can actually follow, with templates instead of a 40-page PDF.",
+            "The same system carries into your website and product if you build them with us.",
+        ],
+        "eyebrow": "Branding &amp; digital identity",
+        "title": "Branding &amp; Digital Identity in Johannesburg | AX-Channels",
+        "desc": "More than a logo: an identity system that works on your website, app, socials and invoices. Branding packages from R1,999.",
+        "service_type": "Branding and digital identity",
+        "h1": ["A brand people recognise", "everywhere you show up."],
+        "lede": "More than a logo: an identity system that works on your website, app, socials and invoices. Packages from R1,999.",
+        "overview_title": ["Recognisable", "wherever you show up."],
+        "overview": [
+            "A brand is what people remember about you after they have scrolled past. A logo on its own will not do that: recognition comes from using the same voice, colours, type and imagery every time, on every channel.",
+            "We design identities as systems. We start with what your business stands for and who it serves, then create the logo, the supporting elements and the guidelines that keep everything consistent, from your website and social media to invoices and signage.",
+        ],
+        "included": [
+            ("Logo design", "A distinctive mark that works small and large, in colour and in one colour."),
+            ("Brand identity systems", "Colour, typography, imagery and graphic elements that work together."),
+            ("Brand guidelines", "Clear rules your team and suppliers can follow."),
+            ("Marketing &amp; promotional graphics", "Campaign artwork, adverts, brochures and presentations."),
+            ("Digital communication assets", "Social media templates, email headers and digital banners."),
+            ("Stationery &amp; visual materials", "Business cards, letterheads, invoices and branded documents."),
+        ],
+        "for": [
+            ("New businesses", "Starting with an identity that looks established.", "Launch"),
+            ("Growing businesses", "Outgrowing a logo that was made in a hurry.", "Refresh"),
+            ("Established brands", "Bringing scattered materials back into one system.", "Unify"),
+            ("Teams launching a product", "A distinct identity for a new offer.", "New offer"),
+        ],
+        "process": [
+            ("Discovery", "Your business, audience, competitors and how you want people to feel.", ["Brand brief", "Competitor review"], "A brand brief, and a written scope and quote."),
+            ("Strategy", "Positioning, personality and the direction the identity should take.", ["Brand direction", "Moodboards"], "A brand direction and moodboards to approve."),
+            ("Design", "Logo concepts, then the colour, typography and graphic system around the chosen route.", ["Logo concepts", "Identity system"], "Logo concepts, then the identity system around the route you choose."),
+            ("Apply", "The identity applied to real materials, so you can see it working.", ["Applications", "Templates"], "The identity shown on real materials and templates."),
+            ("Handoff", "Guidelines and every file format you need for print and digital.", ["Brand guidelines", "Asset library"], "Brand guidelines and your logo in every format, in one asset library."),
+        ],
+        "deliverables": [
+            ("Your logo in every format", "Colour, one-colour and reversed, for print and screen."),
+            ("Brand guidelines", "Colour, type, logo use and examples."),
+            ("Templates", "For social media, documents and presentations."),
+            ("An organised asset library", "So anyone producing material uses the right files."),
+        ],
+        "work": ["05", "01", "07"],
+        "faq": [
+            ("Is a logo enough, or do I need a full identity?", "A logo is the starting point. If you produce marketing material, a website or social content, a simple identity system and guidelines keep everything consistent and save time later."),
+            ("Can you refresh our existing brand instead of starting over?", "Yes. If your brand has recognition worth keeping, we can refine the logo and build a clearer system around it rather than replacing it."),
+            ("Which file formats will I receive?", "Vector and image formats for print and digital use, including versions for light and dark backgrounds, organised in one asset library."),
+            ("Do you design marketing material once the brand is done?", "Yes. We design campaign graphics, social media assets, presentations and stationery using the new identity."),
+            ("Will the brand work on our website and app?", "Yes. Because we also design websites and apps, the identity is created with digital use in mind from the start."),
+        ],
+        "contact": "Ready to look as good as your work? <i>Tell us about your business and where your brand needs to show up.</i>",
+    },
+    {
         "slug": "website-design-development",
-        "title": "Website Design &amp; Development in South Africa | AX-Channels",
-        "desc": "Website design and development for South African businesses: corporate sites, landing pages, e-commerce and CMS websites. Nationwide and remote.",
+        # shown only once their screenshots exist (build-pages.py SHOTS): both sites are offline
+        "needs_shot": ("mpsik", "skypro"),
+        "bundles": True,
+        "work_why": {
+            "cmaxx": "A responsive business website we designed and developed, presenting the client's connectivity and technology services.",
+            "mpsik": "A website for a law firm, designed and built by us. The site is no longer online, so it isn't linked.",
+            "skypro": "Built on the identity we designed, alongside the business cards and company portfolio. The site is no longer online, so it isn't linked.",
+        },
+        "connects": (
+            "Uses your <a href=\"branding-graphic-design.html\">brand system</a>, or we make one with <a href=\"branding-graphic-design.html\">Logo Essentials</a>.",
+            "When you need bookings, a client portal or an <a href=\"mobile-app-design.html\">app</a>, the same design carries over.",
+        ),
+        "why": [
+            "Fixed packages, not open-ended hourly quotes.",
+            "Designed for phones first, because that's where most of your visitors arrive.",
+            "You can update it yourself, with a walkthrough of the CMS.",
+        ],
+        "eyebrow": "Website design &amp; development",
+        "title": "Website Design &amp; Development in Johannesburg | AX-Channels",
+        "desc": "Fast, clear, phone-first websites for South African businesses on fixed packages from R2,999, built on your brand and ready to grow.",
         "service_type": "Website design and development",
-        "h1": ["Website design", "&amp; development."],
-        "lede": "Professional websites that help South African businesses establish their digital presence, communicate their value and turn visitors into enquiries.",
+        "h1": ["A website that turns", "visitors into enquiries."],
+        "lede": "Fast, clear, phone-first sites for South African businesses on fixed packages from R2,999, built on your brand and ready to grow.",
         "overview_title": ["A website should", "earn its keep."],
         "overview": [
             "Your website is often the first conversation a customer has with your business. If it is slow, unclear or hard to use on a phone, that conversation ends early. We design websites around what your visitors need to find and what your business needs them to do: call, enquire, book or buy.",
@@ -38,11 +119,11 @@ SERVICES = [
             ("Retail &amp; product brands", "Selling online with a store customers can trust.", "Sell"),
         ],
         "process": [
-            ("Discovery", "We learn your business, audience, competitors and goals, and agree what the site must achieve.", ["Goals &amp; audience", "Content inventory"]),
-            ("Strategy", "The sitemap, page priorities and the journey from first visit to enquiry.", ["Sitemap", "User journeys"]),
-            ("Design", "Wireframes, then the visual interface for mobile and desktop, reviewed with you.", ["Wireframes", "UI design"]),
-            ("Build", "A responsive, accessible build with the CMS, forms and integrations you need.", ["Responsive build", "CMS setup"]),
-            ("Refine", "Testing across devices, performance and search basics, then launch and handover.", ["Testing &amp; launch", "Walkthrough"]),
+            ("Discovery", "We learn your business, audience, competitors and goals, and agree what the site must achieve.", ["Goals &amp; audience", "Content inventory"], "Agreed goals, a content inventory, and a written scope and quote."),
+            ("Strategy", "The sitemap, page priorities and the journey from first visit to enquiry.", ["Sitemap", "User journeys"], "A sitemap and the journey from first visit to enquiry."),
+            ("Design", "Wireframes, then the visual interface for mobile and desktop, reviewed with you.", ["Wireframes", "UI design"], "Wireframes and the visual design for mobile and desktop."),
+            ("Build", "A responsive, accessible build with the CMS, forms and integrations you need.", ["Responsive build", "CMS setup"], "A responsive build with your CMS, forms and integrations."),
+            ("Refine", "Testing across devices, performance and search basics, then launch and handover.", ["Testing &amp; launch", "Walkthrough"], "A tested, live website and a walkthrough of the CMS."),
         ],
         "deliverables": [
             ("A live, responsive website", "Tested on phones, tablets and desktops."),
@@ -52,7 +133,8 @@ SERVICES = [
         ],
         "work": ["01", "02", "04"],
         "faq": [
-            ("How much does a website cost?", "Website packages are listed in the pricing section above: Starter Website R2,999, Business Website R5,999 and Advanced Website from R8,999. Complex e-commerce, booking systems and custom integrations are quoted separately."),
+            ("How much does a website cost?", "Website packages are listed in the pricing section above: Starter Website R2,999, Business Website R5,999 and Advanced Website from R8,999. Brand + website bundles start at R4,499. Complex e-commerce, booking systems and custom integrations are quoted separately."),
+            ("What happens to my domain and hosting?", "You own every file and the source code of your website, and we hand them over at the end of the project. <!-- TODO: confirm domain/hosting ownership and renewal terms --> Your written quote states who registers your domain and hosting, who renews them and what happens if a renewal is missed."),
             ("Can you redesign my existing website?", "Yes. We start by reviewing your current site, what visitors do on it and what is holding it back, then decide with you whether to refresh it or rebuild it."),
             ("Will I be able to update the website myself?", "Yes, if you need to. A CMS-powered site lets your team edit pages, posts, products and images, and we show you how before handover."),
             ("Will my website work well on mobile phones?", "Every site we design is responsive, and we design the mobile layout on purpose rather than shrinking the desktop one, because many visitors arrive on a phone."),
@@ -62,11 +144,26 @@ SERVICES = [
     },
     {
         "slug": "ui-ux-design",
-        "title": "UI/UX &amp; Product Design in South Africa | AX-Channels",
-        "desc": "UI/UX and product design: user flows, wireframes, prototypes, information architecture, design systems and audits. South Africa, nationwide and remote.",
+        "choose": True,
+        "work_why": {
+            "lash": "<!-- TODO: owner to supply one line on the UX decisions made on the Lash Ramush driver app. -->User flows were mapped before any screen was designed, then delivered as an interactive prototype.",
+            "finos": "Independent concept, not client work: our own product, taken from UX and UI design to a 27-screen interactive prototype.",
+        },
+        "connects": (
+            "The method behind our app and system design. Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
+            "Leads into <a href=\"mobile-app-design.html\">Mobile App Design</a> or <a href=\"saas-dashboard-design.html\">SaaS &amp; Enterprise Systems</a> once the direction is clear.",
+        ),
+        "why": [
+            "Tested before code: prototypes are checked with real users before your developers spend time building",
+            "Built for handoff: specs and components your developers can use as-is",
+            "Works with what you have: we audit and improve existing products, not only new ones",
+        ],
+        "eyebrow": "UI/UX &amp; product design",
+        "title": "UI/UX &amp; Product Design in Johannesburg | AX-Channels",
+        "desc": "We find where users get stuck and fix it, before your developers build it or after it's live. UX reviews from R3,999.",
         "service_type": "UI/UX and product design",
-        "h1": ["UI/UX &amp;", "product design."],
-        "lede": "User-centred digital products for South African businesses, with an emphasis on usability, functionality, consistency and intuitive interactions.",
+        "h1": ["Products people can use", "without asking for help."],
+        "lede": "We find where users get stuck and fix it, before your developers build it or after it's live. UX reviews from R3,999.",
         "overview_title": ["Clear for users,", "useful for business."],
         "overview": [
             "Good interface design is mostly invisible. People find what they need, understand what will happen next and finish the task without thinking about the screen. Getting there takes research, structure and many small decisions made on purpose.",
@@ -88,11 +185,11 @@ SERVICES = [
             ("Agencies &amp; developers", "Partnering on the design side of a build.", "Partner"),
         ],
         "process": [
-            ("Discovery", "Conversations with stakeholders, user goals and a review of what exists today.", ["Problem statement", "User goals"]),
-            ("Structure", "Flows and information architecture that define how the product works.", ["User flows", "Sitemap"]),
-            ("Design", "Wireframes, then high-fidelity UI with real content and edge cases.", ["Wireframes", "UI design"]),
-            ("Prototype", "Clickable prototypes to walk through with stakeholders and users before code is written.", ["Prototype", "Feedback"]),
-            ("Handoff", "Specifications, components and support while your developers build.", ["Design system", "Developer handoff"]),
+            ("Discovery", "Conversations with stakeholders, user goals and a review of what exists today.", ["Problem statement", "User goals"], "A problem statement and user goals, with a written scope and quote."),
+            ("Structure", "Flows and information architecture that define how the product works.", ["User flows", "Sitemap"], "User flows and a sitemap."),
+            ("Design", "Wireframes, then high-fidelity UI with real content and edge cases.", ["Wireframes", "UI design"], "Wireframes, then UI screens with every state designed."),
+            ("Prototype", "Clickable prototypes to walk through with stakeholders and users before code is written.", ["Prototype", "Feedback"], "A clickable prototype, walked through with your stakeholders and users."),
+            ("Handoff", "Specifications, components and support while your developers build.", ["Design system", "Developer handoff"], "A design system and specifications your developers build from."),
         ],
         "deliverables": [
             ("Mapped user flows", "Every key journey, including errors and empty states."),
@@ -112,11 +209,25 @@ SERVICES = [
     },
     {
         "slug": "saas-dashboard-design",
-        "title": "SaaS &amp; Dashboard Design in South Africa | AX-Channels",
-        "desc": "SaaS and enterprise dashboard design: admin dashboards, workflows, data visualisation and role-based interfaces. South Africa, nationwide and remote.",
+        "choose": True,
+        "work_why": {
+            "finos": "Independent concept, not client work: role-based access, dashboard structure and data visualisation, shown in a 27-screen prototype.",
+        },
+        "connects": (
+            "Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
+            "Pairs with <a href=\"mobile-app-design.html\">Mobile App Design</a> when field staff need an app and the office needs the dashboard behind it.",
+        ),
+        "why": [
+            "Designed by role: each person sees what they need to act on, not every number in the system",
+            "Rolled out without breaking habits: changes are phased so teams aren't retrained overnight",
+            "Works with your existing developers and tech, including older systems.",
+        ],
+        "eyebrow": "SaaS &amp; enterprise systems",
+        "title": "SaaS &amp; Enterprise Systems in Johannesburg | AX-Channels",
+        "desc": "Dashboards, admin tools and workflows designed around the decisions your people make every day. UX reviews from R3,999.",
         "service_type": "SaaS and enterprise dashboard design",
-        "h1": ["SaaS &amp; enterprise", "systems."],
-        "lede": "Structured digital systems that help South African businesses manage information, workflows, operations and everyday business activities.",
+        "h1": ["Systems your team uses", "instead of the spreadsheet."],
+        "lede": "Dashboards, admin tools and workflows designed around the decisions your people make every day. UX reviews from R3,999.",
         "overview_title": ["Complex systems,", "made workable."],
         "overview": [
             "Dashboards and internal systems are where work actually happens. When they are cluttered or inconsistent, teams lose time, make mistakes and fall back on spreadsheets. The goal is a system people can rely on every day.",
@@ -138,11 +249,11 @@ SERVICES = [
             ("Growing businesses", "Adding reporting and management on top of daily work.", "Scale"),
         ],
         "process": [
-            ("Discovery", "Conversations with the people who use the system, and a review of the data, roles and current tools.", ["Roles &amp; permissions", "Data inventory"]),
-            ("Structure", "Workflows, navigation and the information each role needs, mapped end to end.", ["Workflow maps", "Information architecture"]),
-            ("Design", "Dashboards, tables, forms and states designed on a shared component library.", ["UI design", "Component library"]),
-            ("Prototype", "Key workflows prototyped and reviewed with real users before the build.", ["Prototype", "Review sessions"]),
-            ("Handoff", "Documented components, states and rules for your development team.", ["Design system", "Developer handoff"]),
+            ("Discovery", "Conversations with the people who use the system, and a review of the data, roles and current tools.", ["Roles &amp; permissions", "Data inventory"], "A map of roles, permissions and data, with a written scope and quote."),
+            ("Structure", "Workflows, navigation and the information each role needs, mapped end to end.", ["Workflow maps", "Information architecture"], "Workflow maps and the information architecture."),
+            ("Design", "Dashboards, tables, forms and states designed on a shared component library.", ["UI design", "Component library"], "Dashboard, table and form designs on a shared component library."),
+            ("Prototype", "Key workflows prototyped and reviewed with real users before the build.", ["Prototype", "Review sessions"], "Key workflows prototyped and reviewed with real users."),
+            ("Handoff", "Documented components, states and rules for your development team.", ["Design system", "Developer handoff"], "A documented component library and specifications for your developers."),
         ],
         "deliverables": [
             ("Workflow and role maps", "How work moves through the system, for each role."),
@@ -162,11 +273,26 @@ SERVICES = [
     },
     {
         "slug": "mobile-app-design",
-        "title": "Mobile App Design in South Africa | AX-Channels",
-        "desc": "Mobile app UI/UX design for iOS and Android: app architecture, user flows, prototypes and developer handoff. South Africa, nationwide and remote.",
+        "choose": True,
+        "work_why": {
+            "lash": "A driver app: user flows, mobile interface design and an interactive prototype, handed over for development.",
+        },
+        "connects": (
+            "Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
+            "Pairs with <a href=\"saas-dashboard-design.html\">SaaS &amp; Enterprise Systems</a> for the admin side and with your <a href=\"website-design-development.html\">website</a> for downloads and sign-ups.",
+        ),
+        "why": [
+            "Designed for South African conditions: patchy signal, data costs and older Android phones",
+            "Prototypes you can tap through and test before any code is written.",
+            "Clean handoff for iOS and Android developers.",
+        ],
+        "sub_note": "Need it built? We'll refer you to developers we trust.",
+        "eyebrow": "Mobile app design",
+        "title": "Mobile App Design in Johannesburg | AX-Channels",
+        "desc": "Booking, paying, tracking: apps designed around the one task your customers open them for. Design and prototype from R5,999, handed off to your developers.",
         "service_type": "Mobile app design",
-        "h1": ["Mobile app", "design."],
-        "lede": "Mobile app experiences that make digital services and products easier for South Africans to access and use.",
+        "h1": ["An app that gets the job", "done in a few taps."],
+        "lede": "Booking, paying, tracking: designed around the one task your customers open the app for. Design and prototype from R5,999, handed off to your developers.",
         "overview_title": ["Designed for the", "phone in your hand."],
         "overview": [
             "For many people, a phone is the main way to reach a service. An app has a few seconds to prove it is worth keeping, on a small screen, often on a patchy connection and used with one hand.",
@@ -186,11 +312,11 @@ SERVICES = [
             ("Teams with an existing app", "Improving usability, ratings and retention.", "Improve"),
         ],
         "process": [
-            ("Discovery", "Your users, the core task and how the app fits your business and existing systems.", ["Core tasks", "Platform goals"]),
-            ("Structure", "The app architecture, navigation model and flows for every key journey.", ["App map", "User flows"]),
-            ("Design", "Screens for iOS and Android conventions, with every state designed.", ["UI design", "States &amp; edge cases"]),
-            ("Prototype", "Clickable prototypes of the main journeys to test before the build.", ["Prototype", "Feedback"]),
-            ("Handoff", "A design system, assets and specifications for your developers.", ["Design system", "Developer handoff"]),
+            ("Discovery", "Your users, the core task and how the app fits your business and existing systems.", ["Core tasks", "Platform goals"], "The core tasks and platform goals, with a written scope and quote."),
+            ("Structure", "The app architecture, navigation model and flows for every key journey.", ["App map", "User flows"], "An app map and user flows for every key journey."),
+            ("Design", "Screens for iOS and Android conventions, with every state designed.", ["UI design", "States &amp; edge cases"], "iOS and Android screens with every state designed."),
+            ("Prototype", "Clickable prototypes of the main journeys to test before the build.", ["Prototype", "Feedback"], "A tap-through prototype of the main journeys."),
+            ("Handoff", "A design system, assets and specifications for your developers.", ["Design system", "Developer handoff"], "A design system, assets and specifications for your developers."),
         ],
         "deliverables": [
             ("App architecture and flows", "Every journey mapped, including onboarding and errors."),
@@ -201,61 +327,12 @@ SERVICES = [
         "work": ["03", "07", "06"],
         "faq": [
             ("Do you design for both iOS and Android?", "Yes. We design one coherent product and adapt navigation, controls and patterns to each platform's conventions where it matters."),
-            ("Do you also build the app?", "Our service is the design of the app: architecture, UI/UX, prototypes and handoff. We work alongside your developers, or the development team you appoint, through the build."),
+            ("Do you also build the app?", "Our service is the design of the app: architecture, UI/UX, prototypes and handoff. We work alongside your developers, or the development team you appoint, through the build. Need it built? We'll refer you to developers we trust."),
             ("Can you improve an app we already have?", "Yes. We review the current app, what users say about it and where they drop off, then redesign the journeys that matter most."),
             ("What is an interactive prototype for?", "It lets you tap through the app before it is built, so you can test ideas with users, align your team and brief developers with fewer surprises."),
             ("Will the design work on different phone sizes?", "Yes. We design a responsive interface system so layouts hold up from small Android phones to larger screens."),
         ],
         "contact": "Planning an app? <i>Tell us what your users need to do on their phones.</i>",
-    },
-    {
-        "slug": "branding-graphic-design",
-        "title": "Branding &amp; Graphic Design in South Africa | AX-Channels",
-        "desc": "Logo design, brand identity systems, guidelines, marketing graphics and stationery for South African businesses. Working nationwide and remotely.",
-        "service_type": "Branding and graphic design",
-        "h1": ["Branding &amp;", "digital identity."],
-        "lede": "A consistent visual identity for South African businesses across every digital and communication channel, from the logo to everyday assets.",
-        "overview_title": ["Recognisable", "wherever you show up."],
-        "overview": [
-            "A brand is what people remember about you after they have scrolled past. A logo on its own will not do that: recognition comes from using the same voice, colours, type and imagery every time, on every channel.",
-            "We design identities as systems. We start with what your business stands for and who it serves, then create the logo, the supporting elements and the guidelines that keep everything consistent, from your website and social media to invoices and signage.",
-        ],
-        "included": [
-            ("Logo design", "A distinctive mark that works small and large, in colour and in one colour."),
-            ("Brand identity systems", "Colour, typography, imagery and graphic elements that work together."),
-            ("Brand guidelines", "Clear rules your team and suppliers can follow."),
-            ("Marketing &amp; promotional graphics", "Campaign artwork, adverts, brochures and presentations."),
-            ("Digital communication assets", "Social media templates, email headers and digital banners."),
-            ("Stationery &amp; visual materials", "Business cards, letterheads, invoices and branded documents."),
-        ],
-        "for": [
-            ("New businesses", "Starting with an identity that looks established.", "Launch"),
-            ("Growing businesses", "Outgrowing a logo that was made in a hurry.", "Refresh"),
-            ("Established brands", "Bringing scattered materials back into one system.", "Unify"),
-            ("Teams launching a product", "A distinct identity for a new offer.", "New offer"),
-        ],
-        "process": [
-            ("Discovery", "Your business, audience, competitors and how you want people to feel.", ["Brand brief", "Competitor review"]),
-            ("Strategy", "Positioning, personality and the direction the identity should take.", ["Brand direction", "Moodboards"]),
-            ("Design", "Logo concepts, then the colour, typography and graphic system around the chosen route.", ["Logo concepts", "Identity system"]),
-            ("Apply", "The identity applied to real materials, so you can see it working.", ["Applications", "Templates"]),
-            ("Handoff", "Guidelines and every file format you need for print and digital.", ["Brand guidelines", "Asset library"]),
-        ],
-        "deliverables": [
-            ("Your logo in every format", "Colour, one-colour and reversed, for print and screen."),
-            ("Brand guidelines", "Colour, type, logo use and examples."),
-            ("Templates", "For social media, documents and presentations."),
-            ("An organised asset library", "So anyone producing material uses the right files."),
-        ],
-        "work": ["05", "01", "07"],
-        "faq": [
-            ("Is a logo enough, or do I need a full identity?", "A logo is the starting point. If you produce marketing material, a website or social content, a simple identity system and guidelines keep everything consistent and save time later."),
-            ("Can you refresh our existing brand instead of starting over?", "Yes. If your brand has recognition worth keeping, we can refine the logo and build a clearer system around it rather than replacing it."),
-            ("Which file formats will I receive?", "Vector and image formats for print and digital use, including versions for light and dark backgrounds, organised in one asset library."),
-            ("Do you design marketing material once the brand is done?", "Yes. We design campaign graphics, social media assets, presentations and stationery using the new identity."),
-            ("Will the brand work on our website and app?", "Yes. Because we also design websites and apps, the identity is created with digital use in mind from the start."),
-        ],
-        "contact": "Ready to look as good as your work? <i>Tell us about your business and where your brand needs to show up.</i>",
     },
 ]
 
@@ -265,8 +342,83 @@ CHAPTERS = [("overview", "Overview"), ("included", "Included"), ("pricing", "Pri
 
 
 def plain(html):
-    """Text for structured data: unescape the entities used in the copy."""
-    return html.replace("&amp;", "&").replace("<i>", "").replace("</i>", "")
+    """Text for structured data: drop comments and tags, unescape the entities used in the copy."""
+    import re
+    return re.sub(r"<!--.*?-->|<[^>]+>", "", html).replace("&amp;", "&")
+
+
+# The old shared reasons, used only until a page has its own three.
+GENERIC_WHY = [
+    "UX-first mindset: usability, clarity and function come before decoration, so the result works for the people who use it",
+    "Business-focused thinking: every design decision is tied to a commercial or operational goal you can point to",
+    "Practical execution: clear communication, realistic scopes and deliverables your team can actually implement",
+]
+
+
+def why_item(text):
+    """'Title: explanation' (or 'Title, explanation') -> h3 and paragraph, same words;
+    a sentence with neither becomes the h3 alone."""
+    head, sep, rest = text.partition(": ")
+    if not sep:
+        head, sep, rest = text.partition(", ")
+    if not sep:
+        return f"<h3>{text}</h3>"
+    rest = rest[0].upper() + rest[1:]
+    return f"<h3>{head}.</h3><p>{rest if rest.endswith('.') else rest + '.'}</p>"
+
+
+def bundle_card(b, i, bundle):
+    name, rec, pkgs, was, price, save = bundle
+    msg = b.wa_msg(f"Hi AX-Channels, I'm interested in the {name} bundle ({' + '.join(pkgs)}).")
+    items = "".join(f"<li>{x}</li>" for x in pkgs) + f"<li>Bought separately: {was}</li><li><strong>You save {save}</strong></li>"
+    return f'''
+          <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
+            <div class="price__top"><h3>{name} bundle</h3>{'<span class="badge">Recommended</span>' if rec else ''}</div>
+            <p class="price__amt">{price}</p>
+            <ul class="price__list">{items}</ul>
+            <a class="btn{'' if rec else ' btn--line'}" href="{msg}" target="_blank" rel="noopener">Ask about the {name} bundle {b.NE}<span class="sr-only"> (opens WhatsApp in a new tab)</span></a>
+          </li>'''
+
+
+def bundles_section(b):
+    """Brand + Website bundles (Branding and Website pages), on the pricing card component."""
+    cards = "".join(bundle_card(b, i, x) for i, x in enumerate(BUNDLES))
+    return f'''
+    <!-- ============ BUNDLES ============ -->
+    <section class="section" id="bundles" aria-labelledby="bundles-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Brand + website bundles</p>
+          <h2 class="section-title reveal" id="bundles-title" data-fit>{b.esc_lines(["Your brand and website,", "designed together."], 1)}</h2>
+          <div class="section-aside reveal"><p class="lede">The brand system feeds straight into the website design, so you don't pay for the same decisions twice. Complete Brand System and Advanced Website are quoted together instead.</p></div>
+        </div>
+        <ol class="cards prices">{cards}
+        </ol>
+      </div>
+    </section>
+'''
+
+
+def connects_section(b, s):
+    """How this service uses the others and what it leads into (after "What you receive")."""
+    if not s.get("connects"):
+        return ""
+    uses, leads = s["connects"]
+    return f'''
+    <!-- ============ HOW THIS CONNECTS ============ -->
+    <section class="section" id="connects" aria-labelledby="connects-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">How this connects</p>
+          <h2 class="section-title reveal" id="connects-title" data-fit>{b.esc_lines(["One studio,", "one system."], 1)}</h2>
+        </div>
+        <div class="story-cols">
+          <p class="reveal">{uses}</p>
+          <p class="reveal" style="--d: 1">{leads}</p>
+        </div>
+      </div>
+    </section>
+'''
 
 
 def page(b, n, s):
@@ -290,18 +442,23 @@ def page(b, n, s):
             },
         },
         {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]},
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in s["faq"]]},
         b.crumbs_ld([("Home", ""), ("Services", "services.html"), (plain(short), f"{slug}.html")]),
     )
 
     included = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in s["included"])
-    process = "".join(
-        f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
-        f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
-        for i, (t, d, outs) in enumerate(s["process"]))
+    def step(i, t, d, outs, get=""):
+        got = f'<p class="step-get"><strong>You get:</strong> {get}</p>' if get else ""
+        return (f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>{got}'
+                f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>')
+    process = "".join(step(i, *st) for i, st in enumerate(s["process"]))
+    why = "".join(f'''
+          <li class="card{' paper' if i == 1 else ''} reveal" style="--d: {i}"><span class="card__no">{i + 1:02d}</span>{why_item(t)}</li>'''
+                  for i, t in enumerate(s.get("why", GENERIC_WHY)))
     audience = "".join(f'<li><h3>{t}</h3><p>{d}</p><span class="badge">{tag}</span></li>' for t, d, tag in s["for"])
     deliver = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in s["deliverables"])
-    cards = "".join(b.project_card(k) for k in RELATED[slug])
+    keys = [k for k in RELATED[slug] if k not in s.get("needs_shot", ()) or b.has_shot(k)]
+    cards = "".join(b.project_card(k, why=s.get("work_why", {}).get(k)) for k in keys)
     pr = PRICING[slug]
     price_cards = "".join(f'''
           <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
@@ -321,10 +478,11 @@ def page(b, n, s):
         </div>
         <ol class="cards prices" aria-label="{b.esc(pr["service"])} packages">{price_cards}
         </ol>{f'''
-        <p class="price__note reveal">{pr["note"]}</p>''' if pr["note"] else ""}
+        <p class="price__note reveal">{pr["note"]}</p>''' if pr["note"] else ""}{f'''
+        <p class="price__note reveal"><a class="hp-link" href="services.html#choose" data-cta="pricing-choose">Not sure which you need? Compare UI/UX, SaaS and mobile {b.NE}</a></p>''' if s.get("choose") else ""}
       </div>
     </section>
-'''
+''' + (bundles_section(b) if s.get("bundles") else "")
     faq = "".join(f'''
           <details class="acc__row">
             <summary><span class="acc__no">{i + 1:02d}</span><span class="acc__q">{q}</span><span class="acc__pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10"/><path class="v" d="M8 3v10"/></svg></span></summary>
@@ -347,11 +505,12 @@ def page(b, n, s):
         <nav class="crumbs reveal" aria-label="Breadcrumb">
           <ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">{short}</li></ol>
         </nav>
-        <p class="eyebrow reveal">Service {n + 1:02d} / 05</p>
+        <p class="eyebrow reveal">{s.get("eyebrow") or f"Service {n + 1:02d} / 05"}</p>
         <h1 class="page-title reveal" id="svc-title" data-fit>{b.esc_lines(s["h1"], 1)}</h1>
       </div>
       <div class="hx__index reveal" style="--d: 4">
-        <p class="hx__lede">{s["lede"]}</p>
+        <div class="hx__lead"><p class="hx__lede">{s["lede"]}</p>{f'''
+          <p class="hx__note">{s["sub_note"]}</p>''' if s.get("sub_note") else ""}</div>
         <div class="hx__act">
           <div class="btn-row">
             <a class="btn" href="{wa}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
@@ -416,17 +575,14 @@ def page(b, n, s):
         </div>
       </div>
     </section>
-
+''' + connects_section(b, s) + f'''
     <!-- ============ WHY US ============ -->
     <section class="section" aria-labelledby="why-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal" id="why-title">Why AX-Channels</p>
         </div>
-        <ol class="cards" style="margin-top: 0" aria-label="How we think">
-          <li class="card reveal" style="--d: 0"><span class="card__no">01</span><h3>UX-first mindset</h3><p>Usability, clarity and function come before decoration, so the result works for the people who use it.</p></li>
-          <li class="card paper reveal" style="--d: 1"><span class="card__no">02</span><h3>Business-focused thinking</h3><p>Every design decision is tied to a commercial or operational goal you can point to.</p></li>
-          <li class="card reveal" style="--d: 2"><span class="card__no">03</span><h3>Practical execution</h3><p>Clear communication, realistic scopes and deliverables your team can actually implement.</p></li>
+        <ol class="cards" style="margin-top: 0" aria-label="Why AX-Channels">{why}
         </ol>
       </div>
     </section>
@@ -447,7 +603,7 @@ def page(b, n, s):
       </div>
     </section>
 
-''' + b.testimonials(slug, 3) + f'''
+''' + b.testimonials(slug) + f'''
     <!-- ============ FAQ ============ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container">
@@ -481,22 +637,32 @@ def build(b):
 
 # ================================================================ SERVICES OVERVIEW
 GOALS = [
-    ("Be found online and turn visitors into enquiries", 0),
-    ("Sell products online", 0),
-    ("Make our product easier to use", 1),
-    ("Plan a new product before it is built", 1),
-    ("Replace spreadsheets with one system", 2),
-    ("Give each team its own view of the work", 2),
-    ("Reach customers on their phones", 3),
-    ("Look consistent and recognisable everywhere", 4),
+    ("Be found online and turn visitors into enquiries", "website-design-development"),
+    ("Sell products online", "website-design-development"),
+    ("Make our product easier to use", "ui-ux-design"),
+    ("Plan a new product before it is built", "ui-ux-design"),
+    ("Replace spreadsheets with one system", "saas-dashboard-design"),
+    ("Give each team its own view of the work", "saas-dashboard-design"),
+    ("Reach customers on their phones", "mobile-app-design"),
+    ("Look consistent and recognisable everywhere", "branding-graphic-design"),
 ]
 
 OVERVIEW_FAQ = [
     ("Can you combine services in one project?", "Yes. Many projects span more than one channel, such as a brand identity and the website that launches it, or a dashboard and its mobile app. We scope them together so the result is consistent."),
     ("How do we get started?", "Send a short message on WhatsApp, call or email us with what you are making and what you need. We will set up a conversation to understand the project, then come back with a proposal."),
-    ("How much do your services cost?", "Each service page lists its packages and prices. Website and branding packages are fixed for the scope listed; UI/UX, mobile app and SaaS prices are starting points, and we confirm a quotation once the scope is agreed."),
+    ("How much do your services cost?", "Branding from R1,999, websites from R2,999, UI/UX and SaaS work from R3,999 with a UX Review, and mobile app design from R5,999. Website and branding packages are fixed for the scope listed, and two Brand + Website bundles start at R4,499. UI/UX, mobile app and SaaS prices are starting points, and we confirm a quotation once the scope is agreed."),
     ("Do you work with clients across South Africa?", "Yes. We are remote-first and work nationwide through calls, video meetings, WhatsApp and shared design files."),
-    ("What makes AX-Channels different?", "A UX-first mindset, business-focused thinking and practical execution: every design decision is tied to a goal, and every deliverable can actually be implemented."),
+    ("What makes AX-Channels different?", "One studio for your brand, website, product, systems and apps. You get one brief, one design system and one point of contact, with scope and cost agreed before work starts and replies within 24 working hours."),
+]
+
+# Tells the three overlapping product services apart (#choose)
+PRODUCT_SERVICES = [
+    ("ui-ux-design", "The method and the entry point for any product, new or existing.",
+     "Start here if users get stuck, or if you're not sure yet. A UX Review from R3,999 finds where and what to fix first."),
+    ("saas-dashboard-design", "Systems your team uses inside the business.",
+     "Dashboards, admin tools and workflows for staff, so the team stops working around the system in spreadsheets."),
+    ("mobile-app-design", "Apps your customers use on their phones.",
+     "Booking, paying or tracking, designed around the one task people open the app for. Design and prototype, handed to your developers."),
 ]
 
 # The five steps (moved here from the home page, which now shows a three-step summary).
@@ -513,18 +679,21 @@ def faq_html(items):
           </details>''' for i, (q, a) in enumerate(items))
 
 
-def service_card(b, n, slug, title, desc, tags, hx="h2"):
-    """One service card (services overview, and "What we do" on the home page): number, starting
-    price, title, description, included tags and the service illustration. Alternate cards are paper."""
+def service_card(b, n, slug, title, tags=(), hx="h2"):
+    """One service card (services overview, and the services section on the home page): number,
+    starting price, title, the problem it solves, how it connects to the other services, optional
+    included tags and the service illustration. Alternate cards are paper."""
     surface = " paper" if n % 2 else ""
-    tag_html = "".join(f"<li>{t}</li>" for t in tags)
+    problem, connects = b.SERVICE_PITCH[slug]
+    tag_html = f'''
+              <ul class="out" aria-label="Included">{"".join(f"<li>{t}</li>" for t in tags)}</ul>''' if tags else ""
     return f'''
           <li class="case-card svc-card{surface} reveal" style="--i: {n}">
             <div class="case-body">
               <div class="case-top"><span class="case-no">({n + 1:02d}) / 05</span><span class="badge">{starting_price(slug)}</span></div>
               <{hx} class="case-title"><a class="svc-link" href="{slug}.html">{title}</a></{hx}>
-              <p class="case-desc">{desc}</p>
-              <ul class="out" aria-label="Included">{tag_html}</ul>
+              <p class="case-desc">{problem}</p>
+              <p class="svc-note"><strong>How it connects:</strong> {connects}</p>{tag_html}
               <div class="btn-row">
                 <a class="btn" href="{slug}.html" data-cta="service-{slug}">Explore service {b.NE}</a>
               </div>
@@ -537,10 +706,12 @@ def overview(b):
     url = f"{b.SITE}/services.html"
     cards = []
     for n, (s, (slug, short)) in enumerate(zip(SERVICES, b.SERVICE_LINKS)):
-        cards.append(service_card(b, n, slug, short, s["lede"], [t for t, _ in s["included"]], "h2"))
+        cards.append(service_card(b, n, slug, short, [t for t, _ in s["included"]], "h2"))
+    names = dict(b.SERVICE_LINKS)
+    product = "".join(f'<li><h3><a href="{sl}.html">{names[sl]}</a>: {what}</h3><p>{more}</p></li>' for sl, what, more in PRODUCT_SERVICES)
     goals = "".join(
-        f'<li><a href="{b.SERVICE_LINKS[i][0]}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[b.SERVICE_LINKS[i][0]][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{b.SERVICE_LINKS[i][1]}</span>{b.NE}</a></li>'
-        for g, i in GOALS)
+        f'<li><a href="{sl}.html" data-preview="{b.ILLO_DIR}/{b.SERVICE_BLURBS[sl][1]}-dark.svg"><span class="goal">{g}</span><span class="badge">{names[sl]}</span>{b.NE}</a></li>'
+        for g, sl in GOALS)
     process = "".join(
         f'<li class="reveal" style="--d: {i}"><span class="step-no">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p>'
         f'<ul class="out" aria-label="Outputs">{"".join(f"<li>{o}</li>" for o in outs)}</ul></li>'
@@ -568,9 +739,9 @@ def overview(b):
         </nav>
         <div class="section-head" style="margin-bottom: 0">
           <p class="eyebrow reveal">Services</p>
-          <h1 class="page-title reveal" id="services-title" data-fit>{b.esc_lines(["Five services,", "one standard."], 1)}</h1>
+          <h1 class="page-title reveal" id="services-title" data-fit>{b.esc_lines(["Five services,", "one system."], 1)}</h1>
           <div class="section-aside reveal">
-            <p class="lede">Strategic design, practical technology and user-centred execution for South African businesses, from a first website to an enterprise platform.</p>
+            <p class="lede">One studio for your brand, website, apps and systems. Start with what you need now. Everything we make is designed to connect to what comes next.</p>
             <div class="btn-row">
               <a class="btn" href="{b.wa_link()}" target="_blank" rel="noopener">Discuss on WhatsApp {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
               <a class="btn btn--line" href="#choose">Help me choose {b.svg('<path d="M8 3v10M4 9l4 4 4-4"/>', "i i--down")}</a>
@@ -600,6 +771,7 @@ def overview(b):
           <h2 class="section-title reveal" id="choose-title" data-fit>{b.esc_lines(["Start from what", "you want to achieve."], 1)}</h2>
           <div class="section-aside reveal"><p class="lede">Pick the goal closest to yours. If it spans more than one, we will combine services in one plan.</p></div>
         </div>
+        <ul class="includes includes--1 reveal" style="margin: 0 0 40px">{product}</ul>
         <ul class="goal-list reveal">{goals}</ul>
       </div>
     </section>

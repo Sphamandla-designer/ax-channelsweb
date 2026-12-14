@@ -222,8 +222,8 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     column.
 - **Home page** (`index.html`, `home()` in `tools/build-pages.py`, styles
   under "Home (Dec 2026, simplified)" in `styles.css`). Seven sections, in
-  this order: hero, selected work, services and starting prices, how it
-  works, reviews, FAQ, contact. Rules for this page:
+  this order (copy doc, 14 Dec 2026): hero, why one studio, services (five,
+  one system), selected work, how it works, reviews, FAQ, contact. Rules for this page:
   - Content runs full width on the site's alignment line, like every other
     page: `.hp-wrap` pads by `--line` on black, and by `--line` minus the
     frame inside paper panels and the hero. Sections are `.hp-sec`
@@ -238,22 +238,20 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     and the form submit carry `data-cta`; `main.js` pushes
     `{event: "cta_click", cta}` to `window.dataLayer` when it exists.
   - Header: the shared navigation above, with Home as the current tab and the CTA pointing at `#contact`.
-  - Hero (`.hx.hp-hero`): eyebrow, H1 (at most about 10 words), one sentence,
-    the CTA plus "See our work", and a trust line (rating, reply time,
-    locations). The dotted field stays; no slider, no figures.
-  - Selected work: the shared project cards (`project_card()`) for CMAXX,
-    Lash Ramush and FINOS, in the paper panel with "See all work".
-  - Mockup gallery (`.gal`, `GALLERY` and `gallery()`), inside the Selected
-    work panel under "See all work": tall rounded cards (5:7, 18px radius,
-    12px apart) of the owner's device mockups drifting left in a seamless
-    90s loop (the track is repeated once and hidden from assistive tech).
-    "Pause" stops it (WCAG 2.2.2); a resting mouse or keyboard focus holds
-    it; it rests off screen. With reduced motion it is a row you scroll.
-    Its images switch from lazy to eager as it nears the viewport, so
-    cards never slide in blank.
-  - What we do: the stacked service cards (`service_card()`), with the
-    starting price badge, included tags and the service illustration
-    (`HOME_SERVICES`).
+  - Hero (`.hx.hp-hero`): eyebrow, H1 (the one-studio promise), one
+    sentence, the CTA plus "See how it connects" (`#services`), and a trust
+    line (rating, reply time, ownership). The dotted field stays; no slider,
+    no figures.
+  - Why one studio (`WHY_ONE_STUDIO`): three unnumbered points on the
+    `.hp-steps` grid.
+  - Services: "Five services, one system": the stacked service cards
+    (`service_card()`) in the site-wide order (Branding, Website, UI/UX,
+    SaaS, Mobile), each with its starting price, problem line and how it
+    connects (`SERVICE_PITCH`), and the service illustration.
+  - Selected work: SkyPro Connect first (the multi-service example), then
+    CMAXX, Lash Ramush and FINOS, on the two-column `.work-grid` in the
+    paper panel with "See all work". The device-mockup gallery was removed;
+    `.gal__toggle` and the `[data-gal]` script remain for the review rows.
   - How it works: three steps on the channel lines (`channels_svg()`); one
     dot travels a carrier (CSS `offset-path`, still under reduced motion).
     The full five steps live on `services.html#process`.

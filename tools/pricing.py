@@ -1,13 +1,20 @@
-"""Confirmed service pricing (owner, 5 Dec 2026). Published on the service pages only.
+"""Confirmed service pricing (owner, 5 Dec 2026; UX Review and bundles, 14 Dec 2026).
 
 Publish exactly as given. Do not add VAT, hosting, domain, payment-term,
-discount or free-offer statements: none are confirmed.
+discount or free-offer statements: none are confirmed. The only confirmed
+saving is the two Brand + Website bundles in BUNDLES, shown in rands.
 
 price: "R2,999" (fixed), "R8,999+" (shown as "From R8,999") or "Custom quote".
 """
 
 FIXED = "Fixed packages. Prices are fixed for the scope listed."
 PROJECT = "Project-based. Prices shown are starting points; we confirm a quotation once the scope is agreed."
+
+# One entry offer, listed with the same name, price and scope on the UI/UX and SaaS pages.
+UX_REVIEW = ("UX Review", "R3,999+", False, [
+    "Up to 3 core user flows", "A written report with prioritised fixes", "A 45-minute walkthrough call"])
+UX_REVIEW_NOTE = ("Bigger scopes than a UX Review move to the UX/UI Design Sprint (from R8,999) "
+                  "or Dashboard &amp; Workflow Design (from R14,999).")
 
 PRICING = {
     "website-design-development": {
@@ -30,9 +37,7 @@ PRICING = {
         "service": "UI/UX & Product Design",
         "lede": PROJECT,
         "packages": [
-            ("UX Review", "R3,500+", False, [
-                "Existing product assessment", "Usability and navigation observations",
-                "Priority improvement recommendations", "Summary of findings"]),
+            UX_REVIEW,
             ("UX/UI Design Sprint", "R8,999+", False, [
                 "Requirements and user-flow definition", "Wireframes for an agreed scope", "Interface design",
                 "Interactive prototype", "Design review"]),
@@ -40,7 +45,7 @@ PRICING = {
                 "Product discovery", "Information architecture", "Detailed UX/UI design", "Design system foundations",
                 "Interactive prototype", "Developer handoff"]),
         ],
-        "note": "Final cost depends on the product, number of workflows, screens, complexity and deliverables.",
+        "note": "Final cost depends on the product, number of workflows, screens, complexity and deliverables. " + UX_REVIEW_NOTE,
     },
     "mobile-app-design": {
         "service": "Mobile App Design",
@@ -61,9 +66,7 @@ PRICING = {
         "service": "SaaS & Enterprise Systems",
         "lede": PROJECT,
         "packages": [
-            ("UX Assessment", "R4,999+", False, [
-                "Interface and workflow review", "Navigation assessment", "Usability observations",
-                "Prioritised recommendations"]),
+            UX_REVIEW,
             ("Dashboard & Workflow Design", "R14,999+", False, [
                 "Dashboard information architecture", "Defined business workflows", "Interface design",
                 "Data visualisation", "Interactive prototype"]),
@@ -71,7 +74,7 @@ PRICING = {
                 "Multiple system modules", "Complex user roles and permissions", "Extensive workflow design",
                 "Design system", "Detailed interface specifications", "Developer handoff"]),
         ],
-        "note": "Large ERP, SaaS and enterprise engagements require discovery and a written scope before quotation.",
+        "note": "Large ERP, SaaS and enterprise engagements require discovery and a written scope before quotation. " + UX_REVIEW_NOTE,
     },
     "branding-graphic-design": {
         "service": "Branding & Digital Identity",
@@ -91,13 +94,21 @@ PRICING = {
     },
 }
 
+# Brand + Website bundles (Branding and Website pages). No bundle for the top tiers:
+# Complete Brand System and Advanced Website are quoted together instead.
+# (name, recommended, included packages, price separately, bundle price, saving)
+BUNDLES = [
+    ("Launch", False, ["Logo Essentials", "Starter Website"], "R4,998", "R4,499", "R499"),
+    ("Growth", True, ["Brand Identity", "Business Website"], "R10,998", "R9,499", "R1,499"),
+]
+
 # Related work on each service page: confirmed project keys (tools/build-pages.py PROJECTS)
 RELATED = {
+    "branding-graphic-design": ["skypro"],
     "website-design-development": ["cmaxx", "mpsik", "skypro"],
     "ui-ux-design": ["lash", "finos"],
-    "mobile-app-design": ["lash", "finos"],
-    "saas-dashboard-design": ["finos", "lash"],
-    "branding-graphic-design": ["skypro"],
+    "saas-dashboard-design": ["finos"],
+    "mobile-app-design": ["lash"],
 }
 
 
