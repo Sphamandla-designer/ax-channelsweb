@@ -373,7 +373,7 @@ def bundle_card(b, i, bundle):
           <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
             <div class="price__top"><h3>{name} bundle</h3>{'<span class="badge">Recommended</span>' if rec else ''}</div>
             <p class="price__amt">{price}</p>
-            <ul class="price__list" aria-label="{name} bundle includes">{items}</ul>
+            <ul class="price__list">{items}</ul>
             <a class="btn{'' if rec else ' btn--line'}" href="{msg}" target="_blank" rel="noopener">Ask about the {name} bundle {b.NE}<span class="sr-only"> (opens WhatsApp in a new tab)</span></a>
           </li>'''
 
@@ -390,7 +390,7 @@ def bundles_section(b):
           <h2 class="section-title reveal" id="bundles-title" data-fit>{b.esc_lines(["Your brand and website,", "designed together."], 1)}</h2>
           <div class="section-aside reveal"><p class="lede">The brand system feeds straight into the website design, so you don't pay for the same decisions twice. Complete Brand System and Advanced Website are quoted together instead.</p></div>
         </div>
-        <ol class="cards prices" aria-label="Brand and website bundles">{cards}
+        <ol class="cards prices">{cards}
         </ol>
       </div>
     </section>
@@ -768,7 +768,7 @@ def overview(b):
           <h2 class="section-title reveal" id="choose-title" data-fit>{b.esc_lines(["Start from what", "you want to achieve."], 1)}</h2>
           <div class="section-aside reveal"><p class="lede">Pick the goal closest to yours. If it spans more than one, we will combine services in one plan.</p></div>
         </div>
-        <ul class="includes includes--1 reveal" aria-label="UI/UX, SaaS or mobile" style="margin: 0 0 40px">{product}</ul>
+        <ul class="includes includes--1 reveal" style="margin: 0 0 40px">{product}</ul>
         <ul class="goal-list reveal">{goals}</ul>
       </div>
     </section>
