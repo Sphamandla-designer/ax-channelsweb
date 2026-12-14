@@ -1023,6 +1023,23 @@ PLATE_NOTE = {
 }
 
 
+# Screenshots that replace a project's plate once the owner adds them to assets/img/ as
+# <stem>-<width>.webp for every width (tools/build-images.py makes these). Pages that must not show
+# an empty plate leave the card out until they exist (service_pages.py: "needs_shot").
+SHOTS = {
+    "mpsik": ("work-mpsik-web", [800, 1600], 0.625, "The MP Sikhosana Inc law firm website"),
+    "skypro": ("work-skypro-web", [800, 1600], 0.625, "The SkyPro Connect website"),
+}
+
+
+def has_shot(key):
+    """True when every width of the project's screenshot exists."""
+    if key not in SHOTS:
+        return False
+    stem, widths, *_ = SHOTS[key]
+    return all((ROOT / f"assets/img/{stem}-{w}.webp").exists() for w in widths)
+
+
 KIND = {"web": "Website", "mobile": "Mobile app", "saas": "SaaS product", "brand": "Branding"}
 
 
@@ -1032,6 +1049,8 @@ def project_card(key, sizes="(max-width: 899px) 92vw, 30vw", why=None):
     why: on a service page, one line on what this project proves for that service (replaces
     the general description)."""
     name, label, scope, desc, href, cat, visual = PROJECTS[key]
+    if has_shot(key):
+        visual = ("img", *SHOTS[key])
     if visual[0] == "img":
         _k, iname, widths, ratio, alt = visual
         media = f'<div class="case-visual case-visual--shot">{shot_img(iname, widths, ratio, alt, sizes)}</div>'

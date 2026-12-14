@@ -76,6 +76,8 @@ SERVICES = [
     },
     {
         "slug": "website-design-development",
+        # shown only once their screenshots exist (build-pages.py SHOTS): both sites are offline
+        "needs_shot": ("mpsik", "skypro"),
         "bundles": True,
         "work_why": {
             "cmaxx": "A responsive business website we designed and developed, presenting the client's connectivity and technology services.",
@@ -455,7 +457,8 @@ def page(b, n, s):
                   for i, t in enumerate(s.get("why", GENERIC_WHY)))
     audience = "".join(f'<li><h3>{t}</h3><p>{d}</p><span class="badge">{tag}</span></li>' for t, d, tag in s["for"])
     deliver = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in s["deliverables"])
-    cards = "".join(b.project_card(k, why=s.get("work_why", {}).get(k)) for k in RELATED[slug])
+    keys = [k for k in RELATED[slug] if k not in s.get("needs_shot", ()) or b.has_shot(k)]
+    cards = "".join(b.project_card(k, why=s.get("work_why", {}).get(k)) for k in keys)
     pr = PRICING[slug]
     price_cards = "".join(f'''
           <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
