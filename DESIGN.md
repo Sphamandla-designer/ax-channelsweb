@@ -222,8 +222,9 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     column.
 - **Home page** (`index.html`, `home()` in `tools/build-pages.py`, styles
   under "Home (Dec 2026, simplified)" in `styles.css`). Seven sections, in
-  this order (copy doc, 14 Dec 2026): hero, why one studio, services (five,
-  one system), selected work, how it works, reviews, FAQ, contact. Rules for this page:
+  this order (copy doc, 14 Dec 2026; work moved above services 15 Dec): hero,
+  why one studio, selected work, services (five, one system), how it works,
+  reviews, FAQ, contact. Rules for this page:
   - Content runs full width on the site's alignment line, like every other
     page: `.hp-wrap` pads by `--line` on black, and by `--line` minus the
     frame inside paper panels and the hero. Sections are `.hp-sec`
@@ -242,16 +243,22 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     sentence, the CTA plus "See how it connects" (`#services`), and a trust
     line (rating, reply time, ownership). The dotted field stays; no slider,
     no figures.
-  - Why one studio (`WHY_ONE_STUDIO`): three unnumbered points on the
-    `.hp-steps` grid.
+  - Why one studio (`WHY_ONE_STUDIO`, `why_map()`): the heading beside a
+    channel diagram where the five services (`WHY_LANES`) merge into one
+    line labelled "One studio" (decorative, aria-hidden; one left-to-right
+    wipe on entry, static under reduced motion), then the three points as
+    unnumbered ruled rows (`.why-row`) on the same 5:7 grid.
+  - Selected work: three projects, each with a case study (`HOME_WORK`:
+    CMAXX, Lash Ramush, FINOS), on `.work-grid--3` in the paper panel with
+    "See all work". The heading and intro describe the kind of work (website,
+    mobile app UX/UI and SaaS product design for South African businesses)
+    without naming projects; the cards name them. The device-mockup gallery
+    was removed; `.gal__toggle` and the `[data-gal]` script remain for the
+    review rows.
   - Services: "Five services, one system": the stacked service cards
     (`service_card()`) in the site-wide order (Branding, Website, UI/UX,
     SaaS, Mobile), each with its starting price, problem line and how it
     connects (`SERVICE_PITCH`), and the service illustration.
-  - Selected work: SkyPro Connect first (the multi-service example), then
-    CMAXX, Lash Ramush and FINOS, on the two-column `.work-grid` in the
-    paper panel with "See all work". The device-mockup gallery was removed;
-    `.gal__toggle` and the `[data-gal]` script remain for the review rows.
   - How it works: three steps on the channel lines (`channels_svg()`); one
     dot travels a carrier (CSS `offset-path`, still under reduced motion).
     The full five steps live on `services.html#process`.

@@ -93,7 +93,7 @@ ORG = {
     "url": f"{SITE}/",
     "logo": f"{SITE}/favicon.svg",
     "image": f"{SITE}/assets/img/og/home.jpg",
-    "description": "A South African digital design studio specialising in UX, UI and digital solutions: websites, mobile apps, SaaS and enterprise dashboards, and brand identity.",
+    "description": "One South African design studio for your brand, website, apps and systems: branding, website design and development, UI/UX and product design, SaaS and enterprise dashboards, and mobile app design.",
     "email": EMAIL,
     "telephone": PHONE_CALL,
     "areaServed": {"@type": "Country", "name": "South Africa"},
@@ -350,7 +350,7 @@ def foot(home, contact_href="#contact"):
       <div class="foot__grid{' foot__grid--social' if SOCIAL else ''}">
         <div class="foot__brand">
           <p class="foot__name reveal">AX-Channels<sup>®</sup></p>
-          <p>Digital design and development for businesses across South Africa.</p>
+          <p>One studio for your brand, website, apps and systems, for businesses across South Africa.</p>
         </div>
         <nav aria-label="Explore">
           <p class="eyebrow">Explore</p>
@@ -577,13 +577,38 @@ SERVICE_PITCH = {
                           "Connects to your admin dashboard and website."),
 }
 
-# "Why one studio": the strip under the home hero
+# "Why one studio": the strip under the home hero. WHY_LANES are the five services as short labels
+# for the diagram that merges them into one line (decorative; the services section names them in full).
+WHY_LANES = ["Brand", "Website", "UI/UX", "Systems", "Mobile app"]
+
+
+def why_map():
+    """Five channels, one studio: each service line curves into a single carrier. Decorative."""
+    n, h, w, mx = len(WHY_LANES), 100, 400, 250
+    mid = n * h / 2
+    lanes = "".join(
+        f'<path d="M0 {h * i + h / 2:.0f} C {mx * .55:.0f} {h * i + h / 2:.0f}, '
+        f'{mx * .6:.0f} {mid:.0f}, {mx} {mid:.0f}"/>' for i in range(n))
+    labels = "".join(f'<li>{t}</li>' for t in WHY_LANES)
+    return f'''
+        <div class="why-map reveal" aria-hidden="true">
+          <ul class="why-map__in">{labels}</ul>
+          <svg class="why-map__lines" viewBox="0 0 {w} {n * h}" preserveAspectRatio="none" focusable="false">
+            <g fill="none" stroke="currentColor" vector-effect="non-scaling-stroke">{lanes}</g>
+            <path class="why-map__one" d="M{mx} {mid:.0f} H{w}" fill="none" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <p class="why-map__out">One studio</p>
+        </div>'''
+
+
 WHY_ONE_STUDIO = [
     ("One design language.", "Your logo, website, app and dashboards share the same colours, type and components, because they come from one system."),
     ("One brief, one contact.", "You explain your business once. We carry it from brand to build."),
     ("One upfront quote.", "Scope and cost are agreed per phase before work starts, whether you need one service or five."),
 ]
 
+
+HOME_WORK = ["cmaxx", "lash", "finos"]
 
 HOME_STEPS = [
     ("Tell us about your project", "Send a WhatsApp or use the form. We reply within 24 working hours."),
@@ -643,11 +668,10 @@ def home():
     import service_pages
     svc_cards = "".join(service_pages.service_card(sys.modules[__name__], n, slug, name, hx="h3")
                         for n, (slug, name) in enumerate(SERVICE_LINKS))
-    # SkyPro Connect leads as the multi-service example, then one project per service where there is one
-    work_cards = (project_card("skypro", why="One identity applied across the website, business cards and company portfolio.")
-                  + "".join(project_card(k) for k in ("cmaxx", "lash", "finos")))
+    # Three projects, each with a case study: a business website, a driver app and a SaaS product concept
+    work_cards = "".join(project_card(k) for k in HOME_WORK)
     why = "".join(f'''
-          <li class="hp-step"><h3 class="hp-step__t">{t}</h3><p>{d}</p></li>''' for t, d in WHY_ONE_STUDIO)
+          <li class="why-row"><h3 class="why-row__t">{t}</h3><p class="why-row__d">{d}</p></li>''' for t, d in WHY_ONE_STUDIO)
 
     steps = "".join(f'''
           <li class="hp-step"><span class="hp-step__no">{i + 1}</span><h3 class="hp-step__t">{t}</h3><p>{d}</p></li>'''
@@ -685,15 +709,33 @@ def home():
     <!-- ============ 2 WHY ONE STUDIO ============ -->
     <section class="hp-sec hp-sec--rule" id="why" aria-labelledby="why-title">
       <div class="hp-wrap">
-        <div class="hp-head">
-          <h2 class="hp-h2" id="why-title">Why one studio.</h2>
+        <div class="why-top">
+          <h2 class="hp-h2" id="why-title">Why one studio.</h2>{why_map()}
         </div>
-        <ul class="hp-steps" role="list">{why}
+        <ul class="why-rows" role="list">{why}
         </ul>
       </div>
     </section>
 
-    <!-- ============ 3 SERVICES: five, one system ============ -->
+    <!-- ============ 3 SELECTED WORK ============ -->
+    <section class="section panel paper" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Selected work</p>
+          <h2 class="home-t reveal" id="work-title">Website, app and SaaS design <i>for South African businesses.</i></h2>
+          <div class="section-aside reveal">
+            <p class="lede">Recent website design, mobile app UX/UI and SaaS product design from our Johannesburg studio: client projects for South African businesses and an independent product concept, each with a case study.</p>
+          </div>
+        </div>
+        <div class="work-grid work-grid--3">{work_cards}
+        </div>
+        <div class="work-next reveal">
+          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 SERVICES: five, one system ============ -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
@@ -707,24 +749,6 @@ def home():
         </div>
         <ol class="svc-cards" aria-label="Services">{svc_cards}
         </ol>
-      </div>
-    </section>
-
-    <!-- ============ 4 SELECTED WORK ============ -->
-    <section class="section panel paper" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Selected work</p>
-          <h2 class="home-t reveal" id="work-title">Client projects and <i>an independent product concept.</i></h2>
-          <div class="section-aside reveal">
-            <p class="lede">SkyPro Connect got its website, business cards and company portfolio from us. Then one project per service: a business website, a driver app designed for a fleet logistics client, and FINOS, our own product concept.</p>
-          </div>
-        </div>
-        <div class="work-grid">{work_cards}
-        </div>
-        <div class="work-next reveal">
-          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
-        </div>
       </div>
     </section>
 
@@ -786,7 +810,7 @@ def contact_page():
                      for name, url in SOCIAL)
     hello = wa_msg("Hi AX-Channels, I'd like to discuss a project.")
     return head("Contact AX-Channels | Web Design Studio, South Africa",
-                "Contact AX-Channels about a website, app, dashboard or brand project. WhatsApp or call 060 102 0774, or email hello@axchannels.co.za. Johannesburg and Ermelo.",
+                "Contact AX-Channels about a brand, website, app or system project. WhatsApp or call 060 102 0774, or email hello@axchannels.co.za. Johannesburg and Ermelo.",
                 "page", path="contact.html", jsonld=jsonld) + tabs("contact", False, contact_href="#enquiry") + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
@@ -848,7 +872,7 @@ def about_reviews():
 
 def about():
     return head("About — AX-Channels® Digital Design Studio, South Africa",
-                "AX-Channels is a South African digital design and development studio in Johannesburg and Ermelo: websites, UI/UX, mobile apps, SaaS interfaces and branding.",
+                "AX-Channels is one design studio for your brand, website, apps and systems, based in Johannesburg and Ermelo: branding, websites, UI/UX, SaaS dashboards and mobile apps.",
                 "page", path="about.html", jsonld=ld({"@type": "AboutPage", "name": "About AX-Channels", "url": f"{SITE}/about.html", "about": {"@id": f"{SITE}/#studio"}}, crumbs_ld([("Home", ""), ("About", "about.html")]))) + tabs("about", False) + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
@@ -858,7 +882,7 @@ def about():
           <p class="eyebrow reveal">About AX-Channels</p>
           <h1 class="page-title reveal" id="about-title" data-fit>{esc_lines(["Digital experiences.", "Thoughtfully designed."], 1)}</h1>
           <div class="section-aside reveal">
-            <p class="lede">A South African digital design studio specialising in user experience, user interface design and digital solutions for businesses.</p>
+            <p class="lede">One South African studio for your brand, website, apps and systems, designed to look and work like one business.</p>
             <div class="btn-row">
               <a href="#contact" class="btn">Start a project {NE}</a>
               <a href="work.html" class="btn btn--line">See the work {NE}</a>
@@ -1085,7 +1109,7 @@ def work():
     cards = "".join(project_card(k) for k in PROJECTS)
     filters = [("all", "All"), ("web", "Websites"), ("product", "UI/UX"), ("saas", "SaaS &amp; enterprise"), ("mobile", "Mobile"), ("brand", "Branding")]
     return head("Work — Client projects and concepts | AX-Channels",
-                "Websites and brands for South African businesses, a driver app designed for a fleet logistics client, and FINOS, AX-Channels' own product concept.",
+                "Brand, website, app and SaaS design work for South African businesses: client websites and brands, a driver app designed for a fleet logistics client, and FINOS, AX-Channels' own product concept.",
                 "page", path="work.html", jsonld=ld({"@type": "CollectionPage", "name": "Work — AX-Channels", "url": f"{SITE}/work.html"}, crumbs_ld([("Home", ""), ("Work", "work.html")]))) + tabs("work", False) + f'''
   <main id="main">
     <!-- ============ PAGE HERO ============ -->
