@@ -608,7 +608,21 @@ WHY_ONE_STUDIO = [
 ]
 
 
+# Selected work on the home page: three projects. Until SkyPro Connect has its screenshot (SHOTS), the three
+# with case studies; once it exists, SkyPro leads as the brand-and-website example and replaces CMAXX, the
+# other website, so the three still cover brand and web, a mobile app and a SaaS product.
 HOME_WORK = ["cmaxx", "lash", "finos"]
+HOME_WORK_SKYPRO = ["skypro", "lash", "finos"]
+SKYPRO_WHY = "One identity applied across the website, business cards and company portfolio."
+
+
+def home_work():
+    """(project keys, intro line) for the home page's Selected work."""
+    if has_shot("skypro"):
+        return HOME_WORK_SKYPRO, ("Recent brand, website, mobile app UX/UI and SaaS product design from our Johannesburg "
+                                  "studio: client projects for South African businesses and an independent product concept.")
+    return HOME_WORK, ("Recent website design, mobile app UX/UI and SaaS product design from our Johannesburg studio: "
+                       "client projects for South African businesses and an independent product concept, each with a case study.")
 
 HOME_STEPS = [
     ("Tell us about your project", "Send a WhatsApp or use the form. We reply within 24 working hours."),
@@ -668,8 +682,8 @@ def home():
     import service_pages
     svc_cards = "".join(service_pages.service_card(sys.modules[__name__], n, slug, name, hx="h3")
                         for n, (slug, name) in enumerate(SERVICE_LINKS))
-    # Three projects, each with a case study: a business website, a driver app and a SaaS product concept
-    work_cards = "".join(project_card(k) for k in HOME_WORK)
+    work_keys, work_lede = home_work()
+    work_cards = "".join(project_card(k, why=SKYPRO_WHY if k == "skypro" else None) for k in work_keys)
     why = "".join(f'''
           <li class="why-row"><h3 class="why-row__t">{t}</h3><p class="why-row__d">{d}</p></li>''' for t, d in WHY_ONE_STUDIO)
 
@@ -740,7 +754,7 @@ def home():
         <div class="section-head">
           <h2 class="home-t reveal" id="work-title">Selected work.</h2>
           <div class="section-aside reveal">
-            <p class="lede">Recent website design, mobile app UX/UI and SaaS product design from our Johannesburg studio: client projects for South African businesses and an independent product concept, each with a case study.</p>
+            <p class="lede">{work_lede}</p>
           </div>
         </div>
         <div class="work-grid work-grid--3">{work_cards}

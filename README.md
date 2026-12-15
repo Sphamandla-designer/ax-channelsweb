@@ -69,7 +69,12 @@ Every build ends by listing the `TODO` and `OWNER` comments left in the generate
 python3 tools/build-pages.py --check
 ```
 
-Project screenshots: a project in `SHOTS` (`tools/build-pages.py`) shows its screenshot once every width exists in `assets/img/` (`<stem>-800.webp` and `<stem>-1600.webp`). On the Website page, MP Sikhosana Inc and SkyPro Connect are left out until then (`needs_shot` in `tools/service_pages.py`), so an empty plate never ships there.
+Project screenshots: a project in `SHOTS` (`tools/build-pages.py`) shows its screenshot once every width exists in `assets/img/` (`<stem>-800.webp` and `<stem>-1600.webp`, 16:10, so 800×500 and 1600×1000). Today that is:
+
+- SkyPro Connect: `assets/img/work-skypro-web-800.webp` and `assets/img/work-skypro-web-1600.webp`
+- MP Sikhosana Inc: `assets/img/work-mpsik-web-800.webp` and `assets/img/work-mpsik-web-1600.webp`
+
+On the Website page, MP Sikhosana Inc and SkyPro Connect are left out until then (`needs_shot` in `tools/service_pages.py`), so an empty plate never ships there. Once SkyPro's screenshot exists, it leads the home page's Selected work (`home_work()`), replacing CMAXX. Rebuild with `python3 tools/build-pages.py` after adding the files, and check the alt text in `SHOTS` against the image.
 
 ## SEO
 
