@@ -717,25 +717,7 @@ def home():
       </div>
     </section>
 
-    <!-- ============ 3 SELECTED WORK ============ -->
-    <section class="section panel paper" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Selected work</p>
-          <h2 class="home-t reveal" id="work-title">Website, app and SaaS design <i>for South African businesses.</i></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Recent website design, mobile app UX/UI and SaaS product design from our Johannesburg studio: client projects for South African businesses and an independent product concept, each with a case study.</p>
-          </div>
-        </div>
-        <div class="work-grid work-grid--3">{work_cards}
-        </div>
-        <div class="work-next reveal">
-          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 4 SERVICES: five, one system ============ -->
+    <!-- ============ 3 SERVICES: five, one system ============ -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
@@ -749,6 +731,23 @@ def home():
         </div>
         <ol class="svc-cards" aria-label="Services">{svc_cards}
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ 4 SELECTED WORK ============ -->
+    <section class="section panel paper" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="home-t reveal" id="work-title">Selected work.</h2>
+          <div class="section-aside reveal">
+            <p class="lede">Recent website design, mobile app UX/UI and SaaS product design from our Johannesburg studio: client projects for South African businesses and an independent product concept, each with a case study.</p>
+          </div>
+        </div>
+        <div class="work-grid work-grid--3">{work_cards}
+        </div>
+        <div class="work-next reveal">
+          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
+        </div>
       </div>
     </section>
 
