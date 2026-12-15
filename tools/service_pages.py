@@ -728,7 +728,7 @@ def overview(b):
         b.crumbs_ld([("Home", ""), ("Services", "services.html")]),
     )
     return b.head("Digital Design Services in South Africa | AX-Channels",
-                  "Websites, UI/UX, SaaS dashboards, mobile apps and branding from one South African design studio. Compare services and find the right fit.",
+                  "Branding, websites, UI/UX, SaaS dashboards and mobile apps from one South African design studio. Compare services and find the right fit.",
                   "page", path="services.html", jsonld=jsonld) + b.tabs("services", False) + f'''
   <main id="main">
     <!-- ============ HERO ============ -->

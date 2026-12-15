@@ -1646,6 +1646,36 @@ html.is-loading:not(.is-loaded) .hx__field::after { animation-play-state: paused
 .hp-step p { max-width: 34ch; color: var(--fg2); font-size: 0.9375rem; line-height: 1.5; }
 @media (max-width: 899px) { .hp-steps { grid-template-columns: minmax(0, 1fr); gap: 32px; } .hp-chan--steps { height: 64px; margin-bottom: 24px; } }
 
+/* Why one studio: five service channels merge into one line, then the three reasons as ruled rows.
+   The heading/diagram split and the row split share one 5:7 grid so the columns line up. */
+.why-top, .why-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 96px); }
+.why-top { align-items: center; margin-bottom: clamp(40px, 5vw, 72px); }
+.why-map { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); align-items: center; height: clamp(200px, 19vw, 280px); }
+.why-map__in { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); height: 100%; padding-right: 14px; text-align: right; }
+.why-map__in li { display: flex; align-items: center; justify-content: flex-end; color: var(--mute); font: 500 0.875rem/1 var(--font); letter-spacing: -0.01em; white-space: nowrap; }
+.why-map__lines { display: block; width: 100%; height: 100%; color: var(--dim); overflow: visible; }
+.why-map__lines path { stroke-width: 1; }
+.why-map__lines .why-map__one { stroke: var(--text); stroke-width: 2; }
+.why-map__out { position: relative; padding-left: 14px; color: var(--text); font: 600 1rem/1 var(--font); letter-spacing: -0.02em; white-space: nowrap; }
+.why-map__out::before { content: ""; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--text); }
+/* the one entrance: the lanes run left to right into the single line, then its label appears */
+.motion .why-map.reveal { opacity: 1; transform: none; }
+.motion .why-map__lines { clip-path: inset(-4px 100% -4px 0); transition: clip-path 1600ms var(--ease) 150ms; }
+.motion .why-map__out { opacity: 0; transition: opacity 600ms var(--ease) 1300ms; }
+.motion .why-map.is-in .why-map__lines { clip-path: inset(-4px 0 -4px 0); }
+.motion .why-map.is-in .why-map__out { opacity: 1; }
+.why-rows { border-bottom: 1px solid var(--hair); }
+.why-row { align-items: baseline; padding-block: clamp(24px, 3vw, 40px); border-top: 1px solid var(--hair); }
+.why-row__t { font: 600 clamp(1.5rem, 1rem + 1.5vw, 2.5rem)/1.05 var(--font); letter-spacing: -0.045em; text-wrap: balance; }
+.why-row__d { max-width: 46ch; color: var(--fg2); font-size: 1.0625rem; line-height: 1.55; }
+@media (max-width: 899px) {
+  .why-top, .why-row { grid-template-columns: minmax(0, 1fr); }
+  .why-top { gap: 32px; }
+  .why-row { gap: 10px; }
+  .why-map { height: 190px; }
+}
+@media (max-width: 599px) { .why-map__in li, .why-map__out { font-size: 0.8125rem; } .why-map__in { padding-right: 10px; } .why-map__out { padding-left: 10px; } }
+
 /* 5 Reviews (static) */
 .hp-score { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0 16px; justify-items: start; }
 .hp-score__n { grid-row: span 2; font: 600 clamp(3rem, 2.2rem + 2.4vw, 4.5rem)/0.9 var(--font); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
