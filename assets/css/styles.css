@@ -1195,6 +1195,8 @@ html.lenis { scroll-behavior: auto; }
 .price__list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 8px; height: 1px; background: currentColor; }
 .price .btn { align-self: flex-start; max-width: 100%; white-space: normal; line-height: 1.25; padding-block: 10px; text-align: left; }
 .price__note { margin-top: 24px; color: var(--fg2); font-size: 0.9375rem; max-width: 70ch; }
+.price__note a:not(.hp-link) { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hair2); text-underline-offset: 3px; }
+.price__note a:not(.hp-link):hover { text-decoration-color: currentColor; }
 
 /* Enquiry form (homepage closing section): opens WhatsApp, never "sends" */
 .enquiry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 880px; text-align: left; }

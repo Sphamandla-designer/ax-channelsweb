@@ -8,7 +8,7 @@ piece of work is done. Pages are built by tools/build-pages.py.
 """
 from urllib.parse import quote
 
-from pricing import BUNDLES, PRICING, RELATED, show_price, starting_price
+from pricing import BUNDLES, PRICING, RELATED, pkg_id, show_price, starting_price
 
 SERVICES = [
     {
@@ -460,7 +460,7 @@ def page(b, n, s):
     cards = "".join(b.project_card(k, why=s.get("work_why", {}).get(k)) for k in keys)
     pr = PRICING[slug]
     price_cards = "".join(f'''
-          <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
+          <li class="card price{' paper price--rec' if rec else ''} reveal" id="{pkg_id(pname)}" style="--d: {i}">
             <div class="price__top"><h3>{b.esc(pname)}</h3>{'<span class="badge">Recommended</span>' if rec else ''}</div>
             <p class="price__amt">{show_price(price)}</p>
             <ul class="price__list" aria-label="{b.esc(pname)} includes">{"".join(f"<li>{b.esc(x)}</li>" for x in items)}</ul>

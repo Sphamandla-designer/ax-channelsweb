@@ -13,8 +13,22 @@ PROJECT = "Project-based. Prices shown are starting points; we confirm a quotati
 # One entry offer, listed with the same name, price and scope on the UI/UX and SaaS pages.
 UX_REVIEW = ("UX Review", "R3,999+", False, [
     "Up to 3 core user flows", "A written report with prioritised fixes", "A 45-minute walkthrough call"])
-UX_REVIEW_NOTE = ("Bigger scopes than a UX Review move to the UX/UI Design Sprint (from R8,999) "
-                  "or Dashboard &amp; Workflow Design (from R14,999).")
+
+
+def pkg_id(name):
+    """The id of a package's pricing card, e.g. "UX/UI Design Sprint" -> "pkg-ux-ui-design-sprint"."""
+    import re
+    return "pkg-" + re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&amp;", "&")).strip("-")
+
+
+def ux_review_note(here):
+    """Points bigger scopes from the UX Review to the Design Sprint (UI/UX page) and Dashboard & Workflow
+    Design (SaaS page), each linked to its pricing card: in-page on its own page, across pages otherwise."""
+    def link(text, page):
+        href = ("" if page == here else f"{page}.html") + "#" + pkg_id(text)
+        return f'<a href="{href}">{text}</a>'
+    return (f"Bigger scopes than a UX Review move to the {link('UX/UI Design Sprint', 'ui-ux-design')} (from R8,999) "
+            f"or {link('Dashboard &amp; Workflow Design', 'saas-dashboard-design')} (from R14,999).")
 
 PRICING = {
     "website-design-development": {
@@ -45,7 +59,7 @@ PRICING = {
                 "Product discovery", "Information architecture", "Detailed UX/UI design", "Design system foundations",
                 "Interactive prototype", "Developer handoff"]),
         ],
-        "note": "Final cost depends on the product, number of workflows, screens, complexity and deliverables. " + UX_REVIEW_NOTE,
+        "note": "Final cost depends on the product, number of workflows, screens, complexity and deliverables. " + ux_review_note("ui-ux-design"),
     },
     "mobile-app-design": {
         "service": "Mobile App Design",
@@ -74,7 +88,7 @@ PRICING = {
                 "Multiple system modules", "Complex user roles and permissions", "Extensive workflow design",
                 "Design system", "Detailed interface specifications", "Developer handoff"]),
         ],
-        "note": "Large ERP, SaaS and enterprise engagements require discovery and a written scope before quotation. " + UX_REVIEW_NOTE,
+        "note": "Large ERP, SaaS and enterprise engagements require discovery and a written scope before quotation. " + ux_review_note("saas-dashboard-design"),
     },
     "branding-graphic-design": {
         "service": "Branding & Digital Identity",
