@@ -1325,7 +1325,7 @@ def sitemap():
 
 
 def not_found():
-    """404 page. Served at any depth, so links are made root-relative (the site lives at the domain root)."""
+    """404 page. Served at any depth, so a <base> set from the host makes its relative links resolve from the site root."""
     html = head("Page not found (404) | AX-Channels", "This page has moved or doesn't exist. Find your way back to AX-Channels' websites, services, work and contact details.", "page", path="404.html",
                 robots="noindex") + tabs("", False, contact_href="contact.html") + f'''
   <main id="main">
@@ -1349,7 +1349,17 @@ def not_found():
     </section>
   </main>
 ''' + foot(False, contact_href="contact.html")
-    return relocate(html, "/")
+    # Links stay relative and resolve against the site root, which differs by host. The static <base href="/">
+    # serves axchannels.co.za (no script needed, and the browser's preload scanner sees it); on the GitHub Pages
+    # preview the script points it at the project folder (/ax-channelsweb/). With a <base>, "#main" would
+    # resolve to the home page, so the script keeps in-page links (skip link, back to top) on this page.
+    base = ('<base href="/">\n  <script>(function(l,d,b){if(/\\.github\\.io$/.test(l.hostname)&&b)'
+            "b.href='/'+l.pathname.split('/')[1]+'/';"
+            "d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#\"]'),"
+            "t=a&&d.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();"
+            "t.setAttribute('tabindex','-1');t.focus({preventScroll:true});t.scrollIntoView()}})"
+            "})(location,document,document.querySelector('base'));</script>")
+    return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + base, 1)
 
 
 WRITTEN = []
