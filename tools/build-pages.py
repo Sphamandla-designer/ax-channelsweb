@@ -623,14 +623,14 @@ def confirm(text):
 
 
 HOME_FAQ = [
-    ("How much does a website cost in South Africa?",
-     "Our website design packages start at R2,999 for a Starter Website, R5,999 for a Business Website and from R8,999 "
-     "for an Advanced Website. Branding starts at R1,999, UI/UX and SaaS work at R3,999 with a UX Review, and mobile "
-     "app design at R5,999. Brand + website bundles start at R4,499. You get a written quote before any work starts."),
     ("How does quoting work for apps, systems and branding?",
      "Every project starts with a short scoping chat, then a written quote with fixed scope before any work begins. "
      "Branding and website packages have fixed prices; prices for apps, systems and UX work are starting points until "
      "the scope is agreed."),
+    ("How much does a website cost in South Africa?",
+     "Our website design packages start at R2,999 for a Starter Website, R5,999 for a Business Website and from R8,999 "
+     "for an Advanced Website. Branding starts at R1,999, UI/UX and SaaS work at R3,999 with a UX Review, and mobile "
+     "app design at R5,999. Brand + website bundles start at R4,499. You get a written quote before any work starts."),
     ("How long does it take to design a website?",
      "It depends on the size of the website and how quickly content and feedback come through. We agree the timeline "
      "with you in your written proposal before work starts, and keep you updated at every stage."),
