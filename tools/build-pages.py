@@ -267,7 +267,7 @@ def tabs(active, home, cta=True, contact_href="#contact"):
                 f'<span class="mega__txt"><strong>{name}</strong><small>{SERVICE_BLURBS[slug][0]}</small></span>{NE}</a></li>'
                 for n, (slug, name) in enumerate(SERVICE_LINKS, 1))
             feature = f'''<a class="mega__feature" href="services.html#choose">
-            <img src="{ILLO_DIR}/svc-saas-dark.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+            <img src="{ILLO_DIR}/svc-saas-dark.svg" width="1600" height="1000" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
           </a>'''
             links.append(menu(key, label, cur, "Services", "services.html", "All services", items_html, feature))
@@ -277,7 +277,7 @@ def tabs(active, home, cta=True, contact_href="#contact"):
                 f'<span class="mega__txt"><strong>{name}</strong><small>{kind}</small></span>{NE}</a></li>'
                 for n, (href_, name, kind) in enumerate(WORK_LINKS, 1))
             feature = '''<a class="mega__feature" href="work.html">
-            <img src="assets/img/mk-cmaxx-web-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async">
+            <img src="assets/img/mk-cmaxx-web-640.webp" width="640" height="480" alt="CMAXX WiFi Solutions website homepage on a laptop" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>All projects</strong><small>Client work and our own product concept.</small></span>
           </a>'''
             links.append(menu(key, label, cur, "Selected work", "work.html", "All work", items_html, feature))
@@ -1034,7 +1034,7 @@ PROJECTS = {
     "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
               "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
               "work/finos.html", "saas product",
-              ("img", "home-finos-command", [960, 1600, 2400], 0.625, "FINOS Command Center: net worth, accounts, investments and items that need attention")),
+              ("img", "home-finos-command", [960, 1600, 2400], 0.625, "FINOS Command Center dashboard on desktop: net worth, liquid assets, investments and debt, items that need attention and a FINOS briefing panel")),
     "mpsik": ("MP Sikhosana Inc", "Client project", "Law firm website.", "", None, "web", ("plate", "Law firm website")),  # site offline: never link it
     "skypro": ("SkyPro Connect", "Client project", "Website, business cards and company portfolio.", "", None, "web brand", ("plate", "Website and brand")),  # site offline: never link it
     "famous": ("Famous Kitchen", "Client project", "Business website.", "", None, "web", ("plate", "Business website")),
@@ -1051,9 +1051,10 @@ PLATE_NOTE = {
 # Screenshots that replace a project's plate once the owner adds them to assets/img/ as
 # <stem>-<width>.webp for every width (tools/build-images.py makes these). Pages that must not show
 # an empty plate leave the card out until they exist (service_pages.py: "needs_shot").
+# The alt text assumes a 16:10 desktop capture of each homepage: check it against the image when it lands.
 SHOTS = {
-    "mpsik": ("work-mpsik-web", [800, 1600], 0.625, "The MP Sikhosana Inc law firm website"),
-    "skypro": ("work-skypro-web", [800, 1600], 0.625, "The SkyPro Connect website"),
+    "mpsik": ("work-mpsik-web", [800, 1600], 0.625, "MP Sikhosana Inc law firm website homepage on desktop"),
+    "skypro": ("work-skypro-web", [800, 1600], 0.625, "SkyPro Connect website homepage on desktop"),
 }
 
 
