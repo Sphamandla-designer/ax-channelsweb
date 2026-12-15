@@ -222,9 +222,8 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     column.
 - **Home page** (`index.html`, `home()` in `tools/build-pages.py`, styles
   under "Home (Dec 2026, simplified)" in `styles.css`). Seven sections, in
-  this order (copy doc, 14 Dec 2026; work moved above services 15 Dec): hero,
-  why one studio, selected work, services (five, one system), how it works,
-  reviews, FAQ, contact. Rules for this page:
+  this order (copy doc, 14 Dec 2026): hero, why one studio, services (five,
+  one system), selected work, how it works, reviews, FAQ, contact. Rules for this page:
   - Content runs full width on the site's alignment line, like every other
     page: `.hp-wrap` pads by `--line` on black, and by `--line` minus the
     frame inside paper panels and the hero. Sections are `.hp-sec`
@@ -248,17 +247,17 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     line labelled "One studio" (decorative, aria-hidden; one left-to-right
     wipe on entry, static under reduced motion), then the three points as
     unnumbered ruled rows (`.why-row`) on the same 5:7 grid.
-  - Selected work: three projects, each with a case study (`HOME_WORK`:
-    CMAXX, Lash Ramush, FINOS), on `.work-grid--3` in the paper panel with
-    "See all work". The heading and intro describe the kind of work (website,
-    mobile app UX/UI and SaaS product design for South African businesses)
-    without naming projects; the cards name them. The device-mockup gallery
-    was removed; `.gal__toggle` and the `[data-gal]` script remain for the
-    review rows.
   - Services: "Five services, one system": the stacked service cards
     (`service_card()`) in the site-wide order (Branding, Website, UI/UX,
     SaaS, Mobile), each with its starting price, problem line and how it
     connects (`SERVICE_PITCH`), and the service illustration.
+  - Selected work: three projects, each with a case study (`HOME_WORK`:
+    CMAXX, Lash Ramush, FINOS), on `.work-grid--3` in the paper panel with
+    "See all work". The heading is "Selected work."; the intro describes the kind of work (website,
+    mobile app UX/UI and SaaS product design for South African businesses)
+    without naming projects; the cards name them. The device-mockup gallery
+    was removed; `.gal__toggle` and the `[data-gal]` script remain for the
+    review rows.
   - How it works: three steps on the channel lines (`channels_svg()`); one
     dot travels a carrier (CSS `offset-path`, still under reduced motion).
     The full five steps live on `services.html#process`.
@@ -339,10 +338,11 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   screenshots the site does not have yet and never imitates a screen.
   `.case-visual--wide` is the 21:9 (4:3 under 900px) version on case pages.
   Replace a plate with `.case-visual--shot` once real, approved screens exist.
-- **Client reviews** (`.rvm`, `reviews_section()` in `tools/build-pages.py`): one section, identical on the
-  homepage, About, Work, Contact and every service page (described under the homepage above). Every page shows
-  all the reviews; a service page leads with the ones tagged for it in `tools/testimonials.py`. Where it follows
-  another paper panel, the two are separated by `--edge`.
+- **Client reviews** (`.rvm`, `reviews_section()` in `tools/build-pages.py`): the homepage and About show
+  every review as the moving rows with a pause button (described under the homepage above). A service page
+  shows its three picks (`REVIEW_PICKS`) once each as a static grid (`.rvm--grid` / `.rvm__grid`, same
+  `.rvm__card`), with the rating and no motion or pause button. Where it follows another paper panel, the two
+  are separated by `--edge`.
 - **Pricing cards** (`.prices` / `.card.price`): on service pages only, in a
   `#pricing` section after "What's included". Three cards: name, amount
   (`.price__amt`, tabular, inherits the card's ink), a dashed list

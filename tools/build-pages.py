@@ -267,7 +267,7 @@ def tabs(active, home, cta=True, contact_href="#contact"):
                 f'<span class="mega__txt"><strong>{name}</strong><small>{SERVICE_BLURBS[slug][0]}</small></span>{NE}</a></li>'
                 for n, (slug, name) in enumerate(SERVICE_LINKS, 1))
             feature = f'''<a class="mega__feature" href="services.html#choose">
-            <img src="{ILLO_DIR}/svc-saas-dark.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+            <img src="{ILLO_DIR}/svc-saas-dark.svg" width="1600" height="1000" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
           </a>'''
             links.append(menu(key, label, cur, "Services", "services.html", "All services", items_html, feature))
@@ -277,7 +277,7 @@ def tabs(active, home, cta=True, contact_href="#contact"):
                 f'<span class="mega__txt"><strong>{name}</strong><small>{kind}</small></span>{NE}</a></li>'
                 for n, (href_, name, kind) in enumerate(WORK_LINKS, 1))
             feature = '''<a class="mega__feature" href="work.html">
-            <img src="assets/img/mk-cmaxx-web-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async">
+            <img src="assets/img/mk-cmaxx-web-640.webp" width="640" height="480" alt="CMAXX WiFi Solutions website homepage on a laptop" loading="lazy" decoding="async">
             <span class="mega__plate"><strong>All projects</strong><small>Client work and our own product concept.</small></span>
           </a>'''
             links.append(menu(key, label, cur, "Selected work", "work.html", "All work", items_html, feature))
@@ -608,7 +608,21 @@ WHY_ONE_STUDIO = [
 ]
 
 
+# Selected work on the home page: three projects. Until SkyPro Connect has its screenshot (SHOTS), the three
+# with case studies; once it exists, SkyPro leads as the brand-and-website example and replaces CMAXX, the
+# other website, so the three still cover brand and web, a mobile app and a SaaS product.
 HOME_WORK = ["cmaxx", "lash", "finos"]
+HOME_WORK_SKYPRO = ["skypro", "lash", "finos"]
+SKYPRO_WHY = "One identity applied across the website, business cards and company portfolio."
+
+
+def home_work():
+    """(project keys, intro line) for the home page's Selected work."""
+    if has_shot("skypro"):
+        return HOME_WORK_SKYPRO, ("Recent brand, website, mobile app UX/UI and SaaS product design from our Johannesburg "
+                                  "studio: client projects for South African businesses and an independent product concept.")
+    return HOME_WORK, ("Recent website design, mobile app UX/UI and SaaS product design from our Johannesburg studio: "
+                       "client projects for South African businesses and an independent product concept, each with a case study.")
 
 HOME_STEPS = [
     ("Tell us about your project", "Send a WhatsApp or use the form. We reply within 24 working hours."),
@@ -623,14 +637,14 @@ def confirm(text):
 
 
 HOME_FAQ = [
-    ("How much does a website cost in South Africa?",
-     "Our website design packages start at R2,999 for a Starter Website, R5,999 for a Business Website and from R8,999 "
-     "for an Advanced Website. Branding starts at R1,999, UI/UX and SaaS work at R3,999 with a UX Review, and mobile "
-     "app design at R5,999. Brand + website bundles start at R4,499. You get a written quote before any work starts."),
     ("How does quoting work for apps, systems and branding?",
      "Every project starts with a short scoping chat, then a written quote with fixed scope before any work begins. "
      "Branding and website packages have fixed prices; prices for apps, systems and UX work are starting points until "
      "the scope is agreed."),
+    ("How much does a website cost in South Africa?",
+     "Our website design packages start at R2,999 for a Starter Website, R5,999 for a Business Website and from R8,999 "
+     "for an Advanced Website. Branding starts at R1,999, UI/UX and SaaS work at R3,999 with a UX Review, and mobile "
+     "app design at R5,999. Brand + website bundles start at R4,499. You get a written quote before any work starts."),
     ("How long does it take to design a website?",
      "It depends on the size of the website and how quickly content and feedback come through. We agree the timeline "
      "with you in your written proposal before work starts, and keep you updated at every stage."),
@@ -668,8 +682,8 @@ def home():
     import service_pages
     svc_cards = "".join(service_pages.service_card(sys.modules[__name__], n, slug, name, hx="h3")
                         for n, (slug, name) in enumerate(SERVICE_LINKS))
-    # Three projects, each with a case study: a business website, a driver app and a SaaS product concept
-    work_cards = "".join(project_card(k) for k in HOME_WORK)
+    work_keys, work_lede = home_work()
+    work_cards = "".join(project_card(k, why=SKYPRO_WHY if k == "skypro" else None) for k in work_keys)
     why = "".join(f'''
           <li class="why-row"><h3 class="why-row__t">{t}</h3><p class="why-row__d">{d}</p></li>''' for t, d in WHY_ONE_STUDIO)
 
@@ -717,25 +731,7 @@ def home():
       </div>
     </section>
 
-    <!-- ============ 3 SELECTED WORK ============ -->
-    <section class="section panel paper" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Selected work</p>
-          <h2 class="home-t reveal" id="work-title">Website, app and SaaS design <i>for South African businesses.</i></h2>
-          <div class="section-aside reveal">
-            <p class="lede">Recent website design, mobile app UX/UI and SaaS product design from our Johannesburg studio: client projects for South African businesses and an independent product concept, each with a case study.</p>
-          </div>
-        </div>
-        <div class="work-grid work-grid--3">{work_cards}
-        </div>
-        <div class="work-next reveal">
-          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 4 SERVICES: five, one system ============ -->
+    <!-- ============ 3 SERVICES: five, one system ============ -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
@@ -749,6 +745,23 @@ def home():
         </div>
         <ol class="svc-cards" aria-label="Services">{svc_cards}
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ 4 SELECTED WORK ============ -->
+    <section class="section panel paper" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="home-t reveal" id="work-title">Selected work.</h2>
+          <div class="section-aside reveal">
+            <p class="lede">{work_lede}</p>
+          </div>
+        </div>
+        <div class="work-grid work-grid--3">{work_cards}
+        </div>
+        <div class="work-next reveal">
+          <a href="work.html" class="btn" data-cta="work-see-all">See all work {NE}</a>
+        </div>
       </div>
     </section>
 
@@ -1035,7 +1048,7 @@ PROJECTS = {
     "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
               "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
               "work/finos.html", "saas product",
-              ("img", "home-finos-command", [960, 1600, 2400], 0.625, "FINOS Command Center: net worth, accounts, investments and items that need attention")),
+              ("img", "home-finos-command", [960, 1600, 2400], 0.625, "FINOS Command Center dashboard on desktop: net worth, liquid assets, investments and debt, items that need attention and a FINOS briefing panel")),
     "mpsik": ("MP Sikhosana Inc", "Client project", "Law firm website.", "", None, "web", ("plate", "Law firm website")),  # site offline: never link it
     "skypro": ("SkyPro Connect", "Client project", "Website, business cards and company portfolio.", "", None, "web brand", ("plate", "Website and brand")),  # site offline: never link it
     "famous": ("Famous Kitchen", "Client project", "Business website.", "", None, "web", ("plate", "Business website")),
@@ -1052,9 +1065,10 @@ PLATE_NOTE = {
 # Screenshots that replace a project's plate once the owner adds them to assets/img/ as
 # <stem>-<width>.webp for every width (tools/build-images.py makes these). Pages that must not show
 # an empty plate leave the card out until they exist (service_pages.py: "needs_shot").
+# The alt text assumes a 16:10 desktop capture of each homepage: check it against the image when it lands.
 SHOTS = {
-    "mpsik": ("work-mpsik-web", [800, 1600], 0.625, "The MP Sikhosana Inc law firm website"),
-    "skypro": ("work-skypro-web", [800, 1600], 0.625, "The SkyPro Connect website"),
+    "mpsik": ("work-mpsik-web", [800, 1600], 0.625, "MP Sikhosana Inc law firm website homepage on desktop"),
+    "skypro": ("work-skypro-web", [800, 1600], 0.625, "SkyPro Connect website homepage on desktop"),
 }
 
 
@@ -1222,14 +1236,14 @@ PROCESS_TITLE = "How clients describe working with us."
 
 def testimonials(service=None):
     """Client reviews section, or nothing while tools/testimonials.py has no reviews.
-    The home page shows all of them; a service page shows its three picks in one row."""
+    The home page shows all of them moving; a service page shows its three picks as a static grid."""
     from testimonials import TESTIMONIALS
     if not service:
         return reviews_section(list(TESTIMONIALS)) if TESTIMONIALS else ""
     by_name = {t["name"]: t for t in TESTIMONIALS}
     items = [by_name[n] for n in REVIEW_PICKS[service]]
     title = PROCESS_TITLE if REVIEW_PICKS[service] is PROCESS_REVIEWS else None
-    return reviews_section(items, title)
+    return reviews_section(items, title, static=True)
 
 
 def _initials(name):
@@ -1259,13 +1273,34 @@ def _review_row(items, offset, cls):
           </div>''')
 
 
-def reviews_section(items, title=None):
+def reviews_section(items, title=None, static=False):
     """Client reviews: rating, then rows of review cards sliding in opposite directions
-    (pausable; a static grid without motion). Up to three reviews make one row."""
-    if len(items) <= 3:
-        rows = _review_row(items, 0, "rvm__row--l")
+    (pausable; a static grid without motion). static: the same cards once each in a grid,
+    with no motion and no pause button (service pages, three reviews)."""
+    if static:
+        cards = "".join(_review_card(r, 2 * i) for i, r in enumerate(items))
+        body = f'''
+      <div class="rvm rvm--grid">
+        <ul class="rvm__grid" role="list">{cards}
+        </ul>
+        <div class="rvm__bar">
+          <p class="rvm__note">{len(items)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
+        </div>
+      </div>'''
     else:
-        rows = _review_row(items[0::2], 0, "rvm__row--l") + _review_row(items[1::2], 1, "rvm__row--r")
+        if len(items) <= 3:
+            rows = _review_row(items, 0, "rvm__row--l")
+        else:
+            rows = _review_row(items[0::2], 0, "rvm__row--l") + _review_row(items[1::2], 1, "rvm__row--r")
+        body = f'''
+      <div class="rvm" data-gal aria-label="Client reviews, moving slowly">
+        <div class="rvm__rows">{rows}
+        </div>
+        <div class="rvm__bar">
+          <p class="rvm__note">{len(items)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
+          <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
+        </div>
+      </div>'''
     return f'''
     <section class="hp-sec hp-sec--paper paper" id="reviews" aria-labelledby="reviews-title">
       <div class="hp-wrap">
@@ -1281,14 +1316,7 @@ def reviews_section(items, title=None):
           </div>
         </div>
       </div>
-      <div class="rvm" data-gal aria-label="Client reviews, moving slowly">
-        <div class="rvm__rows">{rows}
-        </div>
-        <div class="rvm__bar">
-          <p class="rvm__note">{len(items)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
-          <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
-        </div>
-      </div>
+{body}
     </section>
 
 '''
@@ -1312,7 +1340,7 @@ def sitemap():
 
 
 def not_found():
-    """404 page. Served at any depth, so links are made root-relative (the site lives at the domain root)."""
+    """404 page. Served at any depth, so a <base> set from the host makes its relative links resolve from the site root."""
     html = head("Page not found (404) | AX-Channels", "This page has moved or doesn't exist. Find your way back to AX-Channels' websites, services, work and contact details.", "page", path="404.html",
                 robots="noindex") + tabs("", False, contact_href="contact.html") + f'''
   <main id="main">
@@ -1336,7 +1364,17 @@ def not_found():
     </section>
   </main>
 ''' + foot(False, contact_href="contact.html")
-    return relocate(html, "/")
+    # Links stay relative and resolve against the site root, which differs by host. The static <base href="/">
+    # serves axchannels.co.za (no script needed, and the browser's preload scanner sees it); on the GitHub Pages
+    # preview the script points it at the project folder (/ax-channelsweb/). With a <base>, "#main" would
+    # resolve to the home page, so the script keeps in-page links (skip link, back to top) on this page.
+    base = ('<base href="/">\n  <script>(function(l,d,b){if(/\\.github\\.io$/.test(l.hostname)&&b)'
+            "b.href='/'+l.pathname.split('/')[1]+'/';"
+            "d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#\"]'),"
+            "t=a&&d.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();"
+            "t.setAttribute('tabindex','-1');t.focus({preventScroll:true});t.scrollIntoView()}})"
+            "})(location,document,document.querySelector('base'));</script>")
+    return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + base, 1)
 
 
 WRITTEN = []

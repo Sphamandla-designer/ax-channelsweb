@@ -8,7 +8,11 @@ piece of work is done. Pages are built by tools/build-pages.py.
 """
 from urllib.parse import quote
 
-from pricing import BUNDLES, PRICING, RELATED, show_price, starting_price
+from pricing import BUNDLES, PRICING, RELATED, pkg_id, show_price, starting_price
+
+# The Lash Ramush "Why it's here" line on the UI/UX and Mobile pages (owner, Dec 2026). Keep the case de-branded:
+# no client logo, product name or driver names.
+LASH_WHY = ("Built for drivers on patchy signal: job updates and sign-offs save on the phone and send when signal returns, GPS confirms arrival at the site, and the receiver signs on the driver’s phone.")
 
 SERVICES = [
     {
@@ -134,7 +138,7 @@ SERVICES = [
         "work": ["01", "02", "04"],
         "faq": [
             ("How much does a website cost?", "Website packages are listed in the pricing section above: Starter Website R2,999, Business Website R5,999 and Advanced Website from R8,999. Brand + website bundles start at R4,499. Complex e-commerce, booking systems and custom integrations are quoted separately."),
-            ("What happens to my domain and hosting?", "You own every file and the source code of your website, and we hand them over at the end of the project. <!-- TODO: confirm domain/hosting ownership and renewal terms --> Your written quote states who registers your domain and hosting, who renews them and what happens if a renewal is missed."),
+            ("What happens to my domain and hosting?", "<!-- OWNER: confirm this matches the quote template -->You own every file and the source code at handover. Before work starts, we agree in writing who registers your domain and hosting, who renews them, and when renewals are due, so nothing lapses without warning."),
             ("Can you redesign my existing website?", "Yes. We start by reviewing your current site, what visitors do on it and what is holding it back, then decide with you whether to refresh it or rebuild it."),
             ("Will I be able to update the website myself?", "Yes, if you need to. A CMS-powered site lets your team edit pages, posts, products and images, and we show you how before handover."),
             ("Will my website work well on mobile phones?", "Every site we design is responsive, and we design the mobile layout on purpose rather than shrinking the desktop one, because many visitors arrive on a phone."),
@@ -146,7 +150,7 @@ SERVICES = [
         "slug": "ui-ux-design",
         "choose": True,
         "work_why": {
-            "lash": "<!-- TODO: owner to supply one line on the UX decisions made on the Lash Ramush driver app. -->User flows were mapped before any screen was designed, then delivered as an interactive prototype.",
+            "lash": LASH_WHY,
             "finos": "Independent concept, not client work: our own product, taken from UX and UI design to a 27-screen interactive prototype.",
         },
         "connects": (
@@ -275,7 +279,7 @@ SERVICES = [
         "slug": "mobile-app-design",
         "choose": True,
         "work_why": {
-            "lash": "A driver app: user flows, mobile interface design and an interactive prototype, handed over for development.",
+            "lash": LASH_WHY,
         },
         "connects": (
             "Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
@@ -409,8 +413,7 @@ def connects_section(b, s):
     <section class="section" id="connects" aria-labelledby="connects-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">How this connects</p>
-          <h2 class="section-title reveal" id="connects-title" data-fit>{b.esc_lines(["One studio,", "one system."], 1)}</h2>
+          <h2 class="section-title reveal" id="connects-title" data-fit>{b.esc_lines(["How this connects."])}</h2>
         </div>
         <div class="story-cols">
           <p class="reveal">{uses}</p>
@@ -461,7 +464,7 @@ def page(b, n, s):
     cards = "".join(b.project_card(k, why=s.get("work_why", {}).get(k)) for k in keys)
     pr = PRICING[slug]
     price_cards = "".join(f'''
-          <li class="card price{' paper price--rec' if rec else ''} reveal" style="--d: {i}">
+          <li class="card price{' paper price--rec' if rec else ''} reveal" id="{pkg_id(pname)}" style="--d: {i}">
             <div class="price__top"><h3>{b.esc(pname)}</h3>{'<span class="badge">Recommended</span>' if rec else ''}</div>
             <p class="price__amt">{show_price(price)}</p>
             <ul class="price__list" aria-label="{b.esc(pname)} includes">{"".join(f"<li>{b.esc(x)}</li>" for x in items)}</ul>
