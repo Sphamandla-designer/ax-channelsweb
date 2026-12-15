@@ -10,6 +10,10 @@ from urllib.parse import quote
 
 from pricing import BUNDLES, PRICING, RELATED, pkg_id, show_price, starting_price
 
+# The Lash Ramush "Why it's here" line on the UI/UX and Mobile pages (owner, Dec 2026). Keep the case de-branded:
+# no client logo, product name or driver names.
+LASH_WHY = ("Built for drivers on patchy signal: job updates and sign-offs save on the phone and send when signal returns, GPS confirms arrival at the site, and the receiver signs on the driver’s phone.")
+
 SERVICES = [
     {
         "slug": "branding-graphic-design",
@@ -146,7 +150,7 @@ SERVICES = [
         "slug": "ui-ux-design",
         "choose": True,
         "work_why": {
-            "lash": "<!-- TODO: owner to supply one line on the UX decisions made on the Lash Ramush driver app. -->User flows were mapped before any screen was designed, then delivered as an interactive prototype.",
+            "lash": LASH_WHY,
             "finos": "Independent concept, not client work: our own product, taken from UX and UI design to a 27-screen interactive prototype.",
         },
         "connects": (
@@ -275,7 +279,7 @@ SERVICES = [
         "slug": "mobile-app-design",
         "choose": True,
         "work_why": {
-            "lash": "A driver app: user flows, mobile interface design and an interactive prototype, handed over for development.",
+            "lash": LASH_WHY,
         },
         "connects": (
             "Uses your <a href=\"branding-graphic-design.html\">brand system</a>.",
