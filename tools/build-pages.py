@@ -1221,14 +1221,14 @@ PROCESS_TITLE = "How clients describe working with us."
 
 def testimonials(service=None):
     """Client reviews section, or nothing while tools/testimonials.py has no reviews.
-    The home page shows all of them; a service page shows its three picks in one row."""
+    The home page shows all of them moving; a service page shows its three picks as a static grid."""
     from testimonials import TESTIMONIALS
     if not service:
         return reviews_section(list(TESTIMONIALS)) if TESTIMONIALS else ""
     by_name = {t["name"]: t for t in TESTIMONIALS}
     items = [by_name[n] for n in REVIEW_PICKS[service]]
     title = PROCESS_TITLE if REVIEW_PICKS[service] is PROCESS_REVIEWS else None
-    return reviews_section(items, title)
+    return reviews_section(items, title, static=True)
 
 
 def _initials(name):
@@ -1258,13 +1258,34 @@ def _review_row(items, offset, cls):
           </div>''')
 
 
-def reviews_section(items, title=None):
+def reviews_section(items, title=None, static=False):
     """Client reviews: rating, then rows of review cards sliding in opposite directions
-    (pausable; a static grid without motion). Up to three reviews make one row."""
-    if len(items) <= 3:
-        rows = _review_row(items, 0, "rvm__row--l")
+    (pausable; a static grid without motion). static: the same cards once each in a grid,
+    with no motion and no pause button (service pages, three reviews)."""
+    if static:
+        cards = "".join(_review_card(r, 2 * i) for i, r in enumerate(items))
+        body = f'''
+      <div class="rvm rvm--grid">
+        <ul class="rvm__grid" role="list">{cards}
+        </ul>
+        <div class="rvm__bar">
+          <p class="rvm__note">{len(items)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
+        </div>
+      </div>'''
     else:
-        rows = _review_row(items[0::2], 0, "rvm__row--l") + _review_row(items[1::2], 1, "rvm__row--r")
+        if len(items) <= 3:
+            rows = _review_row(items, 0, "rvm__row--l")
+        else:
+            rows = _review_row(items[0::2], 0, "rvm__row--l") + _review_row(items[1::2], 1, "rvm__row--r")
+        body = f'''
+      <div class="rvm" data-gal aria-label="Client reviews, moving slowly">
+        <div class="rvm__rows">{rows}
+        </div>
+        <div class="rvm__bar">
+          <p class="rvm__note">{len(items)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
+          <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
+        </div>
+      </div>'''
     return f'''
     <section class="hp-sec hp-sec--paper paper" id="reviews" aria-labelledby="reviews-title">
       <div class="hp-wrap">
@@ -1280,14 +1301,7 @@ def reviews_section(items, title=None):
           </div>
         </div>
       </div>
-      <div class="rvm" data-gal aria-label="Client reviews, moving slowly">
-        <div class="rvm__rows">{rows}
-        </div>
-        <div class="rvm__bar">
-          <p class="rvm__note">{len(items)} of {GOOGLE_COUNT} Google reviews, quoted as written.</p>
-          <button class="gal__toggle" type="button" aria-pressed="false" data-gal-toggle>Pause</button>
-        </div>
-      </div>
+{body}
     </section>
 
 '''

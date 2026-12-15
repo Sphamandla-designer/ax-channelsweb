@@ -338,10 +338,11 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   screenshots the site does not have yet and never imitates a screen.
   `.case-visual--wide` is the 21:9 (4:3 under 900px) version on case pages.
   Replace a plate with `.case-visual--shot` once real, approved screens exist.
-- **Client reviews** (`.rvm`, `reviews_section()` in `tools/build-pages.py`): one section, identical on the
-  homepage, About, Work, Contact and every service page (described under the homepage above). Every page shows
-  all the reviews; a service page leads with the ones tagged for it in `tools/testimonials.py`. Where it follows
-  another paper panel, the two are separated by `--edge`.
+- **Client reviews** (`.rvm`, `reviews_section()` in `tools/build-pages.py`): the homepage and About show
+  every review as the moving rows with a pause button (described under the homepage above). A service page
+  shows its three picks (`REVIEW_PICKS`) once each as a static grid (`.rvm--grid` / `.rvm__grid`, same
+  `.rvm__card`), with the rating and no motion or pause button. Where it follows another paper panel, the two
+  are separated by `--edge`.
 - **Pricing cards** (`.prices` / `.card.price`): on service pages only, in a
   `#pricing` section after "What's included". Three cards: name, amount
   (`.price__amt`, tabular, inherits the card's ink), a dashed list
