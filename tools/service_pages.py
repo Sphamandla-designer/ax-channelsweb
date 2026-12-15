@@ -138,7 +138,7 @@ SERVICES = [
         "work": ["01", "02", "04"],
         "faq": [
             ("How much does a website cost?", "Website packages are listed in the pricing section above: Starter Website R2,999, Business Website R5,999 and Advanced Website from R8,999. Brand + website bundles start at R4,499. Complex e-commerce, booking systems and custom integrations are quoted separately."),
-            ("What happens to my domain and hosting?", "You own every file and the source code of your website, and we hand them over at the end of the project. <!-- TODO: confirm domain/hosting ownership and renewal terms --> Your written quote states who registers your domain and hosting, who renews them and what happens if a renewal is missed."),
+            ("What happens to my domain and hosting?", "<!-- OWNER: confirm this matches the quote template -->You own every file and the source code at handover. Before work starts, we agree in writing who registers your domain and hosting, who renews them, and when renewals are due, so nothing lapses without warning."),
             ("Can you redesign my existing website?", "Yes. We start by reviewing your current site, what visitors do on it and what is holding it back, then decide with you whether to refresh it or rebuild it."),
             ("Will I be able to update the website myself?", "Yes, if you need to. A CMS-powered site lets your team edit pages, posts, products and images, and we show you how before handover."),
             ("Will my website work well on mobile phones?", "Every site we design is responsive, and we design the mobile layout on purpose rather than shrinking the desktop one, because many visitors arrive on a phone."),
