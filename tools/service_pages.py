@@ -409,8 +409,7 @@ def connects_section(b, s):
     <section class="section" id="connects" aria-labelledby="connects-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">How this connects</p>
-          <h2 class="section-title reveal" id="connects-title" data-fit>{b.esc_lines(["One studio,", "one system."], 1)}</h2>
+          <h2 class="section-title reveal" id="connects-title" data-fit>{b.esc_lines(["How this connects."])}</h2>
         </div>
         <div class="story-cols">
           <p class="reveal">{uses}</p>
