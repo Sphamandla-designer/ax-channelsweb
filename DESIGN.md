@@ -403,6 +403,20 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     WebP poster is preloaded.
   - Keep recordings under 10 seconds, at 60 fps, with a visible cursor and
     click ring, one action per screen.
+  - The driver app case study (work/lash-ramush.html) is the mobile exception: a 33-second,
+    592×1280 portrait take (claim, start, sign off), with no cursor, inside
+    the phone frame below (`.stage--video`). The caption bar is the same.
+- **Phone frame** (`.phone`, driver app case study): real app screens only,
+  never a device mockup.
+  - It is a rounded rectangle (38px outer, 31px screen), with a 1px
+    `--rule2` border and 7px of `#0e0e0f`. It has no notch, buttons or brand
+    chrome.
+  - It stands on the dark mat (`.band.stage`), 220–290px wide (64vw on
+    phones), and shows the whole screen, because the driving and sign-off
+    controls sit at the bottom.
+  - In the decision rows (`.cs-row--phone`) the columns are even, 6/6.
+  - On a project card (`.case-visual--phone`), the top of the screen rises
+    from the plate.
 - **Icons**: "AX" in Archivo Expanded Bold with the signal-red dot, white on
   `#0a0a0a`.
   - `favicon.svg` and `favicon.ico` (16/32/48)

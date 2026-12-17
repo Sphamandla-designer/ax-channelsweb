@@ -35,6 +35,14 @@ IMAGES = {
     "home-finos-decision":  ("captures/finos-ui-decision.png",  [960, 1600], 76),
     "home-finos-mobile":    ("captures/finos-ui-mobile.png",    [360, 560], 78),
     "home-ax-site":         ("captures/ax-site-web.png",        [800, 1200], 74),
+    # Driver app case study (work/lash-ramush.html): real prototype screens, sample data,
+    # client mark and name removed (see assets/raw/captures/README.md); shown in a CSS phone frame
+    "fleet-signin":   ("captures/fleet-signin.png",   [700, 1400], 82),
+    "fleet-jobs":     ("captures/fleet-jobs.png",     [700, 1400], 82),
+    "fleet-job":      ("captures/fleet-job.png",      [700, 1400], 82),
+    "fleet-driving":  ("captures/fleet-driving.png",  [700, 1400], 82),
+    "fleet-signoff":  ("captures/fleet-signoff.png",  [700, 1400], 82),
+    "fleet-history":  ("captures/fleet-history.png",  [700, 1400], 82),
     # home interlude ("Johannesburg · Ermelo") and About "Where we work"
     "city-aerial":      ("aerial-shot-urban-city-black-white.jpg", [480, 800, 1200, 1600, 2176], 62, 0.8),
     # home mockup slider (owner's mockups, 4:3); the FINOS ones reuse finos-* above

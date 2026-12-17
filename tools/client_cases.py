@@ -1,12 +1,10 @@
-"""Client case study pages: work/cmaxx.html and work/lash-ramush.html.
+"""Client case study page: work/cmaxx.html. (Lash Ramush Investment is tools/fleet_case.py.)
 
 Facts only from the owner's confirmed brief (5 Dec 2026). Never invent the
 project story, results or screens.
 
 - CMAXX: the live site is on a temporary staging domain. Never link to it or
   name it as the client's domain.
-- Lash Ramush: screens may only be shown with the client logo removed and real
-  data replaced with sample data. Never link to or embed their prototype.
 """
 
 CASES = {
@@ -37,34 +35,6 @@ CASES = {
         "story_note": "OWNER: add the CMAXX project story here: what the client needed and what was delivered. Do not add metrics that are not confirmed.",
         "service": ("website-design-development.html", "Website Design &amp; Development"),
         "similar": "Need a business website?",
-    },
-    "lash": {
-        "path": "work/lash-ramush.html",
-        "name": "Lash Ramush Investment",
-        "title": "Lash Ramush Investment: Driver App Design | AX-Channels",
-        "desc": "AX-Channels designed a driver app for Lash Ramush Investment, a fleet logistics business: user flows, interface design and an interactive prototype for development.",
-        "eyebrow": "Client project · Driver app design",
-        "h1": ["Lash Ramush", "Investment."],
-        "lede": "A driver app for a fleet logistics business, delivered as an interactive prototype for development.",
-        "meta": [
-            ("Client", "Lash Ramush Investment"),
-            ("Industry", "Fleet logistics"),
-            ("Our role", "Mobile app UX/UI design and prototyping"),
-            ("Deliverables", "User flows, interface design and an interactive prototype"),
-            ("Services", '<a href="mobile-app-design.html">Mobile App Design</a>, <a href="ui-ux-design.html">UI/UX &amp; Product Design</a>'),
-            ("Status", "Design and prototype delivered; app development is outside our scope"),
-        ],
-        "plate": "Driver app",
-        "plate_note": "OWNER: replace this plate with Lash Ramush driver app screens. Remove the client logo and replace all real data "
-                      "(names, registrations, routes, figures) with sample data. Do not link to or embed the prototype.",
-        "delivered": [
-            ("User flows", "The journeys through the driver app, mapped before interface design."),
-            ("Interface design", "Mobile UX/UI design for the app's screens."),
-            ("Interactive prototype", "A clickable prototype prepared as the design deliverable for development."),
-        ],
-        "story_note": "OWNER: add the Lash Ramush project story here: what the client needed and what was delivered. Do not add metrics that are not confirmed.",
-        "service": ("mobile-app-design.html", "Mobile App Design"),
-        "similar": "Planning a mobile app?",
     },
 }
 
