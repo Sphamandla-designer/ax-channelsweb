@@ -403,10 +403,10 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     WebP poster is preloaded.
   - Keep recordings under 10 seconds, at 60 fps, with a visible cursor and
     click ring, one action per screen.
-  - LRI Fleet (work/lash-ramush.html) is the mobile exception: a 33-second,
+  - The driver app case study (work/lash-ramush.html) is the mobile exception: a 33-second,
     592×1280 portrait take (claim, start, sign off), with no cursor, inside
     the phone frame below (`.stage--video`). The caption bar is the same.
-- **Phone frame** (`.phone`, LRI Fleet case study): real app screens only,
+- **Phone frame** (`.phone`, driver app case study): real app screens only,
   never a device mockup.
   - It is a rounded rectangle (38px outer, 31px screen), with a 1px
     `--rule2` border and 7px of `#0e0e0f`. It has no notch, buttons or brand

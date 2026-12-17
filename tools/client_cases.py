@@ -1,4 +1,4 @@
-"""Client case study page: work/cmaxx.html. (Lash Ramush Investment is tools/lri_case.py.)
+"""Client case study page: work/cmaxx.html. (Lash Ramush Investment is tools/fleet_case.py.)
 
 Facts only from the owner's confirmed brief (5 Dec 2026). Never invent the
 project story, results or screens.

@@ -1043,9 +1043,9 @@ PROJECTS = {
               "A corporate website presenting connectivity, infrastructure and technology services.",
               "work/cmaxx.html", "web", ("plate", "Business website")),
     "lash": ("Lash Ramush Investment", "Client project", "Driver app UX/UI design and interactive prototype.",
-             "LRI Fleet, a driver app for fleet transport jobs that keeps working without signal, delivered as an interactive prototype for development.",
+             "A driver app for fleet transport jobs that keeps working without signal, delivered as an interactive prototype for development.",
              "work/lash-ramush.html", "mobile product",
-             ("phone", "lri-jobs", [700, 1400], "LRI Fleet driver app home screen: available jobs filtered to the driver's truck, with collection windows and distances")),
+             ("phone", "fleet-jobs", [700, 1400], "Driver app home screen: available jobs filtered to the driver's truck, with collection windows and distances")),
     "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
               "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
               "work/finos.html", "saas product",
@@ -1417,13 +1417,13 @@ PROTO_ICONS = ('<link rel="icon" href="../favicon.ico" sizes="48x48">\n  <link r
 PROTOTYPES = (
     ("work/finos-prototype.html", "FINOS interactive prototype | AX-Channels",
      "The FINOS interactive prototype by AX-Channels: a clickable fintech product concept. Any details will do on the demo sign-in."),
-    ("work/lri-prototype.html", "LRI Fleet interactive prototype | AX-Channels",
-     "The LRI Fleet driver app prototype by AX-Channels, with sample data. Tap the version number five times to switch between 13 situations."),
+    ("work/fleet-prototype.html", "Driver app interactive prototype | AX-Channels",
+     "A fleet driver app prototype by AX-Channels, with sample data. Tap the version number five times to switch between 13 situations."),
 )
 
 
 def tag_prototype():
-    """The uploaded prototypes are published as given (the LRI one de-logo'd by tools/lri_prototype.py);
+    """The uploaded prototypes are published as given (the driver app one de-logo'd and de-named by tools/fleet_prototype.py);
     only their heads get a real title, noindex (demos, not pages to rank) and the site icons. Idempotent."""
     for rel, title, desc in PROTOTYPES:
         f = ROOT / rel
@@ -1456,8 +1456,8 @@ if __name__ == "__main__":
     import finos_case  # noqa: E402
     path, html = finos_case.page(sys.modules[__name__])
     write(path, html)
-    import lri_case  # noqa: E402
-    path, html = lri_case.page(sys.modules[__name__])
+    import fleet_case  # noqa: E402
+    path, html = fleet_case.page(sys.modules[__name__])
     write(path, html)
     import client_cases  # noqa: E402
     for path, html in client_cases.build(sys.modules[__name__]):
