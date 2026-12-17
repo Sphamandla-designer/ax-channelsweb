@@ -1,0 +1,4 @@
+# Netlify: one canonical address, https://axchannels.co.za (no www)
+http://axchannels.co.za/*      https://axchannels.co.za/:splat 301!
+http://www.axchannels.co.za/*  https://axchannels.co.za/:splat 301!
+https://www.axchannels.co.za/* https://axchannels.co.za/:splat 301!

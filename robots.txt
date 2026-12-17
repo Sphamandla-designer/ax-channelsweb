@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /assets/raw/
+Disallow: /standalone-preview/
+
+Sitemap: https://axchannels.co.za/sitemap.xml
