@@ -10,6 +10,6 @@
   "saas-dashboard-design": {"kicker": "Service", "title": "SaaS & Enterprise Systems"},
   "branding-graphic-design": {"kicker": "Service", "title": "Branding & Digital Identity"},
   "work-cmaxx": {"kicker": "Case study · Client project", "title": "CMAXX WiFi Solutions: a business website"},
-  "work-lash-ramush": {"kicker": "Case study · Client project", "title": "Lash Ramush Investment: a fleet logistics app"},
+  "work-lash-ramush": {"kicker": "Case study · Mobile product design", "title": "LRI Fleet: a driver app for Lash Ramush Investment", "screen": "lri-jobs.png"},
   "work-finos": {"kicker": "Case study · Product concept", "title": "FINOS: a fintech product concept"}
 }

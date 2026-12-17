@@ -10,8 +10,8 @@ from urllib.parse import quote
 
 from pricing import BUNDLES, PRICING, RELATED, pkg_id, show_price, starting_price
 
-# The Lash Ramush "Why it's here" line on the UI/UX and Mobile pages (owner, Dec 2026). Keep the case de-branded:
-# no client logo, product name or driver names.
+# The Lash Ramush "Why it's here" line on the UI/UX and Mobile pages (owner, Dec 2026). Never the client logo;
+# the product name "LRI Fleet" is allowed (case study, Dec 2026). Driver names in the prototype are sample data.
 LASH_WHY = ("Built for drivers on patchy signal: job updates and sign-offs save on the phone and send when signal returns, GPS confirms arrival at the site, and the receiver signs on the driver’s phone.")
 
 SERVICES = [

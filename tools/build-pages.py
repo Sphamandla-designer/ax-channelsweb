@@ -15,7 +15,7 @@ from pathlib import Path
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 CHECK = "--check" in sys.argv  # pre-merge: fail if generated pages still hold TODO/OWNER placeholders
 ROOT = Path(ARGS[0]) if ARGS else Path(__file__).resolve().parent.parent
-V = "20261214"
+V = "20261217"
 SITE = "https://axchannels.co.za"  # production origin for canonical URLs, sitemap and structured data
 PHONE_CALL = "+27601020774"
 PHONE_WA = PHONE_CALL  # one number for WhatsApp and calls
@@ -1037,14 +1037,15 @@ def about():
 # ================================================================ WORK
 # Confirmed projects only (owner, 5 Dec 2026). Never add unconfirmed work.
 # key: (name, label, scope, description, link or None, data-cat, visual)
-# visual: ("img", name, widths, ratio, alt) or ("plate", label)
+# visual: ("img", name, widths, ratio, alt), ("phone", name, widths, alt) for an app screen in a phone frame, or ("plate", label)
 PROJECTS = {
     "cmaxx": ("CMAXX WiFi Solutions", "Client project", "Business website design and development.",
               "A corporate website presenting connectivity, infrastructure and technology services.",
               "work/cmaxx.html", "web", ("plate", "Business website")),
     "lash": ("Lash Ramush Investment", "Client project", "Driver app UX/UI design and interactive prototype.",
-             "A driver app for a fleet logistics business, delivered as an interactive prototype for development.",
-             "work/lash-ramush.html", "mobile product", ("plate", "Driver app")),
+             "LRI Fleet, a driver app for fleet transport jobs that keeps working without signal, delivered as an interactive prototype for development.",
+             "work/lash-ramush.html", "mobile product",
+             ("phone", "lri-jobs", [700, 1400], "LRI Fleet driver app home screen: available jobs filtered to the driver's truck, with collection windows and distances")),
     "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
               "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
               "work/finos.html", "saas product",
@@ -1058,7 +1059,6 @@ PLATE_NOTE = {
     "mpsik": "OWNER: replace this plate with a screenshot of the MP Sikhosana Inc website. The site is offline: do not link to it.",
     "skypro": "OWNER: replace this plate with screenshots of the SkyPro Connect website, business cards and portfolio. The site is offline: do not link to it.",
     "cmaxx": "OWNER: replace this plate with CMAXX desktop and mobile screenshots (no staging-domain URL visible).",
-    "lash": "OWNER: replace this plate with Lash Ramush driver app screens, client logo removed and real data replaced with sample data.",
 }
 
 
@@ -1094,6 +1094,10 @@ def project_card(key, sizes="(max-width: 899px) 92vw, 30vw", why=None):
     if visual[0] == "img":
         _k, iname, widths, ratio, alt = visual
         media = f'<div class="case-visual case-visual--shot">{shot_img(iname, widths, ratio, alt, sizes)}</div>'
+    elif visual[0] == "phone":  # the top of a real app screen in the phone frame, rising from the plate
+        _k, iname, widths, alt = visual
+        media = (f'<div class="case-visual case-visual--plate case-visual--phone"><div class="phone">'
+                 f'{img(iname, widths, widths[-1], round(widths[-1] * 3030 / 1400), alt, "(max-width: 899px) 50vw, 14vw")}</div></div>')
     else:
         note = PLATE_NOTE.get(key, f"OWNER: optional screenshots for {plain(name)} can replace this plate.")
         media = (f'<!-- {note} -->\n              <div class="case-visual case-visual--plate" aria-hidden="true"><span>{visual[1]}</span></div>')
@@ -1408,26 +1412,32 @@ def placeholder_report():
     return 0
 
 
-PROTO_HEAD = ('<meta name="robots" content="noindex, follow">\n'
-              '  <meta name="description" content="The FINOS interactive prototype by AX-Channels: a clickable fintech product concept. Any details will do on the demo sign-in.">\n'
-              '  <link rel="icon" href="../favicon.ico" sizes="48x48">\n  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n'
-              '  <link rel="apple-touch-icon" href="../apple-touch-icon.png">\n  ')
+PROTO_ICONS = ('<link rel="icon" href="../favicon.ico" sizes="48x48">\n  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n'
+               '  <link rel="apple-touch-icon" href="../apple-touch-icon.png">\n  ')
+PROTOTYPES = (
+    ("work/finos-prototype.html", "FINOS interactive prototype | AX-Channels",
+     "The FINOS interactive prototype by AX-Channels: a clickable fintech product concept. Any details will do on the demo sign-in."),
+    ("work/lri-prototype.html", "LRI Fleet interactive prototype | AX-Channels",
+     "The LRI Fleet driver app prototype by AX-Channels, with sample data. Tap the version number five times to switch between 13 situations."),
+)
 
 
 def tag_prototype():
-    """The uploaded FINOS prototype is published as given; only its head gets a real title,
-    noindex (it is a demo, not a page to rank) and the site icons. Idempotent."""
-    f = ROOT / "work/finos-prototype.html"
-    if not f.exists():
-        return
-    s = f.read_text(encoding="utf-8")
-    head, sep, rest = s.partition("</head>")
-    if 'name="robots"' not in head:
-        head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + PROTO_HEAD.rstrip(), 1)
-    head = head.replace("<title>Bundled Page</title>", "<title>FINOS interactive prototype | AX-Channels</title>", 1)
-    if not head.lstrip().lower().startswith("<!doctype html>\n<html lang"):
+    """The uploaded prototypes are published as given (the LRI one de-logo'd by tools/lri_prototype.py);
+    only their heads get a real title, noindex (demos, not pages to rank) and the site icons. Idempotent."""
+    for rel, title, desc in PROTOTYPES:
+        f = ROOT / rel
+        if not f.exists():
+            continue
+        s = f.read_text(encoding="utf-8")
+        head, sep, rest = s.partition("</head>")
+        if 'name="robots"' not in head:
+            tags = (f'<meta name="robots" content="noindex, follow">\n  <meta name="description" content="{desc}">\n  '
+                    + PROTO_ICONS)
+            head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + tags.rstrip(), 1)
+        head = head.replace("<title>Bundled Page</title>", f"<title>{title}</title>", 1)
         head = head.replace("<html>", '<html lang="en">', 1)
-    f.write_text(head + sep + rest, encoding="utf-8")
+        f.write_text(head + sep + rest, encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -1445,6 +1455,9 @@ if __name__ == "__main__":
         write(path, html)
     import finos_case  # noqa: E402
     path, html = finos_case.page(sys.modules[__name__])
+    write(path, html)
+    import lri_case  # noqa: E402
+    path, html = lri_case.page(sys.modules[__name__])
     write(path, html)
     import client_cases  # noqa: E402
     for path, html in client_cases.build(sys.modules[__name__]):

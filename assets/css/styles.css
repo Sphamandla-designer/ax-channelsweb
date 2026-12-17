@@ -736,6 +736,25 @@ button.tab { cursor: pointer; }
   .cs-row, .cs-row--flip { grid-template-columns: 1fr; }
   .cs-row--flip > .shot { order: 0; }
 }
+/* LRI Fleet case study (work/lash-ramush.html): real app screens in a plain phone frame
+   (rounded rectangle, thin rule, no notch), standing on the dark mat */
+.phone { position: relative; width: 100%; aspect-ratio: 1400 / 3030; padding: 7px; border: 1px solid var(--rule2); border-radius: 38px; background: #0e0e0f; }
+.phone > img, .phone > video { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 0; border-radius: 31px; background: #f4f4f3; }
+.band.stage { display: flex; flex-direction: column; align-items: center; aspect-ratio: auto; padding: clamp(32px, 5vw, 72px) 16px; background: var(--mat); box-shadow: inset 0 0 0 1px var(--rule); }
+.stage .phone { width: clamp(220px, 22vw, 290px); }
+.stage--video .phone { width: clamp(240px, 26vw, 340px); }
+.band.stage--video { padding-bottom: 0; background: #141416; box-shadow: inset 0 0 0 1px var(--rule2); }
+.stage--video > .shot__bar { align-self: stretch; margin: clamp(24px, 3vw, 40px) -16px 0; }
+.cs-row--phone { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+.cs-row--phone.cs-row--flip { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+.step-cat { font: 600 0.8125rem/1.4 var(--font); text-transform: uppercase; color: var(--fg2); margin-bottom: -4px; }
+/* Project card: the top of the screen rising from the plate */
+.case-visual--phone { align-items: flex-start; overflow: hidden; }
+.case-visual--phone .phone { position: absolute; left: 50%; top: 12%; width: 46%; transform: translateX(-50%); box-shadow: none; }
+@media (max-width: 899px) {
+  .cs-row--phone, .cs-row--phone.cs-row--flip { grid-template-columns: 1fr; }
+  .stage .phone { width: min(64vw, 290px); }
+}
 
 /* --------------------------------------------------------------------------
    Footer
