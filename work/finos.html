@@ -1,359 +1,858 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(l){if(/(^|\.)axchannels\.co\.za$/.test(l.hostname)&&(l.protocol==='http:'||l.hostname!=='axchannels.co.za'))l.replace('https://axchannels.co.za'+l.pathname+l.search+l.hash)})(location);</script>
-  <title>FINOS — Fintech product design case study | AX-Channels</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINOS — Fintech product design case study | AX-Channels</title>
+<meta name="description" content="How AX-Channels designed FINOS, a financial command centre that explains what matters, models decisions and keeps AI agents under human approval.">
+<link rel="canonical" href="https://axchannels.co.za/work/finos.html">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-  <meta name="description" content="How AX-Channels designed FINOS, a financial command centre that explains what matters, models decisions and keeps AI agents under human approval.">
-  <link rel="canonical" href="https://axchannels.co.za/work/finos.html">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta property="og:site_name" content="AX-Channels">
-  <meta property="og:locale" content="en_ZA">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://axchannels.co.za/work/finos.html">
-  <meta property="og:title" content="FINOS — Fintech product design case study | AX-Channels">
-  <meta property="og:description" content="How AX-Channels designed FINOS, a financial command centre that explains what matters, models decisions and keeps AI agents under human approval.">
-  <meta property="og:image" content="https://axchannels.co.za/assets/img/og/work-finos.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AX-Channels: FINOS: a fintech product concept">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FINOS — Fintech product design case study | AX-Channels">
-  <meta name="twitter:description" content="How AX-Channels designed FINOS, a financial command centre that explains what matters, models decisions and keeps AI agents under human approval.">
-  <meta name="twitter:image" content="https://axchannels.co.za/assets/img/og/work-finos.jpg">
-  <meta name="twitter:image:alt" content="AX-Channels: FINOS: a fintech product concept">
-  <meta name="theme-color" content="#0a0a0a">
-          <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AX-Channels">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:url" content="https://axchannels.co.za/work/finos.html">
+<meta property="og:title" content="FINOS — Fintech product design case study | AX-Channels">
+<meta property="og:description" content="How AX-Channels designed FINOS, a financial command centre that explains what matters, models decisions and keeps AI agents under human approval.">
+<meta property="og:image" content="https://axchannels.co.za/assets/img/og/work-finos.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FINOS: case study by AX-Channels">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FINOS — Fintech product design case study | AX-Channels">
+<meta name="twitter:description" content="How AX-Channels designed FINOS, a financial command centre that explains what matters, models decisions and keeps AI agents under human approval.">
+<meta name="twitter:image" content="https://axchannels.co.za/assets/img/og/work-finos.jpg">
+<meta name="twitter:image:alt" content="FINOS: case study by AX-Channels">
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format('woff2')}
 
-  <link rel="preload" as="image" href="../assets/video/finos-click-through-poster-1600.webp" imagesrcset="../assets/video/finos-click-through-poster-800.webp 800w, ../assets/video/finos-click-through-poster-1600.webp 1600w" imagesizes="calc(100vw - 32px)" fetchpriority="high">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261217">
-  <script>document.documentElement.classList.add('js');if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script>(function(){var h=document.documentElement,s;try{s=sessionStorage;if(s.getItem('ax-pl'))return;s.setItem('ax-pl','1')}catch(e){return}h.classList.add('is-loading');var t0=Date.now(),done=function(){if(h.classList.contains('is-loaded'))return;h.classList.add('is-loaded');document.dispatchEvent(new Event('ax:ready'));setTimeout(function(){h.classList.remove('is-loading','is-loaded')},1300)};document.addEventListener('DOMContentLoaded',function(){setTimeout(done,Math.max(0,900-(Date.now()-t0)))});setTimeout(done,3500)})();</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "FINOS — product design case study", "url": "https://axchannels.co.za/work/finos.html", "image": "https://axchannels.co.za/assets/img/og/work-finos.jpg", "creator": {"@id": "https://axchannels.co.za/#studio"}, "about": "Product design for FINOS, a personal finance and wealth web application", "dateCreated": "2025", "copyrightHolder": {"@id": "https://axchannels.co.za/#studio"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://axchannels.co.za/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://axchannels.co.za/work/"}, {"@type": "ListItem", "position": 3, "name": "FINOS", "item": "https://axchannels.co.za/work/finos.html"}]}</script>
+body{margin:0;background:#0A0A0A;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#FF3B2F}a:hover{color:#FF7A70}
+.d{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300}
+h1,h2,h3,h4,h1 .d,h2 .d,h3 .d,h4 .d,.wm{font-family: 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif !important}
+.m{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+input,select,button,textarea{font:inherit}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+@keyframes chan{from{transform:translateY(-5%)}to{transform:translateY(5%)}}
+@keyframes glow{from{opacity:.6}to{opacity:1}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-note{grid-column:1;grid-row:3}
+@media (max-width: 900px){.sgrid{grid-template-columns:1fr}.s-title{grid-column:auto !important}.s-count,.s-empty{display:none}.s-block{grid-column:auto !important;grid-row:auto !important;border-left:0 !important;border-top-left-radius:0 !important}.s-note{grid-column:auto;grid-row:auto;border-bottom-right-radius:0;padding-left:0 !important}}
+@media (max-width: 520px){.s-block .stat{min-height:200px}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.stat{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}.stat:nth-child(2){animation-range:entry 5% entry 75%}.stat:nth-child(3){animation-range:entry 10% entry 80%}.stat:nth-child(4){animation-range:entry 15% entry 85%}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rvm-head{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width: 900px){.rvm-head{grid-template-columns:1fr}}
+.rvm-card{width:clamp(280px,30vw,420px)}
+@media (max-width: 600px){.rvm-card{width:82vw}}
+@keyframes rvmL{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes rvmR{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media (hover: hover) and (pointer: fine){.rvm-row:hover .rvm-track{animation-play-state:paused !important}}
+.rvm-row:focus-within .rvm-track{animation-play-state:paused !important}
+.rvm a:focus-visible,.rvm button:focus-visible{outline-color:#1b1b20}
+@media (prefers-reduced-motion: reduce){.rvm-rows{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;padding:0 clamp(20px,3.2vw,56px);-webkit-mask-image:none !important;mask-image:none !important}.rvm-row,.rvm-track{display:contents !important}.rvm-dup{display:none !important}.rvm-card{width:auto !important}}
+@media (prefers-reduced-motion: reduce){.marq{width:auto !important;flex-wrap:wrap;justify-content:center}.marq .run{flex-wrap:wrap;justify-content:center;row-gap:16px}.marq .dup{display:none !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+a{color:#FF6A5F}a:hover{color:#FF8A80}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.paper a:focus-visible,.paper summary:focus-visible{outline-color:#1b1b20}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width: 1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 900px){.g2,.g3,.g5{grid-template-columns:1fr}}
+@media (max-width: 560px){.g4{grid-template-columns:1fr}}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+@media (max-width: 700px){.vrow{grid-template-columns:40px minmax(0,1fr) !important}.vrow p{grid-column:2}}
+@keyframes drift{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (max-width: 760px){div[style*="position: sticky"] > a:first-child > span:nth-child(2){display:none !important}header{flex-wrap:nowrap !important;gap:10px !important;padding-top:10px !important;padding-bottom:10px !important}header > a:first-child > span{display:none !important}header > a:last-child{font-size:0 !important;gap:0 !important}header nav[aria-label="Main"]{flex:1 1 auto;min-width:0;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}header nav[aria-label="Main"]::-webkit-scrollbar{display:none}header nav[aria-label="Main"] a{white-space:nowrap;padding:8px 12px !important}}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sw-card{position:relative;display:flex;flex-direction:column;border-radius:26px;background:#111;border:1px solid rgba(255,255,255,.1);padding:10px;transition:border-color .35s ease,background .35s ease}
+.sw-card:hover,.sw-card:focus-within{border-color:rgba(255,255,255,.28);background:#151515}
+.sw-media{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#1a1a1a}
+.sw-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none}
+.sw-media img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sw-card:hover .sw-media img,.sw-card:focus-within .sw-media img{transform:scale(1.04)}
+.sw-num{position:absolute;top:14px;left:14px;z-index:1;font-size:12px;color:#F5F3EE;padding:6px 11px;border-radius:999px;background:rgba(10,10,10,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sw-body{display:flex;flex-direction:column;gap:14px;padding:22px 16px 16px;flex:1}
+.sw-sector{font-size:13px;color:#A8A49C}
+.sw-title{margin:0;font-size:clamp(34px,2.9vw,46px);line-height:.95;letter-spacing:-0.045em;font-weight:300;color:#F5F3EE}
+.sw-title a{color:inherit !important;text-decoration:none}
+.sw-title a::after{content:"";position:absolute;inset:0;border-radius:26px}
+.sw-title a:focus-visible{outline:none}
+.sw-card:has(.sw-title a:focus-visible){outline:2px solid #FFFFFF;outline-offset:3px}
+.sw-desc{margin:0;font-size:15px;line-height:1.55;color:#C9C6BF}
+.sw-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.sw-scope{font-size:13px;line-height:1.45;color:#8E8A83}
+.sw-arrow{flex:none;display:inline-flex;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#F5F3EE;align-items:center;justify-content:center;transition:background .3s ease,border-color .3s ease,transform .3s ease}
+.sw-card:hover .sw-arrow,.sw-card:focus-within .sw-arrow{background:#FF3B2F;border-color:#FF3B2F;transform:rotate(45deg)}
+@media (max-width: 1100px){.sw-title{font-size:34px}}
+@media (max-width: 900px){.sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(20px,3.2vw,56px));padding:0 clamp(20px,3.2vw,56px) 6px;scroll-padding:0 clamp(20px,3.2vw,56px);scrollbar-width:none}.sw::-webkit-scrollbar{display:none}.sw-card{flex:0 0 min(84vw,420px);scroll-snap-align:start}}
+/* ---- Services: five channels ---- */
+.sv{position:relative;overflow:hidden;padding:120px 0 72px;background:#0A0A0A}
+.sv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 96px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);animation:drift-x 24s linear infinite;pointer-events:none}
+@keyframes drift-x{from{background-position:0 0}to{background-position:96px 0}}
+.sv-in{position:relative;max-width:1760px;margin:0 auto;padding:0 clamp(20px,3.2vw,56px)}
+.sv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.sv-head p{margin:0;max-width:340px;font-size:15px;line-height:1.55;color:#C9C6BF}
+.sv-cols{display:flex;height:clamp(500px,64vh,640px);border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.sv-col{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:26px clamp(18px,1.8vw,30px);border-left:1px solid rgba(255,255,255,.14);color:#F5F3EE !important;text-decoration:none;overflow:hidden;isolation:isolate;transition:flex-grow .8s cubic-bezier(.7,0,.2,1),background-color .6s ease}
+.sv-col:last-child{border-right:1px solid rgba(255,255,255,.14)}
+.sv-col::before{content:"";position:absolute;left:-1px;top:-35%;width:1px;height:35%;background:linear-gradient(180deg,transparent,#FF3B2F,transparent);animation:beam-y 3.6s linear infinite;animation-delay:calc(var(--k) * -.7s)}
+@keyframes beam-y{to{transform:translateY(400%)}}
+.sv-col::after{content:"";position:absolute;right:0;bottom:0;width:70%;height:75%;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,51,38,.75) 0 2px,transparent 2px 10px);-webkit-mask-image:radial-gradient(60% 60% at 80% 90%,#000,transparent 75%);mask-image:radial-gradient(60% 60% at 80% 90%,#000,transparent 75%);opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.sv-col.on{flex-grow:3.4;background-color:#150706}
+.sv-col.on::after{opacity:1;transform:none;animation:lines-y 6s ease-in-out infinite alternate}
+@keyframes lines-y{from{background-position:0 0}to{background-position:40px 0}}
+.sv-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#8E8A83;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sv-col.on .sv-n{color:#FF6A5F}
+.sv-mid{position:relative;flex:1;min-height:0}
+.sv-v{position:absolute;left:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(32px,3.2vw,56px);font-weight:300;letter-spacing:-.045em;line-height:1;white-space:nowrap;transition:opacity .4s ease}
+.sv-col.on .sv-v{opacity:0}
+.sv-name{position:absolute;left:0;bottom:0;font-size:clamp(48px,5vw,92px);font-weight:300;letter-spacing:-.055em;line-height:.92;white-space:nowrap;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sv-col.on .sv-name{opacity:1;transform:none;transition-delay:.25s}
+.sv-body{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px;min-height:92px;opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sv-col.on .sv-body{opacity:1;transform:none;transition-delay:.35s}
+.sv-desc{max-width:34ch;font-size:17px;line-height:1.5;color:#C9C6BF}
+.sv-go{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 6px 0 22px;border-radius:999px;background:#F5F3EE;color:#0A0A0A;font-size:15px;font-weight:500;white-space:nowrap}
+.sv-go>span{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#0A0A0A;color:#F5F3EE;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sv-col:hover .sv-go>span,.sv-col:focus-visible .sv-go>span{transform:rotate(-45deg)}
+.sv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:22px}
+@media (max-width: 900px){
+.sv-cols{flex-direction:column;height:auto}
+.sv-col,.sv-col.on{flex:none;border-left:0;border-right:0 !important;border-top:1px solid rgba(255,255,255,.14);background-color:transparent;padding:24px 0}
+.sv-col::before{display:none}
+.sv-v{display:none}
+.sv-mid{flex:none}
+.sv-name,.sv-body{position:static;opacity:1;transform:none;pointer-events:auto}
+.sv-name{font-size:clamp(44px,12vw,64px)}
+.sv-body{min-height:0}
+.sv-col::after{opacity:.6;transform:none;width:60%;height:100%}
+}
+
+/* ---- Moving lines between sections ---- */
+.beam{position:relative;height:1px;max-width:1760px;margin:0 auto;background:rgba(255,255,255,.08);overflow:hidden}
+.beam::after{content:"";position:absolute;inset:0 auto 0 0;width:28%;background:linear-gradient(90deg,transparent,#FF3B2F,#FFFFFF,#FF3B2F,transparent);animation:beam-x 5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes beam-x{from{transform:translateX(-110%)}to{transform:translateX(400%)}}
+
+/* ---- Reveal on scroll ---- */
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.sp .wi{display:inline-block;transform:translateY(108%) rotate(4deg);transform-origin:0 100%;transition:transform 1.1s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--i) * 55ms)}
+.sp.in .wi{transform:none}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.24,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.sw-card.rv{transition:opacity .9s ease var(--d,0ms),transform 1.1s cubic-bezier(.16,.84,.24,1) var(--d,0ms),border-color .35s ease,background .35s ease}
+.sv-col.rv{transition:opacity .9s ease var(--d,0ms),transform 1.1s cubic-bezier(.16,.84,.24,1) var(--d,0ms),flex-grow .8s cubic-bezier(.7,0,.2,1),background-color .6s ease}
+.caret{display:inline-block;width:2px;height:.85em;margin-left:5px;vertical-align:-.06em;background:#FF3B2F;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---- Buttons: gradient sheen, fill and glow ---- */
+.btn-p{position:relative;isolation:isolate;overflow:hidden;transition:box-shadow .4s ease,translate .3s cubic-bezier(.2,.8,.2,1)}
+.btn-p::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,106,95,.5) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0;animation:sheen 4.5s ease-in-out infinite}
+.btn-p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#FF3B2F,#FF8A5C,#FF3B2F);background-size:200% 100%;transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.7,0,.2,1);animation:grad-x 2.4s linear infinite}
+.btn-p:hover::after,.btn-p:focus-visible::after{transform:scaleX(1)}
+.btn-p:hover,.btn-p:focus-visible{box-shadow:0 16px 44px -14px rgba(255,59,47,.8)}
+.btn-p>span:last-child{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn-p:hover>span:last-child,.btn-p:focus-visible>span:last-child{transform:rotate(-45deg)}
+@keyframes sheen{0%,55%{background-position:130% 0}100%{background-position:-130% 0}}
+@keyframes grad-x{to{background-position:200% 0}}
+
+/* ---- Scroll progress and cursor ---- */
+#ax-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:9998;background:linear-gradient(90deg,#FF3B2F,#FF8A5C,#FFFFFF);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* ---- Preloader: five channels open the page ---- */
+#ax-pre{display:none}
+.pl #ax-pre{display:block;position:fixed;inset:0;z-index:100000;animation:pre-kill 0s linear 6s forwards}
+.pl body{overflow:hidden}
+@keyframes pre-kill{to{visibility:hidden;opacity:0}}
+.pre-cols{position:absolute;inset:0;display:flex}
+.pre-cols i{flex:1;background:#0A0A0A;border-right:1px solid rgba(255,59,47,.16);transition:transform 1s cubic-bezier(.8,0,.2,1);transition-delay:calc(var(--k) * 75ms)}
+.pre-cols i:last-child{border-right:0}
+#ax-pre.out .pre-cols i{transform:translateY(-101%)}
+.pre-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .35s ease,transform .6s cubic-bezier(.7,0,.2,1)}
+#ax-pre.out .pre-c{opacity:0;transform:translateY(-40px)}
+.pre-mark{display:flex;align-items:center;gap:11px;height:96px}
+.pre-mark b{display:block;width:6px;border-radius:3px;background:#FF3B2F;transform:scaleY(0);animation:pre-grow .9s cubic-bezier(.2,.8,.2,1) forwards,pre-pulse 1.1s ease-in-out .9s infinite alternate;animation-delay:calc(var(--k) * 90ms),calc(.9s + var(--k) * 90ms)}
+.pre-mark b:nth-child(1),.pre-mark b:nth-child(5){height:38px}
+.pre-mark b:nth-child(2),.pre-mark b:nth-child(4){height:62px}
+.pre-mark b:nth-child(3){height:96px;width:8px;background:#F5F3EE}
+@keyframes pre-grow{to{transform:scaleY(1)}}
+@keyframes pre-pulse{to{transform:scaleY(.55)}}
+.pre-word{min-height:30px;font-size:24px;font-weight:300;letter-spacing:-.03em;color:#F5F3EE}
+.pre-bar{width:180px;height:1px;background:rgba(255,255,255,.14);overflow:hidden}
+.pre-bar span{display:block;height:100%;background:linear-gradient(90deg,#FF3B2F,#FFFFFF);transform:scaleX(0);transform-origin:0 50%}
+.pre-num{font-size:12px;color:#8E8A83;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+@media (prefers-reduced-motion: reduce){.pl #ax-pre{display:none}.pl body{overflow:auto}.rv,.sp .wi{opacity:1 !important;transform:none !important}.beam::after,.sv::before,.sv-col::before{display:none}}
+
+
+/* process calendar (light) */
+.pc{position:relative;border-radius:28px;background:#EDEAE3;color:#0A0A0A;padding:clamp(56px,7vw,104px) clamp(18px,2.8vw,44px) clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:36px}
+.pc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
+.pc-svcs{display:flex;flex-wrap:wrap;gap:8px}
+.pc-svc{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(10,10,10,.22);background:transparent;color:#0A0A0A;font:inherit;font-size:15px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pc-svc-t{font-size:12px;color:#6B665E;font-variant-numeric:tabular-nums}
+.pc-svc:hover{border-color:#0A0A0A}
+.pc-svc[aria-pressed="true"]{background:#0A0A0A;color:#F5F3EE;border-color:#0A0A0A}
+.pc-svc[aria-pressed="true"] .pc-svc-t{color:#FF6A5F}
+.pc-cal{position:relative;border-top:1px solid rgba(10,10,10,.16);border-bottom:1px solid rgba(10,10,10,.16)}
+.pc-row{position:relative;display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);align-items:center;width:100%;min-height:64px;padding:0;border:0;border-top:1px solid rgba(10,10,10,.09);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .25s}
+.pc-hdr,.pc-ms{cursor:default;min-height:48px}
+.pc-hdr{border-top:0}
+button.pc-row:hover{background:rgba(10,10,10,.035)}
+button.pc-row[aria-pressed="true"]{background:#F5F3EE}
+.pc-lab{display:flex;align-items:center;gap:14px;padding:0 16px 0 4px;font-size:12px;color:#6B665E}
+.pc-n{font-size:12px;color:#5F5A52;font-variant-numeric:tabular-nums;width:18px}
+.pc-name{font-size:17px;color:#0A0A0A;letter-spacing:-0.01em}
+button.pc-row[aria-pressed="true"] .pc-n{color:#C2180E}
+.pc-track{position:relative;align-self:stretch;min-height:inherit;background-image:linear-gradient(to right,rgba(10,10,10,.12) 1px,transparent 1px);background-size:calc(100% / var(--cols)) 100%}
+.pc-track::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(100% / var(--cols));background:repeating-linear-gradient(135deg,rgba(10,10,10,.045) 0 6px,transparent 6px 12px)}
+.pc-weeks{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.pc-weeks span{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 10px;font-size:12px;color:#4A4640;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.pc-weeks em{font-style:normal}.pc-s{display:none}
+.pc-weeks small{display:flex;gap:6px;font-size:9px;letter-spacing:.06em;color:#A29D93}
+.pc-bar,.pc-ghost{position:absolute;top:50%;height:22px;margin-top:-11px;border-radius:999px;transition:left .7s cubic-bezier(.2,.7,.2,1),width .7s cubic-bezier(.2,.7,.2,1),background .3s}
+.pc-ghost{background:repeating-linear-gradient(135deg,rgba(222,31,21,.28) 0 4px,rgba(222,31,21,.08) 4px 8px)}
+.pc-bar{background:#1b1b20;box-shadow:0 6px 14px -8px rgba(10,10,10,.6)}
+button.pc-row[aria-pressed="true"] .pc-bar{background:linear-gradient(90deg,#9E150C,#DE1F15 60%,#FF3B2F)}
+.pc-bar i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#F5F3EE}
+.pc-mk{position:absolute;top:0;bottom:0;transition:left .7s cubic-bezier(.2,.7,.2,1)}
+.pc-mk i{position:absolute;top:50%;left:-6px;width:12px;height:12px;margin-top:-6px;background:#0A0A0A;transform:rotate(45deg)}
+.pc-mk-end i{background:#DE1F15}
+.pc-mk b{position:absolute;top:50%;left:12px;transform:translateY(-50%);font-size:12px;font-weight:500;white-space:nowrap;color:#0A0A0A}
+.pc-mk-end b{left:auto;right:12px}
+.pc-win{position:absolute;top:48px;bottom:0;left:0;right:0;pointer-events:none;display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr)}
+.pc-win-band{grid-column:2;position:relative}
+.pc-win-band::after{content:"";position:absolute;top:0;bottom:0;left:var(--wl,60%);width:var(--ww,20%);border-left:1.5px dashed #DE1F15;border-right:1.5px dashed #DE1F15;background:rgba(222,31,21,.05);transition:left .7s cubic-bezier(.2,.7,.2,1),width .7s cubic-bezier(.2,.7,.2,1)}
+.pc-win-t{position:absolute;bottom:-30px;right:0;font-size:12px;color:#A8150D;font-weight:500}
+.pc-note{margin:6px 0 0;font-size:13px;color:#6B665E;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pc-key{display:inline-block;width:26px;height:10px;border-radius:999px;vertical-align:middle}
+.pc-key-s{background:#1b1b20}.pc-key-g{background:repeating-linear-gradient(135deg,rgba(222,31,21,.4) 0 4px,rgba(222,31,21,.1) 4px 8px)}
+.pc-detail{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;padding-top:12px}
+.pc-dl{display:flex;gap:28px;align-items:flex-start}
+.pc-big{font-size:clamp(84px,9vw,150px);line-height:.8;letter-spacing:-0.07em;color:transparent;-webkit-text-stroke:1.2px rgba(10,10,10,.5);font-weight:300}
+.pc-when{font-size:13px;color:#A8150D;font-weight:500}
+.pc-dr{display:flex;flex-direction:column;gap:14px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pc-chip{font-size:13px;padding:8px 14px;border-radius:999px;background:#F5F3EE;border:1px solid rgba(10,10,10,.14)}
+.pc-care{margin-top:8px;padding:18px 20px;border-radius:16px;border:1px dashed rgba(10,10,10,.3);display:flex;flex-direction:column;gap:6px}
+.pc-detail.sw8{animation:pcin .45s ease}
+@keyframes pcin{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pc button:focus-visible{outline:2px solid #0A0A0A;outline-offset:2px}
+@media (max-width:760px){
+.pc-row{grid-template-columns:1fr;min-height:0;padding:12px 0 14px;row-gap:10px}
+.pc-hdr{padding:8px 0}.pc-ms{display:none}.pc-l{display:none}.pc-s{display:inline}
+.pc-hdr .pc-lab,.pc-ms .pc-lab{display:none}
+.pc-track{min-height:34px}
+.pc-weeks{min-height:30px}.pc-weeks span{padding:0 4px;font-size:11px}.pc-weeks small{display:none}
+.pc-win{display:none}
+.pc-mk b{font-size:11px}
+.pc-detail{grid-template-columns:1fr}
+.pc-dl{flex-direction:column;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){.pc-bar,.pc-ghost,.pc-mk,.pc-win-band::after{transition:none}.pc-detail.sw8{animation:none}}
+
+/* light work cards */
+.sw-card{background:#EDEAE3;border-color:rgba(10,10,10,.08);color:#0A0A0A}
+.sw-card:hover,.sw-card:focus-within{background:#F5F3EE;border-color:rgba(10,10,10,.22)}
+.sw-title,.sw-title a{color:#0A0A0A}
+.sw-desc{color:#3F3B35}.sw-sector,.sw-scope{color:#6B665E}
+.sw-foot{border-top-color:rgba(10,10,10,.14)}
+.sw-arrow{border-color:rgba(10,10,10,.3);color:#0A0A0A}
+.sw-card:hover .sw-arrow,.sw-card:focus-within .sw-arrow{color:#FFFFFF}
+
+/* launch: mobile menu, hero shade */
+.hdr{position:relative}
+.mnav-btn{display:none;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#F5F3EE;font:inherit;font-size:14px;cursor:pointer}
+.mnav-ic{display:inline-flex;flex-direction:column;gap:5px;width:16px}.mnav-ic i{display:block;height:1.5px;background:currentColor;transition:transform .25s}
+.mnav-btn[aria-expanded="true"] .mnav-ic i:first-child{transform:translateY(3.25px) rotate(45deg)}.mnav-btn[aria-expanded="true"] .mnav-ic i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.mnav{position:absolute;left:0;right:0;top:100%;z-index:60;background:#0A0A0A;border-bottom:1px solid rgba(255,255,255,.12);padding:12px clamp(20px,3.2vw,56px) 24px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 120px);overflow:auto}
+.mnav[hidden]{display:none}
+.mnav nav{display:flex;flex-direction:column}
+.mnav-a{display:flex;align-items:center;min-height:52px;font-size:22px;letter-spacing:-0.02em;color:#F5F3EE;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav-a[aria-current="page"]{color:#FF6A5F}
+.mnav-cta{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;min-height:50px;padding:0 6px 0 22px;border-radius:999px;background:#F5F3EE;color:#0A0A0A;text-decoration:none;font-size:15px;font-weight:500}
+.mnav-cta span{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#0A0A0A;color:#F5F3EE;align-items:center;justify-content:center}
+@media (max-width:759px){.hdr nav[aria-label="Main"],.hdr-cta{display:none!important}.mnav-btn{display:inline-flex}.hdr{flex-wrap:nowrap}}
+@media (min-width:760px){.mnav{display:none!important}}
+.hero-shade{display:none}
+@media (max-width:599px){.hero-shade{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.82) 45%,rgba(10,10,10,.94) 100%)}}
+.skip{position:absolute;left:12px;top:-60px;z-index:10000;padding:12px 18px;border-radius:999px;background:#F5F3EE;color:#0A0A0A;text-decoration:none;font-size:14px;font-weight:500}.skip:focus{top:12px}
+.ferr{display:block;margin:-4px 4px 2px;font-size:13px;line-height:1.4;color:#FFD9D5}.ferr[hidden]{display:none}#ax-contact-form label.is-bad{border-color:#FFB4AD!important;box-shadow:0 0 0 1px #FFB4AD}.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}#ax-contact-form input:focus-visible,#ax-contact-form select:focus-visible{outline:none}#ax-contact-form label:focus-within{border-color:#FFFFFF!important}#ax-contact-form button[disabled]{opacity:.7;cursor:progress}
+</style>
 <script src="../assets/js/analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "FINOS — product design case study", "url": "https://axchannels.co.za/work/finos.html", "image": "https://axchannels.co.za/assets/img/og/work-finos.jpg", "creator": {"@id": "https://axchannels.co.za/#studio"}, "about": "Product design for FINOS, a personal finance and wealth web application", "dateCreated": "2025", "copyrightHolder": {"@id": "https://axchannels.co.za/#studio"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://axchannels.co.za/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://axchannels.co.za/work/"}, {"@type": "ListItem", "position": 3, "name": "FINOS", "item": "https://axchannels.co.za/work/finos.html"}]}</script>
+<style>
+.cs-wrap{max-width:1760px;margin:0 auto;padding-left:clamp(20px,3.2vw,56px);padding-right:clamp(20px,3.2vw,56px)}
+.cs-sec{padding-top:clamp(72px,9vw,140px);padding-bottom:0}
+.cs-h2{margin:18px 0 0;font-size:clamp(34px,4.4vw,68px);line-height:1.02;letter-spacing:-0.045em;font-weight:300;max-width:18ch;text-wrap:balance}
+.cs-lead{margin:0;font-size:18px;line-height:1.6;color:#C9C6BF;max-width:620px}
+.cs-p{margin:0 0 16px;font-size:17px;line-height:1.65;color:#C9C6BF}
+.cs-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,120px);align-items:start}
+.cs-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid rgba(255,255,255,.16);margin:0}
+.cs-facts div{padding:20px 20px 22px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.cs-facts dt{font-size:12px;letter-spacing:.04em;color:#8E8A83;margin:0 0 8px}
+.cs-facts dd{margin:0;font-size:16px;line-height:1.45;color:#F5F3EE}
+.cs-facts a{color:#F5F3EE;text-underline-offset:3px}
+.cs-media{position:relative;margin:0;border-radius:28px;overflow:hidden;background:radial-gradient(70% 90% at 80% 20%,#3A0D09 0%,#140706 50%,#0E0E0E 80%);border:1px solid rgba(255,255,255,.1)}
+.cs-media video,.cs-media img{display:block;width:100%;height:auto}
+.cs-media.is-phone{display:flex;justify-content:center;padding:clamp(28px,5vw,72px) 16px}
+.cs-media.is-phone video{width:auto;max-width:100%;height:min(78vh,760px);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.cs-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:#A8A49C}
+.cs-pause{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#F5F3EE;font:inherit;font-size:14px;cursor:pointer}
+.cs-qs{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.cs-qs li{display:grid;grid-template-columns:72px minmax(160px,1fr) minmax(0,2fr);gap:12px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.cs-qs .n{font-size:13px;color:#FF6A5F;font-variant-numeric:tabular-nums}
+.cs-qs h3{margin:0;font-size:clamp(22px,2.2vw,32px);font-weight:400;letter-spacing:-0.02em;line-height:1.1}
+.cs-qs h3 small{display:block;margin-bottom:6px;font-size:12px;letter-spacing:.04em;color:#8E8A83;font-weight:400}
+.cs-qs p{margin:0;font-size:16px;line-height:1.6;color:#C9C6BF}
+.cs-paper{background:#EDEAE3;color:#0A0A0A;border-radius:28px;margin:clamp(72px,9vw,140px) 14px 0;padding:clamp(48px,7vw,104px) 0}
+.cs-paper .cs-h2{color:#0A0A0A}
+.cs-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:48px}
+.cs-rule{padding:28px;border-radius:22px;background:#F5F3EE;border:1px solid rgba(10,10,10,.1);display:flex;flex-direction:column;gap:14px;min-height:240px}
+.cs-rule .n{font-size:13px;color:#A8150D;font-variant-numeric:tabular-nums}
+.cs-rule h3{margin:auto 0 0;font-size:24px;font-weight:400;letter-spacing:-0.02em;line-height:1.15;color:#0A0A0A}
+.cs-rule p{margin:0;font-size:16px;line-height:1.6;color:#3D3A35}
+.cs-screens{display:flex;flex-direction:column;gap:clamp(56px,8vw,120px);margin-top:56px}
+.cs-shot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:center}
+.cs-shot:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.cs-shot:nth-child(even) .cs-fig{order:2}
+.cs-fig{margin:0;border-radius:24px;overflow:hidden;background:#141414;border:1px solid rgba(255,255,255,.1)}
+.cs-fig img{display:block;width:100%;height:auto}
+.cs-fig.is-phone{display:flex;justify-content:center;padding:clamp(24px,4vw,56px);background:radial-gradient(60% 70% at 50% 40%,#2A0B08 0%,#141414 75%)}
+.cs-fig.is-phone img{width:auto;max-width:100%;height:min(70vh,640px);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.cs-shot h3{margin:12px 0 16px;font-size:clamp(26px,2.6vw,40px);font-weight:300;letter-spacing:-0.035em;line-height:1.08}
+.cs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.cs-chips li{font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#EDEAE3}
+.cs-paper .cs-chips li{border-color:rgba(10,10,10,.18);color:#0A0A0A}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.16)}
+.cs-grid div{padding:28px 28px 32px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.cs-grid h3{margin:0 0 10px;font-size:20px;font-weight:500;letter-spacing:-0.01em}
+.cs-grid p{margin:0;font-size:16px;line-height:1.6;color:#C9C6BF}
+.cs-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cs-btn{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 6px 0 22px;border-radius:999px;background:#F5F3EE;color:#0A0A0A;text-decoration:none;font-size:15px;font-weight:500}
+.cs-btn span{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#0A0A0A;color:#F5F3EE;align-items:center;justify-content:center}
+.cs-btn2{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#F5F3EE;text-decoration:none;font-size:15px}
+.cs-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:40px}
+.cs-card{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#EDEAE3;color:#0A0A0A;text-decoration:none}
+.cs-card .im{aspect-ratio:4/3;overflow:hidden;background:#0E0E0E}
+.cs-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cs-card:hover img{transform:scale(1.04)}
+.cs-card .tx{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px 24px 24px}
+.cs-card small{display:block;font-size:12px;letter-spacing:.04em;color:#5F5A52;margin-bottom:6px}
+.cs-card strong{font-size:clamp(24px,2.2vw,32px);font-weight:400;letter-spacing:-0.03em}
+.cs-card .go{flex:none;display:inline-flex;width:42px;height:42px;border-radius:50%;background:#0A0A0A;color:#F5F3EE;align-items:center;justify-content:center}
+.cs-cta{margin:clamp(72px,9vw,140px) 0 0;background:linear-gradient(100deg,#0A0A0A 8%,#3A0A06 38%,#9E150C 72%,#B8170E 100%)}
+.cs-cta .cs-wrap{padding-top:110px;padding-bottom:110px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px}
+@media (max-width:900px){.cs-split,.cs-shot,.cs-shot:nth-child(even){grid-template-columns:1fr}.cs-shot:nth-child(even) .cs-fig{order:0}.cs-qs li{grid-template-columns:48px 1fr}.cs-qs p{grid-column:2}}
+@media (prefers-reduced-motion: reduce){.cs-card img{transition:none}}
+</style>
 </head>
-<body class="page">
-  <div class="preloader" aria-hidden="true"><p class="preloader__mark">AX-Channels<sup>®</sup></p><span class="preloader__line"><i></i></span></div>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ax-page">
+<div style="width: 100%; background: #0A0A0A; color: #F5F3EE; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip">
+<div style="position: sticky; top: 0; z-index: 50">
+<aside aria-label="Current offer"><a href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I'd%20like%20to%20book%20a%20Website%20%26%20UX%20Review." style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; padding: 10px clamp(20px, 3.2vw, 56px); background: #DE1F15; color: #FFFFFF; text-decoration: none; font-size: 14px; text-align: center"><span style="font-weight: 500">Website &amp; UX Review — R2,500</span><span>A prioritised fix list and a 30-minute walkthrough call, credited in full if you start a project within 30 days.</span><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Book yours <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></aside>
+<header class="hdr" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 12px clamp(20px, 3.2vw, 56px); background: rgba(10,10,10,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.08)">
+<a href="../" aria-label="AX-Channels home" style="display: flex; align-items: center; gap: 10px; color: #F5F3EE; text-decoration: none"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="2"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="2"></line><line x1="15" y1="2" x2="15" y2="28" stroke="#FFFFFF" stroke-width="3"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="2"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="2"></line></g></svg><span class="d wm" style="font-size: 20px; font-weight: 400; letter-spacing: -0.02em">ax-channels</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12)"><a href="../" style="padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #F5F3EE">Home</a><a href="../about/" style="padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #F5F3EE">About</a><a href="../services/" style="padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #F5F3EE">Services</a><a href="../work/" aria-current="page" style="padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 14px; background: #F5F3EE; color: #0A0A0A">Work</a><a href="../pricing/" style="padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #F5F3EE">Pricing</a></nav>
+<span class="hdr-cta"><a href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I'd%20like%20to%20book%20a%20Website%20%26%20UX%20Review." style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #F5F3EE; text-decoration: none; font-size: 14px">Book a review <span style="display: inline-flex; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></span><button type="button" class="mnav-btn" aria-expanded="false" aria-controls="mnav"><span class="mnav-ic" aria-hidden="true"><i></i><i></i></span><span class="mnav-t">Menu</span></button>
+<div id="mnav" class="mnav" hidden><nav aria-label="Mobile"><a href="../" class="mnav-a">Home</a><a href="../about/" class="mnav-a">About</a><a href="../services/" class="mnav-a">Services</a><a href="../work/" aria-current="page" class="mnav-a">Work</a><a href="../pricing/" class="mnav-a">Pricing</a></nav><a class="mnav-cta" href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I'd%20like%20to%20book%20a%20Website%20%26%20UX%20Review.">Book a review <span style="display: inline-flex; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div>
+</header>
+</div>
+<main id="main">
+<div class="cs"><section style="padding: 14px">
+<div style="position: relative; overflow: hidden; border-radius: 28px; min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(70% 90% at 85% 20%, #5A120B 0%, #1C0906 45%, #0A0A0A 75%)">
+<div aria-hidden="true" style="position: absolute; inset: -6% 0 -6% 40%; background: repeating-linear-gradient(90deg, rgba(255,51,38,.75) 0 2px, transparent 2px 11px); -webkit-mask-image: radial-gradient(55% 60% at 60% 45%, #000, transparent 75%); mask-image: radial-gradient(55% 60% at 60% 45%, #000, transparent 75%); animation: drift 7s ease-in-out infinite alternate"></div>
+<div aria-hidden="true" style="position: absolute; top: 12%; bottom: 12%; left: 88%; width: 1.5px; background: linear-gradient(180deg, transparent, #FFFFFF 20%, #FFFFFF 80%, transparent); box-shadow: 0 0 20px 3px rgba(255,255,255,.3)"></div>
+<div style="position: relative; padding: 72px clamp(18px, 2.8vw, 44px) clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 28px; max-width: 1000px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #8E8A83"><a href="../" style="color: #C9C6BF; text-decoration: none">Home</a> <span aria-hidden="true">/</span> <a href="./" style="color: #C9C6BF; text-decoration: none">Work</a> <span aria-hidden="true">/</span> <span aria-current="page" style="color: #F5F3EE">FINOS</span></nav>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> Case 03 · Independent concept · Fintech product design</span>
+<h1 class="d" style="margin: 0; font-size: clamp(44px, 6vw, 96px); line-height: .98; letter-spacing: -0.05em; font-weight: 300; max-width: 14ch; text-wrap: balance">FINOS. Money, explained.</h1>
+<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #C9C6BF">A financial command centre that connects accounts, investments and commitments, explains what matters, and helps people make big decisions with confidence.</p>
+<div class="cs-btns"><a class="cs-btn" href="finos-prototype.html" target="_blank" rel="noopener">Open the interactive prototype<span class="sr"> (opens in a new tab)</span> <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a><a class="cs-btn2" href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">Talk about a similar project</a></div>
+</div>
+</div>
+</section>
+<section class="cs-wrap" style="padding-top: 56px" aria-label="Project facts"><dl class="cs-facts"><div><dt>Client</dt><dd>AX-Channels (our own product)</dd></div><div><dt>Year</dt><dd>2025–2026</dd></div><div><dt>Product</dt><dd>Personal finance and wealth platform</dd></div><div><dt>Platform</dt><dd>Web application, desktop</dd></div><div><dt>Our role</dt><dd>UX, UI and interaction design</dd></div><div><dt>Deliverables</dt><dd>Interactive prototype (27 screens) and product mockups</dd></div><div><dt>Services</dt><dd><a href="../services/saas-enterprise-design/">SaaS &amp; enterprise design</a>, <a href="../services/ui-ux-design/">UI/UX &amp; product design</a></dd></div><div><dt>Status</dt><dd>Interactive prototype with fictional demo data</dd></div></dl></section>
+<section class="cs-wrap" style="padding-top: 40px">
+<figure class="cs-media"><video muted loop playsinline preload="metadata" poster="../assets/video/finos-click-through-poster-1600.webp" width="1600" height="1000"><source src="../assets/video/finos-click-through-2560.mp4" type="video/mp4" media="(min-width: 1600px)"><source src="../assets/video/finos-click-through-1280.mp4" type="video/mp4"></video></figure>
+<div class="cs-cap"><span>Prototype click-through.</span><button type="button" class="cs-pause" aria-pressed="false">Pause</button></div>
+</section>
+<section class="cs-wrap cs-sec"><div class="cs-split"><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> 01 / OVERVIEW</span><h2 class="d cs-h2">Numbers are easy to show. Meaning is harder.</h2></div><div style="padding-top: 8px"><p class="cs-p">Most finance tools are good at showing balances, charts and transactions. They are less good at saying what changed, whether it matters and what to do next. And as AI enters financial products, a new question appears: who is allowed to act, and who answers for it?</p><p class="cs-p">FINOS is our own product, designed around that gap. It brings accounts, cash flow, commitments, documents and investments into one place, explains them in plain language, lets people test big decisions before they make them, and gives AI agents useful work to do without ever taking the decision away from a person.</p></div></div></section>
+<section class="cs-wrap cs-sec"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> 02 / THE CHALLENGE</span><div class="cs-split" style="align-items: end"><h2 class="d cs-h2">Designed around the questions people ask about money.</h2><p class="cs-lead">The product is organised into five areas, each answering one kind of question.</p></div><ol class="cs-qs"><li><span class="n">01</span><h3><small>Money</small>Where do I stand?</h3><p>Accounts, transactions, cash flow, bills and commitments, documents.</p></li><li><span class="n">02</span><h3><small>Wealth</small>How is my wealth doing?</h3><p>Portfolio, investments and risk.</p></li><li><span class="n">03</span><h3><small>Intelligence</small>What should I know?</h3><p>Ask FINOS, insights and forecasts.</p></li><li><span class="n">04</span><h3><small>Decisions</small>What if I…?</h3><p>The Decision Room, scenarios and a history of past decisions.</p></li><li><span class="n">05</span><h3><small>Automations</small>Who does the work?</h3><p>AI agents and the approvals that keep people in control.</p></li></ol></section>
+<section class="cs-paper"><div class="cs-wrap"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #5F5A52"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> 03 / APPROACH</span><h2 class="d cs-h2">Three rules behind every screen.</h2><div class="cs-rules"><div class="cs-rule"><span class="n">01</span><h3>Insights carry their evidence</h3><p>Every insight comes with its source data, its impact and a next step, so nothing has to be taken on trust.</p></div><div class="cs-rule"><span class="n">02</span><h3>Decisions are modelled and recorded</h3><p>Model a scenario, compare approaches, record the decision, with the assumptions it was made under.</p></div><div class="cs-rule"><span class="n">03</span><h3>Agents prepare, people approve</h3><p>AI does the repetitive work, a person approves anything that matters, and every action is audited.</p></div></div></div></section>
+<section class="cs-wrap cs-sec"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> 04 / KEY DESIGN DECISIONS</span><h2 class="d cs-h2">Six screens, six decisions.</h2><div class="cs-screens"><article class="cs-shot"><figure class="cs-fig"><img class="" src="../assets/img/finos-command-1400.webp" srcset="../assets/img/finos-command-800.webp 800w, ../assets/img/finos-command-1400.webp 1400w, ../assets/img/finos-command-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="2000" height="1500" alt="FINOS Command Center on a laptop: a morning briefing with net worth, liquid assets, investments and debt, a list of items that need attention, and a dark FINOS briefing panel" loading="lazy" decoding="async"></figure><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> Command Center</span><h3>Start with what changed, not with everything.</h3><p class="cs-p">The first screen is a briefing rather than a wall of numbers. It greets the user, states when they last reviewed their finances, and shows net worth, liquid assets, investments and debt with their direction of travel.</p><p class="cs-p">Below that, “Needs your attention” lists only the items that changed, each with a label, a one-line explanation and a single action: Review or Analyse. A dark FINOS briefing panel summarises the three things that matter most since the last visit.</p><ul class="cs-chips"><li>Briefing</li><li>Ranked by materiality</li><li>One action per item</li></ul></div></article><article class="cs-shot"><figure class="cs-fig"><img class="" src="../assets/img/finos-decision-1400.webp" srcset="../assets/img/finos-decision-800.webp 800w, ../assets/img/finos-decision-1400.webp 1400w, ../assets/img/finos-decision-2000.webp 2000w" sizes="(max-width: 900px) 92vw, 56vw" width="2000" height="1500" alt="FINOS Decision Room on a laptop, asking “Can I purchase a R1,500,000 property without compromising my financial goals?” with an assessment, a recommendation and key considerations" loading="lazy" decoding="async"></figure><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> Decision Room</span><h3>Turn a big question into a decision you can defend.</h3><p class="cs-p">Large financial choices are framed as the question the user actually asks: “Can I purchase a R1,500,000 property without compromising my financial goals?” The page answers it in plain language, shows the numbers that drive the answer and gives a recommendation with a confidence level.</p><p class="cs-p">Every recommendation shows what it is based on and what it assumes. Users can challenge it: FINOS re-runs the same model with their assumption and reports whether the recommendation still holds. Saving a decision records the intent and its assumptions; FINOS does not move money or place trades.</p><ul class="cs-chips"><li>Plain-language assessment</li><li>Confidence and evidence</li><li>Challenge the recommendation</li></ul></div></article><article class="cs-shot"><figure class="cs-fig"><img class="" src="../assets/img/finos-scenario-1400.webp" srcset="../assets/img/finos-scenario-800.webp 800w, ../assets/img/finos-scenario-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 56vw" width="1400" height="1050" alt="FINOS Scenario Builder on a laptop: property purchase assumptions on the left, a forecast with monthly repayment, liquidity and reserve cover on the right" loading="lazy" decoding="async"></figure><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> Scenario Builder</span><h3>Make the trade-off visible, then let people choose.</h3><p class="cs-p">Assumptions sit on the left, each with a short explanation of what it changes: deposit, interest rate, term, reserve target and the running costs that are most often underestimated. The forecast on the right updates as they change.</p><p class="cs-p">Three approaches are compared side by side. FINOS does not pick for the user; it shows what each approach protects and what it costs, so the choice stays with the person who carries the risk.</p><ul class="cs-chips"><li>Explained assumptions</li><li>Side-by-side approaches</li><li>Base, optimistic and stress cases</li></ul></div></article><article class="cs-shot"><figure class="cs-fig"><img class="" src="../assets/img/finos-cashflow-1400.webp" srcset="../assets/img/finos-cashflow-800.webp 800w, ../assets/img/finos-cashflow-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 56vw" width="1400" height="1050" alt="FINOS Cash Flow screen on a laptop: monthly income and expenses as paired bars with projected months shaded, and a FINOS insight panel" loading="lazy" decoding="async"></figure><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> Cash Flow</span><h3>Show where the month is heading, not just where it has been.</h3><p class="cs-p">Twelve months of income and expenses sit next to six projected months, with the projection visibly shaded so it is never mistaken for history.</p><p class="cs-p">A FINOS insight panel explains the trend in a sentence and states its confidence and the data it used, for example how many months of balance history the projection rests on.</p><ul class="cs-chips"><li>Actual vs projected</li><li>Insight with source data</li></ul></div></article><article class="cs-shot"><figure class="cs-fig"><img class="" src="../assets/img/finos-risk-1400.webp" srcset="../assets/img/finos-risk-800.webp 800w, ../assets/img/finos-risk-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 56vw" width="1400" height="1050" alt="FINOS Portfolio Risk screen on a laptop: concentration, liquidity and diversification cards, equity exposure by sector and a FINOS analysis" loading="lazy" decoding="async"></figure><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> Portfolio Risk</span><h3>Explain risk in rand, not in jargon.</h3><p class="cs-p">Concentration, liquidity and diversification each get a clear rating against the user’s preferred range. Sector exposure is shown as bars against a single-sector ceiling, so an over-weight is obvious at a glance.</p><p class="cs-p">The analysis translates risk into money: how much a sector drawdown would move net worth, and what a specific rebalance would change. Exploring the rebalance or asking FINOS are the next steps, never an automatic trade.</p><ul class="cs-chips"><li>Ratings against a range</li><li>Impact in rand</li><li>Suggested next step</li></ul></div></article><article class="cs-shot"><figure class="cs-fig"><img class="" src="../assets/img/finos-transactions-1400.webp" srcset="../assets/img/finos-transactions-800.webp 800w, ../assets/img/finos-transactions-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 56vw" width="1400" height="1050" alt="FINOS Transactions screen on a laptop: a filterable table of transactions with account, category, confidence and review status" loading="lazy" decoding="async"></figure><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> Transactions</span><h3>Let agents prepare the work, and people approve it.</h3><p class="cs-p">Transactions arrive categorised, each with a confidence level and a review status. Where the Month-End Finance Agent has prepared changes, the screen says so and states that nothing has been applied yet.</p><p class="cs-p">Low-risk, high-confidence items can be approved together; anything uncertain stays in the queue for a person to check.</p><ul class="cs-chips"><li>Category confidence</li><li>Review status</li><li>Batch approval for low-risk items</li></ul></div></article></div></section>
+<section class="cs-wrap cs-sec"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> 05 / DESIGNING FOR TRUST</span><div class="cs-split" style="align-items: end"><h2 class="d cs-h2">AI that does the work, people who make the call.</h2><p class="cs-lead">In a product that handles money, trust is built through structure: clear limits, visible evidence and a record of who did what.</p></div><div class="cs-grid"><div><h3>Autonomy levels</h3><p>Every AI agent works at a stated level: analyse, suggest, prepare or execute. The Month-End Finance Agent is capped at prepare. The agent proposes, a person approves, and FINOS records both.</p></div><div><h3>Confidence with evidence</h3><p>Insights and recommendations state how confident FINOS is and why, for example “High confidence · 18 months of data across 6 sources”.</p></div><div><h3>Challenge, don’t just accept</h3><p>A recommendation can be challenged. FINOS re-runs the model with the user’s assumption instead of asking them to trust a black box.</p></div><div><h3>Roles and permissions</h3><p>Access is role-based, including what an AI agent may do on a member’s behalf. Roles without execution rights are blocked, and the attempt is logged.</p></div><div><h3>An immutable audit trail</h3><p>Every human and agent action is recorded in order, with its outcome, and decisions keep the assumptions they were made under.</p></div><div><h3>Honest about its limits</h3><p>Screens state what FINOS cannot model, flag stale data feeds, and the prototype labels itself as a demo with fictional data.</p></div></div></section>
+<section class="cs-wrap cs-sec"><div class="cs-split"><div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> 06 / VISUAL LANGUAGE</span><h2 class="d cs-h2">Calm by default, loud only when it matters.</h2></div><div style="padding-top: 8px"><p class="cs-p">The interface is almost entirely monochrome, so colour can carry meaning: green for gains and healthy ratings, red for losses and elevated risk. Page titles are set in a condensed, uppercase display face; everything else is quiet and dense enough for real financial data.</p><p class="cs-p">FINOS’s own voice, its briefings, analyses and recommendations, always appears in a dark panel, so users can tell at a glance what is data and what is interpretation. The same navigation, tables, cards and status labels carry across all 27 screens of the prototype.</p><ul class="cs-chips" style="margin-top: 20px"><li>Colour reserved for meaning</li><li>A distinct voice for FINOS</li><li>One component set, 27 screens</li></ul></div></div></section>
+<section class="cs-wrap cs-sec"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> 07 / WHERE IT STANDS</span><div class="cs-split" style="align-items: end"><h2 class="d cs-h2">A complete, clickable product prototype.</h2><p class="cs-lead">FINOS exists as an interactive prototype with 27 connected screens, running on fictional demo data. No real accounts are connected.</p></div><div class="cs-grid"><div><h3>End-to-end journeys</h3><p>From the morning briefing to a recorded property decision, every step can be clicked through.</p></div><div><h3>Governance built in</h3><p>Roles, permissions, approvals and the audit trail are designed, not left for later.</p></div><div><h3>Ready for validation</h3><p>A realistic prototype to test with users and stakeholders before development starts.</p></div><div><h3>Ready for handoff</h3><p>Consistent components and states across every screen for a development team to build from.</p></div></div><div class="cs-btns" style="margin-top: 32px"><a class="cs-btn" href="finos-prototype.html" target="_blank" rel="noopener">Open the interactive prototype<span class="sr"> (opens in a new tab)</span> <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div></section>
+<section class="cs-wrap cs-sec"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> MORE WORK</span><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px"><h2 class="d cs-h2">Next case study.</h2><a class="cs-btn2" href="./">All work</a></div><div class="cs-next"><a class="cs-card" href="fleet-driver-app.html"><div class="im"><img class="" src="../assets/img/mk-fleet-app-1200.webp" srcset="../assets/img/mk-fleet-app-640.webp 640w, ../assets/img/mk-fleet-app-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 46vw" width="1200" height="900" alt="The driver app on a phone" loading="lazy" decoding="async"></div><div class="tx"><div><small>Fleet logistics · client kept anonymous</small><strong>Fleet driver app</strong></div><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div></a><a class="cs-card" href="cmaxx.html"><div class="im"><img class="" src="../assets/img/mk-cmaxx-web-1200.webp" srcset="../assets/img/mk-cmaxx-web-640.webp 640w, ../assets/img/mk-cmaxx-web-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 46vw" width="1200" height="900" alt="The CMAXX website home page on a laptop" loading="lazy" decoding="async"></div><div class="tx"><div><small>WiFi technicians</small><strong>CMAXX</strong></div><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div></a></div></section>
+<section class="cs-cta"><div class="cs-wrap"><div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 22px"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: #C9C6BF"><svg width="11" height="11" viewBox="0 0 30 30" aria-hidden="true" style="flex: none; display: inline-block; vertical-align: middle"><g stroke-linecap="round"><line x1="3" y1="11" x2="3" y2="19" stroke="#FF3B2F" stroke-width="3"></line><line x1="8" y1="7" x2="8" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="15" y1="2" x2="15" y2="28" stroke="currentColor" stroke-width="4"></line><line x1="22" y1="7" x2="22" y2="23" stroke="#FF3B2F" stroke-width="3"></line><line x1="27" y1="11" x2="27" y2="19" stroke="#FF3B2F" stroke-width="3"></line></g></svg> START A PROJECT</span><h2 class="d" style="margin: 0; font-size: clamp(36px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 300; max-width: 20ch">Building a financial product? Let’s make it clear, useful and trustworthy.</h2><p style="margin: 0; font-size: 17px; color: #EDEAE3">We reply within one working day.</p></div>
+<div class="cs-btns"><a class="cs-btn" href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">WhatsApp 060 102 0774 <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a><a class="cs-btn2" href="mailto:hello@axchannels.co.za" style="border-color: rgba(255,255,255,.6)">hello@axchannels.co.za</a><a class="cs-btn2" href="../services/saas-enterprise-design/" style="border-color: rgba(255,255,255,.6)">SaaS &amp; enterprise design</a></div></div></section>
+</div>
+</main>
+<footer style="max-width: 1760px; margin: 0 auto; padding: 72px clamp(20px, 3.2vw, 56px) 36px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 380px"><span class="d wm" style="font-size: 22px; font-weight: 400">ax-channels</span><span style="font-size: 14px; line-height: 1.55; color: #A8A49C">A South African digital solutions studio. One axis. Every channel.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 72px; font-size: 14px">
+<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; color: #8E8A83">Pages</span><a href="../" style="color: #F5F3EE; text-decoration: none">Home</a><a href="../about/" style="color: #F5F3EE; text-decoration: none">About</a><a href="../services/" style="color: #F5F3EE; text-decoration: none">Services</a><a href="../work/" style="color: #F5F3EE; text-decoration: none">Work</a><a href="../pricing/" style="color: #F5F3EE; text-decoration: none">Pricing</a></nav>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; color: #8E8A83">Services</span><a href="../services/website-design/" style="color: #C9C6BF; text-decoration: none">Websites</a><a href="../services/ui-ux-design/" style="color: #C9C6BF; text-decoration: none">UI/UX &amp; product design</a><a href="../services/saas-enterprise-design/" style="color: #C9C6BF; text-decoration: none">SaaS &amp; enterprise design</a><a href="../services/mobile-app-design/" style="color: #C9C6BF; text-decoration: none">Mobile app design</a><a href="../services/branding/" style="color: #C9C6BF; text-decoration: none">Branding</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; color: #8E8A83">Contact</span><a href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I'd%20like%20to%20book%20a%20Website%20%26%20UX%20Review." style="color: #F5F3EE; text-decoration: none">060 102 0774</a><a href="mailto:hello@axchannels.co.za" style="color: #F5F3EE; text-decoration: none">hello@axchannels.co.za</a><span style="color: #A8A49C">Mon–Fri, 08:00–17:00</span><span style="color: #A8A49C">Johannesburg · Ermelo</span></div>
+</div>
+</div>
+<div class="d wm" aria-hidden="true" style="font-size: clamp(72px, 16vw, 236px); line-height: .78; letter-spacing: -0.07em; color: #1C1C1C; white-space: nowrap">ax—channels</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8E8A83"><span>© <span data-year>2026</span> AX-Channels · axchannels.co.za</span><span style="display: flex; gap: 20px"><a href="../privacy-policy/" style="color: #C9C6BF; text-decoration: underline; text-underline-offset: 3px">Privacy</a><a href="../terms-and-conditions/" style="color: #C9C6BF; text-decoration: underline; text-underline-offset: 3px">Terms</a><button type="button" data-cookie-settings style="display: inline-block; min-height: 24px; padding: 0; border: 0; background: none; font: inherit; color: #C9C6BF; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Cookie settings</button></span><span>Clients own all files and source code at handover.</span></div>
+</footer>
+</div>
+</div>
 
-  <header class="site-header">
-    <nav class="tabs" aria-label="Primary">
-      <a class="tab tab--brand" href="../index.html" aria-label="AX-Channels home">AX-Channels<sup>®</sup></a>
-      <a class="tab" href="../index.html" data-key="home" data-cta="nav-home">Home</a><a class="tab" href="../about/" data-key="about" data-cta="nav-about">About</a><div class="tab-mega" data-mega>
-        <button type="button" class="tab" data-key="services" aria-expanded="false" aria-controls="mega-services">Services <svg class="i i--chev" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-        <div class="mega" id="mega-services">
-          <div class="mega__head"><p class="eyebrow">Services</p><a class="btn btn--line" href="../services/" data-cta="nav-services-all">All services <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></div>
-          <ul class="mega__list"><li><a class="mega__item" href="../services/branding/" data-cta="nav-service-branding-graphic-design"><span class="mega__no">01</span><span class="mega__txt"><strong>Branding &amp; Digital Identity</strong><small>Logos, identity systems, guidelines and graphics.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="../services/website-design/" data-cta="nav-service-website-design-development"><span class="mega__no">02</span><span class="mega__txt"><strong>Website Design &amp; Development</strong><small>Corporate sites, landing pages, e-commerce and CMS websites.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="../services/ui-ux-design/" data-cta="nav-service-ui-ux-design"><span class="mega__no">03</span><span class="mega__txt"><strong>UI/UX &amp; Product Design</strong><small>User flows, wireframes, prototypes and design systems.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="../services/saas-enterprise-design/" data-cta="nav-service-saas-dashboard-design"><span class="mega__no">04</span><span class="mega__txt"><strong>SaaS &amp; Enterprise Systems</strong><small>Admin, operational and role-based dashboards.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="../services/mobile-app-design/" data-cta="nav-service-mobile-app-design"><span class="mega__no">05</span><span class="mega__txt"><strong>Mobile App Design</strong><small>iOS and Android app UI/UX, flows and prototypes.</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li></ul>
-          <a class="mega__feature" href="../services/">
-            <img src="../assets/art/illustrations/svg/svc-saas-dark.svg" width="1600" height="1000" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <span class="mega__plate"><strong>Not sure which you need?</strong><small>Start from what you want to achieve.</small></span>
-          </a>
-        </div>
-      </div><div class="tab-mega" data-mega>
-        <button type="button" class="tab is-active" data-key="work" aria-expanded="false" aria-controls="mega-work">Work <svg class="i i--chev" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-        <div class="mega" id="mega-work">
-          <div class="mega__head"><p class="eyebrow">Selected work</p><a class="btn btn--line" href="../work/" data-cta="nav-work-all">All work <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></div>
-          <ul class="mega__list"><li><a class="mega__item" href="../work/cmaxx.html" data-cta="nav-work-cmaxx"><span class="mega__no">01</span><span class="mega__txt"><strong>CMAXX WiFi Solutions</strong><small>Client project · Corporate website</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="../work/fleet-driver-app.html" data-cta="nav-work-fleet-driver-app"><span class="mega__no">02</span><span class="mega__txt"><strong>A fleet logistics company</strong><small>Client project · Driver app UX/UI</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a class="mega__item" href="../work/finos.html" data-cta="nav-work-finos"><span class="mega__no">03</span><span class="mega__txt"><strong>FINOS</strong><small>Independent concept · Fintech SaaS product</small></span><svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li></ul>
-          <a class="mega__feature" href="../work/">
-            <img src="../assets/img/mk-cmaxx-web-640.webp" width="640" height="480" alt="CMAXX WiFi Solutions website homepage on a laptop" loading="lazy" decoding="async">
-            <span class="mega__plate"><strong>All projects</strong><small>Client work and our own product concept.</small></span>
-          </a>
-        </div>
-      </div><a class="tab" href="../index.html#contact" data-key="contact" data-cta="nav-contact">Contact</a>
-    </nav>
-    <a class="btn tabs-cta" href="#contact" data-cta="header-start-project">Start a project <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-  </header>
+<script>
+/* AX-Channels site script: analytics events, home page stepper, review rows, contact form. */
+(function () {
+  'use strict';
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="page-hero" aria-labelledby="case-title">
-      <div class="container">
-        <nav class="crumbs reveal" aria-label="Breadcrumb" style="margin-bottom: 24px">
-          <ol><li><a href="../index.html">Home</a></li> <li><a href="../work/">Work</a></li> <li aria-current="page">FINOS</li></ol>
-        </nav>
-        <div class="section-head">
-          <p class="eyebrow reveal">Independent concept · Fintech product design</p>
-          <h1 class="page-title reveal" id="case-title" data-fit><span class="ln"><span>FINOS.</span></span> <span class="ln"><span><i>Money, explained.</i></span></span></h1>
-          <div class="section-aside reveal">
-            <p class="lede">A financial command centre that connects accounts, investments and commitments, explains what matters, and helps people make big decisions with confidence.</p>
-            <a class="btn btn--line" href="../work/finos-prototype.html" target="_blank" rel="noopener">Open the interactive prototype <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-        <dl class="toolset cs-meta reveal">
-          <div><dt>Client</dt><dd>AX-Channels (our own product)</dd></div>
-          <div><dt>Year</dt><dd>2025–2026</dd></div>
-          <div><dt>Product</dt><dd>Personal finance and wealth platform</dd></div>
-          <div><dt>Platform</dt><dd>Web application, desktop</dd></div>
-          <div><dt>Our role</dt><dd>UX, UI and interaction design</dd></div>
-          <div><dt>Deliverables</dt><dd>Interactive prototype (27 screens) and product mockups</dd></div>
-          <div><dt>Services</dt><dd><a href="../services/saas-enterprise-design/">SaaS &amp; Enterprise Systems</a>, <a href="../services/ui-ux-design/">UI/UX &amp; Product Design</a></dd></div>
-          <div><dt>Status</dt><dd>Interactive prototype with fictional demo data</dd></div>
-        </dl>
-        <figure class="band shot shot--hero shot--video reveal" data-video>
-          <video muted loop playsinline preload="metadata" controls width="2560" height="1600"
-                 poster="../assets/video/finos-click-through-poster-1600.webp" aria-label="A 10-second click-through of the FINOS prototype: the Command Center, Cash Flow, Investments and Portfolio Risk; Ask FINOS answering whether a R1.5m property is affordable; the Scenario Builder recalculating as the property value changes; the Decision Room; and approving an agent's action.">
-            <source src="../assets/video/finos-click-through-1280.mp4" type="video/mp4" media="(max-width: 899px)">
-            <source src="../assets/video/finos-click-through-2560.mp4" type="video/mp4">
-          </video>
-          <figcaption class="shot__bar">
-            <span>Prototype click-through</span>
-            <button class="shot__toggle" type="button" data-video-toggle aria-label="Pause video" hidden>Pause</button>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+  // ---- Analytics events go through assets/js/analytics.js (sent only after consent) ----
+  function ev(name, params) { if (typeof window.axEvent === 'function') window.axEvent(name, params || {}); }
 
-    <!-- ============ OVERVIEW ============ -->
-    <section class="section" aria-labelledby="overview-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Overview</p>
-          <h2 class="section-title reveal" id="overview-title" data-fit><span class="ln"><span>Numbers are easy to show.</span></span> <span class="ln"><span><i>Meaning is harder.</i></span></span></h2>
-        </div>
-        <div class="story-cols">
-          <p class="reveal">Most finance tools are good at showing balances, charts and transactions. They are less good at saying what changed, whether it matters and what to do next. And as AI enters financial products, a new question appears: who is allowed to act, and who answers for it?</p>
-          <p class="reveal" style="--d: 1">FINOS is our own product, designed around that gap. It brings accounts, cash flow, commitments, documents and investments into one place, explains them in plain language, lets people test big decisions before they make them, and gives AI agents useful work to do without ever taking the decision away from a person.</p>
-        </div>
-      </div>
-    </section>
+  // ---- Home: process stepper ----
+  var tabs = document.querySelector('[data-b="steps"]');
+  if (tabs) {
+    var DATA = [
+      ['Discover', 'A call or a Website & UX Review: your goals, your customers and what is not working.', ['Discovery call', 'Website & UX Review', 'What to fix first'], 'Starts with a conversation, not a quote.'],
+      ['Scope and quote', 'A fixed scope, timeline and price. Work starts once the 50% deposit is paid.', ['Fixed scope', 'Timeline', 'Fixed price'], 'No surprise invoices.'],
+      ['Research and structure', 'How your customers and team work, turned into user flows, a sitemap and wireframes.', ['User flows', 'Sitemap', 'Wireframes'], 'We design for how people actually work.'],
+      ['Design and prototype', 'Visual design and a clickable prototype, refined over agreed review rounds.', ['Visual design', 'Clickable prototype', 'Review rounds'], 'You see it working before it is built.'],
+      ['Launch and handover', 'Your site goes live or files go to your developers. You own every file and all source code.', ['Live launch', 'Developer handoff', 'All files & source code'], 'Yours to keep. No lock-in.']
+    ];
+    var ROW = 'display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 76px; padding: 0 22px; border-radius: 16px; cursor: pointer; text-align: left; font: inherit; transition: background .25s, color .25s; ';
+    var buttons = Array.prototype.slice.call(tabs.querySelectorAll('[data-step]'));
+    var chip = document.querySelector('[data-b="outs"] span');
+    var chipStyle = chip ? chip.getAttribute('style') : '';
+    var step = 0;
+    var put = function (k, v) { var el = document.querySelector('[data-b="' + k + '"]'); if (el) el.textContent = v; };
+    var set = function (i) {
+      step = (i + 5) % 5;
+      buttons.forEach(function (b, j) {
+        var on = j === step;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.setAttribute('style', ROW + (on ? 'background: #F5F3EE; color: #0A0A0A; border: 1px solid #F5F3EE' : 'background: rgba(255,255,255,.04); color: #F5F3EE; border: 1px solid rgba(255,255,255,.12)'));
+        var dot = b.lastElementChild;
+        if (dot) dot.setAttribute('style', 'width: 10px; height: 10px; border-radius: 50%; ' + (on ? 'background: #DE1F15' : (j < step ? 'background: #F5F3EE' : 'border: 1px solid rgba(255,255,255,.4)')));
+      });
+      var d = DATA[step];
+      put('n', step + 1); put('num', '0' + (step + 1)); put('title', d[0]); put('text', d[1]); put('foot', d[3]);
+      var outs = document.querySelector('[data-b="outs"]');
+      if (outs) {
+        outs.innerHTML = '';
+        d[2].forEach(function (o) { var s = document.createElement('span'); s.setAttribute('style', chipStyle); s.textContent = o; outs.appendChild(s); });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('[data-b="segs"] span'), function (s, j) {
+        s.style.background = j <= step ? '#FF3B2F' : 'rgba(255,255,255,.18)';
+      });
+    };
+    buttons.forEach(function (b) { b.addEventListener('click', function () { set(+b.getAttribute('data-step')); }); });
+    tabs.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); set(step + 1); buttons[step].focus(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); set(step - 1); buttons[step].focus(); }
+    });
+    var prev = document.querySelector('[data-act="prev"]');
+    var next = document.querySelector('[data-act="next"]');
+    if (prev) prev.addEventListener('click', function () { set(step - 1); });
+    if (next) next.addEventListener('click', function () { set(step + 1); });
+  }
 
-    <!-- ============ THE QUESTIONS ============ -->
-    <section class="section panel paper" aria-labelledby="questions-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">The challenge</p>
-          <h2 class="section-title reveal" id="questions-title" data-fit><span class="ln"><span>Designed around the questions</span></span> <span class="ln"><span><i>people ask about money.</i></span></span></h2>
-          <div class="section-aside reveal"><p class="lede">The product is organised into five areas, each answering one kind of question.</p></div>
-        </div>
-        <ol class="steps steps--out">
-          <li class="reveal" style="--d: 0"><span class="step-no">01</span><h3>Where do I stand?</h3><p>Money: accounts, transactions, cash flow, bills and commitments, documents.</p></li>
-          <li class="reveal" style="--d: 1"><span class="step-no">02</span><h3>How is my wealth doing?</h3><p>Wealth: portfolio, investments and risk.</p></li>
-          <li class="reveal" style="--d: 2"><span class="step-no">03</span><h3>What should I know?</h3><p>Intelligence: Ask FINOS, insights and forecasts.</p></li>
-          <li class="reveal" style="--d: 3"><span class="step-no">04</span><h3>What if I…?</h3><p>Decisions: the Decision Room, scenarios and a history of past decisions.</p></li>
-          <li class="reveal" style="--d: 4"><span class="step-no">05</span><h3>Who does the work?</h3><p>Automations: AI agents and the approvals that keep people in control.</p></li>
-        </ol>
-      </div>
-    </section>
+  // ---- Home: pause the review rows while off screen ----
+  var reviews = document.getElementById('reviews');
+  if (reviews && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var state = es[0].isIntersecting ? 'running' : 'paused';
+      Array.prototype.forEach.call(reviews.querySelectorAll('.rvm-track'), function (t) { t.style.animationPlayState = state; });
+    }).observe(reviews);
+  }
 
-    <!-- ============ PRINCIPLES ============ -->
-    <section class="section" aria-labelledby="principles-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Approach</p>
-          <h2 class="section-title reveal" id="principles-title" data-fit><span class="ln"><span>Three rules</span></span> <span class="ln"><span><i>behind every screen.</i></span></span></h2>
-        </div>
-        <ol class="cards" style="margin-top: 0">
-          <li class="card reveal" style="--d: 0"><span class="card__no">01</span><h3>Insights carry their evidence</h3><p>Every insight comes with its source data, its impact and a next step, so nothing has to be taken on trust.</p></li>
-          <li class="card paper reveal" style="--d: 1"><span class="card__no">02</span><h3>Decisions are modelled and recorded</h3><p>Model a scenario, compare approaches, record the decision, with the assumptions it was made under.</p></li>
-          <li class="card reveal" style="--d: 2"><span class="card__no">03</span><h3>Agents prepare, people approve</h3><p>AI does the repetitive work, a person approves anything that matters, and every action is audited.</p></li>
-        </ol>
-      </div>
-    </section>
+  // ---- Home: contact form -> WhatsApp ----
+  // Browser checks help visitors fix mistakes; they are not a security boundary.
+  var form = document.getElementById('ax-contact-form');
+  if (form) {
+    var f = form.elements, btn = form.querySelector('button[type="submit"]'), busy = false, started = false;
+    var SA = /^(?:\+27|27|0)[1-9]\d{8}$/;
+    var digits = function (v) { return String(v).replace(/[\s\-().]/g, ''); };
+    // collapse whitespace, drop control characters and angle brackets, cap the length
+    var tidy = function (v, n) { return String(v).replace(/[\u0000-\u001F\u007F<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); };
+    var NEEDS = Array.prototype.map.call(f.need.options, function (o) { return o.value; }).filter(Boolean);
+    var RULES = {
+      name: function (v) { return tidy(v, 80).length < 2 ? 'Enter your name.' : ''; },
+      business: function (v) { return tidy(v, 100).length < 2 ? 'Enter your business name.' : ''; },
+      phone: function (v) { var d = digits(v); return !d ? 'Enter your WhatsApp number.' : (SA.test(d) ? '' : 'Enter a South African number, for example 060 123 4567 or +27 60 123 4567.'); },
+      need: function (v) { return NEEDS.indexOf(v) < 0 ? 'Choose what you need.' : ''; }
+    };
+    var KEYS = Object.keys(RULES);
+    var show = function (k, msg) {
+      var el = f[k], box = document.getElementById('err-' + k), lab = el.closest('label');
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (box) { box.textContent = msg; box.hidden = !msg; }
+      if (lab) lab.classList.toggle('is-bad', !!msg);
+    };
+    var check = function (k) { var m = RULES[k](f[k].value); show(k, m); return m; };
+    KEYS.forEach(function (k) {
+      f[k].addEventListener('blur', function () { if (f[k].value) check(k); });
+      ['input', 'change'].forEach(function (t) { f[k].addEventListener(t, function () { if (f[k].getAttribute('aria-invalid') === 'true') check(k); }); });
+    });
+    form.addEventListener('focusin', function () { if (!started) { started = true; ev('form_start', { form_id: 'ax-contact-form' }); } });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;                                   // stops double submits
+      if (f.website && f.website.value) return;           // honeypot filled: almost certainly a bot
+      var bad = KEYS.filter(function (k) { return check(k); });
+      if (bad.length) { f[bad[0]].focus(); ev('form_validation_error', { form_id: 'ax-contact-form', fields: bad.join(',') }); return; }
+      busy = true; if (btn) btn.disabled = true;
+      setTimeout(function () { busy = false; if (btn) btn.disabled = false; }, 4000);
+      var msg = "Hi AX-Channels, I'm " + tidy(f.name.value, 80) + ' from ' + tidy(f.business.value, 100) + ". I'd like: " + f.need.value + '. My WhatsApp: ' + tidy(f.phone.value, 20) + '.';
+      var url = 'https://wa.me/27601020774?text=' + encodeURIComponent(msg);
+      var w = null;
+      try { w = window.open(url, '_blank'); } catch (err) { w = null; }
+      if (w) { try { w.opener = null; } catch (err) {} }
+      ev(w ? 'whatsapp_open' : 'whatsapp_popup_blocked', { form_id: 'ax-contact-form', need: f.need.value });
+      if (w) ev('generate_lead', { form_id: 'ax-contact-form', method: 'whatsapp', need: f.need.value });
+      var sent = document.getElementById('ax-sent'), fb = document.getElementById('ax-wa-fallback'), link = document.getElementById('ax-wa-link');
+      if (link) link.href = url;
+      // Pop-up blocked: show the same wa.me link to tap.
+      if (fb) fb.hidden = !!w;
+      form.hidden = true;
+      if (sent) { sent.hidden = false; sent.setAttribute('tabindex', '-1'); sent.focus(); }
+    });
+  }
+})();
 
-    <!-- ============ KEY SCREENS ============ -->
-    <section class="section" style="padding-top: 0" aria-labelledby="screens-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Key design decisions</p>
-          <h2 class="section-title reveal" id="screens-title" data-fit><span class="ln"><span>Six screens,</span></span> <span class="ln"><span><i>six decisions.</i></span></span></h2>
-        </div>
-        <div class="cs-rows">
-        <article class="cs-row">
-          <figure class="band shot reveal"><img src="../assets/img/finos-command-2000.webp" srcset="../assets/img/finos-command-800.webp 800w, ../assets/img/finos-command-1400.webp 1400w, ../assets/img/finos-command-2000.webp 2000w" sizes="(max-width: 899px) 92vw, 58vw" width="2000" height="1500" alt="FINOS Command Center on a laptop: a morning briefing with net worth, liquid assets, investments and debt, a list of items that need attention, and a dark FINOS briefing panel" loading="lazy" decoding="async"></figure>
-          <div class="cs-text">
-            <p class="eyebrow reveal">Command Center</p>
-            <h3 class="section-title reveal">Start with what changed, not with everything.</h3>
-            <p class="reveal">The first screen is a briefing rather than a wall of numbers. It greets the user, states when they last reviewed their finances, and shows net worth, liquid assets, investments and debt with their direction of travel.</p><p class="reveal">Below that, “Needs your attention” lists only the items that changed, each with a label, a one-line explanation and a single action: Review or Analyse. A dark FINOS briefing panel summarises the three things that matter most since the last visit.</p>
-            <ul class="out reveal" aria-label="Key elements"><li>Briefing</li><li>Ranked by materiality</li><li>One action per item</li></ul>
-          </div>
-        </article>
-        <article class="cs-row cs-row--flip">
-          <figure class="band shot reveal"><img src="../assets/img/finos-decision-2000.webp" srcset="../assets/img/finos-decision-800.webp 800w, ../assets/img/finos-decision-1400.webp 1400w, ../assets/img/finos-decision-2000.webp 2000w" sizes="(max-width: 899px) 92vw, 58vw" width="2000" height="1500" alt="FINOS Decision Room on a laptop, asking “Can I purchase a R1,500,000 property without compromising my financial goals?” with an assessment, a recommendation and key considerations" loading="lazy" decoding="async"></figure>
-          <div class="cs-text">
-            <p class="eyebrow reveal">Decision Room</p>
-            <h3 class="section-title reveal">Turn a big question into a decision you can defend.</h3>
-            <p class="reveal">Large financial choices are framed as the question the user actually asks: “Can I purchase a R1,500,000 property without compromising my financial goals?” The page answers it in plain language, shows the numbers that drive the answer and gives a recommendation with a confidence level.</p><p class="reveal">Every recommendation shows what it is based on and what it assumes. Users can challenge it: FINOS re-runs the same model with their assumption and reports whether the recommendation still holds. Saving a decision records the intent and its assumptions; FINOS does not move money or place trades.</p>
-            <ul class="out reveal" aria-label="Key elements"><li>Plain-language assessment</li><li>Confidence and evidence</li><li>Challenge the recommendation</li></ul>
-          </div>
-        </article>
-        <article class="cs-row">
-          <figure class="band shot reveal"><img src="../assets/img/finos-scenario-1400.webp" srcset="../assets/img/finos-scenario-800.webp 800w, ../assets/img/finos-scenario-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 58vw" width="1400" height="1050" alt="FINOS Scenario Builder on a laptop: property purchase assumptions on the left, a forecast with monthly repayment, liquidity and reserve cover on the right" loading="lazy" decoding="async"></figure>
-          <div class="cs-text">
-            <p class="eyebrow reveal">Scenario Builder</p>
-            <h3 class="section-title reveal">Make the trade-off visible, then let people choose.</h3>
-            <p class="reveal">Assumptions sit on the left, each with a short explanation of what it changes: deposit, interest rate, term, reserve target and the running costs that are most often underestimated. The forecast on the right updates as they change.</p><p class="reveal">Three approaches are compared side by side. FINOS does not pick for the user; it shows what each approach protects and what it costs, so the choice stays with the person who carries the risk.</p>
-            <ul class="out reveal" aria-label="Key elements"><li>Explained assumptions</li><li>Side-by-side approaches</li><li>Base, optimistic and stress cases</li></ul>
-          </div>
-        </article>
-        <article class="cs-row cs-row--flip">
-          <figure class="band shot reveal"><img src="../assets/img/finos-cashflow-1400.webp" srcset="../assets/img/finos-cashflow-800.webp 800w, ../assets/img/finos-cashflow-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 58vw" width="1400" height="1050" alt="FINOS Cash Flow screen on a laptop: monthly income and expenses as paired bars with projected months shaded, and a FINOS insight panel" loading="lazy" decoding="async"></figure>
-          <div class="cs-text">
-            <p class="eyebrow reveal">Cash Flow</p>
-            <h3 class="section-title reveal">Show where the month is heading, not just where it has been.</h3>
-            <p class="reveal">Twelve months of income and expenses sit next to six projected months, with the projection visibly shaded so it is never mistaken for history.</p><p class="reveal">A FINOS insight panel explains the trend in a sentence and states its confidence and the data it used, for example how many months of balance history the projection rests on.</p>
-            <ul class="out reveal" aria-label="Key elements"><li>Actual vs projected</li><li>Insight with source data</li></ul>
-          </div>
-        </article>
-        <article class="cs-row">
-          <figure class="band shot reveal"><img src="../assets/img/finos-risk-1400.webp" srcset="../assets/img/finos-risk-800.webp 800w, ../assets/img/finos-risk-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 58vw" width="1400" height="1050" alt="FINOS Portfolio Risk screen on a laptop: concentration, liquidity and diversification cards, equity exposure by sector and a FINOS analysis" loading="lazy" decoding="async"></figure>
-          <div class="cs-text">
-            <p class="eyebrow reveal">Portfolio Risk</p>
-            <h3 class="section-title reveal">Explain risk in rand, not in jargon.</h3>
-            <p class="reveal">Concentration, liquidity and diversification each get a clear rating against the user’s preferred range. Sector exposure is shown as bars against a single-sector ceiling, so an over-weight is obvious at a glance.</p><p class="reveal">The analysis translates risk into money: how much a sector drawdown would move net worth, and what a specific rebalance would change. Exploring the rebalance or asking FINOS are the next steps, never an automatic trade.</p>
-            <ul class="out reveal" aria-label="Key elements"><li>Ratings against a range</li><li>Impact in rand</li><li>Suggested next step</li></ul>
-          </div>
-        </article>
-        <article class="cs-row cs-row--flip">
-          <figure class="band shot reveal"><img src="../assets/img/finos-transactions-1400.webp" srcset="../assets/img/finos-transactions-800.webp 800w, ../assets/img/finos-transactions-1400.webp 1400w" sizes="(max-width: 899px) 92vw, 58vw" width="1400" height="1050" alt="FINOS Transactions screen on a laptop: a filterable table of transactions with account, category, confidence and review status" loading="lazy" decoding="async"></figure>
-          <div class="cs-text">
-            <p class="eyebrow reveal">Transactions</p>
-            <h3 class="section-title reveal">Let agents prepare the work, and people approve it.</h3>
-            <p class="reveal">Transactions arrive categorised, each with a confidence level and a review status. Where the Month-End Finance Agent has prepared changes, the screen says so and states that nothing has been applied yet.</p><p class="reveal">Low-risk, high-confidence items can be approved together; anything uncertain stays in the queue for a person to check.</p>
-            <ul class="out reveal" aria-label="Key elements"><li>Category confidence</li><li>Review status</li><li>Batch approval for low-risk items</li></ul>
-          </div>
-        </article>
-        </div>
-      </div>
-    </section>
+</script>
+<script>
+/* AX-Channels motion: preloader, services channels, reveals, typing, counters, buttons, cursor, scroll effects. */
+(function () {
+  'use strict';
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var IO = 'IntersectionObserver' in window;
 
-    <!-- ============ TRUST ============ -->
-    <section class="section panel paper" aria-labelledby="trust-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Designing for trust</p>
-          <h2 class="section-title reveal" id="trust-title" data-fit><span class="ln"><span>AI that does the work,</span></span> <span class="ln"><span><i>people who make the call.</i></span></span></h2>
-          <div class="section-aside reveal"><p class="lede">In a product that handles money, trust is built through structure: clear limits, visible evidence and a record of who did what.</p></div>
-        </div>
-        <ul class="includes reveal" aria-label="How FINOS earns trust"><li><h3>Autonomy levels</h3><p>Every AI agent works at a stated level: analyse, suggest, prepare or execute. The Month-End Finance Agent is capped at prepare. The agent proposes, a person approves, and FINOS records both.</p></li><li><h3>Confidence with evidence</h3><p>Insights and recommendations state how confident FINOS is and why, for example “High confidence · 18 months of data across 6 sources”.</p></li><li><h3>Challenge, don’t just accept</h3><p>A recommendation can be challenged. FINOS re-runs the model with the user’s assumption instead of asking them to trust a black box.</p></li><li><h3>Roles and permissions</h3><p>Access is role-based, including what an AI agent may do on a member’s behalf. Roles without execution rights are blocked, and the attempt is logged.</p></li><li><h3>An immutable audit trail</h3><p>Every human and agent action is recorded in order, with its outcome, and decisions keep the assumptions they were made under.</p></li><li><h3>Honest about its limits</h3><p>Screens state what FINOS cannot model, flag stale data feeds, and the prototype labels itself as a demo with fictional data.</p></li></ul>
-      </div>
-    </section>
+  // ---- Services: the active channel widens; cycles while on screen ----
+  $$('.sv-cols').forEach(function (box) {
+    var cols = $$('.sv-col', box), cur = 0, timer = null, hold = false;
+    var on = function (k) { cur = k; cols.forEach(function (c, j) { c.classList.toggle('on', j === k); }); };
+    cols.forEach(function (c, j) {
+      c.addEventListener('mouseenter', function () { hold = true; on(j); });
+      c.addEventListener('focus', function () { hold = true; on(j); });
+      c.addEventListener('blur', function () { hold = false; });
+    });
+    box.addEventListener('mouseleave', function () { hold = false; });
+    if (!RM && IO) {
+      new IntersectionObserver(function (es) {
+        clearInterval(timer);
+        if (es[0].isIntersecting) timer = setInterval(function () { if (!hold && window.innerWidth > 900) on((cur + 1) % cols.length); }, 4200);
+      }, { threshold: 0.35 }).observe(box);
+    }
+  });
 
-    <!-- ============ VISUAL LANGUAGE ============ -->
-    <section class="section" aria-labelledby="visual-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Visual language</p>
-          <h2 class="section-title reveal" id="visual-title" data-fit><span class="ln"><span>Calm by default,</span></span> <span class="ln"><span><i>loud only when it matters.</i></span></span></h2>
-        </div>
-        <div class="story-cols cs-visual">
-            <p class="reveal">The interface is almost entirely monochrome, so colour can carry meaning: green for gains and healthy ratings, red for losses and elevated risk. Page titles are set in a condensed, uppercase display face; everything else is quiet and dense enough for real financial data.</p>
-            <p class="reveal" style="--d: 1">FINOS’s own voice, its briefings, analyses and recommendations, always appears in a dark panel, so users can tell at a glance what is data and what is interpretation. The same navigation, tables, cards and status labels carry across all 27 screens of the prototype.</p>
-        </div>
-        <ul class="out reveal" aria-label="Key elements" style="margin-top: 24px"><li>Colour reserved for meaning</li><li>A distinct voice for FINOS</li><li>One component set, 27 screens</li></ul>
-      </div>
-    </section>
+  var pre = document.getElementById('ax-pre');
+  if (RM || !IO) {
+    root.classList.remove('pl');
+    if (pre) pre.parentNode.removeChild(pre);
+    return;
+  }
 
-    <!-- ============ WHERE IT STANDS ============ -->
-    <section class="section panel paper" aria-labelledby="status-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow reveal">Where it stands</p>
-          <h2 class="section-title reveal" id="status-title" data-fit><span class="ln"><span>A complete, clickable</span></span> <span class="ln"><span><i>product prototype.</i></span></span></h2>
-          <div class="section-aside reveal">
-            <p class="lede">FINOS exists as an interactive prototype with 27 connected screens, running on fictional demo data. No real accounts are connected.</p>
-            <a class="btn" href="../work/finos-prototype.html" target="_blank" rel="noopener">Open the interactive prototype <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-        <!-- TODO: add real outcomes here once available (testing results, launch, client feedback). Do not add estimated metrics. -->
-        <ul class="includes reveal" aria-label="What the prototype covers">
-          <li><h3>End-to-end journeys</h3><p>From the morning briefing to a recorded property decision, every step can be clicked through.</p></li>
-          <li><h3>Governance built in</h3><p>Roles, permissions, approvals and the audit trail are designed, not left for later.</p></li>
-          <li><h3>Ready for validation</h3><p>A realistic prototype to test with users and stakeholders before development starts.</p></li>
-          <li><h3>Ready for handoff</h3><p>Consistent components and states across every screen for a development team to build from.</p></li>
-        </ul>
-        <div class="btn-row" style="margin-top: 40px">
-          <a class="btn" href="../work/finos-prototype.html" target="_blank" rel="noopener">Open the prototype <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="btn btn--line" href="../work/">Back to work <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-          <a class="btn btn--line" href="../services/saas-enterprise-design/">SaaS &amp; Enterprise Systems <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-        </div>
-      </div>
-    </section>
+  var started = false;
+  function start() { if (started) return; started = true; reveal(); counters(); scramble(); }
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact__dots" aria-hidden="true"><img src="../assets/img/contact-dots-1600.webp" srcset="../assets/img/contact-dots-900.webp 900w, ../assets/img/contact-dots-1600.webp 1600w" sizes="(max-width: 899px) 140vw, 70vw" width="1600" height="1598" alt="" loading="lazy" decoding="async"></div>
-      <div class="container">
-        <div class="say">
-          <p class="eyebrow reveal">Start a project</p>
-          <h2 class="say__t reveal" id="contact-title">Building a financial product? <i>Let’s make it clear, useful and trustworthy.</i></h2>
-          <p class="say__note reveal">We reply within 24 working hours.</p>
-        </div>
-        <ul class="talk reveal" aria-label="Ways to contact us">
-          <li><a class="row" href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
-            <span class="label">WhatsApp or call</span>
-            <span class="talk__value"><strong>WhatsApp or call: 060 102 0774</strong><span class="talk__note">The quickest way to start a conversation.</span></span>
-            <span class="btn"><span class="txt">WhatsApp AX-Channels</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
-          </a></li>
-          <li><a class="row" href="mailto:hello@axchannels.co.za">
-            <span class="label">Email</span>
-            <span class="talk__value"><strong>hello@<wbr>axchannels.co.za</strong><span class="talk__note">Send a brief, a question or a request for a quote.</span></span>
-            <span class="btn btn--line"><span class="txt">Write to us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
-          </a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
+  // ---- Preloader ----
+  if (pre && root.classList.contains('pl')) {
+    var num = pre.querySelector('.pre-num'), word = pre.querySelector('.pre-word'), bar = pre.querySelector('.pre-bar span');
+    var W = 'ax-channels', D = 1400, t0 = performance.now();
+    var tick = function (now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      num.textContent = ('00' + Math.round(e * 100)).slice(-3);
+      word.textContent = W.slice(0, Math.round(e * W.length));
+      bar.style.transform = 'scaleX(' + e + ')';
+      if (k < 1) { requestAnimationFrame(tick); return; }
+      setTimeout(function () {
+        pre.classList.add('out');
+        setTimeout(function () { root.classList.remove('pl'); start(); }, 380);
+        setTimeout(function () { if (pre.parentNode) pre.parentNode.removeChild(pre); }, 1500);
+      }, 180);
+      try { sessionStorage.setItem('axpre', '1'); } catch (err) {}
+    };
+    requestAnimationFrame(tick);
+  } else {
+    root.classList.remove('pl');
+    if (pre) pre.parentNode.removeChild(pre);
+    start();
+  }
 
-  <footer class="foot">
-    <div class="container">
-      <div class="foot__grid foot__grid--social">
-        <div class="foot__brand">
-          <p class="foot__name reveal">AX-Channels<sup>®</sup></p>
-          <p>One studio for your brand, website, apps and systems, for businesses across South Africa.</p>
-        </div>
-        <nav aria-label="Explore">
-          <p class="eyebrow">Explore</p>
-          <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../about/">About</a></li>
-            <li><a href="../work/">Our Work</a></li>
-            <li><a href="../services/">Services</a></li>
-            <li><a href="../index.html#contact" data-cta="footer-contact">Contact</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Services">
-          <p class="eyebrow">Services</p>
-          <ul><li><a href="../services/branding/">Branding &amp; Digital Identity</a></li><li><a href="../services/website-design/">Website Design &amp; Development</a></li><li><a href="../services/ui-ux-design/">UI/UX &amp; Product Design</a></li><li><a href="../services/saas-enterprise-design/">SaaS &amp; Enterprise Systems</a></li><li><a href="../services/mobile-app-design/">Mobile App Design</a></li></ul>
-        </nav>
-        <div>
-          <p class="eyebrow">Contact</p>
-          <ul>
-            <li><a href="mailto:hello@axchannels.co.za" data-cta="footer-email">hello@axchannels.co.za</a></li>
-            <li><a href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-cta="footer-whatsapp">060 102 0774<span class="sr-only"> (WhatsApp, opens in a new tab)</span></a></li>
-            <li class="foot__fact">Mon–Fri, 08:00–17:00</li>
-            <li class="foot__fact">Johannesburg and Ermelo, South Africa</li>
-          </ul>
-        </div>
-        <nav aria-label="Documents">
-          <p class="eyebrow">Documents</p>
-          <ul>
-            <li><a class="foot__doc" href="../assets/docs/ax-channels-company-profile.pdf" target="_blank" rel="noopener" data-cta="footer-company-profile">Company profile<span class="foot__meta">PDF, 380 KB</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Social">
-          <p class="eyebrow">Social</p>
-          <ul><li><a href="https://www.linkedin.com/company/ax-channels-design-studio/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/axchannels_webdesign/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li></ul>
-        </nav>
-      </div>
-      <div class="strip strip--foot">
-        <span>© <span data-year>2026</span> AX-Channels. All rights reserved.</span>
-        <span class="foot__legal"><a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms-and-conditions/">Terms and Conditions</a> · <button type="button" data-cookie-settings style="display: inline-block; min-height: 24px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Cookie settings</button></span>
-        <a href="#main">Back to top <span class="glyph"><svg class="" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></span></a>
-      </div>
-    </div>
+  // ---- Reveal: headings rise word by word, blocks fade up ----
+  function splitWords(el) {
+    var i = 0;
+    var walk = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', i++); wi.textContent = p;
+            w.appendChild(wi); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR' && n.tagName !== 'svg' && !n.classList.contains('sr')) {
+          walk(n);
+        }
+      });
+    };
+    walk(el);
+    el.classList.add('sp');
+  }
+  function reveal() {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target;
+        (t.classList.contains('sw') ? $$(':scope > .rv', t) : [t]).forEach(function (x) { x.classList.add('in'); });
+        io.unobserve(t);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    $$('h1, h2').forEach(function (h) {
+      if (h.closest('.sw-card, .rvm, #ax-pre')) return;
+      splitWords(h); io.observe(h);
+    });
+    var SKIP = '.sw-card *, .sv-col *, .rvm, .rvm *, .marq *, header *, nav *, .sp, .sp *, [data-b] *, #ax-sent *';
+    $$('.ax-page p, .ax-page h3, .ax-page blockquote, .ax-page details, .ax-page form, .sw-card, .sv-col').forEach(function (el) {
+      if (el.matches(SKIP) || el.closest('.rvm')) return;
+      var sibs = el.parentNode ? $$(':scope > .rv', el.parentNode).length : 0;
+      el.style.setProperty('--d', Math.min(sibs, 5) * 110 + 'ms');
+      el.classList.add('rv');
+      io.observe(el.parentNode.classList.contains('sw') ? el.parentNode : el);
+    });
+  }
 
-    <a class="btn wa-fab" href="https://wa.me/27601020774?text=Hi%20AX-Channels%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-cta="fab-whatsapp" aria-label="WhatsApp us: chat with AX-Channels on 060 102 0774 (opens in a new tab)"><svg class="i i--wa" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 0 0-5.4 9.3L1.8 14.2l3.2-.8A6.2 6.2 0 1 0 8 1.8z"/><path d="M6 5.6c.3 2.1 1.8 3.8 4 4.4l.9-1.1-1.4-.8-.6.6c-.8-.4-1.4-1-1.8-1.8l.6-.6-.8-1.4z" stroke-width="1.2"/></svg><span class="txt">WhatsApp us</span> <svg class="i" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-  </footer>
+  // ---- Counting numbers ----
+  function counters() {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var t = e.target.firstChild, to = +e.target.getAttribute('data-to'), dp = +e.target.getAttribute('data-dp'), t1 = performance.now();
+        var step = function (now) {
+          var k = Math.min(1, (now - t1) / 1800), v = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
+          t.nodeValue = (to * v).toFixed(dp);
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    $$('.ax-page span, .ax-page div').forEach(function (el) {
+      var t = el.firstChild;
+      if (!t || t.nodeType !== 3 || el.closest('[data-b], h1, h2, h3')) return;
+      var v = t.nodeValue.trim();
+      if (!/^\d+(\.\d+)?$/.test(v) || /^0\d/.test(v) || parseFloat(getComputedStyle(el).fontSize) < 40) return;
+      var dp = (v.split('.')[1] || '').length;
+      el.setAttribute('data-to', v); el.setAttribute('data-dp', dp);
+      var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = el.textContent.trim();
+      el.setAttribute('aria-hidden', 'true'); el.parentNode.insertBefore(sr, el.nextSibling);
+      t.nodeValue = (0).toFixed(dp);
+      io.observe(el);
+    });
+  }
 
+  // ---- Section labels decode like a signal ----
+  function scramble() {
+    var CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var t = e.target.lastChild, fin = t.nodeValue, n = 0, total = 22;
+        var id = setInterval(function () {
+          n++;
+          var done = Math.floor(fin.length * n / total);
+          t.nodeValue = fin.split('').map(function (c, i) { return i < done || /[\s\/’]/.test(c) ? c : CH[(Math.random() * CH.length) | 0]; }).join('');
+          if (n >= total) { clearInterval(id); t.nodeValue = fin; }
+        }, 34);
+      });
+    }, { threshold: 1 });
+    $$('span').forEach(function (s) {
+      var t = s.lastChild;
+      if (s.style.fontSize === '12px' && s.querySelector(':scope > svg') && t && t.nodeType === 3 && t.nodeValue.trim()) {
+        s.setAttribute('aria-label', t.nodeValue.trim());
+        io.observe(s);
+      }
+    });
+  }
 
-  <script src="../assets/js/main.js?v=20261217" defer></script>
+  // ---- Hero tagline types itself ----
+  function typeHero() {
+    var p = document.querySelector('#top p.d');
+    if (!p) return;
+    var nodes = [], full = '';
+    (function walk(n) { Array.prototype.slice.call(n.childNodes).forEach(function (c) { if (c.nodeType === 3) { nodes.push([c, c.nodeValue]); full += c.nodeValue; } else walk(c); }); })(p);
+    p.setAttribute('aria-label', full.replace(/\s+/g, ' ').trim());
+    nodes.forEach(function (x) { x[0].nodeValue = ''; });
+    var caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true'); p.appendChild(caret);
+    var i = 0, total = full.length;
+    setTimeout(function () {
+      var id = setInterval(function () {
+        i++;
+        var left = i;
+        nodes.forEach(function (x) { var len = x[1].length; x[0].nodeValue = x[1].slice(0, Math.max(0, Math.min(len, left))); left -= len; });
+        if (i >= total) { clearInterval(id); setTimeout(function () { caret.style.animation = 'blink 1s steps(1) 3'; }, 400); }
+      }, 42);
+    }, 500);
+  }
+
+  // ---- Buttons: gradient fill, sheen and magnetic pull ----
+  $$('a').forEach(function (a) {
+    if (!a.closest('header, nav') && a.style.borderRadius === '999px' && /245, 243, 238/.test(a.style.background || a.style.backgroundColor)) a.classList.add('btn-p');
+  });
+  if (FINE) {
+    $$('.btn-p').forEach(function (b) {
+      b.addEventListener('mousemove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px';
+      });
+      b.addEventListener('mouseleave', function () { b.style.translate = ''; });
+    });
+
+  }
+
+  // ---- Scroll: progress bar, hero parallax, ribbon skew, footer wordmark drift ----
+  var prog = document.createElement('div'); prog.id = 'ax-prog'; prog.setAttribute('aria-hidden', 'true'); document.body.appendChild(prog);
+  var heroArt = document.querySelector('#top [aria-hidden="true"]');
+  var ribbons = $$('[style*="animation: slide"]').map(function (el) { return el.parentNode; });
+  var marks = $$('div.wm');
+  var lastY = window.scrollY, skew = 0, ticking = false;
+  if (heroArt && FINE) {
+    document.getElementById('top').addEventListener('mousemove', function (e) {
+      heroArt.style.translate = ((e.clientX / window.innerWidth - 0.5) * -24).toFixed(1) + 'px ' + ((e.clientY / window.innerHeight - 0.5) * -14).toFixed(1) + 'px';
+    });
+  }
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? y / h : 0).toFixed(4) + ')';
+    if (heroArt) heroArt.style.transform = 'translateY(' + (y * 0.28).toFixed(1) + 'px)';
+    var v = y - lastY; lastY = y;
+    skew += (Math.max(-9, Math.min(9, v * 0.35)) - skew) * 0.2;
+    ribbons.forEach(function (r) { r.style.transform = 'skewY(' + (skew * 0.25).toFixed(2) + 'deg)'; });
+    marks.forEach(function (m) {
+      var r = m.getBoundingClientRect();
+      if (!r.height) return;
+      var k = Math.max(0, Math.min(1, 1 - r.top / window.innerHeight));
+      m.style.transform = 'translateX(' + ((1 - k) * 18).toFixed(2) + '%)';
+    });
+    if (Math.abs(skew) > 0.05) request();
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('hashchange', function () { setTimeout(request, 50); });
+  request();
+})();
+</script>
+<script>
+/* Light process calendar: service timelines and phase details. */
+(function () {
+  'use strict';
+  var root = document.querySelector('.pc'); if (!root) return;
+  var STEPS = [["Discover", "A call or a Website & UX Review: your goals, your customers and what is not working.", ["Discovery call", "Website & UX Review", "What to fix first"], "Starts with a conversation, not a quote."], ["Scope and quote", "A fixed scope, timeline and price. Work starts once the 50% deposit is paid.", ["Fixed scope", "Timeline", "Fixed price"], "No surprise invoices."], ["Research and structure", "How your customers and team work, turned into user flows, a sitemap and wireframes.", ["User flows", "Sitemap", "Wireframes"], "We design for how people actually work."], ["Design and prototype", "Visual design and a clickable prototype, refined over agreed review rounds.", ["Visual design", "Clickable prototype", "Review rounds"], "You see it working before it is built."], ["Launch and handover", "Your site goes live or files go to your developers. You own every file and all source code.", ["Live launch", "Developer handoff", "All files & source code"], "Yours to keep. No lock-in."]];
+  var SVC = { web: [3, 5], ux: [4, 6], app: [4, 6], brand: [2, 4] };
+  // phase spans: discover and scope sit in the "before start" column; the rest share the project weeks
+  var SPLIT = [[0, .5, 'pre'], [.5, 1, 'pre'], [0, .3], [.3, .8], [.8, 1]];
+  var cal = root.querySelector('.pc-cal'), weeks = root.querySelector('.pc-weeks');
+  var rows = [].slice.call(root.querySelectorAll('button.pc-row')), svcs = [].slice.call(root.querySelectorAll('.pc-svc'));
+  var cur = 'web', step = 0;
+  function span(i, d) { var p = SPLIT[i]; return p[2] ? [p[0], p[1]] : [1 + p[0] * d, 1 + p[1] * d]; }
+  function wk(a, b) { var s = Math.floor(a), e = Math.ceil(b) - 1; return s === e ? 'Week ' + s : 'Weeks ' + s + '–' + e; }
+  function when(i) { if (SPLIT[i][2]) return 'Before start'; var lo = SVC[cur][0], hi = SVC[cur][1], a = span(i, lo), b = span(i, hi); return wk(Math.min(a[0], b[0]), Math.max(a[1], b[1])); }
+  function draw() {
+    var lo = SVC[cur][0], hi = SVC[cur][1], tot = 1 + hi, pc = function (u) { return (u / tot * 100) + '%'; };
+    cal.style.setProperty('--cols', tot);
+    var h = '<span><em class="pc-l">Before start</em><em class="pc-s">Before</em><small>call · quote</small></span>';
+    for (var w = 1; w <= hi; w++) h += '<span><em class="pc-l">Week ' + w + '</em><em class="pc-s">W' + w + '</em><small><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i></small></span>';
+    weeks.innerHTML = h;
+    rows.forEach(function (r, i) {
+      var g = span(i, hi), s = span(i, lo), bar = r.querySelector('.pc-bar'), gh = r.querySelector('.pc-ghost');
+      gh.style.left = pc(g[0]); gh.style.width = 'calc(' + pc(g[1] - g[0]) + ' - 4px)';
+      bar.style.left = pc(s[0]); bar.style.width = 'calc(' + pc(s[1] - s[0]) + ' - 4px)';
+      gh.style.marginLeft = bar.style.marginLeft = '2px';
+      bar.innerHTML = i === 3 ? '<i style="left:45%"></i><i style="left:78%"></i>' : '';
+      r.removeAttribute('aria-label');
+    });
+    root.querySelector('[data-m="dep"]').style.left = pc(1);
+    root.querySelector('[data-m="end"]').style.left = pc(1 + lo);
+    var band = root.querySelector('.pc-win-band');
+    band.style.setProperty('--wl', pc(1 + lo)); band.style.setProperty('--ww', pc(hi - lo));
+    root.querySelector('.pc-win-t').textContent = 'Launch window: week ' + lo + '–' + hi;
+    svcs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-svc') === cur ? 'true' : 'false'); });
+    detail(false);
+  }
+  function detail(anim) {
+    var d = STEPS[step], put = function (k, v) { var el = root.querySelector('[data-p="' + k + '"]'); if (el) el.textContent = v; };
+    root.querySelector('.pc-big').textContent = '0' + (step + 1);
+    put('title', d[0]); put('text', d[1]); put('foot', d[3]); put('when', when(step));
+    var o = root.querySelector('[data-p="outs"]'); o.innerHTML = '';
+    d[2].forEach(function (t) { var s = document.createElement('span'); s.className = 'pc-chip'; s.textContent = t; o.appendChild(s); });
+    rows.forEach(function (r, i) { r.setAttribute('aria-pressed', i === step ? 'true' : 'false'); });
+    if (anim) { var dt = root.querySelector('.pc-detail'); dt.classList.remove('sw8'); void dt.offsetWidth; dt.classList.add('sw8'); }
+  }
+  rows.forEach(function (r, i) { r.addEventListener('click', function () { step = i; detail(true); }); });
+  svcs.forEach(function (b) { b.addEventListener('click', function () { cur = b.getAttribute('data-svc'); draw(); }); });
+  draw();
+})();
+</script>
+<script>
+/* Mobile menu and footer year. */
+(function () {
+  'use strict';
+  var y = String(new Date().getFullYear());
+  Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) { el.textContent = y; });
+  var btn = document.querySelector('.mnav-btn'), panel = document.getElementById('mnav');
+  if (!btn || !panel) return;
+  var links = function () { return panel.querySelectorAll('a'); };
+  function open() { panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.querySelector('.mnav-t').textContent = 'Close'; var a = links()[0]; if (a) a.focus(); }
+  function close(back) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.querySelector('.mnav-t').textContent = 'Menu'; if (back) btn.focus(); }
+  btn.addEventListener('click', function () { if (panel.hidden) open(); else close(true); });
+  document.addEventListener('keydown', function (e) {
+    if (panel.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+    if (e.key === 'Tab') {
+      var f = [btn].concat(Array.prototype.slice.call(links())), i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) close(false); });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) close(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 760 && !panel.hidden) close(false); });
+})();
+</script>
+<script>
+/* Case study video: plays muted on loop unless reduced motion is on; the button pauses and resumes. */
+(function () {
+  var v = document.querySelector('.cs-media video'), b = document.querySelector('.cs-pause');
+  if (!v || !b) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function label() { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', v.paused ? 'true' : 'false'); }
+  if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  v.addEventListener('play', label); v.addEventListener('pause', label); label();
+})();
+</script>
 </body>
 </html>
