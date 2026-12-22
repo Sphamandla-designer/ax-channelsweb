@@ -203,10 +203,6 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 
 /* ---- Scroll progress and cursor ---- */
 #ax-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:9998;background:linear-gradient(90deg,#FF3B2F,#FF8A5C,#FFFFFF);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
-.cur{position:fixed;top:0;left:0;z-index:9999;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(255,59,47,.9);border-radius:50%;pointer-events:none;transition:width .3s ease,height .3s ease,margin .3s ease,background-color .3s ease,opacity .3s ease;opacity:0}
-.cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background-color:rgba(255,59,47,.12)}
-.cur-dot{position:fixed;top:0;left:0;z-index:9999;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FF3B2F;pointer-events:none;opacity:0}
-.cur-on .cur,.cur-on .cur-dot{opacity:1}
 
 /* ---- Preloader: five channels open the page ---- */
 #ax-pre{display:none}
@@ -232,6 +228,15 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .pre-num{font-size:12px;color:#8E8A83;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 @media (prefers-reduced-motion: reduce){.pl #ax-pre{display:none}.pl body{overflow:auto}.rv,.sp .wi{opacity:1 !important;transform:none !important}.beam::after,.sv::before,.sv-col::before{display:none}}
 
+
+/* light work cards */
+.sw-card{background:#EDEAE3;border-color:rgba(10,10,10,.08);color:#0A0A0A}
+.sw-card:hover,.sw-card:focus-within{background:#F5F3EE;border-color:rgba(10,10,10,.22)}
+.sw-title,.sw-title a{color:#0A0A0A}
+.sw-desc{color:#3F3B35}.sw-sector,.sw-scope{color:#6B665E}
+.sw-foot{border-top-color:rgba(10,10,10,.14)}
+.sw-arrow{border-color:rgba(10,10,10,.3);color:#0A0A0A}
+.sw-card:hover .sw-arrow,.sw-card:focus-within .sw-arrow{color:#FFFFFF}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Mobile app design", "serviceType": "Mobile app design", "description": "Turn your app idea into a tested iOS and Android prototype developers can build. App design from R30,000.", "url": "https://axchannels.co.za/services/mobile-app-design/", "provider": {"@type": "ProfessionalService", "name": "AX-Channels", "url": "https://axchannels.co.za/", "telephone": "+27601020774"}, "areaServed": [{"@type": "State", "name": "Gauteng"}, {"@type": "State", "name": "Mpumalanga"}], "offers": {"@type": "Offer", "priceCurrency": "ZAR", "price": "30000", "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "ZAR", "minPrice": "30000"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://axchannels.co.za/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://axchannels.co.za/services/"}, {"@type": "ListItem", "position": 3, "name": "Mobile app design", "item": "https://axchannels.co.za/services/mobile-app-design/"}]}</script>
@@ -631,18 +636,6 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
       b.addEventListener('mouseleave', function () { b.style.translate = ''; });
     });
 
-    // ---- Cursor ring ----
-    var ring = document.createElement('div'), dot = document.createElement('div');
-    ring.className = 'cur'; dot.className = 'cur-dot';
-    document.body.appendChild(ring); document.body.appendChild(dot);
-    var mx = -100, my = -100, rx = -100, ry = -100;
-    document.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY; root.classList.add('cur-on');
-      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-      ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a, button, summary, [role="tab"], .sv-col')));
-    });
-    document.addEventListener('mouseleave', function () { root.classList.remove('cur-on'); });
-    (function loop() { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px)'; requestAnimationFrame(loop); })();
   }
 
   // ---- Scroll: progress bar, hero parallax, ribbon skew, footer wordmark drift ----
