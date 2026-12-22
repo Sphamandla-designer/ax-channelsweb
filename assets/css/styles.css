@@ -736,7 +736,7 @@ button.tab { cursor: pointer; }
   .cs-row, .cs-row--flip { grid-template-columns: 1fr; }
   .cs-row--flip > .shot { order: 0; }
 }
-/* Driver app case study (work/lash-ramush.html): real app screens in a plain phone frame
+/* Driver app case study (work/fleet-driver-app.html): real app screens in a plain phone frame
    (rounded rectangle, thin rule, no notch), standing on the dark mat */
 .phone { position: relative; width: 100%; aspect-ratio: 1400 / 3030; padding: 7px; border: 1px solid var(--rule2); border-radius: 38px; background: #0e0e0f; }
 .phone > img, .phone > video { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 0; border-radius: 31px; background: #f4f4f3; }

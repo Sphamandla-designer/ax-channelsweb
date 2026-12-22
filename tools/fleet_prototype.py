@@ -3,7 +3,7 @@
 
     python3 tools/fleet_prototype.py "path/to/exported bundle.html"
 
-The client project (Lash Ramush Investment) is shown without the client's logo and without the
+The client project (Fleet logistics client) is shown without the client's logo and without the
 product's name or the client's abbreviation. The bundle is published as given except for these
 edits, each checked so a new export that moved things fails loudly instead of shipping them:
 

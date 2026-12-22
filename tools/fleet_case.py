@@ -1,6 +1,6 @@
-"""The driver app case study for Lash Ramush Investment: work/lash-ramush.html (same URL as the earlier, shorter page).
+"""The driver app case study for Fleet logistics client: work/fleet-driver-app.html (same URL as the earlier, shorter page).
 
-Client work for Lash Ramush Investment, built on the FINOS case study's components and
+Client work for Fleet logistics client, built on the FINOS case study's components and
 section order (tools/finos_case.py). Rules for this page:
 - Never show the client's logo, the product's name or the client's abbreviation (owner, Dec 2026):
   not in copy, screens, video, share image, file names or the prototype. The client's full name is fine.
@@ -65,16 +65,16 @@ def row(b, name, eyebrow, title, body, tags, flip=False):
 
 
 def page(b):
-    path = "work/lash-ramush.html"
+    path = "work/fleet-driver-app.html"
     proto = "work/fleet-prototype.html"
     title = "Fleet Driver App: Case Study | AX-Channels"
     desc = "How AX-Channels designed a driver app for fleet transport jobs that keeps working without signal and ends every delivery as a signed record."
     jsonld = b.ld(
         {"@type": "CreativeWork", "name": "Fleet driver app case study", "url": f"{b.SITE}/{path}",
          "image": b.og_url(path), "creator": {"@id": f"{b.SITE}/#studio"},
-         "about": "Mobile product design for a driver app for Lash Ramush Investment's fleet transport jobs",
+         "about": "Mobile product design for a driver app for the fleet client's fleet transport jobs",
          "copyrightHolder": {"@id": f"{b.SITE}/#studio"}},
-        b.crumbs_ld([("Home", ""), ("Work", "work.html"), ("Lash Ramush Investment", path)]),
+        b.crumbs_ld([("Home", ""), ("Work", "work.html"), ("Fleet logistics client", path)]),
     )
     open_proto = f'href="{proto}" target="_blank" rel="noopener"'
     rows = [
@@ -129,19 +129,19 @@ def page(b):
     <section class="page-hero" aria-labelledby="case-title">
       <div class="container">
         <nav class="crumbs reveal" aria-label="Breadcrumb" style="margin-bottom: 24px">
-          <ol><li><a href="index.html">Home</a></li> <li><a href="work.html">Work</a></li> <li aria-current="page">Lash Ramush Investment</li></ol>
+          <ol><li><a href="index.html">Home</a></li> <li><a href="work.html">Work</a></li> <li aria-current="page">Fleet logistics client</li></ol>
         </nav>
         <div class="section-head">
           <p class="eyebrow reveal">Client project · Mobile product design · Logistics</p>
           <h1 class="page-title reveal" id="case-title" data-fit>{b.esc_lines(["Driver app.", "Know what’s next."], 1)}</h1>
           <div class="section-aside reveal">
-            <p class="lede">A driver app for Lash Ramush Investment. Drivers find, claim and finish transport jobs, and every delivery ends as a signed, read-only record, even on roads with no signal.</p>
+            <p class="lede">A driver app for Fleet logistics client. Drivers find, claim and finish transport jobs, and every delivery ends as a signed, read-only record, even on roads with no signal.</p>
             <a class="btn btn--line" {open_proto}>Open the interactive prototype {b.NE}<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
         <!-- OWNER: confirm Year (2026?), Platform (Android-first?) and screen count (9 = labelled screens in the prototype, not its sheets). Client OK with a public prototype? -->
         <dl class="toolset cs-meta reveal">
-          <div><dt>Client</dt><dd>Lash Ramush Investment</dd></div>
+          <div><dt>Client</dt><dd>Fleet logistics client</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Product</dt><dd>Driver app for fleet transport jobs</dd></div>
           <div><dt>Platform</dt><dd>Mobile app</dd></div>
@@ -162,7 +162,7 @@ def page(b):
           <h2 class="section-title reveal" id="overview-title" data-fit>{b.esc_lines(["A delivery isn’t done", "when the truck arrives.", "It’s done when", "it’s on record."], 2)}</h2>
         </div>
         <div class="story-cols">
-          <p class="reveal">Lash Ramush Investment moves goods for customers across the country, from agri co-ops to building suppliers and beverage distribution centres. Drivers work from a shared list of jobs. Before, the paperwork trailed the truck: who took which job, when it left, whether it arrived, and what the receiver actually signed for.</p>
+          <p class="reveal">Fleet logistics client moves goods for customers across the country, from agri co-ops to building suppliers and beverage distribution centres. Drivers work from a shared list of jobs. Before, the paperwork trailed the truck: who took which job, when it left, whether it arrived, and what the receiver actually signed for.</p>
           <p class="reveal" style="--d: 1">We designed the app around one idea: the driver should always know the next step, and the business should end up with proof it can trust. That had to work in real conditions, with weak signal, a moving truck, a receiver in a hurry and a load that doesn’t always arrive in full.</p>
         </div>
       </div>
