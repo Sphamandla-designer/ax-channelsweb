@@ -233,7 +233,7 @@ def head(title, desc, page_cls, preload="", path="", jsonld="", robots="index, f
 # Case studies in the Work menu (published, indexed pages only), with the line shown under each name
 WORK_LINKS = [
     ("work/cmaxx.html", "CMAXX WiFi Solutions", "Client project · Corporate website"),
-    ("work/lash-ramush.html", "Lash Ramush Investment", "Client project · Driver app UX/UI"),
+    ("work/fleet-driver-app.html", "Fleet logistics client", "Client project · Driver app UX/UI"),
     ("work/finos.html", "FINOS", "Independent concept · Fintech SaaS product"),
 ]
 
@@ -1042,9 +1042,9 @@ PROJECTS = {
     "cmaxx": ("CMAXX WiFi Solutions", "Client project", "Business website design and development.",
               "A corporate website presenting connectivity, infrastructure and technology services.",
               "work/cmaxx.html", "web", ("plate", "Business website")),
-    "lash": ("Lash Ramush Investment", "Client project", "Driver app UX/UI design and interactive prototype.",
+    "lash": ("Fleet logistics client", "Client project", "Driver app UX/UI design and interactive prototype.",
              "A driver app for fleet transport jobs that keeps working without signal, delivered as an interactive prototype for development.",
-             "work/lash-ramush.html", "mobile product",
+             "work/fleet-driver-app.html", "mobile product",
              ("phone", "fleet-jobs", [700, 1400], "Driver app home screen: available jobs filtered to the driver's truck, with collection windows and distances")),
     "finos": ("FINOS", "Independent concept", "Fintech SaaS product design.",
               "Our own product concept: a financial command centre with dashboards, decision modelling and a 27-screen prototype.",
@@ -1338,7 +1338,7 @@ def lastmod(path):
 
 
 def sitemap():
-    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("contact.html", "0.8"), ("work/finos.html", "0.8"), ("work/cmaxx.html", "0.8"), ("work/lash-ramush.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
+    pages = [("", "1.0"), ("services.html", "0.9"), ("about.html", "0.8"), ("work.html", "0.8"), ("contact.html", "0.8"), ("work/finos.html", "0.8"), ("work/cmaxx.html", "0.8"), ("work/fleet-driver-app.html", "0.8"), ("privacy.html", "0.3"), ("terms.html", "0.3")] + [(f"{slug}.html", "0.9") for slug, _ in SERVICE_LINKS]
     urls = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>\n" for p, pr in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 

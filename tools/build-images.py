@@ -35,7 +35,7 @@ IMAGES = {
     "home-finos-decision":  ("captures/finos-ui-decision.png",  [960, 1600], 76),
     "home-finos-mobile":    ("captures/finos-ui-mobile.png",    [360, 560], 78),
     "home-ax-site":         ("captures/ax-site-web.png",        [800, 1200], 74),
-    # Driver app case study (work/lash-ramush.html): real prototype screens, sample data,
+    # Driver app case study (work/fleet-driver-app.html): real prototype screens, sample data,
     # client mark and name removed (see assets/raw/captures/README.md); shown in a CSS phone frame
     "fleet-signin":   ("captures/fleet-signin.png",   [700, 1400], 82),
     "fleet-jobs":     ("captures/fleet-jobs.png",     [700, 1400], 82),

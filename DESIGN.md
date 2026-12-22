@@ -186,7 +186,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
   - Click or tap toggles them; mouse hover also opens them on desktop, closing 220ms after the pointer leaves (a hover bridge spans the 8px gap).
   - Arrow Down from the tab moves into the list, arrows move through it, and Escape closes it and returns focus to the tab.
   - Services: the five service pages (index, name, one-line summary, arrow), "All services", and an image card leading to the goal finder.
-  - Work: the three case studies (CMAXX WiFi Solutions, Lash Ramush Investment, FINOS) with their project type, "All work", and a CMAXX mockup card leading to work.html. The legacy Meridian and Umoya pages stay out (noindex).
+  - Work: the three case studies (CMAXX WiFi Solutions, Fleet logistics client, FINOS) with their project type, "All work", and a CMAXX mockup card leading to work.html. The legacy Meridian and Umoya pages stay out (noindex).
   - Below 900px a panel drops under the tabs as one scrollable column without the image card.
 - **Service names**: one list, `SERVICE_LINKS`, in one order (Website Design & Development, UI/UX & Product Design,
   SaaS & Enterprise Systems, Mobile App Design, Branding & Digital Identity). The nav, footer, enquiry form, home cards
@@ -252,7 +252,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     SaaS, Mobile), each with its starting price, problem line and how it
     connects (`SERVICE_PITCH`), and the service illustration.
   - Selected work: three projects, each with a case study (`HOME_WORK`:
-    CMAXX, Lash Ramush, FINOS), on `.work-grid--3` in the paper panel with
+    CMAXX, Fleet logistics client, FINOS), on `.work-grid--3` in the paper panel with
     "See all work". The heading is "Selected work."; the intro describes the kind of work (website,
     mobile app UX/UI and SaaS product design for South African businesses)
     without naming projects; the cards name them. The device-mockup gallery
@@ -403,7 +403,7 @@ glyph; the WhatsApp, scroll and back-to-top glyphs follow the same rules.
     WebP poster is preloaded.
   - Keep recordings under 10 seconds, at 60 fps, with a visible cursor and
     click ring, one action per screen.
-  - The driver app case study (work/lash-ramush.html) is the mobile exception: a 33-second,
+  - The driver app case study (work/fleet-driver-app.html) is the mobile exception: a 33-second,
     592×1280 portrait take (claim, start, sign off), with no cursor, inside
     the phone frame below (`.stage--video`). The caption bar is the same.
 - **Phone frame** (`.phone`, driver app case study): real app screens only,
